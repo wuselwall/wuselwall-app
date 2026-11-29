@@ -424,6 +424,8 @@ const shots = [
   // tooltip, "Alle Bilder"), so it need not be scrolled into view.
   { name: 'calendar-pictures', scenario: 'adult', viewport: PHONE, steps: async (p, t) => {
     await tapAny(p, t.calendar); await tapAny(p, t.newEvent); await tapAny(p, t.blankEvent, { exact: false });
+    // The row sits below the editor's first screen: scroll until its More tile is in the tree.
+    await scrollUntil(p, t.allPictures, { any: true });
     await tapAny(p, t.allPictures); await p.mouse.move(0, 0); await settle(p);
   } },
   // Kalender → Neue Tradition: the six starters and the family's own.
