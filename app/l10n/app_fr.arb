@@ -996,6 +996,7 @@
   "mealsRecipeSearch": "Rechercher des recettes",
   "mealsRecipesEmpty": "Pas encore de recettes. Un nom de plat suffit pour un repas ; une recette ajoute ses ingrédients à la liste de courses.",
   "mealsRecipeNew": "Nouvelle recette",
+  "mealsRecipeOpen": "Voir la recette",
   "mealsRecipeEdit": "Modifier la recette",
   "mealsRecipeTitleField": "Titre",
   "mealsIngredients": "Ingrédients",

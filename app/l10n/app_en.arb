@@ -1030,6 +1030,7 @@
   "mealsRecipeSearch": "Search recipes",
   "mealsRecipesEmpty": "No recipes yet. A dish name is enough for a meal; a recipe adds its ingredients to the shopping list.",
   "mealsRecipeNew": "New recipe",
+  "mealsRecipeOpen": "View recipe",
   "mealsRecipeEdit": "Edit recipe",
   "mealsRecipeTitleField": "Title",
   "mealsIngredients": "Ingredients",

@@ -38,6 +38,8 @@ Darunter stehen beim Mittag- und Abendessen **Ideen**: Gerichte, die Familien in
 
 Nach dem Tipp auf eine Idee steht darunter, was ihr dafür **für 4 Portionen einkauft** (ohne Salz, Öl und andere Grundzutaten). Bleibt **Als Rezept speichern** an, wird das Gericht beim Speichern eines eurer [Rezepte](#rezepte), und seine Zutaten können wie bei jedem Rezept auf die Einkaufsliste. Die Mengen sind übliche Richtwerte, keine erprobten Rezepte: Passt etwas nicht, ändert ihr das Rezept. Ohne den Schalter bleibt es beim Namen.
 
+Hat eine Mahlzeit ein Rezept, öffnet **Rezept ansehen** im selben Blatt das Rezept; mit Zurück bist du wieder beim Blatt, und deine Eingaben sind noch da. Bei einer gerade übernommenen Idee gibt es das Rezept ab dem Speichern: Tippe die Mahlzeit danach noch einmal an.
+
 <Shot name="meals-suggest" alt="Eine Mahlzeit planen, mit den Reihen Oft bei uns, Lange nicht gegessen und Ideen" />
 
 ## Wer isst mit?

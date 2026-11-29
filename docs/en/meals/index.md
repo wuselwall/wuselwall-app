@@ -38,6 +38,8 @@ Below them, lunch and dinner show **Ideas**: dishes families in your country oft
 
 After you tap an idea, the sheet lists what **to buy for 4 servings** (without salt, oil and other basics). With **Save as a recipe** left on, saving makes the dish one of your [recipes](#recipes), and its ingredients can go on the shopping list like any recipe's. The amounts are usual guide values, not tested recipes: change the recipe if something is off. With the switch off, only the name is kept.
 
+When a meal has a recipe, **View recipe** in the same sheet opens it; Back returns you to the sheet with what you entered still there. An idea you have just taken over has its recipe once it is saved: tap the meal again afterwards.
+
 <Shot name="meals-suggest" alt="Planning a meal, with the rows Family favourites, Not had in a while and Ideas" />
 
 ## Who is eating?

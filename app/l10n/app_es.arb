@@ -996,6 +996,7 @@
   "mealsRecipeSearch": "Buscar recetas",
   "mealsRecipesEmpty": "Aún no hay recetas. Para planificar una comida basta con el nombre del plato; una receta añade sus ingredientes a la lista de la compra.",
   "mealsRecipeNew": "Nueva receta",
+  "mealsRecipeOpen": "Ver la receta",
   "mealsRecipeEdit": "Editar receta",
   "mealsRecipeTitleField": "Título",
   "mealsIngredients": "Ingredientes",

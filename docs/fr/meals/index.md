@@ -28,6 +28,8 @@ En dessous, le déjeuner et le dîner affichent des **Idées** : des plats que l
 
 Après avoir touché une idée, la feuille indique ce qu’il faut **acheter pour 4 portions** (sans sel, huile ni autres produits de base). Si **Enregistrer comme recette** reste activé, le plat devient à l’enregistrement l’une de vos [recettes](#recipes), et ses ingrédients peuvent aller sur la liste de courses comme pour toute recette. Les quantités sont des repères habituels, pas des recettes testées : modifiez la recette si besoin. Sans l’interrupteur, seul le nom est gardé.
 
+Quand un repas a une recette, **Voir la recette** l’ouvre depuis la même feuille ; Retour vous ramène à la feuille, avec ce que vous avez saisi. Une idée que vous venez de reprendre a sa recette une fois enregistrée : touchez ensuite le repas à nouveau.
+
 <Shot name="meals-suggest" alt="Les suggestions de favoris familiaux et de plats oubliés" />
 
 ## Qui mange ? {#who-is-eating}

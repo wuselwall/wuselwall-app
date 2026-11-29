@@ -28,6 +28,8 @@ Debajo, la comida y la cena muestran **Ideas**: platos que las familias de tu pa
 
 Tras tocar una idea, la hoja indica qué **comprar para 4 raciones** (sin sal, aceite ni otros básicos). Si **Guardar como receta** sigue activado, al guardar el plato pasa a ser una de tus [recetas](#recipes), y sus ingredientes pueden ir a la lista de la compra como los de cualquier receta. Las cantidades son orientativas, no recetas probadas: cambia la receta si algo no encaja. Sin el interruptor, solo se guarda el nombre.
 
+Cuando una comida tiene receta, **Ver la receta** la abre desde la misma hoja; Atrás te devuelve a la hoja con lo que habías escrito. Una idea que acabas de tomar tiene su receta una vez guardada: toca después la comida otra vez.
+
 <Shot name="meals-suggest" alt="Las sugerencias de favoritos y platos que hace tiempo que no se comen" />
 
 ## ¿Quién come? {#who-is-eating}

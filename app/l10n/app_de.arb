@@ -622,6 +622,7 @@
   "mealsRecipeSearch": "Rezepte suchen",
   "mealsRecipesEmpty": "Noch keine Rezepte. Für eine Mahlzeit reicht ein Gerichtname; ein Rezept legt seine Zutaten auf die Einkaufsliste.",
   "mealsRecipeNew": "Neues Rezept",
+  "mealsRecipeOpen": "Rezept ansehen",
   "mealsRecipeEdit": "Rezept bearbeiten",
   "mealsRecipeTitleField": "Titel",
   "mealsIngredients": "Zutaten",

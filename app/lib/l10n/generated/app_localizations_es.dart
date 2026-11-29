@@ -1750,6 +1750,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mealsRecipeNew => 'Nueva receta';
 
   @override
+  String get mealsRecipeOpen => 'Ver la receta';
+
+  @override
   String get mealsRecipeEdit => 'Editar receta';
 
   @override

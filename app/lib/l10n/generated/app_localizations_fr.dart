@@ -1755,6 +1755,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mealsRecipeNew => 'Nouvelle recette';
 
   @override
+  String get mealsRecipeOpen => 'Voir la recette';
+
+  @override
   String get mealsRecipeEdit => 'Modifier la recette';
 
   @override

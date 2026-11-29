@@ -17,6 +17,7 @@ import 'package:wuselwall/features/meals/application/meals_providers.dart';
 import 'package:wuselwall/features/meals/data/starter_meals.dart';
 import 'package:wuselwall/features/meals/domain/meal_models.dart';
 import 'package:wuselwall/features/meals/ui/meals_page.dart';
+import 'package:wuselwall/features/meals/ui/recipe_view_page.dart';
 import 'package:wuselwall/features/settings/data/household_settings_repository.dart';
 
 import '../support/fake_meals.dart';
@@ -402,6 +403,47 @@ void main() {
     final saved = meals.setMeals.single;
     expect(saved.recipeId, 'r-braten');
     expect(saved.freeText, isNull);
+    expect(t.takeException(), isNull);
+    await unmountApp(t, container);
+  });
+
+  testWidgets('a linked recipe opens from the editor, and Back returns to it', (
+    t,
+  ) async {
+    final meals = FakeMealsRepository(
+      recipes: const [
+        Recipe(id: 'r-braten', title: 'Rinderbraten', servingsDefault: 4),
+      ],
+      history: [
+        MealHistoryEntry(
+          recipeId: 'r-braten',
+          title: 'Rinderbraten',
+          times: 4,
+          firstOn: daysAgo(150),
+          lastOn: daysAgo(9),
+        ),
+      ],
+    );
+    final container = await pumpMeals(t, meals);
+
+    await t.tap(find.text('Noch nichts geplant').first);
+    await t.pumpAndSettle();
+    // Free text has no recipe to look at.
+    expect(find.text('Rezept ansehen'), findsNothing);
+    await t.tap(find.widgetWithText(ActionChip, 'Rinderbraten'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Rezept ansehen'));
+    await t.pumpAndSettle();
+    expect(find.byType(RecipeViewPage), findsOneWidget);
+
+    // The system's Back, as on a phone.
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(find.byType(RecipeViewPage), findsNothing);
+    // The sheet is still open with the recipe picked, and saves it.
+    await t.tap(find.widgetWithText(FilledButton, 'Speichern'));
+    await t.pumpAndSettle();
+    expect(meals.setMeals.single.recipeId, 'r-braten');
     expect(t.takeException(), isNull);
     await unmountApp(t, container);
   });

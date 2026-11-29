@@ -119,6 +119,12 @@ household's country typically cook (issue #321):
 - **The wish and the wall** are unchanged: a child's Wunschessen still chooses from the
   family's own meals.
 
+- **Looking at the recipe.** Whenever the editor has a recipe linked (picked from the
+  history or the matches, or a meal saved with one), **Rezept ansehen** under the servings
+  opens the recipe's page over the sheet; Back returns to the sheet with everything
+  entered so far. A dish just taken over has its recipe once it is saved: reopening the
+  meal shows the link.
+
 The rules are pure functions in `app/lib/features/meals/domain/meal_ideas.dart`. No server
 change: a server learns nothing of the starter dishes until one is saved as a recipe.
 

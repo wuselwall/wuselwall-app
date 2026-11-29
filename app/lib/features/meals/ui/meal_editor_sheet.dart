@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/error/result.dart';
@@ -487,6 +489,17 @@ class _MealEditorSheetState extends ConsumerState<_MealEditorSheet> {
                   min: 1,
                   max: 50,
                   onChanged: (v) => setState(() => _servings = v),
+                ),
+                // The recipe opens over this sheet; Back returns here with
+                // everything entered so far.
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    onPressed: () =>
+                        context.push(Routes.recipeView, extra: recipe),
+                    icon: const Icon(Icons.menu_book),
+                    label: Text(l10n.mealsRecipeOpen),
+                  ),
                 ),
               ],
               const SizedBox(height: Tokens.space4),

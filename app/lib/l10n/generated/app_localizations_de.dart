@@ -1747,6 +1747,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mealsRecipeNew => 'Neues Rezept';
 
   @override
+  String get mealsRecipeOpen => 'Rezept ansehen';
+
+  @override
   String get mealsRecipeEdit => 'Rezept bearbeiten';
 
   @override

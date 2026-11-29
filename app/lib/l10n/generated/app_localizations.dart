@@ -3062,6 +3062,12 @@ abstract class AppLocalizations {
   /// **'New recipe'**
   String get mealsRecipeNew;
 
+  /// No description provided for @mealsRecipeOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'View recipe'**
+  String get mealsRecipeOpen;
+
   /// No description provided for @mealsRecipeEdit.
   ///
   /// In en, this message translates to:
