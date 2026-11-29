@@ -10,7 +10,9 @@ Ein Kind unter 12 bekommt die einfache Ansicht, sobald es auf seinen Namen getip
 
 Oben begrüßt [Wusel](/guide/wusel) das Kind, daneben stehen seine Punkte. Ein Tipp auf die Punkte öffnet die Seite mit Belohnungen und Abzeichen; mit **Zurück** oben kommt das Kind wieder zurück.
 
-Darunter stehen vier Tagesknöpfe: **Heute**, **Morgen** und die beiden folgenden Wochentage mit ihrem Namen. Das Kind kann heute und die nächsten drei Tage ansehen, weiter nicht. Einen anderen Kalender gibt es für es nicht.
+Darunter stehen vier Tagesknöpfe: **Heute**, **Morgen** und die beiden folgenden Wochentage mit ihrem Namen. Das Kind kann heute und die nächsten drei Tage ansehen, weiter nicht. Einen anderen Kalender gibt es für es nicht. Statt zu tippen kann das Kind auch **wischen**: nach links zum nächsten Tag, nach rechts zurück. Genauso blättert es bei den Schulstunden durch die Tage, und ein Wisch nach rechts schliesst die Punkte wieder.
+
+Bei **Heute** verschwindet ein Termin eine Stunde nach seinem Ende aus der Liste. Ab Mittag, sobald heute kein Termin mehr aussteht, stehen darunter schon **Meine Termine morgen** (nur wenn der Kalender für Kinder an ist). Hat das Kind selbst Geburtstag, liest es nicht seinen Namen, sondern „DU hast Geburtstag!“.
 
 <Shot name="kid-days" alt="Einfache Ansicht eines Kindes: der Knopf Morgen ist gewählt, darunter stehen die Dinge für morgen" wide />
 

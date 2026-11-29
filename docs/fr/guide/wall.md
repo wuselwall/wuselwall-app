@@ -10,7 +10,9 @@ Un enfant de moins de 12 ans obtient la vue simple dès qu’il a touché son pr
 
 En haut, [Wusel](/fr/guide/wusel) accueille l’enfant, avec ses points à côté. Un toucher sur les points ouvre la page des récompenses et des badges ; **Retour** en haut ramène à la page.
 
-En dessous se trouvent quatre boutons de jour : **Aujourd’hui**, **Demain** et les deux jours suivants, avec leur nom. L’enfant peut regarder aujourd’hui et les trois jours suivants, pas plus loin. Il n’a pas d’autre calendrier.
+En dessous se trouvent quatre boutons de jour : **Aujourd’hui**, **Demain** et les deux jours suivants, avec leur nom. L’enfant peut regarder aujourd’hui et les trois jours suivants, pas plus loin. Il n’a pas d’autre calendrier. Au lieu de toucher, l’enfant peut aussi **balayer** : vers la gauche pour le jour suivant, vers la droite pour revenir. Les cours se feuillettent de la même façon, et un balayage vers la droite referme les points.
+
+Sous **Aujourd’hui**, un rendez-vous quitte la liste une heure après sa fin. À partir de midi, dès qu’il ne reste plus de rendez-vous à venir aujourd’hui, **Mes rendez-vous de demain** apparaissent déjà en dessous (seulement si le calendrier pour les enfants est activé). Le jour de son propre anniversaire, l’enfant ne lit pas son prénom mais « C’est TON anniversaire ! ».
 
 <Shot name="kid-days" alt="La vue simple d’un enfant avec le bouton Demain choisi et, en dessous, ce qui concerne demain" wide />
 

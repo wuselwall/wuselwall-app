@@ -92,5 +92,66 @@ void main() {
     test('without an age, whose birthday it is', () {
       expect(countdownTitle(de, birthday()), 'Geburtstag von Paul');
     });
+
+    group('read by the birthday child (issue #319)', () {
+      Countdown own({int? age}) => Countdown(
+        kind: CountdownKind.birthday,
+        date: DateTime(2026, 10, 27),
+        title: 'Paul',
+        memberId: 'p-paul',
+        age: age,
+      );
+
+      test('before the day it is theirs, in all four languages', () {
+        final expected = {
+          'de': ('Du wirst 8', 'Dein Geburtstag'),
+          'en': ('You turn 8', 'Your birthday'),
+          'fr': ('Tu vas avoir 8 ans', 'Ton anniversaire'),
+          'es': ('Cumples 8 años', 'Tu cumpleaños'),
+        };
+        for (final MapEntry(key: lang, value: text) in expected.entries) {
+          final l10n = lookupAppLocalizations(Locale(lang));
+          expect(
+            countdownTitle(l10n, own(age: 8), viewer: 'p-paul', today: today),
+            text.$1,
+            reason: lang,
+          );
+          expect(
+            countdownTitle(l10n, own(), viewer: 'p-paul', today: today),
+            text.$2,
+            reason: lang,
+          );
+        }
+      });
+
+      test('on the day it says so, without their name', () {
+        final day = DateTime(2026, 10, 27);
+        final expected = {
+          'de': 'DU hast Geburtstag!',
+          'en': "It's YOUR birthday!",
+          'fr': 'C’est TON anniversaire !',
+          'es': '¡Es TU cumpleaños!',
+        };
+        for (final MapEntry(key: lang, value: text) in expected.entries) {
+          expect(
+            countdownTitle(
+              lookupAppLocalizations(Locale(lang)),
+              own(age: 8),
+              viewer: 'p-paul',
+              today: day,
+            ),
+            text,
+            reason: lang,
+          );
+        }
+      });
+
+      test('a sibling still reads the name', () {
+        expect(
+          countdownTitle(de, own(age: 8), viewer: 'p-emma', today: today),
+          'Paul wird 8',
+        );
+      });
+    });
   });
 }

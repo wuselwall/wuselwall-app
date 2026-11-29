@@ -24,6 +24,7 @@ import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/calendar/application/calendar_providers.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
+import 'package:wuselwall/features/kid/application/child_view.dart';
 import 'package:wuselwall/features/kid/application/kid_logic.dart';
 import 'package:wuselwall/features/kid/application/kid_providers.dart';
 import 'package:wuselwall/features/kid/ui/kid_birthday.dart';
@@ -821,8 +822,19 @@ class KidMealCard extends ConsumerWidget {
                         l10n.mealsSlotLunch,
                         dish,
                       ),
-                      (MealSlot.dinner, null) => l10n.kidMealNoneDinner,
-                      (MealSlot.lunch, null) => l10n.kidMealNoneLunch,
+                      (MealSlot.dinner, null) when isToday =>
+                        l10n.kidMealNoneDinner,
+                      (MealSlot.lunch, null) when isToday =>
+                        l10n.kidMealNoneLunch,
+                      // Another day has no "heute Abend": the slot by its name.
+                      (MealSlot.dinner, null) => l10n.todayMealLine(
+                        l10n.mealsSlotDinner,
+                        l10n.kidMealNotPlanned,
+                      ),
+                      (MealSlot.lunch, null) => l10n.todayMealLine(
+                        l10n.mealsSlotLunch,
+                        l10n.kidMealNotPlanned,
+                      ),
                     },
                     style: theme.textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w700,
@@ -839,6 +851,10 @@ class KidMealCard extends ConsumerWidget {
 
 /// The appointments the child attends on [day], under their title. Presence (who is at
 /// work) is not one. A day without appointments shows nothing, not an empty card.
+///
+/// Today's list lets go of what ended more than an hour ago, and from the afternoon,
+/// once nothing of today is still to come, tomorrow's appointments follow under their
+/// own title (specs/09 "What a child sees"), where the family lets children look ahead.
 class KidEventsSection extends ConsumerWidget {
   const KidEventsSection({
     required this.actor,
@@ -856,27 +872,77 @@ class KidEventsSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final isToday = day == ref.watch(kidTodayProvider);
+    final minutes = isToday ? ref.watch(kidMinutesProvider) : null;
     final window = ref.watch(occurrencesProvider((from: day, to: day)));
     return AsyncValueView<OccurrenceWindow>(
       value: window,
       onRetry: () => ref.invalidate(occurrencesProvider((from: day, to: day))),
       data: (w) {
-        final list = kidEventsFor(w.occurrences, actor, day);
-        if (list.isEmpty) return const SizedBox.shrink();
-        // When one card has a picture, the others keep its place, so the titles line up.
-        final anyPicture = list.any((o) => eventIconAsset(o.iconKey) != null);
+        final list = kidEventsFor(
+          w.occurrences,
+          actor,
+          day,
+          minutesNow: minutes,
+        );
+        final ahead =
+            minutes != null &&
+            kidLooksToTomorrow(list, day, minutes) &&
+            ref.watch(childSwitchProvider(kidCalendarKey));
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            KidSectionTitle(title ?? l10n.kidEventsTitle),
-            for (final o in list)
-              Padding(
-                padding: const EdgeInsets.only(bottom: Tokens.space2),
-                child: KidEventCard(occurrence: o, pictureSlot: anyPicture),
-              ),
+            if (list.isNotEmpty)
+              _EventList(title: title ?? l10n.kidEventsTitle, list: list),
+            if (ahead) _TomorrowEvents(actor: actor, day: kidTomorrowOf(day)),
           ],
         );
       },
+    );
+  }
+}
+
+/// Tomorrow's appointments under today's, as a look ahead. Nothing while they load,
+/// when they cannot be read or when there are none: today's page stays today's.
+class _TomorrowEvents extends ConsumerWidget {
+  const _TomorrowEvents({required this.actor, required this.day});
+
+  final String actor;
+  final DateTime day;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final window = ref.watch(occurrencesProvider((from: day, to: day))).value;
+    if (window == null) return const SizedBox.shrink();
+    final list = kidEventsFor(window.occurrences, actor, day);
+    if (list.isEmpty) return const SizedBox.shrink();
+    return KeyedSubtree(
+      key: const ValueKey('kid-events-tomorrow'),
+      child: _EventList(title: context.l10n.kidEventsTomorrowTitle, list: list),
+    );
+  }
+}
+
+class _EventList extends StatelessWidget {
+  const _EventList({required this.title, required this.list});
+
+  final String title;
+  final List<Occurrence> list;
+
+  @override
+  Widget build(BuildContext context) {
+    // When one card has a picture, the others keep its place, so the titles line up.
+    final anyPicture = list.any((o) => eventIconAsset(o.iconKey) != null);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        KidSectionTitle(title),
+        for (final o in list)
+          Padding(
+            padding: const EdgeInsets.only(bottom: Tokens.space2),
+            child: KidEventCard(occurrence: o, pictureSlot: anyPicture),
+          ),
+      ],
     );
   }
 }
@@ -1115,7 +1181,7 @@ class _KidGreetingState extends ConsumerState<KidGreeting> {
           ? (offline ? l10n.wuselOffline : l10n.wuselWaiting)
           : fact == null
           ? hello
-          : '$hello ${_factLine(l10n, fact, today)}';
+          : '$hello ${_factLine(l10n, fact, today, member.id)}';
       if (fact is KidBadgeFact && badge != null) {
         KidNewBadge.cueOnce(context, ref, member.id, badge);
       }
@@ -1228,17 +1294,22 @@ class _KidGreetingState extends ConsumerState<KidGreeting> {
 const kidThinkAfter = Duration(seconds: 2);
 
 /// What Wusel says about [fact], at most eight words (specs/25 "Voice").
-String _factLine(AppLocalizations l10n, KidFact fact, DateTime today) =>
-    switch (fact) {
-      KidBirthdayFact() => l10n.wuselFactBirthdayYou,
-      KidBadgeFact(:final title) => l10n.wuselBadge(title),
-      KidTraditionFact(:final title) => l10n.wuselFactTradition(title),
-      KidFirstLessonFact(:final subject) => l10n.wuselFactFirstLesson(subject),
-      KidMealFact(slot: MealSlot.dinner, :final dish) =>
-        l10n.wuselFactMealDinner(dish),
-      KidMealFact(:final dish) => l10n.wuselFactMealLunch(dish),
-      KidCountdownFact(:final countdown) => l10n.wuselFactCountdown(
-        countdownTitle(l10n, countdown),
-        countdownWhen(l10n, countdown, today),
-      ),
-    };
+String _factLine(
+  AppLocalizations l10n,
+  KidFact fact,
+  DateTime today,
+  String viewer,
+) => switch (fact) {
+  KidBirthdayFact() => l10n.wuselFactBirthdayYou,
+  KidBadgeFact(:final title) => l10n.wuselBadge(title),
+  KidTraditionFact(:final title) => l10n.wuselFactTradition(title),
+  KidFirstLessonFact(:final subject) => l10n.wuselFactFirstLesson(subject),
+  KidMealFact(slot: MealSlot.dinner, :final dish) => l10n.wuselFactMealDinner(
+    dish,
+  ),
+  KidMealFact(:final dish) => l10n.wuselFactMealLunch(dish),
+  KidCountdownFact(:final countdown) => l10n.wuselFactCountdown(
+    countdownTitle(l10n, countdown, viewer: viewer, today: today),
+    countdownWhen(l10n, countdown, today),
+  ),
+};

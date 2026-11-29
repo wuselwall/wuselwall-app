@@ -2951,6 +2951,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get kidMealNoneLunch => 'Rien n’est encore prévu pour ce midi.';
 
   @override
+  String get kidMealNotPlanned => 'rien de prévu pour l’instant';
+
+  @override
+  String get kidEventsTomorrowTitle => 'Mes rendez-vous de demain';
+
+  @override
   String get kidEventsTitle => 'Mes rendez-vous aujourd’hui';
 
   @override
@@ -5997,6 +6003,23 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get countdownBirthdayYou => 'Ton anniversaire';
+
+  @override
+  String countdownBirthdayYouTurn(int age) {
+    String _temp0 = intl.Intl.pluralLogic(
+      age,
+      locale: localeName,
+      other: 'Tu vas avoir $age ans',
+      one: 'Tu vas avoir 1 an',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get countdownBirthdayYouToday => 'C’est TON anniversaire !';
 
   @override
   String countdownHomecoming(String name) {

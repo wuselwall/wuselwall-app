@@ -7,6 +7,7 @@ import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/ui/header_icon_button.dart';
+import 'package:wuselwall/core/ui/swipe_stepper.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/board/ui/last_updated.dart';
 import 'package:wuselwall/features/calendar/application/calendar_providers.dart';
@@ -107,10 +108,25 @@ class _KidSimpleHomeState extends ConsumerState<KidSimpleHome> {
         onLessons: () => _show(_Open.lessons),
         onShopping: shopping ? () => _show(_Open.shopping) : null,
       ),
-      _Open.lessons => _Lessons(actor: member.id, day: days[index]),
-      _Open.points => KidPointsPage(
-        key: ValueKey('points-${member.id}'),
-        actor: member.id,
+      // A swipe steps through the days here too; back from the first day, and from
+      // the points, is a swipe back to the day page (specs/09 "Gestures").
+      _Open.lessons => SwipeStepper(
+        key: const ValueKey('kid-simple-lessons-swipe'),
+        onPrevious: index > 0
+            ? () => setState(() => _day = index - 1)
+            : () => _show(_Open.days),
+        onNext: index < days.length - 1
+            ? () => setState(() => _day = index + 1)
+            : null,
+        child: _Lessons(actor: member.id, day: days[index]),
+      ),
+      _Open.points => SwipeStepper(
+        key: const ValueKey('kid-simple-points-swipe'),
+        onPrevious: () => _show(_Open.days),
+        child: KidPointsPage(
+          key: ValueKey('points-${member.id}'),
+          actor: member.id,
+        ),
       ),
       _Open.shopping => const ShoppingBody(),
     };
@@ -269,7 +285,7 @@ class _Days extends ConsumerWidget {
     final day = days[selected];
     final isToday = selected == 0;
 
-    return ListView(
+    final list = ListView(
       key: const ValueKey('kid-simple-days'),
       padding: const EdgeInsets.fromLTRB(
         Tokens.space4,
@@ -409,6 +425,14 @@ class _Days extends ConsumerWidget {
           ),
         ],
       ],
+    );
+    // Children swipe before they read: left and right step through the days, as
+    // the day buttons do (specs/09 "Gestures").
+    if (days.length < 2) return list;
+    return SwipeStepper(
+      onPrevious: selected > 0 ? () => onDay(selected - 1) : null,
+      onNext: selected < days.length - 1 ? () => onDay(selected + 1) : null,
+      child: list,
     );
   }
 }

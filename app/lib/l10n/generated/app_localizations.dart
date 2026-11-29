@@ -5132,6 +5132,18 @@ abstract class AppLocalizations {
   /// **'Nothing is planned for lunch yet.'**
   String get kidMealNoneLunch;
 
+  /// After a meal slot's name and a colon on a day other than today: Dinner: nothing planned yet.
+  ///
+  /// In en, this message translates to:
+  /// **'nothing planned yet'**
+  String get kidMealNotPlanned;
+
+  /// No description provided for @kidEventsTomorrowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My appointments tomorrow'**
+  String get kidEventsTomorrowTitle;
+
   /// No description provided for @kidEventsTitle.
   ///
   /// In en, this message translates to:
@@ -9978,6 +9990,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{age, plural, =1{{name} turns 1} other{{name} turns {age}}}'**
   String countdownBirthdayTurns(String name, int age);
+
+  /// A birthday countdown's title as the birthday child reads it, when the age is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your birthday'**
+  String get countdownBirthdayYou;
+
+  /// A birthday countdown's title as the birthday child reads it, before the day.
+  ///
+  /// In en, this message translates to:
+  /// **'{age, plural, =1{You turn 1} other{You turn {age}}}'**
+  String countdownBirthdayYouTurn(int age);
+
+  /// A birthday countdown's title as the birthday child reads it on the day itself; the capitals stress whose day it is.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s YOUR birthday!'**
+  String get countdownBirthdayYouToday;
 
   /// No description provided for @countdownHomecoming.
   ///
