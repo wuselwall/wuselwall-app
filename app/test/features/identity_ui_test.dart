@@ -74,7 +74,9 @@ void main() {
     final container = await pumpKiosk(t);
     expect(find.byType(WeekBoardPage), findsOneWidget);
     expect(find.byKey(const ValueKey('avatar-$kidId')), findsNothing);
-    expect(find.byIcon(Icons.settings), findsNothing);
+    // No app bar with its actions: the board's header has the one gear.
+    expect(find.byType(AppBar), findsNothing);
+    expect(find.byIcon(Icons.settings), findsOneWidget);
     await unmountApp(t, container);
   });
 

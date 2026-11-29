@@ -6,6 +6,7 @@ import 'package:wuselwall/app/theme/palette.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
+import 'package:wuselwall/core/ui/header_icon_button.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/board/ui/last_updated.dart';
 import 'package:wuselwall/features/calendar/application/calendar_providers.dart';
@@ -157,11 +158,9 @@ class _KidSimpleHomeState extends ConsumerState<KidSimpleHome> {
                           ),
                         const Spacer(),
                         if (ref.watch(settingsGearVisibleProvider))
-                          IconButton(
+                          HeaderIconButton(
                             tooltip: l10n.settingsTitle,
-                            icon: const Icon(Icons.settings_outlined),
-                            // ink2: ink3 is not used on a band (specs/26).
-                            color: context.ww.ink2,
+                            icon: Icons.settings,
                             onPressed: () =>
                                 unawaited(openSettings(context, ref)),
                           )
