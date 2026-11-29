@@ -7,6 +7,7 @@ import 'package:wuselwall/app/theme/palette.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
+import 'package:wuselwall/core/ui/header_icon_button.dart';
 import 'package:wuselwall/core/ui/nav_labels.dart';
 import 'package:wuselwall/core/ui/system_bars.dart';
 import 'package:wuselwall/features/board/ui/last_updated.dart';
@@ -104,11 +105,9 @@ class KidHome extends ConsumerWidget {
                     // A family tablet with nobody selected has no gear (specs/09); the row
                     // keeps its height so nothing jumps when someone picks their name.
                     child: ref.watch(settingsGearVisibleProvider)
-                        ? IconButton(
+                        ? HeaderIconButton(
                             tooltip: l10n.settingsTitle,
-                            icon: const Icon(Icons.settings_outlined),
-                            // ink2: ink3 is not used on a band (specs/26).
-                            color: context.ww.ink2,
+                            icon: Icons.settings,
                             onPressed: () =>
                                 unawaited(openSettings(context, ref)),
                           )

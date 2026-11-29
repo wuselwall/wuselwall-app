@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
+import 'package:wuselwall/core/ui/header_icon_button.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/board/ui/board_grid.dart';
@@ -142,15 +143,10 @@ class BoardHeader extends ConsumerWidget {
                   ),
                 ],
                 Center(
-                  child: IconButton(
+                  child: HeaderIconButton(
+                    wall: true,
                     tooltip: context.l10n.settingsTitle,
-                    constraints: const BoxConstraints.tightFor(
-                      width: 56,
-                      height: 56,
-                    ),
-                    iconSize: 30,
-                    color: ww.ink3,
-                    icon: const Icon(Icons.settings_outlined),
+                    icon: Icons.settings,
                     // Nobody selected: asks who is asking first (specs/09).
                     onPressed: () => unawaited(openSettings(context, ref)),
                   ),
