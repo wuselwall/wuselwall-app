@@ -2,6 +2,7 @@ import 'dart:ui' show SemanticsAction;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
@@ -507,6 +508,42 @@ void main() {
         expect(find.text('Dienst'), findsOneWidget);
         expect(find.byType(PresenceBandView), findsOneWidget);
         expect(find.text('Kalender'), findsWidgets);
+      },
+    );
+
+    testWidgets(
+      'the line under the all-day area also crosses the weekend (issue #334)',
+      (t) async {
+        await pumpApp(
+          t,
+          overrides: baseOverrides(
+            identity: FakeIdentityRepository(current: device()),
+          ),
+          calendar: FakeCalendarRepository([
+            occ(title: 'Geburtstag', day: dayOfThisWeek(4)),
+          ]),
+        );
+        await openTab(t, 'Kalender');
+
+        // The area's frame: the only box with nothing but a bottom border.
+        final pinned = find.byWidgetPredicate((w) {
+          if (w is! DecoratedBox) return false;
+          final border = (w.decoration as BoxDecoration).border;
+          return border is Border &&
+              border.bottom.style == BorderStyle.solid &&
+              border.left.style == BorderStyle.none;
+        });
+        expect(pinned, findsOneWidget);
+        final ww = t.element(pinned).ww;
+        // The weekend's ground is painted first and the line after it. Painted the
+        // other way round, the ground covers the line in Saturday's and Sunday's
+        // columns, which shows as soon as the grid's own first line scrolls away.
+        expect(
+          pinned,
+          paints
+            ..rect(color: ww.sunken)
+            ..path(color: ww.line),
+        );
       },
     );
 
