@@ -28,6 +28,7 @@ import 'package:wuselwall/features/calendar/application/event_template_providers
 import 'package:wuselwall/features/calendar/data/calendar_repository.dart';
 import 'package:wuselwall/features/calendar/data/event_templates_repository.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
+import 'package:wuselwall/features/calendar/domain/event_icons.dart';
 import 'package:wuselwall/features/calendar/ui/editor/event_draft.dart';
 import 'package:wuselwall/features/calendar/ui/editor/presence_state_picker.dart';
 import 'package:wuselwall/features/calendar/ui/editor/reminder_section.dart';
@@ -37,7 +38,6 @@ import 'package:wuselwall/features/calendar/ui/share_event_sheet.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
-import 'package:wuselwall/features/rituals/domain/event_icons.dart';
 import 'package:wuselwall/features/rituals/ui/event_ritual_fields.dart';
 import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
 import 'package:wuselwall/features/settings/domain/household_setting.dart';

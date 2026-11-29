@@ -14,6 +14,7 @@ import 'package:wuselwall/core/ui/snackbars.dart';
 import 'package:wuselwall/core/ui/swipe_stepper.dart';
 import 'package:wuselwall/core/ui/touch_target.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
+import 'package:wuselwall/features/calendar/domain/event_icons.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
@@ -24,7 +25,6 @@ import 'package:wuselwall/features/meals/ui/meal_editor_sheet.dart';
 import 'package:wuselwall/features/meals/ui/meals_format.dart';
 import 'package:wuselwall/features/meals/ui/shopping_preview_sheet.dart';
 import 'package:wuselwall/features/rituals/application/tradition_meal_providers.dart';
-import 'package:wuselwall/features/rituals/domain/event_icons.dart';
 import 'package:wuselwall/features/rituals/ui/meal_wish_widgets.dart';
 
 /// The week's navigation, in the app bar: the week before, the week after, and a tap on

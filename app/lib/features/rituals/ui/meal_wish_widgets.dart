@@ -16,12 +16,12 @@ import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/kid/ui/kid_widgets.dart';
 import 'package:wuselwall/features/meals/application/meals_providers.dart';
+import 'package:wuselwall/features/meals/domain/meal_icons.dart';
 import 'package:wuselwall/features/meals/domain/meal_models.dart';
 import 'package:wuselwall/features/meals/domain/meal_suggestions.dart';
 import 'package:wuselwall/features/meals/ui/meals_format.dart';
 import 'package:wuselwall/features/rituals/application/ritual_providers.dart';
 import 'package:wuselwall/features/rituals/data/rituals_repository.dart';
-import 'package:wuselwall/features/rituals/domain/meal_icons.dart';
 import 'package:wuselwall/features/rituals/domain/ritual_models.dart';
 import 'package:wuselwall/features/wusel/application/wusel_settings.dart';
 

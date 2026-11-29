@@ -6,11 +6,11 @@ import 'package:wuselwall/core/ui/emoji_picture.dart';
 import 'package:wuselwall/core/ui/whole_words_text.dart';
 import 'package:wuselwall/features/board/ui/board_fit.dart';
 import 'package:wuselwall/features/board/ui/board_grid.dart';
+import 'package:wuselwall/features/calendar/domain/event_icons.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/kid/ui/kid_widgets.dart';
 import 'package:wuselwall/features/rituals/application/ritual_providers.dart';
 import 'package:wuselwall/features/rituals/domain/countdown.dart';
-import 'package:wuselwall/features/rituals/domain/event_icons.dart';
 import 'package:wuselwall/features/trips/application/trip_providers.dart';
 
 /// What a countdown is called on screen: a birthday says the age the member turns

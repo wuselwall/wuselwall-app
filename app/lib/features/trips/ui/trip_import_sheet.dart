@@ -11,7 +11,7 @@ import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/ui/emoji_picture.dart';
 import 'package:wuselwall/core/ui/snackbars.dart';
 import 'package:wuselwall/features/calendar/application/event_share_providers.dart';
-import 'package:wuselwall/features/rituals/domain/event_icons.dart';
+import 'package:wuselwall/features/calendar/domain/event_icons.dart';
 import 'package:wuselwall/features/trips/application/trip_actions.dart';
 import 'package:wuselwall/features/trips/application/trip_providers.dart';
 import 'package:wuselwall/features/trips/domain/trip_import.dart';

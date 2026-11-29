@@ -17,8 +17,8 @@ import 'package:wuselwall/features/board/ui/board_geometry.dart';
 import 'package:wuselwall/features/board/ui/board_grid.dart';
 import 'package:wuselwall/features/board/ui/board_primitives.dart';
 import 'package:wuselwall/features/board/ui/details/board_details.dart';
+import 'package:wuselwall/features/calendar/domain/event_icons.dart';
 import 'package:wuselwall/features/rituals/application/birthday_providers.dart';
-import 'package:wuselwall/features/rituals/domain/event_icons.dart';
 
 /// The day names row: each column's weekday and date,
 /// today's column marked with a bar and "Heute" in place of its weekday. A public holiday

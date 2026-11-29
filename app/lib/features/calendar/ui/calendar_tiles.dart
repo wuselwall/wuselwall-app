@@ -10,10 +10,10 @@ import 'package:wuselwall/core/ui/whole_words_text.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/board/ui/board_primitives.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
+import 'package:wuselwall/features/calendar/domain/event_icons.dart';
 import 'package:wuselwall/features/calendar/ui/event_edit_args.dart';
 import 'package:wuselwall/features/calendar/ui/imported_occurrence_sheet.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
-import 'package:wuselwall/features/rituals/domain/event_icons.dart';
 import 'package:wuselwall/features/trips/application/trip_providers.dart';
 
 /// Below this column width an appointment shows no words: a timed block its picture

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/features/calendar/ui/editor/event_draft.dart';
-import 'package:wuselwall/features/rituals/ui/event_icon_picker.dart';
+import 'package:wuselwall/features/calendar/ui/event_icon_picker.dart';
 
 /// The event editor's part of a lighter day (specs/27): a picture, "Darauf freuen wir
 /// uns", and whether it is one of the family's traditions, with its meal.

@@ -9,9 +9,9 @@ import 'package:wuselwall/core/ui/ringed_avatar.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart'
     show BoardMember, MemberKind;
 import 'package:wuselwall/features/board/ui/board_primitives.dart';
+import 'package:wuselwall/features/calendar/ui/event_icon_picker.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
-import 'package:wuselwall/features/rituals/ui/event_icon_picker.dart';
 import 'package:wuselwall/features/services/application/service_actions.dart';
 import 'package:wuselwall/features/services/application/service_providers.dart';
 import 'package:wuselwall/features/services/domain/service_models.dart';

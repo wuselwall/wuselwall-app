@@ -6,7 +6,7 @@ import 'package:wuselwall/core/matching/matching_providers.dart';
 import 'package:wuselwall/core/ui/content_width.dart';
 import 'package:wuselwall/core/ui/emoji_picture.dart';
 import 'package:wuselwall/features/calendar/application/calendar_providers.dart';
-import 'package:wuselwall/features/rituals/domain/event_icons.dart';
+import 'package:wuselwall/features/calendar/domain/event_icons.dart';
 
 /// The family's own pictures, from its earlier appointments (see [familyEventIcons]).
 /// Empty while they load or when they cannot be read: the row then shows the common
