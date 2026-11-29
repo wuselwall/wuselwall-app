@@ -15,6 +15,7 @@ import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/meals/application/meal_undo.dart';
 import 'package:wuselwall/features/meals/application/meals_providers.dart';
 import 'package:wuselwall/features/meals/data/meals_repository.dart';
+import 'package:wuselwall/features/meals/domain/meal_ideas.dart';
 import 'package:wuselwall/features/meals/domain/meal_models.dart';
 import 'package:wuselwall/features/meals/domain/meal_suggestions.dart';
 import 'package:wuselwall/features/meals/ui/count_stepper.dart';
@@ -62,6 +63,9 @@ class _MealEditorSheetState extends ConsumerState<_MealEditorSheet> {
   late int _guests;
   late Map<String, bool> _overrides;
   bool _busy = false;
+
+  /// Which six of the country's dishes are shown; "other ideas" turns the page.
+  int _ideasPage = 0;
 
   @override
   void initState() {
@@ -216,6 +220,14 @@ class _MealEditorSheetState extends ConsumerState<_MealEditorSheet> {
     }
   }
 
+  /// Fills the title from one of the country's dishes. It is free text: a dish of the
+  /// starter list has no recipe.
+  void _pickDish(String dish) => setState(() {
+    _recipeId = null;
+    _text.text = dish;
+    _text.selection = TextSelection.collapsed(offset: dish.length);
+  });
+
   /// Fills the title from a suggestion, linking its recipe when it has one.
   void _pickSuggestion(MealHistoryEntry meal) => setState(() {
     _recipeId = meal.recipeId;
@@ -257,6 +269,23 @@ class _MealEditorSheetState extends ConsumerState<_MealEditorSheet> {
             DateTime.now(),
           )
         : const MealSuggestions();
+    // The country's typical dishes, without what the family cooks or has as a recipe
+    // already: six at a time while the title is empty, the matching ones while typing.
+    final dishes = recipe != null || !starterMealsFit(widget.slot)
+        ? const <String>[]
+        : unknownDishes(ref.watch(starterDishesProvider), [
+            for (final m
+                in ref.watch(mealHistoryProvider).value ??
+                    const <MealHistoryEntry>[])
+              m.title,
+            for (final r in recipes) r.title,
+          ]);
+    final dishIdeas = query.isEmpty
+        ? mealIdeasPage(dishes, _ideasPage)
+        : [
+            for (final d in matchingDishes(dishes, query))
+              if (fold(d) != query) d,
+          ];
 
     return Center(
       child: ConstrainedBox(
@@ -314,6 +343,21 @@ class _MealEditorSheetState extends ConsumerState<_MealEditorSheet> {
                     meals: ideas.rare,
                     onPick: _pickSuggestion,
                   ),
+              ],
+              if (dishIdeas.isNotEmpty) ...[
+                SizedBox(
+                  height: query.isEmpty && ideas.isEmpty
+                      ? Tokens.space3
+                      : Tokens.space2,
+                ),
+                _DishRow(
+                  label: l10n.mealsIdeasLabel,
+                  dishes: dishIdeas,
+                  onPick: _pickDish,
+                  onMore: query.isEmpty && dishes.length > mealIdeaCount
+                      ? () => setState(() => _ideasPage++)
+                      : null,
+                ),
               ],
               if (suggestions.isNotEmpty) ...[
                 const SizedBox(height: Tokens.space2),
@@ -505,6 +549,48 @@ class _MealEditorSheetState extends ConsumerState<_MealEditorSheet> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The country's typical dishes as tappable chips, with a button for six others.
+class _DishRow extends StatelessWidget {
+  const _DishRow({
+    required this.label,
+    required this.dishes,
+    required this.onPick,
+    required this.onMore,
+  });
+
+  final String label;
+  final List<String> dishes;
+  final void Function(String dish) onPick;
+  final VoidCallback? onMore;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: theme.textTheme.labelLarge),
+        const SizedBox(height: Tokens.space1),
+        Wrap(
+          spacing: Tokens.space2,
+          runSpacing: Tokens.space2,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            for (final dish in dishes)
+              ActionChip(label: Text(dish), onPressed: () => onPick(dish)),
+            if (onMore != null)
+              TextButton.icon(
+                onPressed: onMore,
+                icon: const Icon(Icons.refresh),
+                label: Text(context.l10n.mealsIdeasMore),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }

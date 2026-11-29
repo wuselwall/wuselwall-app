@@ -3061,6 +3061,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get schoolsUiUndo => 'Rückgängig';
 
   @override
+  String get mealsIdeasLabel => 'Ideen';
+
+  @override
+  String get mealsIdeasMore => 'Andere Ideen';
+
+  @override
   String get mealsUxSuggestOften => 'Oft bei uns';
 
   @override

@@ -142,6 +142,12 @@ by the node test), `app.match_dictionary` runs the same layers in plpgsql and fe
 `rankTiles` falls back to the matcher and the "Neu" tile shows the matched picture; a person's
 category choice is remembered per household in `app.match_correction` (Einstellungen > Einkaufen >
 Gelernte Wörter, Advanced, guardians forget).
+Starter meals (2026-11-29, issue #321, [specs/07](specs/07-module-meals-shopping.md) "Starter
+meals"): `dictionary/starter/meals.txt` holds 60 typical family dishes for each of DE, AT, CH, FR,
+ES, IT, GB and US in the four languages, rendered by `scripts/starter-meals.mjs` (CI runs `check`)
+into `app/assets/matching/starter_meals.json`. The meal editor offers them for lunch and dinner as
+*Ideen* by the country of `household.region` (`meal_ideas.dart`), never a dish the family already
+cooks; no server change.
 Who is here (2026-11-28, issue #306, [specs/09](specs/09-clients-and-ux.md#who-is-here) "Who is
 here"): on a shared device and the wall the avatars no longer sit in a band under the page.
 `ActingProfileBar` floats, placed by `WithActingProfileBar`: a soft-edged dock asks while nobody is

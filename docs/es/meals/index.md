@@ -24,6 +24,8 @@ Toca un deseo, elige día y comida, y queda planificado. Cada comida muestra lo 
 
 Deja vacío el nombre para ver los **favoritos familiares**, cocinados en los últimos 90 días, y lo que **hace tiempo que no se come**, más de 60 días. Un toque rellena nombre y receta; las sugerencias proceden de tus planes anteriores.
 
+Debajo, la comida y la cena muestran **Ideas**: platos que las familias de tu país cocinan a menudo, para que el plan no empiece vacío el primer día. **Otras ideas** muestra seis más, y al escribir aparecen las que coinciden. Lo que ya cocináis queda solo en vuestras propias filas. El país sale de la región elegida en los [ajustes](/es/settings/household); la lista forma parte de la app, no se carga nada de internet.
+
 <Shot name="meals-suggest" alt="Las sugerencias de favoritos y platos que hace tiempo que no se comen" />
 
 ## ¿Quién come? {#who-is-eating}

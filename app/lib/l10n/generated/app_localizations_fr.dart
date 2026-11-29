@@ -3078,6 +3078,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get schoolsUiUndo => 'Annuler';
 
   @override
+  String get mealsIdeasLabel => 'Idées';
+
+  @override
+  String get mealsIdeasMore => 'D’autres idées';
+
+  @override
   String get mealsUxSuggestOften => 'Les favoris de la famille';
 
   @override

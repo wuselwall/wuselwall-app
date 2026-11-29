@@ -61,6 +61,38 @@ and needs a defaulting rule rather than an empty multi-select nobody fills in.
 - **Recipe detail** (tablet): ingredients scaled to the planned servings, steps in large
   type — the tablet is propped against the toaster while someone cooks.
 
+## Starter meals (2026-11-29)
+
+A new family's meal editor has an empty title and no history, so "what are we eating on
+Thursday" starts from nothing. The editor therefore offers the dishes families of the
+household's country typically cook (issue #321):
+
+- **Source.** `dictionary/starter/meals.txt`, rendered by `scripts/starter-meals.mjs` into
+  `app/assets/matching/starter_meals.json`: per country (DE, AT, CH, FR, ES, IT, GB, US) at
+  least 50 dishes, most common first, each in German, English, French and Spanish, in the
+  words of that country. The file is bundled; nothing is fetched and the server is not
+  involved. The format and its rules are in `dictionary/README.md`.
+- **Country and language.** The country is the first part of `household.region`, whatever
+  the language: a French-speaking family in Switzerland sees the Swiss list in French.
+  Liechtenstein reads the Swiss list, Ireland the British one. Without a region, or for a
+  country the file does not have, it is the home of the app's language (DE, GB, FR, ES).
+  Nothing about a household is assumed: a family that wants other dishes types them, and
+  from then on its own history comes first.
+- **Where.** Lunch and dinner only (the dishes are warm main meals), and only while no
+  recipe is linked. With an empty title a row **Ideen** follows the family's own rows
+  ("Oft bei uns", "Lange nicht gegessen") with six chips, the most common first; **Andere
+  Ideen** turns to the next six and starts again after the last. While typing, the row
+  holds up to five dishes that match (start of the name, then start of a word, then
+  anywhere; folded like every search).
+- **Never twice.** A dish whose folded name is in the family's history or among its recipes
+  is not offered, so the row empties itself of what the family already cooks.
+- **A tap** fills the title as free text, exactly as if it had been typed; nothing else
+  about the meal changes, and a starter dish has no recipe.
+- **The wish and the wall** are unchanged: a child's Wunschessen still chooses from the
+  family's own meals.
+
+The rules are pure functions in `app/lib/features/meals/domain/meal_ideas.dart`.
+
 ## Capture: the tile picker
 
 *Added 2026-09-02. Mockup: [`specs/mockups/shopping-quick-add.html`](mockups/shopping-quick-add.html)
