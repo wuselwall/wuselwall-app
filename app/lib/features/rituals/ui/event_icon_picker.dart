@@ -189,21 +189,59 @@ class EventIconChooserPage extends ConsumerStatefulWidget {
       _EventIconChooserPageState();
 }
 
-class _EventIconChooserPageState extends ConsumerState<EventIconChooserPage> {
+class _EventIconChooserPageState extends ConsumerState<EventIconChooserPage>
+    with SingleTickerProviderStateMixin {
   final _search = TextEditingController();
+
+  /// The pages, one per tab: the family's pictures (when it has any), then each group.
+  late final List<({String name, List<String> keys})> _pages = [
+    if (widget.family.isNotEmpty) (name: 'family', keys: widget.family),
+    for (final MapEntry(key: group, value: keys) in eventIconsByGroup.entries)
+      (name: group.name, keys: keys),
+  ];
+
+  /// Opens on the family's pictures, or, when the chosen picture is not among them, on
+  /// its group.
+  late final TabController _tabs = TabController(
+    length: _pages.length,
+    vsync: this,
+    initialIndex: switch (widget.selected) {
+      final key? when !widget.family.contains(key) =>
+        _pages
+            .indexWhere((p) => p.keys.contains(key))
+            .clamp(0, _pages.length - 1),
+      _ => 0,
+    },
+  );
 
   @override
   void dispose() {
+    _tabs.dispose();
     _search.dispose();
     super.dispose();
   }
 
   void _pick(String key) => Navigator.of(context).pop(key);
 
+  String _pageName(AppLocalizations l10n, String name) => name == 'family'
+      ? l10n.eventIconGroup_family
+      : eventIconGroupName(l10n, EventIconGroup.values.byName(name));
+
+  /// The tab's sign: a clock for the family's recent pictures, as emoji keyboards
+  /// have it, and one picture of the group for the others.
+  Widget _tabIcon(String name) => switch (name) {
+    'family' => const Icon(Icons.history, size: 26),
+    _ => EmojiPicture(
+      eventIconAsset(eventIconTabPicture[EventIconGroup.values.byName(name)])!,
+      size: 26,
+    ),
+  };
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final query = _search.text.trim();
     final hits = searchEventIcons(
       query,
@@ -223,7 +261,8 @@ class _EventIconChooserPageState extends ConsumerState<EventIconChooserPage> {
     );
 
     // Two lines of name under the picture, as tall as the label style and enlarged
-    // text make them: padding 8 + picture 40 + gap 4 + two lines + padding 4.
+    // text make them: padding 8 + picture 40 + gap 4 + two lines + padding 4, and a
+    // little room for fonts whose lines run taller than the style says.
     final label = theme.textTheme.labelSmall!;
     final scaler = MediaQuery.textScalerOf(context);
     final line = scaler.scale(label.fontSize ?? 11) * (label.height ?? 1.45);
@@ -233,7 +272,7 @@ class _EventIconChooserPageState extends ConsumerState<EventIconChooserPage> {
       sliver: SliverGrid(
         gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
           maxCrossAxisExtent: 92 + 24 * (textScale - 1).clamp(0, 2),
-          mainAxisExtent: 8 + 40 + 4 + 2 * line + 4,
+          mainAxisExtent: 8 + 40 + 4 + 2 * line + 4 + 6,
           mainAxisSpacing: Tokens.space1,
           crossAxisSpacing: Tokens.space1,
         ),
@@ -248,6 +287,48 @@ class _EventIconChooserPageState extends ConsumerState<EventIconChooserPage> {
         ]),
       ),
     );
+
+    final searching = query.isNotEmpty;
+    final body = searching
+        ? CustomScrollView(
+            key: const ValueKey('event-icon-search-results'),
+            slivers: [
+              if (hits.isEmpty)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Text(
+                      l10n.eventIconSearchEmpty(query),
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                )
+              else ...[
+                const SliverToBoxAdapter(child: SizedBox(height: 12)),
+                grid(hits, 'search'),
+              ],
+              const SliverToBoxAdapter(child: SizedBox(height: 32)),
+            ],
+          )
+        // One page per group, swiped through sideways like an emoji keyboard.
+        : TabBarView(
+            key: const ValueKey('event-icon-pages'),
+            controller: _tabs,
+            children: [
+              for (final page in _pages)
+                CustomScrollView(
+                  key: PageStorageKey('event-icon-page-${page.name}'),
+                  slivers: [
+                    heading(_pageName(l10n, page.name)),
+                    grid(page.keys, page.name),
+                    const SliverToBoxAdapter(child: SizedBox(height: 24)),
+                  ],
+                ),
+            ],
+          );
 
     return Scaffold(
       appBar: AppBar(
@@ -277,46 +358,54 @@ class _EventIconChooserPageState extends ConsumerState<EventIconChooserPage> {
                 onChanged: (_) => setState(() {}),
               ),
             ),
-            Expanded(
-              child: CustomScrollView(
-                key: const ValueKey('event-icon-chooser-scroll'),
-                slivers: [
-                  if (query.isNotEmpty) ...[
-                    if (hits.isEmpty)
-                      SliverToBoxAdapter(
-                        child: Padding(
-                          padding: const EdgeInsets.all(24),
-                          child: Text(
-                            l10n.eventIconSearchEmpty(query),
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                        ),
-                      )
-                    else ...[
-                      const SliverToBoxAdapter(child: SizedBox(height: 12)),
-                      grid(hits, 'search'),
-                    ],
-                  ] else ...[
-                    if (widget.family.isNotEmpty) ...[
-                      heading(l10n.eventIconGroup_family),
-                      grid(widget.family, 'family'),
-                    ],
-                    for (final MapEntry(key: group, value: keys)
-                        in eventIconsByGroup.entries) ...[
-                      heading(eventIconGroupName(l10n, group)),
-                      grid(keys, group.name),
-                    ],
-                  ],
-                  const SliverToBoxAdapter(child: SizedBox(height: 32)),
-                ],
-              ),
-            ),
+            Expanded(child: body),
           ],
         ),
       ),
+      // The groups as tabs at the bottom, in reach of the thumb; a search hides them.
+      bottomNavigationBar: searching
+          ? null
+          : Material(
+              color: scheme.surfaceContainer,
+              child: SafeArea(
+                top: false,
+                child: ContentWidth(
+                  child: TabBar(
+                    key: const ValueKey('event-icon-tabs'),
+                    controller: _tabs,
+                    dividerHeight: 0,
+                    labelPadding: EdgeInsets.zero,
+                    indicatorSize: TabBarIndicatorSize.tab,
+                    indicatorPadding: const EdgeInsets.symmetric(
+                      horizontal: 2,
+                      vertical: 6,
+                    ),
+                    indicator: BoxDecoration(
+                      color: scheme.primaryContainer,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    tabs: [
+                      for (final page in _pages)
+                        Tooltip(
+                          message: _pageName(l10n, page.name),
+                          // The Semantics below names the tab once.
+                          excludeFromSemantics: true,
+                          child: Semantics(
+                            label: _pageName(l10n, page.name),
+                            child: Tab(
+                              key: ValueKey('event-icon-tab-${page.name}'),
+                              height: 56,
+                              icon: ExcludeSemantics(
+                                child: _tabIcon(page.name),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
     );
   }
 }

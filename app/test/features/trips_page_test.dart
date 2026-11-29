@@ -183,18 +183,13 @@ void main() {
       ' Ostsee ',
     );
     // The beach is not among the short row's common pictures: "Mehr" opens every
-    // picture, grouped (issue #318).
+    // picture, a group per tab (issue #318).
     expect(find.byKey(const ValueKey('trip-icon-beach')), findsNothing);
     await _tap(t, find.byKey(const ValueKey('trip-icon-more')));
+    // The beach is under the outings tab at the bottom.
+    await t.tap(find.byKey(const ValueKey('event-icon-tab-outings')));
+    await t.pumpAndSettle();
     final beach = find.byKey(const ValueKey('event-icon-choice-outings-beach'));
-    await t.scrollUntilVisible(
-      beach,
-      200,
-      scrollable: find.descendant(
-        of: find.byKey(const ValueKey('event-icon-chooser-scroll')),
-        matching: find.byType(Scrollable),
-      ),
-    );
     await t.ensureVisible(beach);
     await t.pumpAndSettle();
     await t.tap(beach);

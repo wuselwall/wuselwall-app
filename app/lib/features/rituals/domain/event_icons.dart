@@ -55,6 +55,17 @@ const _home = [
   'house', 'broom', 'laundry', 'garden', 'car', 'shopping', 'star', //
 ];
 
+/// The picture on each group's tab in the chooser.
+const eventIconTabPicture = <EventIconGroup, String>{
+  EventIconGroup.celebrations: 'balloon',
+  EventIconGroup.appointments: 'doctor',
+  EventIconGroup.schoolWork: 'backpack',
+  EventIconGroup.sport: 'football',
+  EventIconGroup.music: 'music',
+  EventIconGroup.outings: 'ferris',
+  EventIconGroup.home: 'house',
+};
+
 /// Every event picture, in the chooser's order.
 const eventIconKeys = [
   ..._celebrations,

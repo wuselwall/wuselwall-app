@@ -152,7 +152,7 @@ Event pictures (2026-11-29, issue #318, specs/27 "Choosing the picture"): 80 pic
 groups (`eventIconsByGroup`, holidays, appointments and instruments among them); the editor and
 the trip sheet show a short row of the family's own (most recent, then most used) and common
 pictures, and *Mehr* opens a full-screen chooser with a search over names and dictionary words
-(`features/rituals/ui/event_icon_picker.dart`).
+(`features/rituals/ui/event_icon_picker.dart`), its groups as tabs at the bottom, swiped through sideways.
 Proposals while typing (2026-11-14, issue #239, specs/05 "Proposals while typing"): an event's
 title and place and a chore's title propose what the family entered before (`SuggestField` in
 `core/ui`, ranked by `core/text/suggest.dart` from `api.events` and `api.task_definitions`; no

@@ -79,6 +79,12 @@ void main() {
       }
     });
 
+    test('every group has a tab picture', () {
+      for (final group in EventIconGroup.values) {
+        expect(eventIconsByGroup[group], contains(eventIconTabPicture[group]));
+      }
+    });
+
     test('the common pictures are pictures', () {
       expect(eventIconKeys, containsAll(eventIconCommon));
       expect(eventIconCommon.length, greaterThanOrEqualTo(eventIconRowSize));
@@ -234,37 +240,93 @@ void main() {
       expect(tile('trumpet'), findsNothing);
     });
 
-    testWidgets('"Mehr" opens every picture by group, the family\'s first', (
-      t,
-    ) async {
+    testWidgets('"Mehr" opens on the family\'s pictures, the groups as tabs '
+        'at the bottom', (t) async {
       await pump(t, family: const ['christmas']);
       await t.tap(tile('more'));
       await t.pumpAndSettle();
 
       expect(find.text(_de.eventIconChooserTitle), findsOneWidget);
-      expect(find.text(_de.eventIconGroup_family), findsOneWidget);
-      expect(find.text(_de.eventIconGroup_celebrations), findsOneWidget);
+      expect(find.text(_de.eventIconGroup_family), findsWidgets);
       expect(
         find.byKey(const ValueKey('event-icon-choice-family-christmas')),
         findsOneWidget,
       );
       // Names under the pictures.
       expect(find.text(_de.eventIcon_christmas), findsWidgets);
-      // Music is further down, built only when scrolled to.
-      final trumpet = find.byKey(
-        const ValueKey('event-icon-choice-music-trumpet'),
+      // A tab per group, and one for the family's pictures.
+      expect(
+        find.byKey(const ValueKey('event-icon-tab-family')),
+        findsOneWidget,
       );
-      expect(trumpet, findsNothing);
-      await t.scrollUntilVisible(
-        trumpet,
-        300,
-        scrollable: find.descendant(
-          of: find.byKey(const ValueKey('event-icon-chooser-scroll')),
-          matching: find.byType(Scrollable),
-        ),
+      for (final group in EventIconGroup.values) {
+        expect(
+          find.byKey(ValueKey('event-icon-tab-${group.name}')),
+          findsOneWidget,
+        );
+      }
+
+      // Each tab is named once for a screen reader ("Musik", then the tab bar's
+      // own "Tab 6 von 8").
+      final tabLabel = t
+          .getSemantics(find.byKey(const ValueKey('event-icon-tab-music')))
+          .label;
+      expect(tabLabel, startsWith(_de.eventIconGroup_music));
+      expect(_de.eventIconGroup_music.allMatches(tabLabel), hasLength(1));
+
+      // A tab goes straight to its group.
+      await t.tap(find.byKey(const ValueKey('event-icon-tab-music')));
+      await t.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('event-icon-choice-music-trumpet')),
+        findsOneWidget,
       );
-      expect(trumpet, findsOneWidget);
-      expect(find.text(_de.eventIconGroup_music), findsWidgets);
+      expect(
+        find.byKey(const ValueKey('event-icon-choice-family-christmas')),
+        findsNothing,
+      );
+    });
+
+    testWidgets('a swipe goes on to the next group, and back', (t) async {
+      await pump(t);
+      await t.tap(tile('more'));
+      await t.pumpAndSettle();
+      // Without history the first group is the celebrations.
+      expect(
+        find.byKey(const ValueKey('event-icon-choice-celebrations-easter')),
+        findsOneWidget,
+      );
+      final pages = find.byKey(const ValueKey('event-icon-pages'));
+
+      await t.fling(pages, const Offset(-300, 0), 1000);
+      await t.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('event-icon-choice-appointments-eye')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('event-icon-choice-celebrations-easter')),
+        findsNothing,
+      );
+
+      await t.fling(pages, const Offset(300, 0), 1000);
+      await t.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('event-icon-choice-celebrations-easter')),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a chosen picture the family has not used opens its group', (
+      t,
+    ) async {
+      await pump(t, selected: 'trumpet', family: const ['cake']);
+      await t.tap(tile('more'));
+      await t.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('event-icon-choice-music-trumpet')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('a search finds the brass for "Posaune"; tapping takes it', (
@@ -279,6 +341,7 @@ void main() {
       );
       await t.pumpAndSettle();
       expect(find.text(_de.eventIconGroup_celebrations), findsNothing);
+      expect(find.byKey(const ValueKey('event-icon-tabs')), findsNothing);
       final trumpet = find.byKey(
         const ValueKey('event-icon-choice-search-trumpet'),
       );
