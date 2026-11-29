@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/error/result.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/text/fold.dart';
+import 'package:wuselwall/core/ui/emoji_picture.dart';
 import 'package:wuselwall/core/ui/ringed_avatar.dart';
 import 'package:wuselwall/core/ui/snackbars.dart';
 import 'package:wuselwall/core/ui/time_wheel.dart';
@@ -15,11 +18,15 @@ import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/meals/application/meal_undo.dart';
 import 'package:wuselwall/features/meals/application/meals_providers.dart';
 import 'package:wuselwall/features/meals/data/meals_repository.dart';
+import 'package:wuselwall/features/meals/data/starter_meals.dart';
 import 'package:wuselwall/features/meals/domain/meal_ideas.dart';
 import 'package:wuselwall/features/meals/domain/meal_models.dart';
 import 'package:wuselwall/features/meals/domain/meal_suggestions.dart';
 import 'package:wuselwall/features/meals/ui/count_stepper.dart';
 import 'package:wuselwall/features/meals/ui/meals_format.dart';
+import 'package:wuselwall/features/rituals/domain/meal_icons.dart';
+import 'package:wuselwall/features/settings/application/app_locale_provider.dart';
+import 'package:wuselwall/features/shopping/application/starter_providers.dart';
 
 /// Opens the editor for one slot of one day. Everything except the dish saves on its
 /// own, as it changes; the dish and the rest of the fields save with the button.
@@ -66,6 +73,16 @@ class _MealEditorSheetState extends ConsumerState<_MealEditorSheet> {
 
   /// Which six of the country's dishes are shown; "other ideas" turns the page.
   int _ideasPage = 0;
+
+  /// What the ideas are narrowed to; null shows every dish.
+  DishFilter? _dishFilter;
+
+  /// The idea the title was filled from, while the title still is its name: its
+  /// ingredients are shown and can be taken over as a recipe.
+  StarterDish? _pickedDish;
+
+  /// Whether saving [_pickedDish] also makes it one of the family's recipes.
+  bool _asRecipe = true;
 
   @override
   void initState() {
@@ -131,6 +148,31 @@ class _MealEditorSheetState extends ConsumerState<_MealEditorSheet> {
 
     final clearing = text.isEmpty && recipe == null;
     setState(() => _busy = true);
+    // An idea taken over as a recipe: the recipe first, then the meal that links it.
+    final dish = recipe == null && _asRecipe ? _pickedDish : null;
+    String? newRecipeId;
+    if (dish != null && dish.ingredients.isNotEmpty && text == dish.name) {
+      final saved = await repo.saveRecipe(
+        actor: actor,
+        recipe: Recipe(
+          id: '',
+          title: dish.name,
+          servingsDefault: StarterDish.servings,
+          ingredients: [for (final i in dish.ingredients) _ingredient(i)],
+        ),
+      );
+      if (!mounted) return;
+      switch (saved) {
+        case Ok(:final value):
+          newRecipeId = value;
+          ref.invalidate(recipesProvider);
+        case Err(:final failure):
+          setState(() => _busy = false);
+          context.showFailure(failure);
+          return;
+      }
+    }
+    final recipeId = recipe?.id ?? newRecipeId;
     final result = clearing
         ? await _clear(repo, actor, keepOverrides: true)
         : await repo
@@ -138,8 +180,8 @@ class _MealEditorSheetState extends ConsumerState<_MealEditorSheet> {
                 actor: actor,
                 date: widget.date,
                 slot: widget.slot,
-                recipeId: recipe?.id,
-                freeText: recipe == null ? text : null,
+                recipeId: recipeId,
+                freeText: recipeId == null ? text : null,
                 servings: recipe == null ? null : _servings,
                 cookProfileId: _cook,
                 time: _time,
@@ -222,14 +264,25 @@ class _MealEditorSheetState extends ConsumerState<_MealEditorSheet> {
 
   /// Fills the title from one of the country's dishes. It is free text: a dish of the
   /// starter list has no recipe.
-  void _pickDish(String dish) => setState(() {
+  void _pickDish(StarterDish dish) => setState(() {
     _recipeId = null;
-    _text.text = dish;
-    _text.selection = TextSelection.collapsed(offset: dish.length);
+    _pickedDish = dish;
+    _text.text = dish.name;
+    _text.selection = TextSelection.collapsed(offset: dish.name.length);
   });
+
+  /// One ingredient of a starter dish as the recipe keeps it, named in the family's
+  /// language (specs/07 "Starter meals").
+  RecipeIngredient _ingredient(StarterIngredient i) => RecipeIngredient(
+    rawName: (ref.read(starterMealsProvider).value ?? StarterMeals.empty)
+        .ingredientName(i.key, starterTagFor(ref.read(appLocaleProvider))),
+    quantity: i.amount,
+    unit: context.starterUnit(i.unit),
+  );
 
   /// Fills the title from a suggestion, linking its recipe when it has one.
   void _pickSuggestion(MealHistoryEntry meal) => setState(() {
+    _pickedDish = null;
     _recipeId = meal.recipeId;
     _text.text = meal.title;
     _text.selection = TextSelection.collapsed(offset: meal.title.length);
@@ -271,21 +324,33 @@ class _MealEditorSheetState extends ConsumerState<_MealEditorSheet> {
         : const MealSuggestions();
     // The country's typical dishes, without what the family cooks or has as a recipe
     // already: six at a time while the title is empty, the matching ones while typing.
-    final dishes = recipe != null || !starterMealsFit(widget.slot)
-        ? const <String>[]
-        : unknownDishes(ref.watch(starterDishesProvider), [
+    final offersDishes = recipe == null && starterMealsFit(widget.slot);
+    final unknown = offersDishes
+        ? unknownDishes(ref.watch(starterDishesProvider), [
             for (final m
                 in ref.watch(mealHistoryProvider).value ??
                     const <MealHistoryEntry>[])
               m.title,
             for (final r in recipes) r.title,
-          ]);
+          ])
+        : const <StarterDish>[];
+    final dishes = [
+      for (final d in unknown)
+        if (_dishFilter?.admits(d) ?? true) d,
+    ];
     final dishIdeas = query.isEmpty
         ? mealIdeasPage(dishes, _ideasPage)
         : [
             for (final d in matchingDishes(dishes, query))
-              if (fold(d) != query) d,
+              if (d.folded != query) d,
           ];
+    // The filter stays in reach while it hides every idea, so it can be taken back.
+    final showIdeas =
+        dishIdeas.isNotEmpty ||
+        (query.isEmpty && _dishFilter != null && unknown.isNotEmpty);
+    final picked = recipe == null && _pickedDish?.name == _text.text.trim()
+        ? _pickedDish
+        : null;
 
     return Center(
       child: ConstrainedBox(
@@ -344,7 +409,7 @@ class _MealEditorSheetState extends ConsumerState<_MealEditorSheet> {
                     onPick: _pickSuggestion,
                   ),
               ],
-              if (dishIdeas.isNotEmpty) ...[
+              if (showIdeas) ...[
                 SizedBox(
                   height: query.isEmpty && ideas.isEmpty
                       ? Tokens.space3
@@ -357,6 +422,42 @@ class _MealEditorSheetState extends ConsumerState<_MealEditorSheet> {
                   onMore: query.isEmpty && dishes.length > mealIdeaCount
                       ? () => setState(() => _ideasPage++)
                       : null,
+                  filter: _dishFilter,
+                  // Narrowing is for browsing: while typing, the name narrows.
+                  onFilter: query.isEmpty
+                      ? (f) => setState(() {
+                          _dishFilter = f;
+                          _ideasPage = 0;
+                        })
+                      : null,
+                ),
+              ],
+              if (picked != null && picked.ingredients.isNotEmpty) ...[
+                const SizedBox(height: Tokens.space3),
+                Text(
+                  l10n.mealsIdeaIngredients(StarterDish.servings),
+                  style: theme.textTheme.labelLarge,
+                ),
+                const SizedBox(height: Tokens.space1),
+                Text(
+                  [
+                    for (final i in picked.ingredients.map(_ingredient))
+                      [
+                        starterAmount(i.quantity!),
+                        if (i.unit != null) i.unit!,
+                        i.rawName,
+                      ].join(' '),
+                  ].join(', '),
+                  style: theme.textTheme.bodyMedium?.copyWith(color: ww.ink2),
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.mealsIdeaAsRecipe),
+                  subtitle: Text(l10n.mealsIdeaAsRecipeHelp),
+                  value: _asRecipe,
+                  onChanged: _busy
+                      ? null
+                      : (v) => setState(() => _asRecipe = v),
                 ),
               ],
               if (suggestions.isNotEmpty) ...[
@@ -388,6 +489,17 @@ class _MealEditorSheetState extends ConsumerState<_MealEditorSheet> {
                   min: 1,
                   max: 50,
                   onChanged: (v) => setState(() => _servings = v),
+                ),
+                // The recipe opens over this sheet; Back returns here with
+                // everything entered so far.
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    onPressed: () =>
+                        context.push(Routes.recipeView, extra: recipe),
+                    icon: const Icon(Icons.menu_book),
+                    label: Text(l10n.mealsRecipeOpen),
+                  ),
                 ),
               ],
               const SizedBox(height: Tokens.space4),
@@ -553,43 +665,82 @@ class _MealEditorSheetState extends ConsumerState<_MealEditorSheet> {
   }
 }
 
-/// The country's typical dishes as tappable chips, with a button for six others.
+/// The country's typical dishes as tappable chips with their pictures, a button for six
+/// others and, with [onFilter], the choice of what the dishes are made with.
 class _DishRow extends StatelessWidget {
   const _DishRow({
     required this.label,
     required this.dishes,
     required this.onPick,
     required this.onMore,
+    required this.filter,
+    required this.onFilter,
   });
 
   final String label;
-  final List<String> dishes;
-  final void Function(String dish) onPick;
+  final List<StarterDish> dishes;
+  final void Function(StarterDish dish) onPick;
   final VoidCallback? onMore;
+  final DishFilter? filter;
+  final void Function(DishFilter? filter)? onFilter;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(label, style: theme.textTheme.labelLarge),
+        if (onFilter != null) ...[
+          const SizedBox(height: Tokens.space1),
+          Wrap(
+            spacing: Tokens.space2,
+            runSpacing: Tokens.space1,
+            children: [
+              for (final f in DishFilter.values)
+                FilterChip(
+                  label: Text(switch (f) {
+                    DishFilter.vegetarian => l10n.mealsIdeasVegetarian,
+                    DishFilter.meat => l10n.mealsIdeasMeat,
+                    DishFilter.poultry => l10n.mealsIdeasPoultry,
+                    DishFilter.fish => l10n.mealsIdeasFish,
+                  }),
+                  selected: filter == f,
+                  onSelected: (on) => onFilter!(on ? f : null),
+                ),
+            ],
+          ),
+        ],
         const SizedBox(height: Tokens.space1),
-        Wrap(
-          spacing: Tokens.space2,
-          runSpacing: Tokens.space2,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            for (final dish in dishes)
-              ActionChip(label: Text(dish), onPressed: () => onPick(dish)),
-            if (onMore != null)
-              TextButton.icon(
-                onPressed: onMore,
-                icon: const Icon(Icons.refresh),
-                label: Text(context.l10n.mealsIdeasMore),
-              ),
-          ],
-        ),
+        if (dishes.isEmpty)
+          Text(
+            l10n.mealsIdeasNone,
+            style: theme.textTheme.bodyMedium?.copyWith(color: context.ww.ink2),
+          )
+        else
+          Wrap(
+            spacing: Tokens.space2,
+            runSpacing: Tokens.space2,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              for (final dish in dishes)
+                ActionChip(
+                  avatar: switch (mealIconAsset(dish.icon)) {
+                    final asset? => EmojiPicture(asset, size: 18),
+                    null => null,
+                  },
+                  label: Text(dish.name),
+                  onPressed: () => onPick(dish),
+                ),
+              if (onMore != null)
+                TextButton.icon(
+                  onPressed: onMore,
+                  icon: const Icon(Icons.refresh),
+                  label: Text(l10n.mealsIdeasMore),
+                ),
+            ],
+          ),
       ],
     );
   }

@@ -1,0 +1,1396 @@
+# WuselWall ingredient inventory (issue #329, dictionary/README.md "Starter meals").
+#
+# Every ingredient the starter recipes (recipes.txt) use, once: its key, where it is found in the
+# shop, and what it is called on a family's shopping list. Rendered with meals.txt and recipes.txt
+# by scripts/starter-meals.mjs into app/assets/matching/starter_meals.json.
+#
+# Format
+#   minced_beef -> meat_fish     the key recipes.txt uses, and a category the supermarket list is
+#                                seeded with (produce, bakery, dairy, meat_fish, pantry, snacks,
+#                                frozen, drinks, household, other)
+#     de: Rinderhackfleisch      the name in each of the app's languages, all four required, as on
+#     en: minced beef            a shopping list: plural where one buys several (Zwiebeln), singular
+#     fr: bœuf haché             for bulk (Mehl). Where starter/catalogue.txt has the thing, its name.
+#     es: carne picada de ternera
+#     de-CH: Rindshackfleisch    only where Swiss or Austrian families say it differently
+#     de-AT: Faschiertes vom Rind
+#
+# No two ingredients share a name in one language. Sorted by key.
+# Run: node scripts/starter-meals.mjs build | check | stats
+
+apple -> produce
+  de: Äpfel
+  en: apples
+  fr: pommes
+  es: manzanas
+
+apple_sauce -> pantry
+  de: Apfelmus
+  en: apple sauce
+  fr: compote de pommes
+  es: compota de manzana
+
+apricot -> produce
+  de: Aprikosen
+  en: apricots
+  fr: abricots
+  es: albaricoques
+  de-AT: Marillen
+
+aubergine -> produce
+  de: Auberginen
+  en: aubergines
+  fr: aubergines
+  es: berenjenas
+  de-AT: Melanzani
+
+avocado -> produce
+  de: Avocados
+  en: avocados
+  fr: avocats
+  es: aguacates
+
+bacon -> meat_fish
+  de: Speck
+  en: bacon
+  fr: lardons
+  es: beicon
+
+baguette -> bakery
+  de: Baguette
+  en: baguette
+  fr: baguette
+  es: baguette
+
+baked_beans -> pantry
+  de: Baked Beans
+  en: baked beans
+  fr: haricots blancs à la sauce tomate
+  es: alubias en salsa de tomate
+
+baking_powder -> pantry
+  de: Backpulver
+  en: baking powder
+  fr: levure chimique
+  es: levadura química
+
+banana -> produce
+  de: Bananen
+  en: bananas
+  fr: bananes
+  es: plátanos
+
+barbecue_sauce -> pantry
+  de: Barbecuesoße
+  en: barbecue sauce
+  fr: sauce barbecue
+  es: salsa barbacoa
+  de-CH: Barbecuesauce
+
+barley -> pantry
+  de: Gerste
+  en: barley
+  fr: orge
+  es: cebada
+  de-CH: Rollgerste
+  de-AT: Rollgerste
+
+basil -> produce
+  de: Basilikum
+  en: basil
+  fr: basilic
+  es: albahaca
+
+basmati_rice -> pantry
+  de: Basmatireis
+  en: basmati rice
+  fr: riz basmati
+  es: arroz basmati
+
+beef -> meat_fish
+  de: Rindfleisch
+  en: beef
+  fr: bœuf
+  es: ternera
+
+beef_pie -> frozen
+  de: Rindfleischpastete
+  en: beef pie
+  fr: tourte au bœuf
+  es: empanada de ternera
+
+beef_steak -> meat_fish
+  de: Rindersteak
+  en: beef steak
+  fr: steak de bœuf
+  es: filete de ternera
+  de-CH: Rindssteak
+
+beer -> drinks
+  de: Bier
+  en: beer
+  fr: bière
+  es: cerveza
+
+bell_pepper -> produce
+  de: Paprika
+  en: bell peppers
+  fr: poivrons
+  es: pimientos
+  de-CH: Peperoni
+
+black_pudding -> meat_fish
+  de: Blutwurst
+  en: black pudding
+  fr: boudin noir
+  es: morcilla
+  de-AT: Blunzen
+
+bratwurst -> meat_fish
+  de: Bratwurst
+  en: bratwurst
+  fr: bratwurst
+  es: bratwurst
+
+bread -> bakery
+  de: Brot
+  en: bread
+  fr: pain
+  es: pan
+
+bread_dumplings -> pantry
+  de: Semmelknödel
+  en: bread dumplings
+  fr: boulettes de pain
+  es: knödel de pan
+
+bread_roll -> bakery
+  de: Brötchen
+  en: bread rolls
+  fr: petits pains
+  es: panecillos
+  de-CH: Weggli
+  de-AT: Semmeln
+
+breadcrumbs -> pantry
+  de: Paniermehl
+  en: breadcrumbs
+  fr: chapelure
+  es: pan rallado
+  de-AT: Semmelbrösel
+
+broccoli -> produce
+  de: Brokkoli
+  en: broccoli
+  fr: brocoli
+  es: brócoli
+  de-CH: Broccoli
+
+buckwheat_flour -> pantry
+  de: Buchweizenmehl
+  en: buckwheat flour
+  fr: farine de sarrasin
+  es: harina de trigo sarraceno
+
+burger_bun -> bakery
+  de: Burgerbrötchen
+  en: burger buns
+  fr: pains à burger
+  es: pan de hamburguesa
+
+burger_patty -> meat_fish
+  de: Burgerpatties
+  en: burger patties
+  fr: steaks hachés
+  es: hamburguesas de ternera
+
+butter -> dairy
+  de: Butter
+  en: butter
+  fr: beurre
+  es: mantequilla
+  de-CH: Anke
+
+buttermilk -> dairy
+  de: Buttermilch
+  en: buttermilk
+  fr: babeurre
+  es: suero de mantequilla
+
+caesar_dressing -> pantry
+  de: Caesar-Dressing
+  en: Caesar dressing
+  fr: sauce César
+  es: salsa César
+
+cannelloni -> pantry
+  de: Cannelloni
+  en: cannelloni
+  fr: cannelloni
+  es: canelones
+
+capers -> pantry
+  de: Kapern
+  en: capers
+  fr: câpres
+  es: alcaparras
+
+carrot -> produce
+  de: Karotten
+  en: carrots
+  fr: carottes
+  es: zanahorias
+  de-CH: Rüebli
+  de-AT: Gelbe Rüben
+
+cauliflower -> produce
+  de: Blumenkohl
+  en: cauliflower
+  fr: chou-fleur
+  es: coliflor
+  de-AT: Karfiol
+
+celery -> produce
+  de: Sellerie
+  en: celery
+  fr: céleri
+  es: apio
+
+cheddar -> dairy
+  de: Cheddar
+  en: cheddar
+  fr: cheddar
+  es: cheddar
+
+cheese -> dairy
+  de: Käse
+  en: cheese
+  fr: fromage
+  es: queso
+
+chicken_breast -> meat_fish
+  de: Hähnchenbrust
+  en: chicken breast
+  fr: blanc de poulet
+  es: pechuga de pollo
+  de-CH: Pouletbrust
+  de-AT: Hühnerbrust
+
+chicken_leg -> meat_fish
+  de: Hähnchenschenkel
+  en: chicken legs
+  fr: cuisses de poulet
+  es: muslos de pollo
+  de-CH: Pouletschenkel
+  de-AT: Hühnerkeule
+
+chicken_nuggets -> frozen
+  de: Chicken Nuggets
+  en: chicken nuggets
+  fr: nuggets de poulet
+  es: nuggets de pollo
+
+chickpeas -> pantry
+  de: Kichererbsen
+  en: chickpeas
+  fr: pois chiches
+  es: garbanzos
+
+chilli -> produce
+  de: Chilischoten
+  en: chillies
+  fr: piments
+  es: guindillas
+
+chives -> produce
+  de: Schnittlauch
+  en: chives
+  fr: ciboulette
+  es: cebollino
+
+chopped_tomatoes -> pantry
+  de: Gehackte Tomaten
+  en: chopped tomatoes
+  fr: tomates concassées
+  es: tomate troceado
+  de-AT: Gehackte Paradeiser
+
+chorizo -> meat_fish
+  de: Chorizo
+  en: chorizo
+  fr: chorizo
+  es: chorizo
+
+cinnamon -> pantry
+  de: Zimt
+  en: cinnamon
+  fr: cannelle
+  es: canela
+
+clams -> meat_fish
+  de: Venusmuscheln
+  en: clams
+  fr: palourdes
+  es: almejas
+
+coconut_milk -> pantry
+  de: Kokosmilch
+  en: coconut milk
+  fr: lait de coco
+  es: leche de coco
+
+cod -> meat_fish
+  de: Kabeljau
+  en: cod
+  fr: cabillaud
+  es: bacalao
+
+cold_cuts -> meat_fish
+  de: Aufschnitt
+  en: cold cuts
+  fr: charcuterie
+  es: embutido
+
+cooked_ham -> meat_fish
+  de: Kochschinken
+  en: cooked ham
+  fr: jambon cuit
+  es: jamón cocido
+
+cordon_bleu -> meat_fish
+  de: Cordon bleu
+  en: cordon bleu
+  fr: cordon bleu
+  es: cordon bleu
+
+corn_on_the_cob -> produce
+  de: Maiskolben
+  en: corn on the cob
+  fr: épis de maïs
+  es: mazorcas de maíz
+
+cornflour -> pantry
+  de: Speisestärke
+  en: cornflour
+  fr: maïzena
+  es: maicena
+
+cotechino -> meat_fish
+  de: Cotechino
+  en: cotechino
+  fr: cotechino
+  es: cotechino
+
+couscous -> pantry
+  de: Couscous
+  en: couscous
+  fr: couscous
+  es: cuscús
+
+cranberry_sauce -> pantry
+  de: Cranberrysauce
+  en: cranberry sauce
+  fr: sauce aux canneberges
+  es: salsa de arándanos rojos
+
+cream -> dairy
+  de: Sahne
+  en: cream
+  fr: crème liquide
+  es: nata
+  de-CH: Rahm
+  de-AT: Obers
+
+cream_cheese -> dairy
+  de: Frischkäse
+  en: cream cheese
+  fr: fromage frais
+  es: queso crema
+
+cream_of_mushroom_soup -> pantry
+  de: Champignoncremesuppe
+  en: cream of mushroom soup
+  fr: crème de champignons
+  es: crema de champiñones
+
+creamed_spinach -> frozen
+  de: Rahmspinat
+  en: creamed spinach
+  fr: épinards à la crème
+  es: espinacas a la crema
+
+creme_fraiche -> dairy
+  de: Crème fraîche
+  en: crème fraîche
+  fr: crème fraîche
+  es: crème fraîche
+
+croutons -> pantry
+  de: Croutons
+  en: croutons
+  fr: croûtons
+  es: picatostes
+
+cucumber -> produce
+  de: Gurken
+  en: cucumbers
+  fr: concombres
+  es: pepinos
+
+cured_ham -> meat_fish
+  de: Rohschinken
+  en: cured ham
+  fr: jambon cru
+  es: jamón serrano
+
+curry_powder -> pantry
+  de: Currypulver
+  en: curry powder
+  fr: curry
+  es: curry
+
+dried_yeast -> pantry
+  de: Trockenhefe
+  en: dried yeast
+  fr: levure de boulanger
+  es: levadura de panadería
+
+duck_confit -> meat_fish
+  de: Entenconfit
+  en: duck confit
+  fr: confit de canard
+  es: confit de pato
+
+egg -> dairy
+  de: Eier
+  en: eggs
+  fr: œufs
+  es: huevos
+
+egg_noodles -> pantry
+  de: Eiernudeln
+  en: egg noodles
+  fr: nouilles aux œufs
+  es: fideos de huevo
+
+endive -> produce
+  de: Chicorée
+  en: chicory
+  fr: endives
+  es: endibias
+
+fish_fingers -> frozen
+  de: Fischstäbchen
+  en: fish fingers
+  fr: bâtonnets de poisson
+  es: palitos de pescado
+
+flour -> pantry
+  de: Mehl
+  en: flour
+  fr: farine
+  es: harina
+
+fondue_cheese -> dairy
+  de: Fonduekäse
+  en: fondue cheese
+  fr: fromage à fondue
+  es: queso para fondue
+
+fries -> frozen
+  de: Pommes frites
+  en: fries
+  fr: frites
+  es: patatas fritas congeladas
+
+frozen_vegetables -> frozen
+  de: Tiefkühlgemüse
+  en: frozen vegetables
+  fr: légumes surgelés
+  es: verduras congeladas
+
+gammon_steak -> meat_fish
+  de: Schinkensteak
+  en: gammon steak
+  fr: steak de jambon
+  es: filete de jamón
+
+garlic -> produce
+  de: Knoblauch
+  en: garlic
+  fr: ail
+  es: ajo
+
+gherkin -> pantry
+  de: Gewürzgurken
+  en: gherkins
+  fr: cornichons
+  es: pepinillos
+  de-CH: Cornichons
+  de-AT: Essiggurkerl
+
+ginger -> produce
+  de: Ingwer
+  en: ginger
+  fr: gingembre
+  es: jengibre
+
+gnocchi -> pantry
+  de: Gnocchi
+  en: gnocchi
+  fr: gnocchis
+  es: ñoquis
+
+goat_cheese -> dairy
+  de: Ziegenkäse
+  en: goat's cheese
+  fr: fromage de chèvre
+  es: queso de cabra
+
+gorgonzola -> dairy
+  de: Gorgonzola
+  en: gorgonzola
+  fr: gorgonzola
+  es: gorgonzola
+
+grated_cheese -> dairy
+  de: Reibkäse
+  en: grated cheese
+  fr: fromage râpé
+  es: queso rallado
+
+green_beans -> produce
+  de: Grüne Bohnen
+  en: green beans
+  fr: haricots verts
+  es: judías verdes
+  de-AT: Fisolen
+
+hake -> meat_fish
+  de: Seehecht
+  en: hake
+  fr: merlu
+  es: merluza
+
+honey -> pantry
+  de: Honig
+  en: honey
+  fr: miel
+  es: miel
+
+horseradish -> produce
+  de: Meerrettich
+  en: horseradish
+  fr: raifort
+  es: rábano picante
+  de-AT: Kren
+
+hot_dog_bun -> bakery
+  de: Hotdog-Brötchen
+  en: hot dog buns
+  fr: pains à hot-dog
+  es: panes de perrito caliente
+  de-CH: Hotdog-Weggli
+  de-AT: Hotdog-Semmeln
+
+iceberg_lettuce -> produce
+  de: Eisbergsalat
+  en: iceberg lettuce
+  fr: salade iceberg
+  es: lechuga iceberg
+
+jam -> pantry
+  de: Marmelade
+  en: jam
+  fr: confiture
+  es: mermelada
+  de-CH: Konfitüre
+
+ketchup -> pantry
+  de: Ketchup
+  en: ketchup
+  fr: ketchup
+  es: kétchup
+
+kidney_beans -> pantry
+  de: Kidneybohnen
+  en: kidney beans
+  fr: haricots rouges
+  es: alubias rojas
+
+lamb -> meat_fish
+  de: Lammfleisch
+  en: lamb
+  fr: agneau
+  es: cordero
+
+lasagne_sheets -> pantry
+  de: Lasagneplatten
+  en: lasagne sheets
+  fr: feuilles de lasagne
+  es: láminas de lasaña
+
+leberkaese -> meat_fish
+  de: Leberkäse
+  en: leberkäse meatloaf
+  fr: pain de viande
+  es: pastel de carne
+  de-CH: Fleischkäse
+
+leek -> produce
+  de: Lauch
+  en: leeks
+  fr: poireaux
+  es: puerros
+
+lemon -> produce
+  de: Zitronen
+  en: lemons
+  fr: citrons
+  es: limones
+
+lentils -> pantry
+  de: Linsen
+  en: lentils
+  fr: lentilles
+  es: lentejas
+
+lettuce -> produce
+  de: Salat
+  en: lettuce
+  fr: salade
+  es: lechuga
+
+linseed_oil -> pantry
+  de: Leinöl
+  en: linseed oil
+  fr: huile de lin
+  es: aceite de lino
+
+macaroni -> pantry
+  de: Makkaroni
+  en: macaroni
+  fr: macaronis
+  es: macarrones
+  de-CH: Hörnli
+
+maple_syrup -> pantry
+  de: Ahornsirup
+  en: maple syrup
+  fr: sirop d'érable
+  es: sirope de arce
+
+maultaschen -> pantry
+  de: Maultaschen
+  en: maultaschen
+  fr: maultaschen
+  es: maultaschen
+
+mayonnaise -> pantry
+  de: Mayonnaise
+  en: mayonnaise
+  fr: mayonnaise
+  es: mayonesa
+
+merguez -> meat_fish
+  de: Merguez
+  en: merguez sausages
+  fr: merguez
+  es: merguez
+
+milk -> dairy
+  de: Milch
+  en: milk
+  fr: lait
+  es: leche
+
+minced_beef -> meat_fish
+  de: Rinderhackfleisch
+  en: minced beef
+  fr: bœuf haché
+  es: carne picada de ternera
+  de-CH: Rindshackfleisch
+  de-AT: Faschiertes vom Rind
+
+minced_lamb -> meat_fish
+  de: Lammhackfleisch
+  en: minced lamb
+  fr: agneau haché
+  es: carne picada de cordero
+  de-AT: Faschiertes vom Lamm
+
+minced_meat -> meat_fish
+  de: Hackfleisch
+  en: minced meat
+  fr: viande hachée
+  es: carne picada
+  de-AT: Faschiertes
+
+minced_turkey -> meat_fish
+  de: Putenhackfleisch
+  en: minced turkey
+  fr: viande hachée de dinde
+  es: carne picada de pavo
+  de-AT: Faschiertes von der Pute
+
+mortadella -> meat_fish
+  de: Mortadella
+  en: mortadella
+  fr: mortadelle
+  es: mortadela
+
+mozzarella -> dairy
+  de: Mozzarella
+  en: mozzarella
+  fr: mozzarella
+  es: mozzarella
+
+mushroom -> produce
+  de: Champignons
+  en: mushrooms
+  fr: champignons
+  es: champiñones
+
+mussels -> meat_fish
+  de: Miesmuscheln
+  en: mussels
+  fr: moules
+  es: mejillones
+
+mustard -> pantry
+  de: Senf
+  en: mustard
+  fr: moutarde
+  es: mostaza
+
+natural_yoghurt -> dairy
+  de: Naturjoghurt
+  en: natural yoghurt
+  fr: yaourt nature
+  es: yogur natural
+
+okra -> produce
+  de: Okraschoten
+  en: okra
+  fr: gombos
+  es: okra
+
+olive_oil -> pantry
+  de: Olivenöl
+  en: olive oil
+  fr: huile d'olive
+  es: aceite de oliva
+
+olives -> pantry
+  de: Oliven
+  en: olives
+  fr: olives
+  es: aceitunas
+
+onion -> produce
+  de: Zwiebeln
+  en: onions
+  fr: oignons
+  es: cebollas
+
+parmesan -> dairy
+  de: Parmesan
+  en: parmesan
+  fr: parmesan
+  es: parmesano
+
+parsley -> produce
+  de: Petersilie
+  en: parsley
+  fr: persil
+  es: perejil
+
+parsnip -> produce
+  de: Pastinaken
+  en: parsnips
+  fr: panais
+  es: chirivías
+
+passata -> pantry
+  de: Passierte Tomaten
+  en: passata
+  fr: purée de tomates
+  es: tomate triturado
+  de-AT: Passierte Paradeiser
+
+pasta -> pantry
+  de: Nudeln
+  en: pasta
+  fr: pâtes
+  es: pasta
+  de-CH: Teigwaren
+
+peas -> frozen
+  de: Erbsen
+  en: peas
+  fr: petits pois
+  es: guisantes
+
+pecorino -> dairy
+  de: Pecorino
+  en: pecorino
+  fr: pecorino
+  es: pecorino
+
+penne -> pantry
+  de: Penne
+  en: penne
+  fr: penne
+  es: penne
+
+pepperoni -> meat_fish
+  de: Pepperoni
+  en: pepperoni
+  fr: pepperoni
+  es: pepperoni
+
+pesto -> pantry
+  de: Pesto
+  en: pesto
+  fr: pesto
+  es: pesto
+
+piadina -> bakery
+  de: Piadina
+  en: piadina
+  fr: piadina
+  es: piadina
+
+pickle -> pantry
+  de: Chutney
+  en: sandwich pickle
+  fr: chutney
+  es: chutney
+
+pickled_onions -> pantry
+  de: Silberzwiebeln
+  en: pickled onions
+  fr: oignons au vinaigre
+  es: cebollitas en vinagre
+
+pineapple -> produce
+  de: Ananas
+  en: pineapple
+  fr: ananas
+  es: piña
+
+pizza_dough -> bakery
+  de: Pizzateig
+  en: pizza dough
+  fr: pâte à pizza
+  es: masa de pizza
+
+polenta -> pantry
+  de: Polenta
+  en: polenta
+  fr: polenta
+  es: polenta
+
+pork -> meat_fish
+  de: Schweinefleisch
+  en: pork
+  fr: porc
+  es: cerdo
+  de-CH: Schweinsfleisch
+  de-AT: Schweinsfleisch
+
+pork_belly -> meat_fish
+  de: Schweinebauch
+  en: pork belly
+  fr: poitrine de porc
+  es: panceta
+  de-AT: Bauchfleisch
+
+pork_chop -> meat_fish
+  de: Schweinekotelett
+  en: pork chops
+  fr: côtes de porc
+  es: chuletas de cerdo
+  de-CH: Schweinskotelett
+  de-AT: Schweinskotelett
+
+pork_ribs -> meat_fish
+  de: Schweinerippchen
+  en: pork ribs
+  fr: travers de porc
+  es: costillas de cerdo
+  de-AT: Schweinsripperl
+
+pork_schnitzel -> meat_fish
+  de: Schweineschnitzel
+  en: pork escalopes
+  fr: escalopes de porc
+  es: escalopes de cerdo
+  de-CH: Schweinsschnitzel
+  de-AT: Schweinsschnitzel
+
+potato -> produce
+  de: Kartoffeln
+  en: potatoes
+  fr: pommes de terre
+  es: patatas
+  de-AT: Erdäpfel
+
+potato_tots -> frozen
+  de: Potato Tots
+  en: potato tots
+  fr: tater tots
+  es: tater tots
+
+prawns -> meat_fish
+  de: Garnelen
+  en: prawns
+  fr: crevettes
+  es: gambas
+  de-CH: Crevetten
+
+pudding_rice -> pantry
+  de: Milchreis
+  en: pudding rice
+  fr: riz rond
+  es: arroz redondo
+
+puff_pastry -> bakery
+  de: Blätterteig
+  en: puff pastry
+  fr: pâte feuilletée
+  es: hojaldre
+
+pumpkin -> produce
+  de: Kürbis
+  en: pumpkin
+  fr: potiron
+  es: calabaza
+
+quark -> dairy
+  de: Quark
+  en: quark
+  fr: fromage blanc
+  es: quark
+  de-AT: Topfen
+
+raclette_cheese -> dairy
+  de: Raclettekäse
+  en: raclette cheese
+  fr: fromage à raclette
+  es: queso para raclette
+
+radish -> produce
+  de: Radieschen
+  en: radishes
+  fr: radis
+  es: rábanos
+
+raisins -> pantry
+  de: Rosinen
+  en: raisins
+  fr: raisins secs
+  es: pasas
+
+ravioli -> pantry
+  de: Ravioli
+  en: ravioli
+  fr: raviolis
+  es: raviolis
+
+reblochon -> dairy
+  de: Reblochon
+  en: reblochon
+  fr: reblochon
+  es: reblochon
+
+red_cabbage -> produce
+  de: Rotkohl
+  en: red cabbage
+  fr: chou rouge
+  es: col lombarda
+  de-CH: Rotkabis
+  de-AT: Rotkraut
+
+red_wine -> drinks
+  de: Rotwein
+  en: red wine
+  fr: vin rouge
+  es: vino tinto
+
+rice -> pantry
+  de: Reis
+  en: rice
+  fr: riz
+  es: arroz
+
+ricotta -> dairy
+  de: Ricotta
+  en: ricotta
+  fr: ricotta
+  es: ricotta
+
+ricotta_salata -> dairy
+  de: Ricotta salata
+  en: ricotta salata
+  fr: ricotta salata
+  es: ricotta salada
+
+risotto_rice -> pantry
+  de: Risottoreis
+  en: risotto rice
+  fr: riz à risotto
+  es: arroz para risotto
+
+rocket -> produce
+  de: Rucola
+  en: rocket
+  fr: roquette
+  es: rúcula
+
+rosemary -> produce
+  de: Rosmarin
+  en: rosemary
+  fr: romarin
+  es: romero
+
+saffron -> pantry
+  de: Safran
+  en: saffron
+  fr: safran
+  es: azafrán
+
+sage -> produce
+  de: Salbei
+  en: sage
+  fr: sauge
+  es: salvia
+
+salad_dressing -> pantry
+  de: Salatdressing
+  en: salad dressing
+  fr: vinaigrette
+  es: aliño para ensaladas
+  de-CH: Salatsauce
+
+salami -> meat_fish
+  de: Salami
+  en: salami
+  fr: salami
+  es: salami
+
+salmon -> meat_fish
+  de: Lachs
+  en: salmon
+  fr: saumon
+  es: salmón
+
+salsa -> pantry
+  de: Salsa
+  en: salsa
+  fr: salsa
+  es: salsa
+
+sauerkraut -> pantry
+  de: Sauerkraut
+  en: sauerkraut
+  fr: choucroute
+  es: chucrut
+
+sausage -> meat_fish
+  de: Würstchen
+  en: sausages
+  fr: saucisses
+  es: salchichas
+  de-CH: Wienerli
+  de-AT: Frankfurter
+
+schupfnudeln -> pantry
+  de: Schupfnudeln
+  en: potato noodles
+  fr: nouilles de pomme de terre
+  es: fideos de patata
+
+sea_bream -> meat_fish
+  de: Dorade
+  en: sea bream
+  fr: dorade
+  es: dorada
+
+semolina -> pantry
+  de: Grieß
+  en: semolina
+  fr: semoule
+  es: sémola
+  de-CH: Griess
+
+shortcrust_pastry -> bakery
+  de: Mürbeteig
+  en: shortcrust pastry
+  fr: pâte brisée
+  es: masa quebrada
+
+sliced_bread -> bakery
+  de: Toastbrot
+  en: sliced bread
+  fr: pain de mie
+  es: pan de molde
+
+sliced_cheese -> dairy
+  de: Käsescheiben
+  en: sliced cheese
+  fr: fromage en tranches
+  es: queso en lonchas
+
+smoked_pork_chops -> meat_fish
+  de: Kassler
+  en: smoked pork chops
+  fr: côtelettes fumées
+  es: chuletas ahumadas
+  de-CH: Rippli
+  de-AT: Selchfleisch
+
+smoked_sausage -> meat_fish
+  de: Räucherwurst
+  en: smoked sausage
+  fr: saucisse fumée
+  es: salchicha ahumada
+
+soup_noodles -> pantry
+  de: Suppennudeln
+  en: soup noodles
+  fr: vermicelles
+  es: fideos finos
+
+sour_cream -> dairy
+  de: Schmand
+  en: sour cream
+  fr: crème aigre
+  es: nata agria
+  de-CH: Sauerrahm
+  de-AT: Sauerrahm
+
+soy_sauce -> pantry
+  de: Sojasoße
+  en: soy sauce
+  fr: sauce soja
+  es: salsa de soja
+  de-CH: Sojasauce
+
+spaetzle -> pantry
+  de: Spätzle
+  en: spaetzle
+  fr: spätzle
+  es: spätzle
+  de-CH: Spätzli
+
+spaghetti -> pantry
+  de: Spaghetti
+  en: spaghetti
+  fr: spaghettis
+  es: espaguetis
+
+spinach -> produce
+  de: Spinat
+  en: spinach
+  fr: épinards
+  es: espinacas
+
+split_peas -> pantry
+  de: Schälerbsen
+  en: split peas
+  fr: pois cassés
+  es: guisantes partidos
+
+spring_onion -> produce
+  de: Frühlingszwiebeln
+  en: spring onions
+  fr: oignons nouveaux
+  es: cebolletas
+  de-AT: Jungzwiebeln
+
+squid -> meat_fish
+  de: Tintenfisch
+  en: squid
+  fr: calamars
+  es: calamares
+
+stir_fry_vegetables -> frozen
+  de: Gemüsepfanne
+  en: stir-fry vegetables
+  fr: poêlée de légumes
+  es: salteado de verduras
+
+sugar -> pantry
+  de: Zucker
+  en: sugar
+  fr: sucre
+  es: azúcar
+
+sweetcorn -> pantry
+  de: Mais
+  en: sweetcorn
+  fr: maïs
+  es: maíz
+
+taco_shells -> pantry
+  de: Taco-Schalen
+  en: taco shells
+  fr: coquilles à tacos
+  es: conchas de taco
+
+thyme -> produce
+  de: Thymian
+  en: thyme
+  fr: thym
+  es: tomillo
+
+tikka_masala_paste -> pantry
+  de: Tikka-Masala-Paste
+  en: tikka masala paste
+  fr: pâte tikka masala
+  es: pasta tikka masala
+
+tomato -> produce
+  de: Tomaten
+  en: tomatoes
+  fr: tomates
+  es: tomates
+  de-AT: Paradeiser
+
+tomato_paste -> pantry
+  de: Tomatenmark
+  en: tomato paste
+  fr: concentré de tomates
+  es: concentrado de tomate
+  de-AT: Paradeisermark
+
+tortellini -> pantry
+  de: Tortellini
+  en: tortellini
+  fr: tortellini
+  es: tortellini
+
+tortilla_chips -> snacks
+  de: Tortilla Chips
+  en: tortilla chips
+  fr: tortilla chips
+  es: nachos
+
+tortilla_wraps -> bakery
+  de: Wraps
+  en: wraps
+  fr: wraps
+  es: wraps
+
+trout -> meat_fish
+  de: Forelle
+  en: trout
+  fr: truite
+  es: trucha
+
+tuna -> pantry
+  de: Thunfisch
+  en: tuna
+  fr: thon
+  es: atún
+  de-CH: Thon
+
+turkey_breast -> meat_fish
+  de: Putenbrust
+  en: turkey breast
+  fr: blanc de dinde
+  es: pechuga de pavo
+
+turnip -> produce
+  de: Mairüben
+  en: turnips
+  fr: navets
+  es: nabos
+
+vanilla_sugar -> pantry
+  de: Vanillezucker
+  en: vanilla sugar
+  fr: sucre vanillé
+  es: azúcar vainillado
+
+veal -> meat_fish
+  de: Kalbfleisch
+  en: veal
+  fr: veau
+  es: ternera blanca
+
+veal_escalope -> meat_fish
+  de: Kalbsschnitzel
+  en: veal escalopes
+  fr: escalopes de veau
+  es: escalopes de ternera
+
+vinegar -> pantry
+  de: Essig
+  en: vinegar
+  fr: vinaigre
+  es: vinagre
+
+walnut -> pantry
+  de: Walnüsse
+  en: walnuts
+  fr: noix
+  es: nueces
+  de-CH: Baumnüsse
+
+white_beans -> pantry
+  de: Weiße Bohnen
+  en: white beans
+  fr: haricots blancs
+  es: alubias blancas
+  de-CH: Weisse Bohnen
+
+white_bread -> bakery
+  de: Weißbrot
+  en: white bread
+  fr: pain blanc
+  es: pan blanco
+  de-CH: Weissbrot
+
+white_cabbage -> produce
+  de: Weißkohl
+  en: white cabbage
+  fr: chou blanc
+  es: col blanca
+  de-CH: Weisskabis
+  de-AT: Weißkraut
+
+white_fish -> meat_fish
+  de: Fischfilet
+  en: white fish
+  fr: filet de poisson blanc
+  es: pescado blanco
+
+white_wine -> drinks
+  de: Weißwein
+  en: white wine
+  fr: vin blanc
+  es: vino blanco
+  de-CH: Weisswein
+
+whole_chicken -> meat_fish
+  de: Ganzes Hähnchen
+  en: whole chicken
+  fr: poulet entier
+  es: pollo entero
+  de-CH: Ganzes Poulet
+  de-AT: Ganzes Hendl
+
+whole_turkey -> meat_fish
+  de: Ganzer Truthahn
+  en: whole turkey
+  fr: dinde entière
+  es: pavo entero
+
+zucchini -> produce
+  de: Zucchini
+  en: zucchini
+  fr: courgettes
+  es: calabacines
+  de-CH: Zucchetti

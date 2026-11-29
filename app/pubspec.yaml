@@ -85,7 +85,7 @@ flutter:
     - assets/sounds/
     # The matching dictionary (specs/29), rendered from dictionary/*.txt by scripts/dictionary.mjs,
     # and the starter catalogue (issue #197), rendered from dictionary/starter/catalogue.txt by scripts/starter.mjs,
-    # and the starter meals (issue #321), rendered from dictionary/starter/meals.txt by scripts/starter-meals.mjs.
+    # and the starter meals (issue #321), rendered from dictionary/starter/{meals,recipes,ingredients}.txt by scripts/starter-meals.mjs.
     - assets/matching/
   fonts:
     - family: AtkinsonHyperlegibleNext

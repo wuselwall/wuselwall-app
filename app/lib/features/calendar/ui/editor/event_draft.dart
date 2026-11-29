@@ -36,13 +36,22 @@ class EventDraft {
     this.reminderMinutes,
   }) : duration = _positive(end.difference(start)) ?? const Duration(hours: 1);
 
-  /// A new event on [day] (local), starting at [startHour] and lasting an hour.
+  /// A new event on [day] (local), lasting an hour from [startMinute] (minutes from
+  /// midnight) when a time was tapped, else from [startHour].
   factory EventDraft.forNew({
     required DateTime day,
     required int startHour,
     required Set<String> attendeeIds,
+    int? startMinute,
   }) {
-    final start = DateTime(day.year, day.month, day.day, startHour);
+    final minute = startMinute ?? startHour * 60;
+    final start = DateTime(
+      day.year,
+      day.month,
+      day.day,
+      minute ~/ 60,
+      minute % 60,
+    );
     return EventDraft(
       start: start,
       end: start.add(const Duration(hours: 1)),
@@ -73,15 +82,18 @@ class EventDraft {
   );
 
   /// A new event from a template (specs/28) on [day] (local). A template without a
-  /// start time starts at [defaultHour]. Only [activeMembers] are kept as attendees.
+  /// start time starts at [defaultHour]. A tapped time ([startMinute], minutes from
+  /// midnight) comes before both: the person chose it a moment ago. An all-day
+  /// template stays all-day. Only [activeMembers] are kept as attendees.
   factory EventDraft.fromTemplate(
     EventTemplate t, {
     required DateTime day,
     required int defaultHour,
     required Set<String> activeMembers,
+    int? startMinute,
   }) {
     final date = DateTime(day.year, day.month, day.day);
-    final minute = t.startMinute;
+    final minute = startMinute ?? t.startMinute;
     final start = t.allDay
         ? date
         : minute == null

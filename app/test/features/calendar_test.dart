@@ -2,6 +2,7 @@ import 'dart:ui' show SemanticsAction;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
@@ -510,6 +511,42 @@ void main() {
       },
     );
 
+    testWidgets(
+      'the line under the all-day area also crosses the weekend (issue #334)',
+      (t) async {
+        await pumpApp(
+          t,
+          overrides: baseOverrides(
+            identity: FakeIdentityRepository(current: device()),
+          ),
+          calendar: FakeCalendarRepository([
+            occ(title: 'Geburtstag', day: dayOfThisWeek(4)),
+          ]),
+        );
+        await openTab(t, 'Kalender');
+
+        // The area's frame: the only box with nothing but a bottom border.
+        final pinned = find.byWidgetPredicate((w) {
+          if (w is! DecoratedBox) return false;
+          final border = (w.decoration as BoxDecoration).border;
+          return border is Border &&
+              border.bottom.style == BorderStyle.solid &&
+              border.left.style == BorderStyle.none;
+        });
+        expect(pinned, findsOneWidget);
+        final ww = t.element(pinned).ww;
+        // The weekend's ground is painted first and the line after it. Painted the
+        // other way round, the ground covers the line in Saturday's and Sunday's
+        // columns, which shows as soon as the grid's own first line scrolls away.
+        expect(
+          pinned,
+          paints
+            ..rect(color: ww.sunken)
+            ..path(color: ww.line),
+        );
+      },
+    );
+
     testWidgets('an empty window says nothing is planned', (t) async {
       await pumpApp(
         t,
@@ -548,6 +585,100 @@ void main() {
         find.widgetWithText(FloatingActionButton, 'Neuer Termin'),
         findsOneWidget,
       );
+    });
+
+    testWidgets(
+      'a tap on a free time marks it, a tap on the mark starts the event there',
+      (t) async {
+        await pumpApp(
+          t,
+          overrides: baseOverrides(
+            identity: FakeIdentityRepository(current: device()),
+          ),
+          calendar: FakeCalendarRepository([
+            occ(
+              title: 'Turnen',
+              day: dayOfThisWeek(2),
+              from: const TimeOfDay(hour: 15, minute: 0),
+              to: const TimeOfDay(hour: 16, minute: 0),
+            ),
+          ]),
+        );
+        await openTab(t, 'Kalender');
+
+        // Wednesday at 12:10, then at 09:40: 52 px an hour from 06:00.
+        final day = dayOfThisWeek(2);
+        final free = find.byKey(ValueKey('calendar-free-${isoDate(day)}'));
+        await t.tapAt(
+          t.getTopLeft(free) +
+              const Offset(12, (12 * 60 + 10 - 6 * 60) * 52 / 60),
+        );
+        await t.pumpAndSettle();
+        // The first tap only marks the half hour: nothing opens.
+        final mark = find.byKey(const ValueKey('calendar-new-event-mark'));
+        expect(find.byType(EventTemplatePage), findsNothing);
+        expect(mark, findsOneWidget);
+        expect(
+          find.bySemanticsLabel(RegExp('^Neuer Termin, ')),
+          findsOneWidget,
+        );
+
+        // Another free time moves the mark.
+        final before = t.getTopLeft(mark);
+        await t.tapAt(
+          t.getTopLeft(free) +
+              const Offset(12, (9 * 60 + 40 - 6 * 60) * 52 / 60),
+        );
+        await t.pumpAndSettle();
+        expect(mark, findsOneWidget);
+        expect(t.getTopLeft(mark).dy, lessThan(before.dy));
+        expect(t.getSize(mark).height, greaterThanOrEqualTo(48));
+
+        await t.tap(mark);
+        await t.pumpAndSettle();
+        expect(find.byType(EventTemplatePage), findsOneWidget);
+        await t.tap(find.byKey(const ValueKey('event-template-blank')));
+        await t.pumpAndSettle();
+
+        final args = t
+            .widget<EventEditorPage>(find.byType(EventEditorPage))
+            .args!;
+        expect(args.date, day);
+        expect(args.startMinute, 9 * 60 + 30);
+        final context = t.element(find.byType(EventEditorPage));
+        expect(
+          find.text(context.time(const TimeOfDay(hour: 9, minute: 30))),
+          findsOneWidget,
+        );
+        expect(
+          find.text(context.time(const TimeOfDay(hour: 10, minute: 30))),
+          findsOneWidget,
+        );
+      },
+    );
+
+    testWidgets('an appointment keeps its own tap inside the free room', (
+      t,
+    ) async {
+      await pumpApp(
+        t,
+        overrides: baseOverrides(
+          identity: FakeIdentityRepository(current: device()),
+        ),
+        calendar: FakeCalendarRepository([
+          occ(
+            title: 'Turnen',
+            day: dayOfThisWeek(2),
+            from: const TimeOfDay(hour: 9, minute: 0),
+            to: const TimeOfDay(hour: 10, minute: 0),
+          ),
+        ]),
+      );
+      await openTab(t, 'Kalender');
+      await t.tap(find.text('Turnen'));
+      await t.pumpAndSettle();
+      expect(find.byType(EventTemplatePage), findsNothing);
+      expect(find.widgetWithText(AppBar, 'Termin bearbeiten'), findsOneWidget);
     });
 
     testWidgets(

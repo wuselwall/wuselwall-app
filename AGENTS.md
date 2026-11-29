@@ -147,21 +147,35 @@ meals"): `dictionary/starter/meals.txt` holds 60 typical family dishes for each 
 ES, IT, GB and US in the four languages, rendered by `scripts/starter-meals.mjs` (CI runs `check`)
 into `app/assets/matching/starter_meals.json`. The meal editor offers them for lunch and dinner as
 *Ideen* by the country of `household.region` (`meal_ideas.dart`), never a dish the family already
-cooks; no server change.
+cooks; no server change. Since issue #329 (2026-11-29) each dish also has a picture (an existing
+meal picture, chosen at render time), tags (`recipes.txt`: meat/poultry/fish/vegetarian/vegan and
+kinds; the editor filters by the first) and what to buy for four servings, referring to the
+ingredient inventory `dictionary/starter/ingredients.txt` (217 ingredients, four languages plus
+de-CH/de-AT, a shop category); a picked dish is saved as the family's recipe unless the switch is
+off. Amounts and tags are untested model knowledge, open to correction.
 Who is here (2026-11-28, issue #306, [specs/09](specs/09-clients-and-ux.md#who-is-here) "Who is
 here"): on a shared device and the wall the avatars no longer sit in a band under the page.
 `ActingProfileBar` floats, placed by `WithActingProfileBar`: a soft-edged dock asks while nobody is
 chosen, then leaves, and a button at the bottom end (avatar, name, a door; `actingDone`) gives the
 device back to nobody. The page reads the covered room as `MediaQuery` bottom padding. The demo has
 `?scenario=tablet` (a shared tablet in the adult register).
+Event pictures (2026-11-29, issue #318, specs/27 "Choosing the picture"): 158 pictures in seven
+groups (`eventIconsByGroup`, holidays, appointments and instruments among them); the editor and
+the trip sheet show a short row of the family's own (most recent, then most used) and common
+pictures, and *Mehr* opens a full-screen chooser with a search over names and dictionary words
+(`features/rituals/ui/event_icon_picker.dart`), its groups as tabs at the bottom, swiped through sideways.
 Proposals while typing (2026-11-14, issue #239, specs/05 "Proposals while typing"): an event's
 title and place and a chore's title propose what the family entered before (`SuggestField` in
 `core/ui`, ranked by `core/text/suggest.dart` from `api.events` and `api.task_definitions`; no
 server change).
+A tap on a free time (2026-11-29, issue #335, FR-1.23, specs/05 "A tap on a free time"): in the
+day, three-day and week grids a tap on a day's free room marks the half hour with a plus and a
+second tap on the mark opens *Neuer Termin* for that day and time (two taps, so a touch meant
+to scroll opens nothing; `CalendarBoard.onNewEvent`, `EventEditArgs.startMinute`; no server change).
 The birthday list (2026-11-29, issue #338, FR-1.24, [specs/27](specs/27-family-rituals.md#the-birthday-list)
 "The birthday list"): birthdays of people outside the household, never called members
 (`app.birthday_entry`, `api.birthday_entries`, `api.birthday_entry_save` / `_delete`, migration
-`20261129100000_birthday_list.sql`, pgTAP `330_birthday_list.test.sql`, feature flag
+`20261129110000_birthday_list.sql`, pgTAP `330_birthday_list.test.sql`, feature flag
 `birthday-list`). Adults keep it under Einstellungen → Familie → *Geburtstagsliste*
 (`app/lib/features/birthdays/`) or make a new event an entry with the editor's *Als Geburtstag
 eintragen*. The day, three-day and week grids, the month view and the wall's day header name

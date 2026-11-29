@@ -94,8 +94,8 @@ Future<ProviderContainer> _open(
 
 /// Taps something inside the sheet, scrolling it into view first.
 Future<void> _tap(WidgetTester t, Finder finder) async {
-  // `ensureVisible` stops short in the tall sheet (its picture row has 37 pictures since
-  // #297): the sheet is dragged until the target is on screen.
+  // `ensureVisible` can stop short in the tall sheet (it did while the picture row had
+  // all 37 pictures, #297): the sheet is dragged until the target is on screen.
   final scrollable = find
       .ancestor(of: finder, matching: find.byType(Scrollable))
       .first;
@@ -182,7 +182,20 @@ void main() {
       find.byKey(const ValueKey('trip-edit-title')),
       ' Ostsee ',
     );
-    await _tap(t, find.byKey(const ValueKey('trip-icon-beach')));
+    // The beach is not among the short row's common pictures: "Mehr" opens every
+    // picture, a group per tab (issue #318).
+    expect(find.byKey(const ValueKey('trip-icon-beach')), findsNothing);
+    await _tap(t, find.byKey(const ValueKey('trip-icon-more')));
+    // The beach is under the outings tab at the bottom.
+    await t.tap(find.byKey(const ValueKey('event-icon-tab-outings')));
+    await t.pumpAndSettle();
+    final beach = find.byKey(const ValueKey('event-icon-choice-outings-beach'));
+    await t.ensureVisible(beach);
+    await t.pumpAndSettle();
+    await t.tap(beach);
+    await t.pumpAndSettle();
+    // Chosen, it shows in the row from now on.
+    expect(find.byKey(const ValueKey('trip-icon-beach')), findsOneWidget);
     await t.enterText(
       find.byKey(const ValueKey('trip-edit-destination')),
       'Rügen',

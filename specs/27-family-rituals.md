@@ -68,7 +68,7 @@ of the household: never called members, no profile, no colour, nothing to attend
 - **Data.** `app.birthday_entry` (name of 1–80 characters, month, day, `birth_year` null or
   from 1900 to this year, `countdown` null/true/false; at most 500 per household), read
   through `api.birthday_entries`, written by `api.birthday_entry_save` and
-  `api.birthday_entry_delete` (migration `20261129100000_birthday_list.sql`, pgTAP
+  `api.birthday_entry_delete` (migration `20261129110000_birthday_list.sql`, pgTAP
   `330_birthday_list.test.sql`, feature flag `birthday-list`, error `WW-BDAY-001`). The same
   name on the same day again answers the entry that is there. In the export.
 - **Who.** Every adult adds, changes and removes, on any device (the wall with an adult
@@ -131,14 +131,31 @@ The wording uses the member labels the household already uses on the board
   (its greeting holds the screen's Wusel) and Today (its birthday card, the getting-started
   cheer and the empty state may hold it) add none.
 
-**Data.** `event.countdown BOOLEAN DEFAULT false` and `event.icon_key TEXT NULL` (one of the 20
-pictures of the `events` set, `assets/emoji/events/`). Both travel in `api.event_save`'s JSON.
+**Data.** `event.countdown BOOLEAN DEFAULT false` and `event.icon_key TEXT NULL` (one of the 158
+pictures of the `events` set, `assets/emoji/events/`, listed by group in
+`features/rituals/domain/event_icons.dart`). Both travel in `api.event_save`'s JSON. The server
+keeps any key of the right form (`^[a-z0-9_]{1,40}$`), so a picture added later needs no
+migration, and an app that does not know a key shows no picture.
 Members who may edit their own events (`calendar.members_edit_own_events`) may mark them. A
 presence entry carries none of the flags: `api.event_save` refuses them (`20261025100000`); the
 way home counts down by itself. The
 countdowns are **computed in the app** (`features/rituals/domain/countdown.dart`) from the
 occurrences of the horizon, the members' birthdays and the school holidays it already reads;
 the occurrences carry `icon_key`, `countdown` and `tradition`.
+
+**Choosing the picture** (issue #318). The editor and the trip sheet show a short row: *Kein
+Bild*, ten pictures and *Mehr*. The ten are the family's own, from its earlier appointments
+(`api.events`, the history the title proposals use): the four used most recently, then the
+others by how often, filled up with common ones (`eventIconCommon`). A chosen or proposed
+picture that is not among them takes the last place, so a tap never reorders the row. *Mehr*
+opens a full-screen chooser: one page per group, each picture with its name, swiped through
+sideways like an emoji keyboard, with the groups as tabs at the bottom (a clock for the family's
+pictures, then celebrations and holidays, appointments, school and work, sport, music, outings,
+home). It opens on the family's pictures, or on the group of a chosen picture the family has not
+used. A search at the top replaces the pages and hides the tabs; it runs over the names in the
+device's language and the `events` dictionary's words in every language (specs/29), so
+"Posaune" finds the brass picture, which stands for every brass instrument because Unicode has
+no trombone.
 
 ## Familientraditionen
 

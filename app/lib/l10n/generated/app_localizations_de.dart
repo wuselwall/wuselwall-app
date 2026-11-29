@@ -1747,6 +1747,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mealsRecipeNew => 'Neues Rezept';
 
   @override
+  String get mealsRecipeOpen => 'Rezept ansehen';
+
+  @override
   String get mealsRecipeEdit => 'Rezept bearbeiten';
 
   @override
@@ -3071,6 +3074,54 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mealsIdeasMore => 'Andere Ideen';
+
+  @override
+  String get mealsIdeasVegetarian => 'Vegetarisch';
+
+  @override
+  String get mealsIdeasMeat => 'Fleisch';
+
+  @override
+  String get mealsIdeasPoultry => 'Geflügel';
+
+  @override
+  String get mealsIdeasFish => 'Fisch';
+
+  @override
+  String get mealsIdeasNone => 'Dazu gibt es keine weitere Idee.';
+
+  @override
+  String mealsIdeaIngredients(int servings) {
+    return 'Einkaufen für $servings Portionen';
+  }
+
+  @override
+  String get mealsIdeaAsRecipe => 'Als Rezept speichern';
+
+  @override
+  String get mealsIdeaAsRecipeHelp =>
+      'Dann können die Zutaten auf die Einkaufsliste. Das Rezept kannst du jederzeit ändern.';
+
+  @override
+  String get starterUnitTbsp => 'EL';
+
+  @override
+  String get starterUnitTsp => 'TL';
+
+  @override
+  String get starterUnitCan => 'Dose';
+
+  @override
+  String get starterUnitClove => 'Zehe';
+
+  @override
+  String get starterUnitBunch => 'Bund';
+
+  @override
+  String get starterUnitSlice => 'Scheibe';
+
+  @override
+  String get starterUnitPack => 'Packung';
 
   @override
   String get mealsUxSuggestOften => 'Oft bei uns';
@@ -6279,7 +6330,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get eventIcon_tent => 'Zelten';
 
   @override
-  String get eventIcon_football => 'Sport';
+  String get eventIcon_football => 'Fußball';
 
   @override
   String get eventIcon_music => 'Musik';
@@ -6336,7 +6387,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get eventIcon_tennis => 'Tennis';
 
   @override
-  String get eventIcon_guitar => 'Instrument';
+  String get eventIcon_guitar => 'Gitarre';
 
   @override
   String get eventIcon_laundry => 'Wäsche';
@@ -6355,6 +6406,410 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventIcon_star => 'Besonderes';
+
+  @override
+  String get eventIcon_christmas => 'Weihnachten';
+
+  @override
+  String get eventIcon_nikolaus => 'Nikolaus';
+
+  @override
+  String get eventIcon_advent => 'Advent';
+
+  @override
+  String get eventIcon_easter => 'Ostern';
+
+  @override
+  String get eventIcon_new_year => 'Silvester';
+
+  @override
+  String get eventIcon_carnival => 'Fasching';
+
+  @override
+  String get eventIcon_halloween => 'Halloween';
+
+  @override
+  String get eventIcon_lantern => 'Laternenumzug';
+
+  @override
+  String get eventIcon_valentine => 'Valentinstag';
+
+  @override
+  String get eventIcon_wedding => 'Hochzeit';
+
+  @override
+  String get eventIcon_church => 'Kirche';
+
+  @override
+  String get eventIcon_menorah => 'Chanukka';
+
+  @override
+  String get eventIcon_diwali => 'Diwali';
+
+  @override
+  String get eventIcon_eid => 'Ramadan und Bayram';
+
+  @override
+  String get eventIcon_eye => 'Augenarzt';
+
+  @override
+  String get eventIcon_vaccine => 'Impfung';
+
+  @override
+  String get eventIcon_hospital => 'Krankenhaus';
+
+  @override
+  String get eventIcon_physio => 'Physio';
+
+  @override
+  String get eventIcon_talk => 'Gespräch';
+
+  @override
+  String get eventIcon_beauty => 'Kosmetik';
+
+  @override
+  String get eventIcon_repair => 'Handwerker';
+
+  @override
+  String get eventIcon_office => 'Amt';
+
+  @override
+  String get eventIcon_bank => 'Bank';
+
+  @override
+  String get eventIcon_law => 'Anwalt';
+
+  @override
+  String get eventIcon_meeting => 'Besprechung';
+
+  @override
+  String get eventIcon_call => 'Anruf';
+
+  @override
+  String get eventIcon_basketball => 'Basketball';
+
+  @override
+  String get eventIcon_skating => 'Eislaufen';
+
+  @override
+  String get eventIcon_sled => 'Schlitten';
+
+  @override
+  String get eventIcon_gymnastics => 'Turnen';
+
+  @override
+  String get eventIcon_martial_arts => 'Kampfsport';
+
+  @override
+  String get eventIcon_climbing => 'Klettern';
+
+  @override
+  String get eventIcon_running => 'Laufen';
+
+  @override
+  String get eventIcon_yoga => 'Yoga';
+
+  @override
+  String get eventIcon_singing => 'Singen';
+
+  @override
+  String get eventIcon_piano => 'Klavier';
+
+  @override
+  String get eventIcon_violin => 'Geige';
+
+  @override
+  String get eventIcon_trumpet => 'Trompete, Posaune';
+
+  @override
+  String get eventIcon_flute => 'Flöte';
+
+  @override
+  String get eventIcon_saxophone => 'Saxophon';
+
+  @override
+  String get eventIcon_drums => 'Schlagzeug';
+
+  @override
+  String get eventIcon_accordion => 'Akkordeon';
+
+  @override
+  String get eventIcon_maracas => 'Rhythmik';
+
+  @override
+  String get eventIcon_party => 'Party';
+
+  @override
+  String get eventIcon_toast => 'Anstoßen';
+
+  @override
+  String get eventIcon_graduation => 'Abschlussfeier';
+
+  @override
+  String get eventIcon_baby => 'Baby';
+
+  @override
+  String get eventIcon_ring => 'Verlobung';
+
+  @override
+  String get eventIcon_flowers => 'Blumen';
+
+  @override
+  String get eventIcon_national_day => 'Nationalfeiertag';
+
+  @override
+  String get eventIcon_lunar_new_year => 'Chinesisches Neujahr';
+
+  @override
+  String get eventIcon_memorial => 'Trauerfeier';
+
+  @override
+  String get eventIcon_harvest => 'Erntedank';
+
+  @override
+  String get eventIcon_pharmacy => 'Apotheke';
+
+  @override
+  String get eventIcon_blood => 'Blutabnahme';
+
+  @override
+  String get eventIcon_ear => 'Ohrenarzt';
+
+  @override
+  String get eventIcon_xray => 'Röntgen';
+
+  @override
+  String get eventIcon_pregnancy => 'Frauenarzt und Hebamme';
+
+  @override
+  String get eventIcon_emergency => 'Notfall';
+
+  @override
+  String get eventIcon_ortho => 'Orthopäde';
+
+  @override
+  String get eventIcon_post => 'Post';
+
+  @override
+  String get eventIcon_photo => 'Fotograf';
+
+  @override
+  String get eventIcon_tailor => 'Schneiderei';
+
+  @override
+  String get eventIcon_exam => 'Prüfung';
+
+  @override
+  String get eventIcon_school_trip => 'Klassenfahrt';
+
+  @override
+  String get eventIcon_kindergarten => 'Kita';
+
+  @override
+  String get eventIcon_school => 'Elternabend';
+
+  @override
+  String get eventIcon_report => 'Zeugnis';
+
+  @override
+  String get eventIcon_computer => 'Computer';
+
+  @override
+  String get eventIcon_science => 'Forschen';
+
+  @override
+  String get eventIcon_language => 'Sprachkurs';
+
+  @override
+  String get eventIcon_presentation => 'Präsentation';
+
+  @override
+  String get eventIcon_deadline => 'Frist';
+
+  @override
+  String get eventIcon_volleyball => 'Volleyball';
+
+  @override
+  String get eventIcon_handball => 'Handball';
+
+  @override
+  String get eventIcon_table_tennis => 'Tischtennis';
+
+  @override
+  String get eventIcon_badminton => 'Badminton';
+
+  @override
+  String get eventIcon_golf => 'Golf';
+
+  @override
+  String get eventIcon_bowling => 'Bowling';
+
+  @override
+  String get eventIcon_ice_hockey => 'Eishockey';
+
+  @override
+  String get eventIcon_skateboard => 'Skateboard';
+
+  @override
+  String get eventIcon_sailing => 'Segeln';
+
+  @override
+  String get eventIcon_canoe => 'Kanu';
+
+  @override
+  String get eventIcon_boxing => 'Boxen';
+
+  @override
+  String get eventIcon_snowboard => 'Snowboard';
+
+  @override
+  String get eventIcon_fishing => 'Angeln';
+
+  @override
+  String get eventIcon_horn => 'Horn';
+
+  @override
+  String get eventIcon_banjo => 'Banjo';
+
+  @override
+  String get eventIcon_djembe => 'Trommel';
+
+  @override
+  String get eventIcon_concert => 'Konzert';
+
+  @override
+  String get eventIcon_music_theory => 'Noten';
+
+  @override
+  String get eventIcon_headphones => 'Musik hören';
+
+  @override
+  String get eventIcon_recording => 'Aufnahme';
+
+  @override
+  String get eventIcon_bell => 'Glocken';
+
+  @override
+  String get eventIcon_disco => 'Disco';
+
+  @override
+  String get eventIcon_orchestra => 'Orchester';
+
+  @override
+  String get eventIcon_museum => 'Museum';
+
+  @override
+  String get eventIcon_playground => 'Spielplatz';
+
+  @override
+  String get eventIcon_park => 'Park';
+
+  @override
+  String get eventIcon_mountain => 'Berge';
+
+  @override
+  String get eventIcon_boat => 'Schiff';
+
+  @override
+  String get eventIcon_train => 'Zug';
+
+  @override
+  String get eventIcon_aquarium => 'Aquarium';
+
+  @override
+  String get eventIcon_theme_park => 'Freizeitpark';
+
+  @override
+  String get eventIcon_circus => 'Zirkus';
+
+  @override
+  String get eventIcon_farm => 'Bauernhof';
+
+  @override
+  String get eventIcon_ice_cream => 'Eis essen';
+
+  @override
+  String get eventIcon_art => 'Malen und Basteln';
+
+  @override
+  String get eventIcon_gaming => 'Videospiele';
+
+  @override
+  String get eventIcon_bonfire => 'Lagerfeuer';
+
+  @override
+  String get eventIcon_cooking => 'Kochen';
+
+  @override
+  String get eventIcon_baking => 'Backen';
+
+  @override
+  String get eventIcon_groceries => 'Wocheneinkauf';
+
+  @override
+  String get eventIcon_moving => 'Umzug';
+
+  @override
+  String get eventIcon_delivery => 'Lieferung';
+
+  @override
+  String get eventIcon_recycling => 'Entsorgung';
+
+  @override
+  String get eventIcon_dog => 'Hund';
+
+  @override
+  String get eventIcon_babysitter => 'Babysitter';
+
+  @override
+  String get eventIcon_diy => 'Heimwerken';
+
+  @override
+  String get eventIcon_keys => 'Schlüssel';
+
+  @override
+  String get eventIcon_bath => 'Baden';
+
+  @override
+  String get eventIconGroup_family => 'Bei euch zuletzt und oft';
+
+  @override
+  String get eventIconGroup_celebrations => 'Feste und Feiertage';
+
+  @override
+  String get eventIconGroup_appointments => 'Termine';
+
+  @override
+  String get eventIconGroup_schoolWork => 'Schule und Arbeit';
+
+  @override
+  String get eventIconGroup_sport => 'Sport';
+
+  @override
+  String get eventIconGroup_music => 'Musik';
+
+  @override
+  String get eventIconGroup_outings => 'Ausflüge und Freizeit';
+
+  @override
+  String get eventIconGroup_home => 'Zuhause und Besorgungen';
+
+  @override
+  String get eventIconMore => 'Mehr';
+
+  @override
+  String get eventIconMoreTooltip => 'Alle Bilder';
+
+  @override
+  String get eventIconChooserTitle => 'Bild wählen';
+
+  @override
+  String get eventIconSearchHint => 'Suchen, z. B. Posaune';
+
+  @override
+  String eventIconSearchEmpty(String query) {
+    return 'Kein Bild passt zu „$query“.';
+  }
 
   @override
   String get iconProposedFromTitle =>
@@ -9577,10 +10032,52 @@ class AppLocalizationsDeCh extends AppLocalizationsDe {
   String get eventIcon_croissant => 'Zmorge';
 
   @override
+  String get eventIcon_football => 'Fussball';
+
+  @override
   String get eventIcon_haircut => 'Coiffeur';
 
   @override
   String get eventIcon_bicycle => 'Velofahren';
+
+  @override
+  String get eventIcon_nikolaus => 'Samichlaus';
+
+  @override
+  String get eventIcon_carnival => 'Fasnacht';
+
+  @override
+  String get eventIcon_lantern => 'Räbeliechtli';
+
+  @override
+  String get eventIcon_hospital => 'Spital';
+
+  @override
+  String get eventIcon_sled => 'Schlitteln';
+
+  @override
+  String get eventIcon_accordion => 'Handorgel';
+
+  @override
+  String get eventIcon_toast => 'Apéro';
+
+  @override
+  String get eventIcon_memorial => 'Abdankung';
+
+  @override
+  String get eventIcon_harvest => 'Wümmet';
+
+  @override
+  String get eventIcon_school_trip => 'Schulreise';
+
+  @override
+  String get eventIcon_kindergarten => 'Chindsgi';
+
+  @override
+  String get eventIcon_ice_cream => 'Glace essen';
+
+  @override
+  String get eventIcon_moving => 'Züglete';
 
   @override
   String get wishPickerOwnHint => 'z. B. Omeletten';

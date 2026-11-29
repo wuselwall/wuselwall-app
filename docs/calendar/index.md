@@ -40,6 +40,8 @@ Geburtstage stehen im Monat immer, auch wenn der Anlass **Geburtstage** unter **
 
 Tippe auf **Neuer Termin**. Der Termin beginnt an dem Tag, den der Kalender gerade zeigt (heute, solange heute zu sehen ist).
 
+Schneller geht es in der Tages-, 3-Tage- und Wochenansicht direkt im Raster: Tippe oder klicke bei einem Tag auf eine freie Zeit. Dort erscheint ein Feld mit einem **+**; ein zweiter Tipp auf dieses Feld öffnet **Neuer Termin**. So öffnet sich nichts, wenn du beim Blättern einmal danebentippst; ein Tipp auf eine andere freie Zeit versetzt das Feld. Der neue Termin beginnt an diesem Tag zur angetippten halben Stunde (ein Tipp bei 9:40 Uhr ergibt 9:30 Uhr), auch wenn du eine Vorlage wählst; eine ganztägige Vorlage bleibt ganztägig. Ein Tipp auf einen bestehenden Termin öffnet wie bisher diesen Termin.
+
 ### Mit einer Vorlage beginnen {#templates}
 
 Zuerst siehst du Kacheln, damit du nicht alles von vorn eintippen musst:
@@ -89,11 +91,13 @@ Für diesen Termin ersetzt sie die persönliche Einstellung **Erinnerung vor Ter
 
 Unten im Editor stehen drei Dinge, die den Alltag leichter machen (siehe [Rituale](/guide/rituals)):
 
-- **Bild**: eines von 37 Bildern, etwa Kuchen, Zoo, Zahnarzt, Fahrrad oder die Putzhilfe, die kommt. Es steht beim Termin auf **Heute**, im Kalender, an der Wand und beim Countdown. Beim Tippen des Titels schlägt WuselWall ein passendes Bild vor, etwa bei „Zahnarzt“ den Zahn. Es steht dann auch vorne im Titelfeld und ist nur umrandet, bis du selbst ein Bild oder **Kein Bild** antippst; danach bleibt deine Wahl. Passt nichts, bleibt es bei **Kein Bild**.
+- **Bild**: eines von 158 Bildern, etwa Kuchen, Zahnarzt, Fahrrad, die Putzhilfe, die kommt, Weihnachten, der Nikolaus, Ostern, der Friseur, die Kita, der Elternabend, Klavier, Geige, Trompete, der Spielplatz oder der Wocheneinkauf. Die Reihe zeigt die zehn Bilder, die ihr zuletzt und am häufigsten gewählt habt, ergänzt um häufige. **Mehr** öffnet alle Bilder mit ihrem Namen. Unten steht ein Reiter für jede Gruppe (Feste und Feiertage, Termine, Schule und Arbeit, Sport, Musik, Ausflüge und Freizeit, Zuhause) und die Uhr für eure eigenen Bilder; ein Wisch zur Seite blättert zur nächsten Gruppe. Oben sucht ihr: „Posaune“ findet die Trompete, „Samichlaus“ den Nikolaus. Es steht beim Termin auf **Heute**, im Kalender, an der Wand und beim Countdown. Beim Tippen des Titels schlägt WuselWall ein passendes Bild vor, etwa bei „Zahnarzt“ den Zahn. Es steht dann auch vorne im Titelfeld und ist nur umrandet, bis du selbst ein Bild oder **Kein Bild** antippst; danach bleibt deine Wahl. Passt nichts, bleibt es bei **Kein Bild**.
 - **Darauf freuen wir uns**: Der Termin zählt an der Wand und auf dem Kinder-Tablet herunter, etwa „Zoo: noch 3× schlafen“.
 - **Familientradition**: etwas, das die Familie immer wieder macht, etwa der Spieleabend. Eine Tradition steht immer an der Wand, mit einem Band. Unter **Mit Essen** trägst du ein, welches Essen dazugehört, und wählst **Mittagessen** oder **Abendessen**.
 
 <Shot name="calendar-rituals" alt="Unterer Teil des Termin-Editors mit Bild, Darauf freuen wir uns und Familientradition mit Essen" />
+
+<Shot name="calendar-pictures" alt="Bildauswahl mit Suche, den Bildern der Familie und den Gruppen Feste und Feiertage und Termine" />
 
 ## Neue Tradition {#new-tradition}
 

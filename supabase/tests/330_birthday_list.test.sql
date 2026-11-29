@@ -1,7 +1,7 @@
 begin;
 select plan(108);
 
--- The birthday list (specs/27), migrations/20261129100000_birthday_list.sql: the table and its view,
+-- The birthday list (specs/27), migrations/20261129110000_birthday_list.sql: the table and its view,
 -- who may save and delete, the refusals, the audit, the export, the setting and the announcement.
 -- Start from an empty system, whatever the database already holds (all rolled back).
 delete from app.household;

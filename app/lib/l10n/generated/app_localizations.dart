@@ -3062,6 +3062,12 @@ abstract class AppLocalizations {
   /// **'New recipe'**
   String get mealsRecipeNew;
 
+  /// No description provided for @mealsRecipeOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'View recipe'**
+  String get mealsRecipeOpen;
+
   /// No description provided for @mealsRecipeEdit.
   ///
   /// In en, this message translates to:
@@ -5347,6 +5353,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other ideas'**
   String get mealsIdeasMore;
+
+  /// No description provided for @mealsIdeasVegetarian.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetarian'**
+  String get mealsIdeasVegetarian;
+
+  /// No description provided for @mealsIdeasMeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Meat'**
+  String get mealsIdeasMeat;
+
+  /// No description provided for @mealsIdeasPoultry.
+  ///
+  /// In en, this message translates to:
+  /// **'Poultry'**
+  String get mealsIdeasPoultry;
+
+  /// No description provided for @mealsIdeasFish.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish'**
+  String get mealsIdeasFish;
+
+  /// No description provided for @mealsIdeasNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No more ideas of this kind.'**
+  String get mealsIdeasNone;
+
+  /// No description provided for @mealsIdeaIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'To buy for {servings} servings'**
+  String mealsIdeaIngredients(int servings);
+
+  /// No description provided for @mealsIdeaAsRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as a recipe'**
+  String get mealsIdeaAsRecipe;
+
+  /// No description provided for @mealsIdeaAsRecipeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Then its ingredients can go on the shopping list. You can change the recipe at any time.'**
+  String get mealsIdeaAsRecipeHelp;
+
+  /// No description provided for @starterUnitTbsp.
+  ///
+  /// In en, this message translates to:
+  /// **'tbsp'**
+  String get starterUnitTbsp;
+
+  /// No description provided for @starterUnitTsp.
+  ///
+  /// In en, this message translates to:
+  /// **'tsp'**
+  String get starterUnitTsp;
+
+  /// No description provided for @starterUnitCan.
+  ///
+  /// In en, this message translates to:
+  /// **'tin'**
+  String get starterUnitCan;
+
+  /// No description provided for @starterUnitClove.
+  ///
+  /// In en, this message translates to:
+  /// **'clove'**
+  String get starterUnitClove;
+
+  /// No description provided for @starterUnitBunch.
+  ///
+  /// In en, this message translates to:
+  /// **'bunch'**
+  String get starterUnitBunch;
+
+  /// No description provided for @starterUnitSlice.
+  ///
+  /// In en, this message translates to:
+  /// **'slice'**
+  String get starterUnitSlice;
+
+  /// No description provided for @starterUnitPack.
+  ///
+  /// In en, this message translates to:
+  /// **'pack'**
+  String get starterUnitPack;
 
   /// No description provided for @mealsUxSuggestOften.
   ///
@@ -10456,7 +10552,7 @@ abstract class AppLocalizations {
   /// No description provided for @eventIcon_football.
   ///
   /// In en, this message translates to:
-  /// **'Sport'**
+  /// **'Football'**
   String get eventIcon_football;
 
   /// No description provided for @eventIcon_music.
@@ -10570,7 +10666,7 @@ abstract class AppLocalizations {
   /// No description provided for @eventIcon_guitar.
   ///
   /// In en, this message translates to:
-  /// **'Instrument'**
+  /// **'Guitar'**
   String get eventIcon_guitar;
 
   /// No description provided for @eventIcon_laundry.
@@ -10608,6 +10704,810 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Special'**
   String get eventIcon_star;
+
+  /// No description provided for @eventIcon_christmas.
+  ///
+  /// In en, this message translates to:
+  /// **'Christmas'**
+  String get eventIcon_christmas;
+
+  /// No description provided for @eventIcon_nikolaus.
+  ///
+  /// In en, this message translates to:
+  /// **'St Nicholas'**
+  String get eventIcon_nikolaus;
+
+  /// No description provided for @eventIcon_advent.
+  ///
+  /// In en, this message translates to:
+  /// **'Advent'**
+  String get eventIcon_advent;
+
+  /// No description provided for @eventIcon_easter.
+  ///
+  /// In en, this message translates to:
+  /// **'Easter'**
+  String get eventIcon_easter;
+
+  /// No description provided for @eventIcon_new_year.
+  ///
+  /// In en, this message translates to:
+  /// **'New Year'**
+  String get eventIcon_new_year;
+
+  /// No description provided for @eventIcon_carnival.
+  ///
+  /// In en, this message translates to:
+  /// **'Carnival'**
+  String get eventIcon_carnival;
+
+  /// No description provided for @eventIcon_halloween.
+  ///
+  /// In en, this message translates to:
+  /// **'Halloween'**
+  String get eventIcon_halloween;
+
+  /// No description provided for @eventIcon_lantern.
+  ///
+  /// In en, this message translates to:
+  /// **'Lantern walk'**
+  String get eventIcon_lantern;
+
+  /// No description provided for @eventIcon_valentine.
+  ///
+  /// In en, this message translates to:
+  /// **'Valentine’s Day'**
+  String get eventIcon_valentine;
+
+  /// No description provided for @eventIcon_wedding.
+  ///
+  /// In en, this message translates to:
+  /// **'Wedding'**
+  String get eventIcon_wedding;
+
+  /// No description provided for @eventIcon_church.
+  ///
+  /// In en, this message translates to:
+  /// **'Church'**
+  String get eventIcon_church;
+
+  /// No description provided for @eventIcon_menorah.
+  ///
+  /// In en, this message translates to:
+  /// **'Hanukkah'**
+  String get eventIcon_menorah;
+
+  /// No description provided for @eventIcon_diwali.
+  ///
+  /// In en, this message translates to:
+  /// **'Diwali'**
+  String get eventIcon_diwali;
+
+  /// No description provided for @eventIcon_eid.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan and Eid'**
+  String get eventIcon_eid;
+
+  /// No description provided for @eventIcon_eye.
+  ///
+  /// In en, this message translates to:
+  /// **'Optician'**
+  String get eventIcon_eye;
+
+  /// No description provided for @eventIcon_vaccine.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaccination'**
+  String get eventIcon_vaccine;
+
+  /// No description provided for @eventIcon_hospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital'**
+  String get eventIcon_hospital;
+
+  /// No description provided for @eventIcon_physio.
+  ///
+  /// In en, this message translates to:
+  /// **'Physio'**
+  String get eventIcon_physio;
+
+  /// No description provided for @eventIcon_talk.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk'**
+  String get eventIcon_talk;
+
+  /// No description provided for @eventIcon_beauty.
+  ///
+  /// In en, this message translates to:
+  /// **'Beauty'**
+  String get eventIcon_beauty;
+
+  /// No description provided for @eventIcon_repair.
+  ///
+  /// In en, this message translates to:
+  /// **'Repairs'**
+  String get eventIcon_repair;
+
+  /// No description provided for @eventIcon_office.
+  ///
+  /// In en, this message translates to:
+  /// **'Town hall'**
+  String get eventIcon_office;
+
+  /// No description provided for @eventIcon_bank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get eventIcon_bank;
+
+  /// No description provided for @eventIcon_law.
+  ///
+  /// In en, this message translates to:
+  /// **'Lawyer'**
+  String get eventIcon_law;
+
+  /// No description provided for @eventIcon_meeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting'**
+  String get eventIcon_meeting;
+
+  /// No description provided for @eventIcon_call.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get eventIcon_call;
+
+  /// No description provided for @eventIcon_basketball.
+  ///
+  /// In en, this message translates to:
+  /// **'Basketball'**
+  String get eventIcon_basketball;
+
+  /// No description provided for @eventIcon_skating.
+  ///
+  /// In en, this message translates to:
+  /// **'Skating'**
+  String get eventIcon_skating;
+
+  /// No description provided for @eventIcon_sled.
+  ///
+  /// In en, this message translates to:
+  /// **'Sledging'**
+  String get eventIcon_sled;
+
+  /// No description provided for @eventIcon_gymnastics.
+  ///
+  /// In en, this message translates to:
+  /// **'Gymnastics'**
+  String get eventIcon_gymnastics;
+
+  /// No description provided for @eventIcon_martial_arts.
+  ///
+  /// In en, this message translates to:
+  /// **'Martial arts'**
+  String get eventIcon_martial_arts;
+
+  /// No description provided for @eventIcon_climbing.
+  ///
+  /// In en, this message translates to:
+  /// **'Climbing'**
+  String get eventIcon_climbing;
+
+  /// No description provided for @eventIcon_running.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get eventIcon_running;
+
+  /// No description provided for @eventIcon_yoga.
+  ///
+  /// In en, this message translates to:
+  /// **'Yoga'**
+  String get eventIcon_yoga;
+
+  /// No description provided for @eventIcon_singing.
+  ///
+  /// In en, this message translates to:
+  /// **'Singing'**
+  String get eventIcon_singing;
+
+  /// No description provided for @eventIcon_piano.
+  ///
+  /// In en, this message translates to:
+  /// **'Piano'**
+  String get eventIcon_piano;
+
+  /// No description provided for @eventIcon_violin.
+  ///
+  /// In en, this message translates to:
+  /// **'Violin'**
+  String get eventIcon_violin;
+
+  /// No description provided for @eventIcon_trumpet.
+  ///
+  /// In en, this message translates to:
+  /// **'Trumpet, trombone'**
+  String get eventIcon_trumpet;
+
+  /// No description provided for @eventIcon_flute.
+  ///
+  /// In en, this message translates to:
+  /// **'Flute'**
+  String get eventIcon_flute;
+
+  /// No description provided for @eventIcon_saxophone.
+  ///
+  /// In en, this message translates to:
+  /// **'Saxophone'**
+  String get eventIcon_saxophone;
+
+  /// No description provided for @eventIcon_drums.
+  ///
+  /// In en, this message translates to:
+  /// **'Drums'**
+  String get eventIcon_drums;
+
+  /// No description provided for @eventIcon_accordion.
+  ///
+  /// In en, this message translates to:
+  /// **'Accordion'**
+  String get eventIcon_accordion;
+
+  /// No description provided for @eventIcon_maracas.
+  ///
+  /// In en, this message translates to:
+  /// **'Rhythm'**
+  String get eventIcon_maracas;
+
+  /// No description provided for @eventIcon_party.
+  ///
+  /// In en, this message translates to:
+  /// **'Party'**
+  String get eventIcon_party;
+
+  /// No description provided for @eventIcon_toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Drinks'**
+  String get eventIcon_toast;
+
+  /// No description provided for @eventIcon_graduation.
+  ///
+  /// In en, this message translates to:
+  /// **'Graduation'**
+  String get eventIcon_graduation;
+
+  /// No description provided for @eventIcon_baby.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby'**
+  String get eventIcon_baby;
+
+  /// No description provided for @eventIcon_ring.
+  ///
+  /// In en, this message translates to:
+  /// **'Engagement'**
+  String get eventIcon_ring;
+
+  /// No description provided for @eventIcon_flowers.
+  ///
+  /// In en, this message translates to:
+  /// **'Flowers'**
+  String get eventIcon_flowers;
+
+  /// No description provided for @eventIcon_national_day.
+  ///
+  /// In en, this message translates to:
+  /// **'National day'**
+  String get eventIcon_national_day;
+
+  /// No description provided for @eventIcon_lunar_new_year.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunar New Year'**
+  String get eventIcon_lunar_new_year;
+
+  /// No description provided for @eventIcon_memorial.
+  ///
+  /// In en, this message translates to:
+  /// **'Funeral'**
+  String get eventIcon_memorial;
+
+  /// No description provided for @eventIcon_harvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest festival'**
+  String get eventIcon_harvest;
+
+  /// No description provided for @eventIcon_pharmacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacy'**
+  String get eventIcon_pharmacy;
+
+  /// No description provided for @eventIcon_blood.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood test'**
+  String get eventIcon_blood;
+
+  /// No description provided for @eventIcon_ear.
+  ///
+  /// In en, this message translates to:
+  /// **'Ear doctor'**
+  String get eventIcon_ear;
+
+  /// No description provided for @eventIcon_xray.
+  ///
+  /// In en, this message translates to:
+  /// **'X-ray'**
+  String get eventIcon_xray;
+
+  /// No description provided for @eventIcon_pregnancy.
+  ///
+  /// In en, this message translates to:
+  /// **'Midwife'**
+  String get eventIcon_pregnancy;
+
+  /// No description provided for @eventIcon_emergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency'**
+  String get eventIcon_emergency;
+
+  /// No description provided for @eventIcon_ortho.
+  ///
+  /// In en, this message translates to:
+  /// **'Orthopaedist'**
+  String get eventIcon_ortho;
+
+  /// No description provided for @eventIcon_post.
+  ///
+  /// In en, this message translates to:
+  /// **'Post office'**
+  String get eventIcon_post;
+
+  /// No description provided for @eventIcon_photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Photographer'**
+  String get eventIcon_photo;
+
+  /// No description provided for @eventIcon_tailor.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailor'**
+  String get eventIcon_tailor;
+
+  /// No description provided for @eventIcon_exam.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam'**
+  String get eventIcon_exam;
+
+  /// No description provided for @eventIcon_school_trip.
+  ///
+  /// In en, this message translates to:
+  /// **'School trip'**
+  String get eventIcon_school_trip;
+
+  /// No description provided for @eventIcon_kindergarten.
+  ///
+  /// In en, this message translates to:
+  /// **'Nursery'**
+  String get eventIcon_kindergarten;
+
+  /// No description provided for @eventIcon_school.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents’ evening'**
+  String get eventIcon_school;
+
+  /// No description provided for @eventIcon_report.
+  ///
+  /// In en, this message translates to:
+  /// **'Report card'**
+  String get eventIcon_report;
+
+  /// No description provided for @eventIcon_computer.
+  ///
+  /// In en, this message translates to:
+  /// **'Computer'**
+  String get eventIcon_computer;
+
+  /// No description provided for @eventIcon_science.
+  ///
+  /// In en, this message translates to:
+  /// **'Science'**
+  String get eventIcon_science;
+
+  /// No description provided for @eventIcon_language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language class'**
+  String get eventIcon_language;
+
+  /// No description provided for @eventIcon_presentation.
+  ///
+  /// In en, this message translates to:
+  /// **'Presentation'**
+  String get eventIcon_presentation;
+
+  /// No description provided for @eventIcon_deadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline'**
+  String get eventIcon_deadline;
+
+  /// No description provided for @eventIcon_volleyball.
+  ///
+  /// In en, this message translates to:
+  /// **'Volleyball'**
+  String get eventIcon_volleyball;
+
+  /// No description provided for @eventIcon_handball.
+  ///
+  /// In en, this message translates to:
+  /// **'Handball'**
+  String get eventIcon_handball;
+
+  /// No description provided for @eventIcon_table_tennis.
+  ///
+  /// In en, this message translates to:
+  /// **'Table tennis'**
+  String get eventIcon_table_tennis;
+
+  /// No description provided for @eventIcon_badminton.
+  ///
+  /// In en, this message translates to:
+  /// **'Badminton'**
+  String get eventIcon_badminton;
+
+  /// No description provided for @eventIcon_golf.
+  ///
+  /// In en, this message translates to:
+  /// **'Golf'**
+  String get eventIcon_golf;
+
+  /// No description provided for @eventIcon_bowling.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowling'**
+  String get eventIcon_bowling;
+
+  /// No description provided for @eventIcon_ice_hockey.
+  ///
+  /// In en, this message translates to:
+  /// **'Ice hockey'**
+  String get eventIcon_ice_hockey;
+
+  /// No description provided for @eventIcon_skateboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Skateboarding'**
+  String get eventIcon_skateboard;
+
+  /// No description provided for @eventIcon_sailing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sailing'**
+  String get eventIcon_sailing;
+
+  /// No description provided for @eventIcon_canoe.
+  ///
+  /// In en, this message translates to:
+  /// **'Canoeing'**
+  String get eventIcon_canoe;
+
+  /// No description provided for @eventIcon_boxing.
+  ///
+  /// In en, this message translates to:
+  /// **'Boxing'**
+  String get eventIcon_boxing;
+
+  /// No description provided for @eventIcon_snowboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Snowboarding'**
+  String get eventIcon_snowboard;
+
+  /// No description provided for @eventIcon_fishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Fishing'**
+  String get eventIcon_fishing;
+
+  /// No description provided for @eventIcon_horn.
+  ///
+  /// In en, this message translates to:
+  /// **'Horn'**
+  String get eventIcon_horn;
+
+  /// No description provided for @eventIcon_banjo.
+  ///
+  /// In en, this message translates to:
+  /// **'Banjo'**
+  String get eventIcon_banjo;
+
+  /// No description provided for @eventIcon_djembe.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand drum'**
+  String get eventIcon_djembe;
+
+  /// No description provided for @eventIcon_concert.
+  ///
+  /// In en, this message translates to:
+  /// **'Concert'**
+  String get eventIcon_concert;
+
+  /// No description provided for @eventIcon_music_theory.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheet music'**
+  String get eventIcon_music_theory;
+
+  /// No description provided for @eventIcon_headphones.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening'**
+  String get eventIcon_headphones;
+
+  /// No description provided for @eventIcon_recording.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording'**
+  String get eventIcon_recording;
+
+  /// No description provided for @eventIcon_bell.
+  ///
+  /// In en, this message translates to:
+  /// **'Bells'**
+  String get eventIcon_bell;
+
+  /// No description provided for @eventIcon_disco.
+  ///
+  /// In en, this message translates to:
+  /// **'Disco'**
+  String get eventIcon_disco;
+
+  /// No description provided for @eventIcon_orchestra.
+  ///
+  /// In en, this message translates to:
+  /// **'Orchestra'**
+  String get eventIcon_orchestra;
+
+  /// No description provided for @eventIcon_museum.
+  ///
+  /// In en, this message translates to:
+  /// **'Museum'**
+  String get eventIcon_museum;
+
+  /// No description provided for @eventIcon_playground.
+  ///
+  /// In en, this message translates to:
+  /// **'Playground'**
+  String get eventIcon_playground;
+
+  /// No description provided for @eventIcon_park.
+  ///
+  /// In en, this message translates to:
+  /// **'Park'**
+  String get eventIcon_park;
+
+  /// No description provided for @eventIcon_mountain.
+  ///
+  /// In en, this message translates to:
+  /// **'Mountains'**
+  String get eventIcon_mountain;
+
+  /// No description provided for @eventIcon_boat.
+  ///
+  /// In en, this message translates to:
+  /// **'Boat'**
+  String get eventIcon_boat;
+
+  /// No description provided for @eventIcon_train.
+  ///
+  /// In en, this message translates to:
+  /// **'Train'**
+  String get eventIcon_train;
+
+  /// No description provided for @eventIcon_aquarium.
+  ///
+  /// In en, this message translates to:
+  /// **'Aquarium'**
+  String get eventIcon_aquarium;
+
+  /// No description provided for @eventIcon_theme_park.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme park'**
+  String get eventIcon_theme_park;
+
+  /// No description provided for @eventIcon_circus.
+  ///
+  /// In en, this message translates to:
+  /// **'Circus'**
+  String get eventIcon_circus;
+
+  /// No description provided for @eventIcon_farm.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm'**
+  String get eventIcon_farm;
+
+  /// No description provided for @eventIcon_ice_cream.
+  ///
+  /// In en, this message translates to:
+  /// **'Ice cream'**
+  String get eventIcon_ice_cream;
+
+  /// No description provided for @eventIcon_art.
+  ///
+  /// In en, this message translates to:
+  /// **'Arts and crafts'**
+  String get eventIcon_art;
+
+  /// No description provided for @eventIcon_gaming.
+  ///
+  /// In en, this message translates to:
+  /// **'Video games'**
+  String get eventIcon_gaming;
+
+  /// No description provided for @eventIcon_bonfire.
+  ///
+  /// In en, this message translates to:
+  /// **'Campfire'**
+  String get eventIcon_bonfire;
+
+  /// No description provided for @eventIcon_cooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking'**
+  String get eventIcon_cooking;
+
+  /// No description provided for @eventIcon_baking.
+  ///
+  /// In en, this message translates to:
+  /// **'Baking'**
+  String get eventIcon_baking;
+
+  /// No description provided for @eventIcon_groceries.
+  ///
+  /// In en, this message translates to:
+  /// **'Food shop'**
+  String get eventIcon_groceries;
+
+  /// No description provided for @eventIcon_moving.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving house'**
+  String get eventIcon_moving;
+
+  /// No description provided for @eventIcon_delivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get eventIcon_delivery;
+
+  /// No description provided for @eventIcon_recycling.
+  ///
+  /// In en, this message translates to:
+  /// **'Recycling'**
+  String get eventIcon_recycling;
+
+  /// No description provided for @eventIcon_dog.
+  ///
+  /// In en, this message translates to:
+  /// **'Dog'**
+  String get eventIcon_dog;
+
+  /// No description provided for @eventIcon_babysitter.
+  ///
+  /// In en, this message translates to:
+  /// **'Babysitter'**
+  String get eventIcon_babysitter;
+
+  /// No description provided for @eventIcon_diy.
+  ///
+  /// In en, this message translates to:
+  /// **'DIY'**
+  String get eventIcon_diy;
+
+  /// No description provided for @eventIcon_keys.
+  ///
+  /// In en, this message translates to:
+  /// **'Keys'**
+  String get eventIcon_keys;
+
+  /// No description provided for @eventIcon_bath.
+  ///
+  /// In en, this message translates to:
+  /// **'Bath time'**
+  String get eventIcon_bath;
+
+  /// Heading in the picture chooser over the pictures the family used most recently and most often.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recent and frequent'**
+  String get eventIconGroup_family;
+
+  /// No description provided for @eventIconGroup_celebrations.
+  ///
+  /// In en, this message translates to:
+  /// **'Celebrations and holidays'**
+  String get eventIconGroup_celebrations;
+
+  /// No description provided for @eventIconGroup_appointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get eventIconGroup_appointments;
+
+  /// No description provided for @eventIconGroup_schoolWork.
+  ///
+  /// In en, this message translates to:
+  /// **'School and work'**
+  String get eventIconGroup_schoolWork;
+
+  /// No description provided for @eventIconGroup_sport.
+  ///
+  /// In en, this message translates to:
+  /// **'Sport'**
+  String get eventIconGroup_sport;
+
+  /// No description provided for @eventIconGroup_music.
+  ///
+  /// In en, this message translates to:
+  /// **'Music'**
+  String get eventIconGroup_music;
+
+  /// No description provided for @eventIconGroup_outings.
+  ///
+  /// In en, this message translates to:
+  /// **'Outings and free time'**
+  String get eventIconGroup_outings;
+
+  /// No description provided for @eventIconGroup_home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home and errands'**
+  String get eventIconGroup_home;
+
+  /// Last tile of the short picture row; opens the full-screen chooser with every picture.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get eventIconMore;
+
+  /// No description provided for @eventIconMoreTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'All pictures'**
+  String get eventIconMoreTooltip;
+
+  /// No description provided for @eventIconChooserTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a picture'**
+  String get eventIconChooserTitle;
+
+  /// No description provided for @eventIconSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search, e.g. trombone'**
+  String get eventIconSearchHint;
+
+  /// The full-screen picture chooser when the search finds nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No picture matches “{query}”.'**
+  String eventIconSearchEmpty(String query);
 
   /// Under the picture row of the event and task editors, while the picture shown was proposed from the typed title (specs/29) and not chosen by hand.
   ///

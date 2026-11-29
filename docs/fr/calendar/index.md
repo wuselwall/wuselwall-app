@@ -35,6 +35,8 @@ Les anniversaires apparaissent toujours dans le mois, même si l’occasion **An
 
 Touchez **Nouvel événement** : il commence le jour affiché par le calendrier (aujourd’hui tant qu’aujourd’hui est visible).
 
+Dans les vues Jour, 3 jours et Semaine, il y a plus rapide, directement dans la grille : touchez ou cliquez sur une heure libre d’un jour. Une case avec un **+** y apparaît ; touchez-la une seconde fois pour ouvrir **Nouvel événement**. Ainsi, rien ne s’ouvre si le doigt glisse en faisant défiler ; toucher une autre heure libre déplace la case. Le nouvel événement commence ce jour-là, à la demi-heure touchée (toucher à 9:40 donne 9:30), même si vous choisissez un modèle ; un modèle sur toute la journée reste sur toute la journée. Toucher un événement existant ouvre cet événement, comme avant.
+
 ### Partir d’un modèle {#templates}
 
 Des tuiles s’affichent d’abord, pour ne pas tout saisir depuis le début :
@@ -86,11 +88,13 @@ Pour ce rendez-vous, il remplace votre réglage personnel **Avant un rendez-vous
 
 En bas de l’éditeur, trois réglages rendent le quotidien plus léger (voir [Rituels](/fr/guide/rituals)) :
 
-- **Image** : une des 37 images, comme un gâteau, le zoo, le dentiste, un vélo ou l’aide ménagère qui vient. Elle accompagne l’événement dans **Aujourd’hui**, dans le calendrier, sur le mur et son compte à rebours. Pendant que tu tapes le titre, WuselWall propose une image qui convient, par exemple la dent pour « Dentiste ». Elle apparaît alors aussi au début du champ du titre et reste seulement entourée jusqu’à ce que tu touches toi-même une image ou **Pas d’image** ; ensuite ton choix reste. Si rien ne convient, c’est **Pas d’image**.
+- **Image** : une des 158 images, comme un gâteau, le dentiste, un vélo, l’aide ménagère qui vient, Noël, la Saint-Nicolas, Pâques, le coiffeur, la crèche, la réunion de parents, un piano, un violon, une trompette, l’aire de jeux ou les courses. La rangée montre les dix images que vous avez choisies le plus récemment et le plus souvent, complétées par des images courantes. **Plus** ouvre toutes les images avec leur nom. En bas, un onglet par groupe (fêtes et jours fériés, rendez-vous, école et travail, sport, musique, sorties et loisirs, maison) et l’horloge pour vos propres images ; un glissement sur le côté passe au groupe suivant. En haut, une recherche : « trombone » trouve la trompette, « Père Noël » la Saint-Nicolas. Elle accompagne l’événement dans **Aujourd’hui**, dans le calendrier, sur le mur et son compte à rebours. Pendant que tu tapes le titre, WuselWall propose une image qui convient, par exemple la dent pour « Dentiste ». Elle apparaît alors aussi au début du champ du titre et reste seulement entourée jusqu’à ce que tu touches toi-même une image ou **Pas d’image** ; ensuite ton choix reste. Si rien ne convient, c’est **Pas d’image**.
 - **On a hâte** : l’événement a un compte à rebours sur l’écran mural et la tablette des enfants, par exemple « Sortie au zoo : encore 3 dodos ».
 - **Tradition familiale** : ce que la famille fait encore et encore, comme la soirée jeux. Une tradition est toujours sur le mur, avec un ruban. **Avec un repas** indique le plat qui l’accompagne, au **Déjeuner** ou au **Dîner**.
 
 <Shot name="calendar-rituals" alt="Le bas de l’éditeur d’événement avec l’image, On a hâte et une tradition familiale avec un repas" />
+
+<Shot name="calendar-pictures" alt="Choix de l’image avec une recherche, les images de la famille et les groupes fêtes et jours fériés et rendez-vous" />
 
 ## Nouvelle tradition {#new-tradition}
 

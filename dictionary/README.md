@@ -33,7 +33,10 @@ carrot -> produce
 - Within a domain a word may belong to one key only. The renderer stops with both keys named.
 - Words that must stay out: a bare *Termin* (no event picture fits "an appointment" as such, so
   *unknown* is the better answer; *Zahnarzt*, *Arzt*, *Friseur* and *Tierarzt* have pictures since
-  #297); *Dienst* (a presence kind in the app); names of people; anything that is not a thing.
+  #297, and since #318 so do the eye doctor, the ear doctor, vaccination and blood tests, the X-ray,
+  the pharmacy, the midwife, the emergency, the hospital, physio and massage, therapy and
+  counselling, beauty care, the craftsperson, the authorities, the bank and insurance, the lawyer
+  and notary; a school's parents' evening is `school` and an exam `exam`, not the book); *Dienst* (a presence kind in the app); names of people; anything that is not a thing.
 
 ## Workflow
 
@@ -126,8 +129,10 @@ issue #195 deferred (shopping ~150 more pictures), in the order the corpus misse
   `honey`), berries and stone fruit apart from the strawberry, cabbage family (today
   `broccoli`), herbs (today `lettuce`), frozen goods (today `ice_cream`), pet food, stationery,
   clothes
-- events: a school lesson or exam distinct from the book, a visit to a restaurant distinct from
-  pizza (the appointments, shopping and the hobbies of #297 have pictures now)
+- events: a visit to a restaurant distinct from pizza, a school lesson distinct from the book
+  (the exam, the parents' evening, the report card and the language class have pictures now, with
+  the appointments, shopping and the hobbies of #297, and the feasts, appointments, sports,
+  instruments, outings and home chores of #318)
 - tasks: the bathroom, vacuuming, the piano or an instrument, feeding the pet distinct from the
   dog, homework distinct from reading
 
@@ -140,9 +145,12 @@ matched the old SQL (`fold` gives `rueebli`, the list had `ruebli`), both spelli
 
 ## Starter meals
 
-`starter/meals.txt` is the baseline of a family's meal plan (issue #321): per country the dishes families
-typically cook at home for lunch or dinner, so the meal editor has ideas before the family has a
-history of its own (specs/07 "Starter meals").
+Three files give a family's meal plan a baseline (issues #321 and #329, specs/07 "Starter meals"):
+the dishes families of a country typically cook, what one buys for each, and the inventory of
+those ingredients. `scripts/starter-meals.mjs` validates them together and renders
+`app/assets/matching/starter_meals.json`.
+
+**`starter/meals.txt`**: the dishes.
 
 ```
 [CH]                       # a country: the first part of household.region
@@ -160,17 +168,60 @@ history of its own (specs/07 "Starter meals").
 - Warm main meals and a few cold suppers. No desserts, side dishes or brands, and hardly a festive dish.
 - The app shows a country's list to the families whose region is in it. Liechtenstein reads `[CH]` and
   Ireland `[GB]`; any other country gets the home of the app's language (`[DE]`, `[GB]`, `[FR]`, `[ES]`),
-  which `scripts/starter-meals.test.mjs` therefore requires. A new country is a new block, no app change.
-- The lists were collected from family-cooking sites and surveys of each country (2026-11-29) and
-  ordered by judgement where no survey ranks them. Like the regional lines above they are the
-  operator's and the families' to review: a dish nobody cooks is removed, not argued.
+  which `scripts/starter-meals.test.mjs` therefore requires. A new country is a new block here and in
+  `recipes.txt`, no app change.
+
+**`starter/recipes.txt`**: per dish its tags and what to buy.
+
+```
+[CH]
+03 | Macaroni with minced beef | meat, pasta, kids, quick | macaroni: 400 g; minced_beef: 400 g; onion: 1 pc; passata: 500 ml
+```
+
+- One line per dish of `meals.txt`, in its order: the number, the dish's English name (checked
+  against `meals.txt`, there for the reader), the tags, the ingredients.
+- Tags: exactly one of `meat`, `poultry`, `fish`, `vegetarian`, `vegan`, as the dish is usually
+  made (a lentil soup with sausage is `meat`); then any of `pasta`, `rice`, `potato`, `bread`, `soup`,
+  `salad`, `oven`, `sweet`, `cold`, `quick`, `kids`, `festive`.
+- Ingredients: two to ten keys of `ingredients.txt` with an amount for **four servings** and a unit
+  of `g`, `ml`, `pc` (a count), `tbsp`, `tsp`, `can`, `clove`, `bunch`, `slice`, `pack`. Only what one
+  buys for the dish: no salt, pepper, cooking oil, water, common dried spices or stock.
+- No cooking steps. The amounts are ordinary home amounts from general knowledge, not tested
+  recipes; a family corrects them in its own recipe.
+
+**`starter/ingredients.txt`**: the ingredient inventory.
+
+```
+minced_beef -> meat_fish         # the key, and a seeded supermarket category
+  de: Rinderhackfleisch          # de, en, fr, es required: the name on a shopping list
+  en: minced beef
+  fr: bœuf haché
+  es: carne picada de ternera
+  de-CH: Rindshackfleisch        # only where Swiss or Austrian families say it differently
+  de-AT: Faschiertes vom Rind
+```
+
+- Each ingredient once; no two share a name in one language. Names as on a shopping list (plural
+  where one buys several, singular for bulk), and the starter catalogue's name where it has the
+  thing, so a recipe's ingredient meets the family's catalogue tile.
+- A new ingredient is added here before a recipe may use it. `stats` lists entries no dish uses.
+
+Each dish's picture is chosen at render time from the meal dictionary (`meals.txt`): the dish's
+whole name in any language, then the first known word of its main part (the words before *mit*,
+*with*, *et*, *con* …), then a known word such a word ends with, then a picture for its tags.
+
+The lists were collected by research agents (2026-11-29): the dishes from family-cooking sites and
+surveys of each country, ordered by judgement where no survey ranks them; the ingredients, amounts,
+tags and translations from general knowledge. Like the regional lines above they are the operator's
+and the families' to review: a dish nobody cooks is removed, a wrong amount corrected, not argued.
 
 ```
 node scripts/starter-meals.mjs build     # validate, render app/assets/matching/starter_meals.json
 node scripts/starter-meals.mjs check     # CI: the committed asset equals a fresh render
-node scripts/starter-meals.mjs stats     # dishes per country
+node scripts/starter-meals.mjs stats     # dishes per country and diet, ingredients, pictures
 node --test scripts/starter-meals.test.mjs
 ```
 
-The rendered file: `{ "version": 1, "source": …, "countries": { "<country>": { "<language>": [ "Spaghetti
-Bolognese", … ] } } }`.
+The rendered file: `{ "version": 2, "source": …, "ingredients": { "<key>": { "category": …, "names": {
+"<tag>": … } } }, "countries": { "<country>": { "names": { "<language>": [ … ] }, "dishes": [ { "diet":
+"meat", "kinds": ["pasta"], "icon": "pasta", "ingredients": [["minced_beef", 400, "g"], …] } ] } } }`.

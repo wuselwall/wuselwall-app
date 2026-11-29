@@ -40,6 +40,8 @@ Birthdays always appear in the month, even with the **Birthdays** occasion switc
 
 Tap **New event**. It starts on the day the calendar is showing (today, while today is in view).
 
+In the day, 3-day and week views there is a quicker way, right in the grid: tap or click a free time on a day. A box with a **+** appears there; a second tap on that box opens **New event**. That way nothing opens when a tap slips while you scroll; a tap on another free time moves the box. The new event starts on that day at the half hour you tapped (a tap at 9:40 gives 9:30), also when you choose a template; an all-day template stays all day. A tap on an existing appointment opens that appointment, as before.
+
 ### Starting from a template {#templates}
 
 First you see tiles, so you don't have to type everything from scratch:
@@ -89,11 +91,13 @@ For this appointment it replaces your personal setting **Reminder before appoint
 
 At the bottom of the editor are three things that make the day lighter (see [Rituals](/en/guide/rituals)):
 
-- **Picture**: one of 37 pictures, such as a cake, the zoo, the dentist, a bike or the cleaner coming. It is shown with the event on **Today**, in the calendar, on the wall and with its countdown. While you type the title, WuselWall proposes a fitting picture, such as the tooth for “Dentist”. It then also shows at the start of the title field and is only outlined until you tap a picture or **No picture** yourself; after that your choice stays. If nothing fits, it stays **No picture**.
+- **Picture**: one of 158 pictures, such as a cake, the dentist, a bike, the cleaner coming, Christmas, St Nicholas, Easter, the hairdresser, nursery, parents’ evening, a piano, a violin, a trumpet, the playground or the food shop. The row shows the ten pictures your family chose most recently and most often, filled up with common ones. **More** opens every picture with its name. At the bottom there is a tab for each group (celebrations and holidays, appointments, school and work, sport, music, outings, home) and the clock for your own pictures; swipe sideways to move to the next group. At the top you can search: “trombone” finds the trumpet, “Santa” finds St Nicholas. It is shown with the event on **Today**, in the calendar, on the wall and with its countdown. While you type the title, WuselWall proposes a fitting picture, such as the tooth for “Dentist”. It then also shows at the start of the title field and is only outlined until you tap a picture or **No picture** yourself; after that your choice stays. If nothing fits, it stays **No picture**.
 - **We are looking forward to it**: the event counts down on the wall and on the children's tablet, for example "Trip to the zoo: 3 more sleeps".
 - **Family tradition**: something the family does again and again, such as game night. A tradition is always on the wall, with a ribbon. Under **With a meal** you enter the meal that belongs to it and choose **Lunch** or **Dinner**.
 
 <Shot name="calendar-rituals" alt="Bottom of the event editor with picture, We are looking forward to it and a family tradition with a meal" />
+
+<Shot name="calendar-pictures" alt="Picture chooser with a search, the family’s own pictures and the groups celebrations and holidays and appointments" />
 
 ## New tradition {#new-tradition}
 

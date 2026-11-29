@@ -63,7 +63,8 @@ IconData? _starterIcon(EventStarter s) => switch (s) {
 class EventTemplatePage extends ConsumerWidget {
   const EventTemplatePage({this.args, super.key});
 
-  /// The day the new event is for ([EventEditArgs.date]); the rest is ignored.
+  /// The day the new event is for ([EventEditArgs.date]) and, after a tap on a free
+  /// time of the grid, its time ([EventEditArgs.startMinute]); the rest is ignored.
   final EventEditArgs? args;
 
   @override
@@ -290,7 +291,11 @@ class EventTemplatePage extends ConsumerWidget {
   Future<void> _open(BuildContext context, EventTemplate? template) async {
     final saved = await context.push<bool>(
       Routes.eventEdit,
-      extra: EventEditArgs(date: args?.date, template: template),
+      extra: EventEditArgs(
+        date: args?.date,
+        startMinute: args?.startMinute,
+        template: template,
+      ),
     );
     if (saved == true && context.mounted) context.pop(true);
   }

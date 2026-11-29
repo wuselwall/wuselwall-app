@@ -261,13 +261,14 @@ void main() {
                   .first,
             )
             .position;
-        // The list only estimates its end until it has built it.
-        for (var i = 0; i < 6 && make.evaluate().isEmpty; i++) {
+        // The list only estimates its end until it has built it: go there until
+        // it stops moving.
+        for (var i = 0; i < 6; i++) {
+          final before = position.pixels;
           position.jumpTo(position.maxScrollExtent);
           await t.pumpAndSettle();
+          if (make.evaluate().isNotEmpty && position.pixels == before) break;
         }
-        position.jumpTo(position.maxScrollExtent);
-        await t.pumpAndSettle();
         await t.tap(make);
         await t.pumpAndSettle();
 

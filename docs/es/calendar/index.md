@@ -35,6 +35,8 @@ Los cumpleaños aparecen siempre en el mes, aunque la celebración **Cumpleaños
 
 Toca **Nuevo evento**: empieza el día que muestra el calendario (hoy, mientras hoy esté a la vista).
 
+En las vistas de día, 3 días y semana hay un camino más rápido, en la propia cuadrícula: toca o haz clic en una hora libre de un día. Allí aparece una casilla con un **+**; un segundo toque en esa casilla abre **Nuevo evento**. Así no se abre nada si el dedo resbala al desplazarte; tocar otra hora libre mueve la casilla. El nuevo evento empieza ese día, en la media hora que has tocado (tocar a las 9:40 da las 9:30), también si eliges una plantilla; una plantilla de todo el día sigue siendo de todo el día. Tocar un evento existente abre ese evento, como antes.
+
 ### Empezar con una plantilla {#templates}
 
 Primero ves unas fichas, para no escribirlo todo desde cero:
@@ -84,11 +86,13 @@ Para esta cita sustituye tu ajuste personal **Antes de una cita**: no llega una 
 
 Al final del editor hay tres cosas que hacen el día más ligero (ver [Rituales](/es/guide/rituals)):
 
-- **Imagen**: una de 37 imágenes, como una tarta, el zoo, el dentista, una bici o la limpieza que viene. Acompaña al evento en **Hoy**, en el calendario, en la pared y en su cuenta atrás. Mientras escribes el título, WuselWall propone una imagen adecuada, por ejemplo el diente para «Dentista». Aparece también al principio del campo del título y solo va enmarcada hasta que tocas tú una imagen o **Sin imagen**; a partir de ahí se queda tu elección. Si nada encaja, queda **Sin imagen**.
+- **Imagen**: una de 158 imágenes, como una tarta, el dentista, una bici, la limpieza que viene, Navidad, San Nicolás, Pascua, la peluquería, la guardería, la reunión de padres, un piano, un violín, una trompeta, el parque infantil o la compra. La fila muestra las diez imágenes que habéis elegido más recientemente y más a menudo, completadas con otras habituales. **Más** abre todas las imágenes con su nombre. Abajo hay una pestaña por grupo (fiestas y festivos, citas, colegio y trabajo, deporte, música, salidas y ocio, casa) y el reloj para vuestras propias imágenes; al deslizar hacia un lado se pasa al grupo siguiente. Arriba se puede buscar: «trombón» encuentra la trompeta, «Papá Noel» a San Nicolás. Acompaña al evento en **Hoy**, en el calendario, en la pared y en su cuenta atrás. Mientras escribes el título, WuselWall propone una imagen adecuada, por ejemplo el diente para «Dentista». Aparece también al principio del campo del título y solo va enmarcada hasta que tocas tú una imagen o **Sin imagen**; a partir de ahí se queda tu elección. Si nada encaja, queda **Sin imagen**.
 - **Nos hace ilusión**: el evento tiene cuenta atrás en la pantalla de pared y en la tableta de los niños, por ejemplo «Excursión al zoo: 3 noches más».
 - **Tradición familiar**: algo que la familia hace una y otra vez, como la noche de juegos. Una tradición está siempre en la pared, con una cinta. En **Con comida** escribes la comida que la acompaña y eliges **Almuerzo** o **Cena**.
 
 <Shot name="calendar-rituals" alt="El final del editor de eventos con la imagen, Nos hace ilusión y una tradición familiar con comida" />
+
+<Shot name="calendar-pictures" alt="Selector de imágenes con búsqueda, las imágenes de la familia y los grupos fiestas y festivos y citas" />
 
 ## Nueva tradición {#new-tradition}
 

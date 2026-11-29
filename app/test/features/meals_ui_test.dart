@@ -17,6 +17,7 @@ import 'package:wuselwall/features/meals/application/meals_providers.dart';
 import 'package:wuselwall/features/meals/data/starter_meals.dart';
 import 'package:wuselwall/features/meals/domain/meal_models.dart';
 import 'package:wuselwall/features/meals/ui/meals_page.dart';
+import 'package:wuselwall/features/meals/ui/recipe_view_page.dart';
 import 'package:wuselwall/features/settings/data/household_settings_repository.dart';
 
 import '../support/fake_meals.dart';
@@ -406,6 +407,47 @@ void main() {
     await unmountApp(t, container);
   });
 
+  testWidgets('a linked recipe opens from the editor, and Back returns to it', (
+    t,
+  ) async {
+    final meals = FakeMealsRepository(
+      recipes: const [
+        Recipe(id: 'r-braten', title: 'Rinderbraten', servingsDefault: 4),
+      ],
+      history: [
+        MealHistoryEntry(
+          recipeId: 'r-braten',
+          title: 'Rinderbraten',
+          times: 4,
+          firstOn: daysAgo(150),
+          lastOn: daysAgo(9),
+        ),
+      ],
+    );
+    final container = await pumpMeals(t, meals);
+
+    await t.tap(find.text('Noch nichts geplant').first);
+    await t.pumpAndSettle();
+    // Free text has no recipe to look at.
+    expect(find.text('Rezept ansehen'), findsNothing);
+    await t.tap(find.widgetWithText(ActionChip, 'Rinderbraten'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Rezept ansehen'));
+    await t.pumpAndSettle();
+    expect(find.byType(RecipeViewPage), findsOneWidget);
+
+    // The system's Back, as on a phone.
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(find.byType(RecipeViewPage), findsNothing);
+    // The sheet is still open with the recipe picked, and saves it.
+    await t.tap(find.widgetWithText(FilledButton, 'Speichern'));
+    await t.pumpAndSettle();
+    expect(meals.setMeals.single.recipeId, 'r-braten');
+    expect(t.takeException(), isNull);
+    await unmountApp(t, container);
+  });
+
   testWidgets('a free-text suggestion saves as free text', (t) async {
     final meals = FakeMealsRepository(
       history: [
@@ -439,9 +481,23 @@ void main() {
     void bundleDishes() {
       final before = starterMealsLoader;
       starterMealsLoader = () async => StarterMeals.parse(
-        '{"version":1,"countries":{"DE":{"de":["Spaghetti Bolognese",'
-        '"Pizza","Schnitzel","Kartoffelsuppe","Pfannkuchen","Lasagne",'
-        '"Fischstäbchen","Bratkartoffeln"]}}}',
+        '{"version":2,"ingredients":{'
+        '"minced_beef":{"category":"meat_fish","names":{"de":"Rinderhackfleisch"}},'
+        '"carrot":{"category":"produce","names":{"de":"Karotten"}},'
+        '"tomato_paste":{"category":"pantry","names":{"de":"Tomatenmark"}}},'
+        '"countries":{"DE":{"names":{"de":["Spaghetti Bolognese","Pizza",'
+        '"Schnitzel","Kartoffelsuppe","Pfannkuchen","Lasagne",'
+        '"Fischstäbchen","Bratkartoffeln"]},"dishes":['
+        '{"diet":"meat","kinds":["pasta"],"icon":"pasta","ingredients":'
+        '[["minced_beef",500,"g"],["carrot",1,"pc"],["tomato_paste",2,"tbsp"]]},'
+        '{"diet":"vegetarian","kinds":[],"icon":"pizza","ingredients":[]},'
+        '{"diet":"meat","kinds":[],"icon":"meat","ingredients":[]},'
+        '{"diet":"vegan","kinds":["soup"],"icon":"soup","ingredients":[]},'
+        '{"diet":"vegetarian","kinds":["sweet"],"icon":"pancakes","ingredients":[]},'
+        '{"diet":"meat","kinds":["pasta"],"icon":"pasta","ingredients":[]},'
+        '{"diet":"fish","kinds":[],"icon":"fish","ingredients":[]},'
+        '{"diet":"vegetarian","kinds":["potato"],"icon":"potato","ingredients":[]}'
+        ']}}}',
       );
       addTearDown(() => starterMealsLoader = before);
     }
@@ -482,6 +538,100 @@ void main() {
       final saved = meals.setMeals.single;
       expect(saved.freeText, 'Bratkartoffeln');
       expect(saved.recipeId, isNull);
+      expect(t.takeException(), isNull);
+      await unmountApp(t, container);
+    });
+
+    testWidgets('can be narrowed to what they are made with', (t) async {
+      bundleDishes();
+      final container = await pumpMeals(t, FakeMealsRepository());
+
+      await t.tap(find.text('Noch nichts geplant').first);
+      await t.pumpAndSettle();
+      await t.tap(find.widgetWithText(FilterChip, 'Vegetarisch'));
+      await t.pumpAndSettle();
+      // Vegetarian and vegan dishes, four of the eight: no second page.
+      expect(find.widgetWithText(ActionChip, 'Pizza'), findsOne);
+      expect(find.widgetWithText(ActionChip, 'Kartoffelsuppe'), findsOne);
+      expect(find.widgetWithText(ActionChip, 'Bratkartoffeln'), findsOne);
+      expect(find.widgetWithText(ActionChip, 'Schnitzel'), findsNothing);
+      expect(find.text('Andere Ideen'), findsNothing);
+
+      await t.tap(find.widgetWithText(FilterChip, 'Fisch'));
+      await t.pumpAndSettle();
+      expect(find.byType(ActionChip), findsOne);
+      expect(find.widgetWithText(ActionChip, 'Fischstäbchen'), findsOne);
+
+      // Taken back, every dish is offered again.
+      await t.tap(find.widgetWithText(FilterChip, 'Fisch'));
+      await t.pumpAndSettle();
+      expect(find.widgetWithText(ActionChip, 'Schnitzel'), findsOne);
+      expect(t.takeException(), isNull);
+      await unmountApp(t, container);
+    });
+
+    testWidgets('show what to buy and are saved as a recipe', (t) async {
+      bundleDishes();
+      final meals = FakeMealsRepository();
+      final container = await pumpMeals(t, meals);
+
+      await t.tap(find.text('Noch nichts geplant').first);
+      await t.pumpAndSettle();
+      await t.tap(find.widgetWithText(ActionChip, 'Spaghetti Bolognese'));
+      await t.pumpAndSettle();
+      expect(find.text('Einkaufen für 4 Portionen'), findsOneWidget);
+      expect(
+        find.text('500 g Rinderhackfleisch, 1 Karotten, 2 EL Tomatenmark'),
+        findsOneWidget,
+      );
+      await t.tap(find.widgetWithText(FilledButton, 'Speichern'));
+      await t.pumpAndSettle();
+
+      final recipe = meals.savedRecipes.single;
+      expect(recipe.title, 'Spaghetti Bolognese');
+      expect(recipe.servingsDefault, 4);
+      expect(recipe.ingredients.map((i) => (i.rawName, i.quantity, i.unit)), [
+        ('Rinderhackfleisch', 500.0, 'g'),
+        ('Karotten', 1.0, null),
+        ('Tomatenmark', 2.0, 'EL'),
+      ]);
+      final saved = meals.setMeals.single;
+      expect(saved.recipeId, isNotNull);
+      expect(saved.freeText, isNull);
+      expect(t.takeException(), isNull);
+      await unmountApp(t, container);
+    });
+
+    testWidgets('stay free text with the switch off or a changed name', (
+      t,
+    ) async {
+      bundleDishes();
+      final meals = FakeMealsRepository();
+      final container = await pumpMeals(t, meals);
+
+      await t.tap(find.text('Noch nichts geplant').first);
+      await t.pumpAndSettle();
+      await t.tap(find.widgetWithText(ActionChip, 'Spaghetti Bolognese'));
+      await t.pumpAndSettle();
+      await t.tap(find.byType(SwitchListTile));
+      await t.pumpAndSettle();
+      await t.tap(find.widgetWithText(FilledButton, 'Speichern'));
+      await t.pumpAndSettle();
+      expect(meals.savedRecipes, isEmpty);
+      expect(meals.setMeals.single.freeText, 'Spaghetti Bolognese');
+
+      // Another day: the picked name is changed, so it is the family's own dish.
+      await t.tap(find.text('Noch nichts geplant').first);
+      await t.pumpAndSettle();
+      await t.tap(find.widgetWithText(ActionChip, 'Schnitzel'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(TextField).first, 'Schnitzel mit Reis');
+      await t.pumpAndSettle();
+      expect(find.text('Einkaufen für 4 Portionen'), findsNothing);
+      await t.tap(find.widgetWithText(FilledButton, 'Speichern'));
+      await t.pumpAndSettle();
+      expect(meals.savedRecipes, isEmpty);
+      expect(meals.setMeals.last.freeText, 'Schnitzel mit Reis');
       expect(t.takeException(), isNull);
       await unmountApp(t, container);
     });

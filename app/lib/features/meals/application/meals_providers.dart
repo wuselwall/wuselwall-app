@@ -60,7 +60,7 @@ final starterMealsProvider = FutureProvider<StarterMeals>(
 
 /// The typical family dishes of the family's country in the app's language, most common
 /// first (specs/07 "Starter meals"); nothing while the bundle loads.
-final starterDishesProvider = Provider<List<String>>((ref) {
+final starterDishesProvider = Provider<List<StarterDish>>((ref) {
   final bundle = ref.watch(starterMealsProvider).value;
   if (bundle == null) return const [];
   final language = ref.watch(appLocaleProvider).languageCode;

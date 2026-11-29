@@ -5,14 +5,13 @@ import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/error/result.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
-import 'package:wuselwall/core/ui/emoji_picture.dart';
 import 'package:wuselwall/core/ui/ringed_avatar.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart'
     show BoardMember, MemberKind;
 import 'package:wuselwall/features/board/ui/board_primitives.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
-import 'package:wuselwall/features/rituals/domain/event_icons.dart';
+import 'package:wuselwall/features/rituals/ui/event_icon_picker.dart';
 import 'package:wuselwall/features/services/application/service_actions.dart';
 import 'package:wuselwall/features/services/application/service_providers.dart';
 import 'package:wuselwall/features/services/domain/service_models.dart';
@@ -221,25 +220,10 @@ class _TripEditSheetState extends ConsumerState<TripEditSheet> {
             const SizedBox(height: Tokens.space2),
             Text(l10n.eventIconLabel, style: theme.textTheme.labelLarge),
             const SizedBox(height: Tokens.space2),
-            Wrap(
-              spacing: Tokens.space1,
-              runSpacing: Tokens.space1,
-              children: [
-                _IconChoice(
-                  tooltip: l10n.eventIconNone,
-                  selected: _iconKey == null,
-                  onTap: () => setState(() => _iconKey = null),
-                  child: const Icon(Icons.block, size: 22),
-                ),
-                for (final key in eventIconKeys)
-                  _IconChoice(
-                    key: ValueKey('trip-icon-$key'),
-                    tooltip: eventIconName(l10n, key),
-                    selected: _iconKey == key,
-                    onTap: () => setState(() => _iconKey = key),
-                    child: EmojiPicture(eventIconAsset(key)!, size: 28),
-                  ),
-              ],
+            EventIconRow(
+              keyPrefix: 'trip-icon',
+              selected: _iconKey,
+              onPicked: (key) => setState(() => _iconKey = key),
             ),
             const SizedBox(height: Tokens.space4),
             Row(
@@ -404,52 +388,6 @@ class _TripEditSheetState extends ConsumerState<TripEditSheet> {
               child: Text(l10n.save),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _IconChoice extends StatelessWidget {
-  const _IconChoice({
-    required this.tooltip,
-    required this.selected,
-    required this.onTap,
-    required this.child,
-    super.key,
-  });
-
-  final String tooltip;
-  final bool selected;
-  final VoidCallback onTap;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Semantics(
-      selected: selected,
-      button: true,
-      label: tooltip,
-      child: Tooltip(
-        message: tooltip,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(12),
-          child: Container(
-            width: 48,
-            height: 48,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              color: selected ? scheme.primaryContainer : null,
-              border: Border.all(
-                color: selected ? scheme.primary : scheme.outlineVariant,
-                width: selected ? 2 : 1,
-              ),
-            ),
-            child: ExcludeSemantics(child: child),
-          ),
         ),
       ),
     );

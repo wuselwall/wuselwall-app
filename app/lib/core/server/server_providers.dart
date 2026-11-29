@@ -53,7 +53,7 @@ const featurePackItems = 'pack-items';
 
 /// The server keeps the family's birthday list: birthdays of people outside the
 /// household, with their year of birth (specs/27 "The birthday list"). Announced by the
-/// migration 20261129100000.
+/// migration 20261129110000.
 const featureBirthdayList = 'birthday-list';
 
 /// The server offers opt-in weather and map services through the family's own server

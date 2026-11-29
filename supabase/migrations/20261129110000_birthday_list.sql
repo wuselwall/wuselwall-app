@@ -207,7 +207,7 @@ grant execute on function api.birthday_entry_save(uuid, uuid, text, int, int, in
 -- Off by default: a list of forty birthdays would crowd out what the children look forward to.
 -- A family switches it on for all, or marks the grandmother alone.
 insert into app.setting_definition (key, scope, type, default_value, constraints, self_service, since_migration) values
-  ('rituals.countdown_birthday_list', 'household', 'boolean', 'false', '{}', false, '20261129100000');
+  ('rituals.countdown_birthday_list', 'household', 'boolean', 'false', '{}', false, '20261129110000');
 
 -- ================================================================== export
 
