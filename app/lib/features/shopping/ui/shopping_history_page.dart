@@ -9,14 +9,17 @@ import 'package:wuselwall/features/shopping/application/shopping_sync.dart';
 import 'package:wuselwall/features/shopping/data/shopping_repository.dart';
 import 'package:wuselwall/features/shopping/domain/shopping_item.dart';
 
+// Both read nothing while Einkaufen is off (ADR-024).
 final _tripsProvider = FutureProvider.autoDispose
     .family<List<ShoppingTrip>, String>((ref, listId) async {
+      if (!ref.watch(shoppingOnProvider)) return const [];
       return (await ref.watch(shoppingRepositoryProvider).trips(listId))
           .unwrap();
     });
 
 final _tripItemsProvider = FutureProvider.autoDispose
     .family<List<TripItem>, String>((ref, tripId) async {
+      if (!ref.watch(shoppingOnProvider)) return const [];
       return (await ref.watch(shoppingRepositoryProvider).tripItems(tripId))
           .unwrap();
     });

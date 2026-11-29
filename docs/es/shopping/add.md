@@ -4,6 +4,8 @@ Las **tarjetas** permiten añadir un producto en segundos, incluso con una mano 
 
 En casa planificas la lista: arriba la búsqueda y las tarjetas, debajo los productos por secciones, sin casillas. En la tienda tocas **Ir a comprar** abajo, lo que abre la [compra](/es/shopping/store) en una página propia. WuselWall recuerda en este dispositivo dónde lo dejaste.
 
+Si vuestra familia no necesita lista de la compra, los padres desactivan **Lista de la compra** en [Ajustes → Familia → Funciones](/es/settings/household). Entonces desaparece de todas las pantallas, también el aviso «… está comprando»; no se borra nada, y al volver a activarla la lista vuelve con todos sus productos, tarjetas y palabras aprendidas.
+
 <Shot name="shopping-phone" alt="La lista en modo Planificar: las tarjetas y los productos por secciones" />
 
 ## Tarjetas {#tiles}

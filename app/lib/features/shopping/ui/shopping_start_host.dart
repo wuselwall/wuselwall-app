@@ -18,9 +18,10 @@ import 'package:wuselwall/features/shopping/application/shopping_providers.dart'
 import 'package:wuselwall/features/today/application/today_providers.dart';
 import 'package:wuselwall/features/today/domain/notice.dart';
 
-/// The notices this host listens to: none on a server without the feature and none
-/// outside the adult register (the server shows a trip to adults only), so a child's
-/// device and the wall fetch nothing for it.
+/// The notices this host listens to: none on a server without the feature, none while
+/// Einkaufen is off ([shoppingStartSupportedProvider] says both) and none outside the
+/// adult register (the server shows a trip to adults only), so a child's device and the
+/// wall fetch nothing for it, and nothing is announced or notified.
 final _tripNoticesProvider = Provider.autoDispose<AsyncValue<List<AppNotice>>>((
   ref,
 ) {

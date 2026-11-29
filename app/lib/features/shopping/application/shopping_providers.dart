@@ -6,6 +6,7 @@ import 'package:wuselwall/core/realtime/household_channel.dart';
 import 'package:wuselwall/core/server/server_providers.dart';
 import 'package:wuselwall/core/text/fold.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
+import 'package:wuselwall/features/shopping/application/shopping_on.dart';
 import 'package:wuselwall/features/shopping/application/shopping_sync.dart';
 import 'package:wuselwall/features/shopping/data/shopping_mode_store.dart';
 import 'package:wuselwall/features/shopping/data/shopping_repository.dart';
@@ -14,6 +15,7 @@ import 'package:wuselwall/features/shopping/domain/shopping_item.dart';
 import 'package:wuselwall/features/shopping/domain/shopping_mode.dart';
 import 'package:wuselwall/features/shopping/domain/shopping_sync_model.dart';
 
+export 'package:wuselwall/features/shopping/application/shopping_on.dart';
 export 'package:wuselwall/features/shopping/domain/shopping_mode.dart';
 
 /// What the list screen shows: the server's last state with this device's pending
@@ -47,9 +49,10 @@ final shoppingCatalogProvider = Provider<AsyncValue<List<CatalogEntry>>>(
 );
 
 /// The meals behind one item, for its sheet (FR-3.7). Online only: a failed request is
-/// no meals, never an error in the sheet.
+/// no meals, never an error in the sheet. None while Einkaufen is off.
 final shoppingItemMealsProvider = FutureProvider.autoDispose
     .family<List<ShoppingItemMeal>, String>((ref, itemId) async {
+      if (!ref.watch(shoppingOnProvider)) return const [];
       final result = await ref
           .watch(shoppingRepositoryProvider)
           .itemMeals(itemId);
@@ -58,9 +61,10 @@ final shoppingItemMealsProvider = FutureProvider.autoDispose
 
 /// The words this household taught the app (Einstellungen > Einkaufen > Gelernte Wörter),
 /// newest first. Refetched on the `shopping` topic, which the server broadcasts after a
-/// correction is made or forgotten.
+/// correction is made or forgotten. None while Einkaufen is off: the words are kept.
 final matchCorrectionsProvider =
     FutureProvider.autoDispose<List<MatchCorrection>>((ref) async {
+      if (!ref.watch(shoppingOnProvider)) return const [];
       final household = ref.watch(
         deviceProvider.select((d) => d.value?.householdId),
       );
@@ -82,9 +86,11 @@ final selectedListIdProvider = NotifierProvider<SelectedListNotifier, String?>(
 );
 
 /// Whether the server tells the other adults when somebody starts shopping (specs/07
-/// "Telling the others"). Without it the app calls nothing.
+/// "Telling the others"). Without it, and while Einkaufen is off, the app calls nothing.
 final shoppingStartSupportedProvider = Provider.autoDispose<bool>(
-  (ref) => ref.watch(serverSupportsProvider(featureShoppingStart)),
+  (ref) =>
+      ref.watch(shoppingOnProvider) &&
+      ref.watch(serverSupportsProvider(featureShoppingStart)),
 );
 
 class SelectedListNotifier extends Notifier<String?> {
