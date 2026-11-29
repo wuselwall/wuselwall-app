@@ -24,6 +24,8 @@ export const SHORTCUTS_DE: ShortcutMessages = {
     "Dieser Kurzbefehl gilt nicht mehr. In WuselWall unter Einstellungen → Siri und Kurzbefehle lässt sich ein neuer Schlüssel erstellen.",
   rateLimited:
     "Für heute hat dieser Kurzbefehl genug eingetragen. Morgen geht es wieder.",
+  switchedOff:
+    "Siri und Assistenten sind für diese Familie ausgeschaltet. Ein Elternteil kann sie in WuselWall unter Einstellungen → Familie → Funktionen wieder einschalten.",
   unknownAction: "Diesen Kurzbefehl kennt WuselWall nicht.",
   failed: "Das hat nicht geklappt. Bitte später noch einmal versuchen.",
   textRequired: "Der Kurzbefehl hat keinen Text geschickt.",

@@ -140,6 +140,8 @@ export interface ShortcutMessages {
 
   tokenInvalid: string;
   rateLimited: string;
+  /** The family switched Siri und Assistenten off (ADR-024). */
+  switchedOff: string;
   unknownAction: string;
   failed: string;
   textRequired: string;

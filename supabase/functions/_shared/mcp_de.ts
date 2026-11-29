@@ -74,6 +74,8 @@ export const MCP_DE: McpMessages = {
   baseline: "üblicherweise",
   nobodyAway: "alle wie üblich",
   week: (from) => `Woche ab ${from}`,
+  switchedOff:
+    "Siri und Assistenten sind für diese Familie ausgeschaltet: WuselWall beantwortet keine Anfragen eines Assistenten. Ein Elternteil kann das in WuselWall unter Einstellungen → Familie → Funktionen wieder einschalten.",
   windowInvalid:
     "Bitte einen Zeitraum von höchstens 62 Tagen angeben, frühestens ab vor 7 Tagen, from nicht nach to, als YYYY-MM-DD.",
   memberRequired: "Bitte den Namen eines Kindes angeben (member).",

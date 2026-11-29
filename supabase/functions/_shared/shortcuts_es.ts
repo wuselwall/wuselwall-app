@@ -19,6 +19,8 @@ export const SHORTCUTS_ES: ShortcutMessages = {
     "Este atajo ya no es válido. Crea una clave nueva en WuselWall, en Ajustes → Siri y atajos.",
   rateLimited:
     "Este atajo ya ha añadido suficientes elementos por hoy. Volverá a funcionar mañana.",
+  switchedOff:
+    "Siri y asistentes están desactivados para esta familia. Un padre o una madre puede volver a activarlos en WuselWall en Ajustes → Familia → Funciones.",
   unknownAction: "WuselWall no conoce este atajo.",
   failed: "No ha funcionado. Vuelve a intentarlo más tarde.",
   textRequired: "El atajo no ha enviado ningún texto.",

@@ -6,6 +6,8 @@ Con Siri: «Lista de la compra» → «¿Qué necesitas?» → «Leche y dos pep
 
 <Shot name="shortcuts" alt="Las claves de automatización en los ajustes" />
 
+Un padre o una madre puede desactivar **Siri y asistentes** para toda la familia en **Ajustes → Familia → Funciones**. Entonces cada atajo solo responde que la función está desactivada, y las claves desaparecen de la app. No se borra nada: al volver a activarla, las claves funcionan de nuevo.
+
 ## Permisos de una clave {#what-a-key-may-do}
 
 Pertenece a **una persona**. Lee día, comidas, colegio, presencia y puntos. Puede añadir productos y marcar tareas de esa persona. No elimina ni administra nada, ni siquiera con una clave de adulto. El límite de **100 añadidos diarios** detiene una automatización que entre en bucle.

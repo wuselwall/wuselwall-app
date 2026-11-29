@@ -6,6 +6,8 @@ With the **Shortcuts** app on the iPhone you talk to WuselWall through Siri: "He
 
 <Shot name="shortcuts" alt="Settings → Apps and automations with two keys" />
 
+A parent can switch **Siri and assistants** off for the whole family under **Settings → Family → Functions**. Every shortcut then only answers that the function is switched off, and the keys disappear from the app. Nothing is deleted: once it is switched on again, the keys work again.
+
 ## What a key may do
 
 A key belongs to **one person**. A shortcut with that key acts as that person: it ticks their tasks and tells their points.

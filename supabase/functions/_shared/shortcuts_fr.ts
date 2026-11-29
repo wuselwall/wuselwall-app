@@ -19,6 +19,8 @@ export const SHORTCUTS_FR: ShortcutMessages = {
     "Ce raccourci n’est plus valide. Crée une nouvelle clé dans WuselWall, sous Réglages → Siri et raccourcis.",
   rateLimited:
     "Ce raccourci a ajouté assez d’éléments pour aujourd’hui. Il fonctionnera à nouveau demain.",
+  switchedOff:
+    "Siri et assistants sont désactivés pour cette famille. Un parent peut les réactiver dans WuselWall sous Paramètres → Famille → Fonctions.",
   unknownAction: "WuselWall ne connaît pas ce raccourci.",
   failed: "Ça n’a pas fonctionné. Réessaie plus tard.",
   textRequired: "Le raccourci n’a envoyé aucun texte.",

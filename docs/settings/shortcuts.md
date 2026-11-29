@@ -6,6 +6,8 @@ Mit der **Kurzbefehle**-App auf dem iPhone sprichst du mit WuselWall über Siri:
 
 <Shot name="shortcuts" alt="Einstellungen → Apps und Automationen mit zwei Schlüsseln" />
 
+Ein Elternteil kann **Siri und Assistenten** unter **Einstellungen → Familie → Funktionen** für die ganze Familie ausschalten. Dann antwortet jeder Kurzbefehl nur noch, dass die Funktion ausgeschaltet ist, und die Schlüssel verschwinden aus der App. Gelöscht wird nichts: Nach dem Einschalten funktionieren die Schlüssel wieder.
+
 ## Was ein Schlüssel darf
 
 Ein Schlüssel gehört zu **einer Person**. Ein Kurzbefehl mit diesem Schlüssel handelt als diese Person: Er hakt ihre Aufgaben ab und nennt ihre Punkte.
