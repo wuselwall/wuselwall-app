@@ -32,27 +32,44 @@ const _celebrations = [
   'cake', 'balloon', 'gift', 'christmas', 'nikolaus', 'advent', 'easter', //
   'new_year', 'carnival', 'halloween', 'lantern', 'valentine', 'wedding', //
   'church', 'menorah', 'diwali', 'eid', //
+  'party', 'toast', 'graduation', 'baby', 'ring', 'flowers', 'national_day', //
+  'lunar_new_year', 'memorial', 'harvest', //
 ];
 const _appointments = [
   'doctor', 'dentist', 'eye', 'vaccine', 'hospital', 'physio', 'talk', //
   'haircut', 'beauty', 'vet', 'cleaner', 'repair', 'office', 'bank', 'law', //
+  'pharmacy', 'blood', 'ear', 'xray', 'pregnancy', 'emergency', 'ortho', //
+  'post', 'photo', 'tailor', //
 ];
-const _schoolWork = ['backpack', 'book', 'work', 'meeting', 'call'];
+const _schoolWork = [
+  'backpack', 'book', 'work', 'meeting', 'call', 'exam', 'school_trip', //
+  'kindergarten', 'school', 'report', 'computer', 'science', 'language', //
+  'presentation', 'deadline', //
+];
 const _sport = [
   'football', 'basketball', 'swim', 'bicycle', 'ski', 'skating', 'sled', //
   'tennis', 'riding', 'dance', 'gymnastics', 'martial_arts', 'climbing', //
   'running', 'yoga', 'hiking', //
+  'volleyball', 'handball', 'table_tennis', 'badminton', 'golf', //
+  'bowling', 'ice_hockey', 'skateboard', 'sailing', 'canoe', 'boxing', //
+  'snowboard', 'fishing', //
 ];
 const _music = [
   'music', 'singing', 'piano', 'guitar', 'violin', 'trumpet', 'flute', //
   'saxophone', 'drums', 'accordion', 'maracas', //
+  'horn', 'banjo', 'djembe', 'concert', 'music_theory', 'headphones', //
+  'recording', 'bell', 'disco', 'orchestra', //
 ];
 const _outings = [
   'cinema', 'game_die', 'zoo', 'ferris', 'beach', 'plane', 'tent', 'pizza', //
   'croissant', //
+  'museum', 'playground', 'park', 'mountain', 'boat', 'train', 'aquarium', //
+  'theme_park', 'circus', 'farm', 'ice_cream', 'art', 'gaming', 'bonfire', //
 ];
 const _home = [
-  'house', 'broom', 'laundry', 'garden', 'car', 'shopping', 'star', //
+  'house', 'broom', 'laundry', 'garden', 'car', 'shopping', 'cooking', //
+  'baking', 'groceries', 'moving', 'delivery', 'recycling', 'dog', //
+  'babysitter', 'diy', 'keys', 'bath', 'star', //
 ];
 
 /// The picture on each group's tab in the chooser.
@@ -277,5 +294,83 @@ String eventIconName(AppLocalizations l10n, String key) => switch (key) {
   'drums' => l10n.eventIcon_drums,
   'accordion' => l10n.eventIcon_accordion,
   'maracas' => l10n.eventIcon_maracas,
+  'party' => l10n.eventIcon_party,
+  'toast' => l10n.eventIcon_toast,
+  'graduation' => l10n.eventIcon_graduation,
+  'baby' => l10n.eventIcon_baby,
+  'ring' => l10n.eventIcon_ring,
+  'flowers' => l10n.eventIcon_flowers,
+  'national_day' => l10n.eventIcon_national_day,
+  'lunar_new_year' => l10n.eventIcon_lunar_new_year,
+  'memorial' => l10n.eventIcon_memorial,
+  'harvest' => l10n.eventIcon_harvest,
+  'pharmacy' => l10n.eventIcon_pharmacy,
+  'blood' => l10n.eventIcon_blood,
+  'ear' => l10n.eventIcon_ear,
+  'xray' => l10n.eventIcon_xray,
+  'pregnancy' => l10n.eventIcon_pregnancy,
+  'emergency' => l10n.eventIcon_emergency,
+  'ortho' => l10n.eventIcon_ortho,
+  'post' => l10n.eventIcon_post,
+  'photo' => l10n.eventIcon_photo,
+  'tailor' => l10n.eventIcon_tailor,
+  'exam' => l10n.eventIcon_exam,
+  'school_trip' => l10n.eventIcon_school_trip,
+  'kindergarten' => l10n.eventIcon_kindergarten,
+  'school' => l10n.eventIcon_school,
+  'report' => l10n.eventIcon_report,
+  'computer' => l10n.eventIcon_computer,
+  'science' => l10n.eventIcon_science,
+  'language' => l10n.eventIcon_language,
+  'presentation' => l10n.eventIcon_presentation,
+  'deadline' => l10n.eventIcon_deadline,
+  'volleyball' => l10n.eventIcon_volleyball,
+  'handball' => l10n.eventIcon_handball,
+  'table_tennis' => l10n.eventIcon_table_tennis,
+  'badminton' => l10n.eventIcon_badminton,
+  'golf' => l10n.eventIcon_golf,
+  'bowling' => l10n.eventIcon_bowling,
+  'ice_hockey' => l10n.eventIcon_ice_hockey,
+  'skateboard' => l10n.eventIcon_skateboard,
+  'sailing' => l10n.eventIcon_sailing,
+  'canoe' => l10n.eventIcon_canoe,
+  'boxing' => l10n.eventIcon_boxing,
+  'snowboard' => l10n.eventIcon_snowboard,
+  'fishing' => l10n.eventIcon_fishing,
+  'horn' => l10n.eventIcon_horn,
+  'banjo' => l10n.eventIcon_banjo,
+  'djembe' => l10n.eventIcon_djembe,
+  'concert' => l10n.eventIcon_concert,
+  'music_theory' => l10n.eventIcon_music_theory,
+  'headphones' => l10n.eventIcon_headphones,
+  'recording' => l10n.eventIcon_recording,
+  'bell' => l10n.eventIcon_bell,
+  'disco' => l10n.eventIcon_disco,
+  'orchestra' => l10n.eventIcon_orchestra,
+  'museum' => l10n.eventIcon_museum,
+  'playground' => l10n.eventIcon_playground,
+  'park' => l10n.eventIcon_park,
+  'mountain' => l10n.eventIcon_mountain,
+  'boat' => l10n.eventIcon_boat,
+  'train' => l10n.eventIcon_train,
+  'aquarium' => l10n.eventIcon_aquarium,
+  'theme_park' => l10n.eventIcon_theme_park,
+  'circus' => l10n.eventIcon_circus,
+  'farm' => l10n.eventIcon_farm,
+  'ice_cream' => l10n.eventIcon_ice_cream,
+  'art' => l10n.eventIcon_art,
+  'gaming' => l10n.eventIcon_gaming,
+  'bonfire' => l10n.eventIcon_bonfire,
+  'cooking' => l10n.eventIcon_cooking,
+  'baking' => l10n.eventIcon_baking,
+  'groceries' => l10n.eventIcon_groceries,
+  'moving' => l10n.eventIcon_moving,
+  'delivery' => l10n.eventIcon_delivery,
+  'recycling' => l10n.eventIcon_recycling,
+  'dog' => l10n.eventIcon_dog,
+  'babysitter' => l10n.eventIcon_babysitter,
+  'diy' => l10n.eventIcon_diy,
+  'keys' => l10n.eventIcon_keys,
+  'bath' => l10n.eventIcon_bath,
   _ => l10n.eventIcon_star,
 };

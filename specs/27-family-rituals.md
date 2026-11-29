@@ -96,7 +96,7 @@ The wording uses the member labels the household already uses on the board
   (its greeting holds the screen's Wusel) and Today (its birthday card, the getting-started
   cheer and the empty state may hold it) add none.
 
-**Data.** `event.countdown BOOLEAN DEFAULT false` and `event.icon_key TEXT NULL` (one of the 80
+**Data.** `event.countdown BOOLEAN DEFAULT false` and `event.icon_key TEXT NULL` (one of the 158
 pictures of the `events` set, `assets/emoji/events/`, listed by group in
 `features/rituals/domain/event_icons.dart`). Both travel in `api.event_save`'s JSON. The server
 keeps any key of the right form (`^[a-z0-9_]{1,40}$`), so a picture added later needs no

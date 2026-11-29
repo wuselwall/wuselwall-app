@@ -148,7 +148,7 @@ here"): on a shared device and the wall the avatars no longer sit in a band unde
 chosen, then leaves, and a button at the bottom end (avatar, name, a door; `actingDone`) gives the
 device back to nobody. The page reads the covered room as `MediaQuery` bottom padding. The demo has
 `?scenario=tablet` (a shared tablet in the adult register).
-Event pictures (2026-11-29, issue #318, specs/27 "Choosing the picture"): 80 pictures in seven
+Event pictures (2026-11-29, issue #318, specs/27 "Choosing the picture"): 158 pictures in seven
 groups (`eventIconsByGroup`, holidays, appointments and instruments among them); the editor and
 the trip sheet show a short row of the family's own (most recent, then most used) and common
 pictures, and *Mehr* opens a full-screen chooser with a search over names and dictionary words

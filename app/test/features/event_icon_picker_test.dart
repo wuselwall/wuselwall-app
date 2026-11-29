@@ -44,7 +44,7 @@ void main() {
       final grouped = [for (final keys in eventIconsByGroup.values) ...keys];
       expect(grouped.toSet(), hasLength(grouped.length));
       expect(grouped.toSet(), eventIconKeys.toSet());
-      expect(eventIconKeys, hasLength(80));
+      expect(eventIconKeys, hasLength(158));
     });
 
     test('every picture is rendered at all three sizes', () {

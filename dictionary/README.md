@@ -33,9 +33,10 @@ carrot -> produce
 - Within a domain a word may belong to one key only. The renderer stops with both keys named.
 - Words that must stay out: a bare *Termin* (no event picture fits "an appointment" as such, so
   *unknown* is the better answer; *Zahnarzt*, *Arzt*, *Friseur* and *Tierarzt* have pictures since
-  #297, and since #318 so do the eye doctor, vaccination and blood tests, the hospital, physio and
-  massage, therapy and counselling, beauty care, the craftsperson, the authorities, the bank and
-  insurance, the lawyer and notary); *Dienst* (a presence kind in the app); names of people; anything that is not a thing.
+  #297, and since #318 so do the eye doctor, the ear doctor, vaccination and blood tests, the X-ray,
+  the pharmacy, the midwife, the emergency, the hospital, physio and massage, therapy and
+  counselling, beauty care, the craftsperson, the authorities, the bank and insurance, the lawyer
+  and notary; a school's parents' evening is `school` and an exam `exam`, not the book); *Dienst* (a presence kind in the app); names of people; anything that is not a thing.
 
 ## Workflow
 
@@ -128,9 +129,10 @@ issue #195 deferred (shopping ~150 more pictures), in the order the corpus misse
   `honey`), berries and stone fruit apart from the strawberry, cabbage family (today
   `broccoli`), herbs (today `lettuce`), frozen goods (today `ice_cream`), pet food, stationery,
   clothes
-- events: a school lesson or exam distinct from the book, a visit to a restaurant distinct from
-  pizza (the appointments, shopping and the hobbies of #297, and the feasts, appointments, sports
-  and instruments of #318, have pictures now)
+- events: a visit to a restaurant distinct from pizza, a school lesson distinct from the book
+  (the exam, the parents' evening, the report card and the language class have pictures now, with
+  the appointments, shopping and the hobbies of #297, and the feasts, appointments, sports,
+  instruments, outings and home chores of #318)
 - tasks: the bathroom, vacuuming, the piano or an instrument, feeding the pet distinct from the
   dog, homework distinct from reading
 
