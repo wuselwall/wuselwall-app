@@ -55,6 +55,7 @@ Die [Rituale](/guide/rituals) sind am Anfang alle eingeschaltet. Jedes lässt si
 | **Offene Wünsche pro Person** | wie viele Wünsche gleichzeitig warten dürfen (1–3) | 1 |
 | **Vorfreude beginnt** | wie viele Tage vorher ein Countdown erscheint (7–60) | 7 Tage |
 | **Countdown bis jemand zurückkommt** | „In 2× schlafen zurück“, wenn ein Erwachsener zwei Nächte oder länger verreist | an |
+| **Countdown für die Geburtstagsliste** | zählt auch auf die Geburtstage der [Geburtstagsliste](/guide/rituals#birthday-list) herunter; bei jedem Eintrag lässt es sich anders einstellen | aus |
 
 Unter den Ritualen führt **Unsere Fragen** zu den eigenen Fragen der Familie für die [Tischfrage](/guide/rituals#table-question), zu jeder Tageszeit.
 

@@ -9425,4 +9425,92 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get birthdayListTitle => 'Birthday list';
+
+  @override
+  String get birthdayListSubtitle =>
+      'Birthdays of grandparents, godparents and friends, with their age';
+
+  @override
+  String get birthdayListEmpty =>
+      'No birthdays yet. This list holds the birthdays of people outside the family, such as Grandma or a best friend. With the year of birth, the calendar shows the age every year.';
+
+  @override
+  String get birthdayListAdd => 'Add birthday';
+
+  @override
+  String get birthdayEntryEditTitle => 'Edit birthday';
+
+  @override
+  String get birthdayEntryName => 'Name';
+
+  @override
+  String get birthdayEntryDay => 'Day';
+
+  @override
+  String get birthdayEntryMonth => 'Month';
+
+  @override
+  String get birthdayEntryYear => 'Year of birth (if known)';
+
+  @override
+  String get birthdayEntryYearHelp =>
+      'With the year of birth, the age is shown every year.';
+
+  @override
+  String get birthdayEntryYearInvalid => 'A year between 1900 and today';
+
+  @override
+  String get birthdayEntryDayInvalid => 'That month has no such day.';
+
+  @override
+  String get birthdayEntryNameRequired => 'Please enter a name.';
+
+  @override
+  String get birthdayEntryCountdown => 'Countdown to look forward to';
+
+  @override
+  String get birthdayEntryCountdownDefault => 'As set for the family';
+
+  @override
+  String get birthdayEntryCountdownOn => 'Always';
+
+  @override
+  String get birthdayEntryCountdownOff => 'Never';
+
+  @override
+  String birthdayEntrySaved(String name) {
+    return '$name is on the birthday list';
+  }
+
+  @override
+  String birthdayEntryRemoved(String name) {
+    return '$name removed from the birthday list';
+  }
+
+  @override
+  String birthdayEntryTurns(int age) {
+    return 'turns $age';
+  }
+
+  @override
+  String get eventMakeBirthday => 'Make it a birthday';
+
+  @override
+  String get eventMakeBirthdayHelp =>
+      'Goes on the birthday list instead of the calendar, and then shows every year with the age.';
+
+  @override
+  String get settingRitualsCountdownBirthdayListTitle =>
+      'Countdown for the birthday list';
+
+  @override
+  String get settingRitualsCountdownBirthdayListHelp =>
+      'Also counts down to the birthdays of the birthday list. Each entry can be set differently.';
+
+  @override
+  String get errBirthdayEntryInvalid =>
+      'That can’t be saved: a name of up to 80 characters, a day that exists, and a year of birth from 1900.';
 }

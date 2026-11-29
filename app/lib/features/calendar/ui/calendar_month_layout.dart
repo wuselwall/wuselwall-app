@@ -1,3 +1,4 @@
+import 'package:wuselwall/features/birthdays/domain/birthday_entry.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/rituals/application/birthday_providers.dart'
@@ -28,6 +29,7 @@ class MonthDay {
     required this.inMonth,
     this.publicHoliday,
     this.birthdays = const [],
+    this.listedBirthdays = const [],
     this.ferien,
     this.notable = const [],
     this.others = 0,
@@ -45,6 +47,9 @@ class MonthDay {
   /// The members whose birthday it is, in board order. Shown whatever the birthday
   /// ambience says: the month view is information, the ambience is decoration.
   final List<Member> birthdays;
+
+  /// The entries of the family's birthday list whose birthday it is, by name.
+  final List<BirthdayEntry> listedBirthdays;
 
   /// The name of the school holidays covering the day; null outside them.
   final String? ferien;
@@ -79,7 +84,7 @@ class MonthPlan {
   MonthPlan._(this.month, this.weeks, this.ferien);
 
   /// Builds the plan for [month] from the window's [occurrences], the [members] (for
-  /// birthdays), the [publicHolidays] by date and the school holidays [schoolHolidays]
+  /// birthdays), the family's [birthdayList], the [publicHolidays] by date and the school holidays [schoolHolidays]
   /// (only `kind` `holiday` makes Ferien; back-to-back ones are one stretch).
   factory MonthPlan.of({
     required DateTime month,
@@ -87,6 +92,7 @@ class MonthPlan {
     required List<Member> members,
     required Map<DateTime, String> publicHolidays,
     required List<HolidayRecord> schoolHolidays,
+    List<BirthdayEntry> birthdayList = const [],
   }) {
     final m = DateTime(month.year, month.month);
     final days = monthGridDays(m);
@@ -128,6 +134,7 @@ class MonthPlan {
             inMonth: d.month == m.month && d.year == m.year,
             publicHoliday: publicHolidays[d],
             birthdays: birthdaysOn(d, members),
+            listedBirthdays: listedBirthdaysOn(d, birthdayList),
             ferien: ferienOn(d),
             notable: notable,
             others: today.length - notable.length,

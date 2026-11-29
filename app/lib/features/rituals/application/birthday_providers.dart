@@ -1,4 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wuselwall/features/birthdays/application/birthday_list_providers.dart';
+import 'package:wuselwall/features/birthdays/domain/birthday_entry.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/rituals/domain/countdown.dart';
@@ -22,20 +24,41 @@ List<Member> birthdaysOn(DateTime day, Iterable<Member> members) {
   ]..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
 }
 
+/// The members' birthdays on [day] and then the birthday list's, as a calendar
+/// surface says them ("Paul wird 8", "Oma wird 70").
+List<DayBirthday> dayBirthdays(
+  DateTime day,
+  Iterable<Member> members,
+  Iterable<BirthdayEntry> birthdayList,
+) => [
+  for (final m in birthdaysOn(day, members))
+    DayBirthday(
+      name: m.displayName,
+      age: switch (ageOn(m.birthday!, day)) {
+        final age when age > 0 => age,
+        _ => null,
+      },
+    ),
+  ...listedDayBirthdays(day, birthdayList),
+];
+
 /// The birthdays of the seven days from [firstDay], one list per day, for the board's
-/// day names ("Paul wird 8", specs/27 "Birthdays"). All empty when the household
-/// switched the birthday occasion off, and while the members load.
+/// day names ("Paul wird 8", specs/27 "Birthdays"): the members', then the birthday
+/// list's. All empty when the household switched the birthday occasion off, and while
+/// the members load.
 final weekBirthdaysProvider = Provider.autoDispose
-    .family<List<List<Member>>, DateTime>((ref, firstDay) {
+    .family<List<List<DayBirthday>>, DateTime>((ref, firstDay) {
       final shown = ref.watch(lighterDayProvider.select(birthdaysShown));
       final members = ref.watch(membersProvider).value ?? const <Member>[];
+      final listed = ref.watch(birthdayEntriesProvider);
       return [
         for (var i = 0; i < 7; i++)
           shown
-              ? birthdaysOn(
+              ? dayBirthdays(
                   DateTime(firstDay.year, firstDay.month, firstDay.day + i),
                   members,
+                  listed,
                 )
-              : const <Member>[],
+              : const <DayBirthday>[],
       ];
     });

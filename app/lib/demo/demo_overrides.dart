@@ -14,6 +14,7 @@ import 'package:wuselwall/core/l10n/app_language.dart';
 import 'package:wuselwall/core/realtime/household_channel.dart';
 import 'package:wuselwall/core/server/server_providers.dart';
 import 'package:wuselwall/core/supabase/supabase_providers.dart';
+import 'package:wuselwall/demo/demo_birthdays.dart';
 import 'package:wuselwall/demo/demo_board.dart';
 import 'package:wuselwall/demo/demo_data.dart';
 import 'package:wuselwall/demo/demo_event_templates.dart';
@@ -35,6 +36,7 @@ import 'package:wuselwall/demo/demo_shortcuts.dart';
 import 'package:wuselwall/demo/demo_tasks.dart';
 import 'package:wuselwall/demo/demo_trips.dart';
 import 'package:wuselwall/features/account/application/account_admin_providers.dart';
+import 'package:wuselwall/features/birthdays/data/birthday_list_repository.dart';
 import 'package:wuselwall/features/board/data/board_repository.dart';
 import 'package:wuselwall/features/calendar/application/event_import_providers.dart';
 import 'package:wuselwall/features/calendar/data/calendar_repository.dart';
@@ -225,6 +227,9 @@ List<Override> _overrides(
   calendarRepositoryProvider.overrideWithValue(DemoCalendarRepository()),
   eventTemplatesRepositoryProvider.overrideWithValue(
     DemoEventTemplatesRepository(),
+  ),
+  birthdayListRepositoryProvider.overrideWithValue(
+    DemoBirthdayListRepository(),
   ),
   externalCalendarsRepositoryProvider.overrideWithValue(
     DemoExternalCalendarsRepository(),

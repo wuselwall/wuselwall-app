@@ -8,6 +8,8 @@ import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/ui/async_value_view.dart';
 import 'package:wuselwall/core/ui/emoji_picture.dart';
+import 'package:wuselwall/features/birthdays/application/birthday_list_providers.dart';
+import 'package:wuselwall/features/birthdays/ui/birthday_text.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart' show isoWeekOf;
 import 'package:wuselwall/features/board/ui/board_format.dart';
@@ -72,6 +74,7 @@ class CalendarMonthView extends ConsumerWidget {
           publicHolidays:
               data.publicHolidays ?? _ownPublicHolidays(schoolHolidays),
           schoolHolidays: schoolHolidays,
+          birthdayList: ref.watch(birthdayEntriesProvider),
         ),
         members: members,
         today: today,
@@ -384,7 +387,9 @@ class _HolidayLine extends _Line {
 
 class _BirthdayLine extends _Line {
   const _BirthdayLine(this.member, this.text);
-  final Member member;
+
+  /// Null for a birthday of the birthday list: nobody of the household.
+  final Member? member;
   final String text;
 }
 
@@ -430,6 +435,8 @@ class _DayCell extends StatelessWidget {
       if (day.publicHoliday case final name?) _HolidayLine(name),
       for (final m in day.birthdays)
         _BirthdayLine(m, _birthdayText(l10n, m, day.date)),
+      for (final e in day.listedBirthdays)
+        _BirthdayLine(null, listedBirthdayText(l10n, e, day.date)),
       for (final o in day.notable) _EventLine(o),
     ];
     final weekend =
@@ -440,6 +447,8 @@ class _DayCell extends StatelessWidget {
       if (isToday) l10n.boardToday,
       if (day.publicHoliday case final name?) l10n.boardHolidayLabel(name),
       for (final m in day.birthdays) _birthdayText(l10n, m, day.date),
+      for (final e in day.listedBirthdays)
+        listedBirthdayText(l10n, e, day.date),
       if (day.ferien case final name?) l10n.calendarMonthFerien(name),
       for (final o in day.notable) o.title,
       if (day.others > 0) l10n.calendarMonthOthers(day.others),
@@ -711,7 +720,7 @@ class _LineView extends StatelessWidget {
           EmojiPicture(eventIconAsset('cake')!, size: size),
           const SizedBox(width: 2),
           // A phone's column keeps its few pixels for the name.
-          if (roomy) ...[
+          if (roomy && member != null) ...[
             MemberDot(
               memberColor: member.color,
               size: math.max(6, size / 2.5),

@@ -5894,5 +5894,51 @@
         "type": "int"
       }
     }
-  }
+  },
+  "birthdayListTitle": "Birthday list",
+  "birthdayListSubtitle": "Birthdays of grandparents, godparents and friends, with their age",
+  "birthdayListEmpty": "No birthdays yet. This list holds the birthdays of people outside the family, such as Grandma or a best friend. With the year of birth, the calendar shows the age every year.",
+  "birthdayListAdd": "Add birthday",
+  "birthdayEntryEditTitle": "Edit birthday",
+  "birthdayEntryName": "Name",
+  "birthdayEntryDay": "Day",
+  "birthdayEntryMonth": "Month",
+  "birthdayEntryYear": "Year of birth (if known)",
+  "birthdayEntryYearHelp": "With the year of birth, the age is shown every year.",
+  "birthdayEntryYearInvalid": "A year between 1900 and today",
+  "birthdayEntryDayInvalid": "That month has no such day.",
+  "birthdayEntryNameRequired": "Please enter a name.",
+  "birthdayEntryCountdown": "Countdown to look forward to",
+  "birthdayEntryCountdownDefault": "As set for the family",
+  "birthdayEntryCountdownOn": "Always",
+  "birthdayEntryCountdownOff": "Never",
+  "birthdayEntrySaved": "{name} is on the birthday list",
+  "@birthdayEntrySaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "birthdayEntryRemoved": "{name} removed from the birthday list",
+  "@birthdayEntryRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "birthdayEntryTurns": "turns {age}",
+  "@birthdayEntryTurns": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "eventMakeBirthday": "Make it a birthday",
+  "eventMakeBirthdayHelp": "Goes on the birthday list instead of the calendar, and then shows every year with the age.",
+  "settingRitualsCountdownBirthdayListTitle": "Countdown for the birthday list",
+  "settingRitualsCountdownBirthdayListHelp": "Also counts down to the birthdays of the birthday list. Each entry can be set differently.",
+  "errBirthdayEntryInvalid": "That can’t be saved: a name of up to 80 characters, a day that exists, and a year of birth from 1900."
 }

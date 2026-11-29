@@ -56,6 +56,13 @@ extension BoardFormat on BuildContext {
   /// "Mittwoch" / "Wednesday".
   String weekdayLong(DateTime d) => DateFormat.EEEE(_locale).format(d);
 
+  /// "14. März" / "March 14": a day of the year, without the year.
+  String dayMonthLong(DateTime d) => DateFormat.MMMMd(_locale).format(d);
+
+  /// "März" / "March" for [month] (1 to 12).
+  String monthName(int month) =>
+      DateFormat.MMMM(_locale).format(DateTime(2000, month));
+
   /// "2.9." / "9/2".
   String dayMonth(DateTime d) => DateFormat.Md(_locale).format(d);
 

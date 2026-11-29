@@ -15910,6 +15910,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Show 1} other{Show all {count}}}'**
   String searchShowAll(int count);
+
+  /// No description provided for @birthdayListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday list'**
+  String get birthdayListTitle;
+
+  /// No description provided for @birthdayListSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthdays of grandparents, godparents and friends, with their age'**
+  String get birthdayListSubtitle;
+
+  /// No description provided for @birthdayListEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No birthdays yet. This list holds the birthdays of people outside the family, such as Grandma or a best friend. With the year of birth, the calendar shows the age every year.'**
+  String get birthdayListEmpty;
+
+  /// No description provided for @birthdayListAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add birthday'**
+  String get birthdayListAdd;
+
+  /// No description provided for @birthdayEntryEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit birthday'**
+  String get birthdayEntryEditTitle;
+
+  /// No description provided for @birthdayEntryName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get birthdayEntryName;
+
+  /// No description provided for @birthdayEntryDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get birthdayEntryDay;
+
+  /// No description provided for @birthdayEntryMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get birthdayEntryMonth;
+
+  /// No description provided for @birthdayEntryYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year of birth (if known)'**
+  String get birthdayEntryYear;
+
+  /// No description provided for @birthdayEntryYearHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'With the year of birth, the age is shown every year.'**
+  String get birthdayEntryYearHelp;
+
+  /// No description provided for @birthdayEntryYearInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'A year between 1900 and today'**
+  String get birthdayEntryYearInvalid;
+
+  /// No description provided for @birthdayEntryDayInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That month has no such day.'**
+  String get birthdayEntryDayInvalid;
+
+  /// No description provided for @birthdayEntryNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a name.'**
+  String get birthdayEntryNameRequired;
+
+  /// No description provided for @birthdayEntryCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdown to look forward to'**
+  String get birthdayEntryCountdown;
+
+  /// No description provided for @birthdayEntryCountdownDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'As set for the family'**
+  String get birthdayEntryCountdownDefault;
+
+  /// No description provided for @birthdayEntryCountdownOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Always'**
+  String get birthdayEntryCountdownOn;
+
+  /// No description provided for @birthdayEntryCountdownOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get birthdayEntryCountdownOff;
+
+  /// No description provided for @birthdayEntrySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is on the birthday list'**
+  String birthdayEntrySaved(String name);
+
+  /// No description provided for @birthdayEntryRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed from the birthday list'**
+  String birthdayEntryRemoved(String name);
+
+  /// No description provided for @birthdayEntryTurns.
+  ///
+  /// In en, this message translates to:
+  /// **'turns {age}'**
+  String birthdayEntryTurns(int age);
+
+  /// No description provided for @eventMakeBirthday.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it a birthday'**
+  String get eventMakeBirthday;
+
+  /// No description provided for @eventMakeBirthdayHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes on the birthday list instead of the calendar, and then shows every year with the age.'**
+  String get eventMakeBirthdayHelp;
+
+  /// No description provided for @settingRitualsCountdownBirthdayListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdown for the birthday list'**
+  String get settingRitualsCountdownBirthdayListTitle;
+
+  /// No description provided for @settingRitualsCountdownBirthdayListHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Also counts down to the birthdays of the birthday list. Each entry can be set differently.'**
+  String get settingRitualsCountdownBirthdayListHelp;
+
+  /// No description provided for @errBirthdayEntryInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That can’t be saved: a name of up to 80 characters, a day that exists, and a year of birth from 1900.'**
+  String get errBirthdayEntryInvalid;
 }
 
 class _AppLocalizationsDelegate

@@ -17,7 +17,16 @@ El cumpleaños se introduce en la página de la persona: **Ajustes → Miembros*
 
 Antes del día hay una cuenta atrás (ver [Cuentas atrás](#countdowns)), con los años que cumple la persona: «Emma cumple 9 años · 3 noches más». En la pared, el cumpleaños aparece toda la semana bajo la fecha de su día, con una tarta: «Emma cumple 9 años». Ese día cuelgan banderines del color de la persona sobre la pared, Wusel lleva gorro de fiesta, **Hoy** muestra una tarjeta de cumpleaños y en la tableta infantil Wusel lo celebra con quien cumple años. Si la celebración **Cumpleaños** está desactivada en **Estaciones y celebraciones** (ver [Wusel y los colores](/es/guide/wusel#occasions)), nada de esto aparece; la cuenta atrás se queda, y la [vista Mes del calendario](/es/calendar/#month) sigue mostrando el cumpleaños con su tarta y la edad.
 
-Abuelos y amigos siguen siendo eventos anuales, como antes; podéis marcarlos para una cuenta atrás.
+### Lista de cumpleaños {#birthday-list}
+
+Los cumpleaños de abuelos, padrinos y amigos van en la **lista de cumpleaños**: **Ajustes → Familia → Lista de cumpleaños**. Una entrada tiene un nombre, un día y, si lo sabéis, el año de nacimiento. Con el año de nacimiento aparece cada año la edad correcta («La abuela cumple 70 años»); sin él, solo el nombre («Cumpleaños de Jonas»). Quien está en la lista no forma parte de la familia en la aplicación: sin perfil, sin color y sin tareas.
+
+- **Añadir**: en la lista, con **Añadir cumpleaños**. O al crear un evento: debajo de **Guardar**, el editor tiene el botón **Convertir en cumpleaños**. Toma el título como nombre y el día del evento, pregunta por el año de nacimiento y crea una entrada de la lista en lugar de un evento.
+- **Cambiar y quitar**: toca la entrada. Pueden hacerlo todos los adultos; los niños solo ven la lista.
+- **Dónde aparecen**: en el calendario, arriba del día en las vistas de día, 3 días y semana, y en el mes, siempre con una tarta, y en la pared bajo la fecha, igual que los cumpleaños de la familia. Los banderines, el gorro de fiesta y la celebración son solo para la familia.
+- **Cuenta atrás**: decidís para toda la lista si hay cuenta atrás hasta sus cumpleaños (**Ajustes → Rituales → Cuenta atrás para la lista de cumpleaños**, desactivada al principio), y de otra forma en cada entrada, en **Cuenta atrás**: **Siempre** o **Nunca** en lugar de **Como está ajustado para la familia**. Así la pared cuenta los días hasta el cumpleaños de la abuela sin que cuente toda la lista.
+
+La lista necesita un servidor actualizado; con uno más antiguo, la aplicación no la muestra. Un cumpleaños que apuntasteis antes como evento anual sigue siendo un evento hasta que lo borréis y lo pongáis en la lista.
 
 En una [suscripción al calendario familiar](/es/calendar/feeds) cada cumpleaños es un evento anual de día completo, sin la edad. Cuando alguien **Ya no está en la familia**, su cumpleaños se borra.
 

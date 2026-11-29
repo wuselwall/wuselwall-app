@@ -55,6 +55,7 @@ Los [rituales](/es/guide/rituals) empiezan todos activados. Cada uno se cambia o
 | **Deseos abiertos por persona** | cuántos deseos pueden esperar a la vez (1–3) | 1 |
 | **La cuenta atrás empieza** | cuántos días antes aparece una cuenta atrás (7–60) | 7 días |
 | **Cuenta atrás hasta una vuelta** | «Vuelve en 2 noches» cuando un adulto viaja dos noches o más | activado |
+| **Cuenta atrás para la lista de cumpleaños** | también cuenta los días hasta los cumpleaños de la [lista de cumpleaños](/es/guide/rituals#birthday-list); cada entrada se puede ajustar de otra forma | desactivado |
 
 Debajo de los rituales, **Nuestras preguntas** lleva a las preguntas propias de la familia para la [pregunta en la mesa](/es/guide/rituals#table-question), a cualquier hora.
 

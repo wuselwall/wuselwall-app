@@ -3,6 +3,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wuselwall/core/logging/log.dart';
 import 'package:wuselwall/core/realtime/household_channel.dart';
+import 'package:wuselwall/features/birthdays/application/birthday_list_providers.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/calendar/application/calendar_providers.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
@@ -85,6 +86,8 @@ final countdownsProvider = Provider.autoDispose<List<Countdown>>((ref) {
     holidays: holidays,
     homecomings: day.value('rituals.countdown_return') != false,
     ferien: day.value('ambience.ferien') != false,
+    birthdayList: ref.watch(birthdayEntriesProvider),
+    birthdayListCounts: day.value('rituals.countdown_birthday_list') == true,
   );
 });
 

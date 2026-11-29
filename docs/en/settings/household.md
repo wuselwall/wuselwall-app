@@ -55,6 +55,7 @@ The [rituals](/en/guide/rituals) are all on at the start. Each can be changed or
 | **Open wishes per person** | how many wishes may wait at once (1–3) | 1 |
 | **Start looking forward** | how many days ahead a countdown appears (7–60) | 7 days |
 | **Count down to a parent's return** | "Back in 2 sleeps" when an adult travels for two nights or more | on |
+| **Countdown for the birthday list** | also counts down to the birthdays of the [birthday list](/en/guide/rituals#birthday-list); each entry can be set differently | off |
 
 Below the rituals, **Our questions** leads to the family's own questions for the [question at the table](/en/guide/rituals#table-question), at any time of day.
 

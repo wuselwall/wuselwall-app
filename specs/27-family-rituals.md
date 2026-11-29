@@ -54,8 +54,42 @@ moved forward: **a field on the profile** (`profile.birthday DATE NULL`, already
   the age too, always: it is information, `ambience.birthdays` only governs the decoration.
 - On the day: [26's](26-colour-and-ambience.md#seasons-and-occasions) bunting in the member's
   ink, Wusel's Partyhut, and a one-time cheer on that child's own device.
-- Grandparents and friends stay yearly events, as 23 decided. A yearly event can be marked
-  for Vorfreude like any other.
+- Grandparents and friends have the birthday list (below, since 2026-11-29). A yearly event
+  made before stays an event and can be marked for Vorfreude like any other.
+
+### The birthday list
+
+*Added 2026-11-29, issue #338, FR-1.24.* A yearly event knows no year of birth, so a
+grandmother's age had to be written into the title and corrected every year. The **birthday
+list** (*Geburtstagsliste*) keeps the birthdays of people outside the household: a name, a
+day and, when the family knows it, the year of birth. Its entries are birthdays, not people
+of the household: never called members, no profile, no colour, nothing to attend.
+
+- **Data.** `app.birthday_entry` (name of 1–80 characters, month, day, `birth_year` null or
+  from 1900 to this year, `countdown` null/true/false; at most 500 per household), read
+  through `api.birthday_entries`, written by `api.birthday_entry_save` and
+  `api.birthday_entry_delete` (migration `20261129110000_birthday_list.sql`, pgTAP
+  `330_birthday_list.test.sql`, feature flag `birthday-list`, error `WW-BDAY-001`). The same
+  name on the same day again answers the entry that is there. In the export.
+- **Who.** Every adult adds, changes and removes, on any device (the wall with an adult
+  acting); children and a device with nobody acting read.
+- **Entering.** Einstellungen → Familie → *Geburtstagsliste* (the next birthday first), and
+  the event editor: a new appointment has *Als Geburtstag eintragen* under Save, which
+  hands the title as the name and the start as the day to the entry sheet, asks for the
+  year of birth, and saves an entry instead of an event.
+- **Where it shows.** As information, like a member's birthday: the calendar's day,
+  three-day and week grids name the day's birthdays (the members' too, since this change)
+  in a row at the top of the pinned area, the month view has them with the cake, and the
+  wall's day header under the date (with `ambience.birthdays` on). "Oma wird 70" with a
+  year of birth, "Geburtstag von Jonas" without. 29 February follows the members' rule.
+  No bunting, party hat or cheer: decoration is for the household.
+- **Vorfreude.** `rituals.countdown_birthday_list` (household, **off** by default: a list of
+  forty birthdays would crowd out what the children look forward to) says whether the
+  list's birthdays count down; an entry's own `countdown` comes before it (*Wie für die
+  Familie eingestellt*, *Immer*, *Nie*). Members' birthdays count down as before.
+- **Not built:** the entries in the outbound calendar feed, in the appointment search and
+  in Siri's answers; other yearly dates (an anniversary, a name day) are a possible later
+  step, not now. Existing yearly birthday events are not converted.
 
 ## Vorfreude
 
@@ -67,6 +101,7 @@ can answer before anyone asks it (the vision's third property).
 | Source | Automatic | Example |
 |---|---|---|
 | A member's birthday | Yes | 🎂 "Olivias Geburtstag: noch 3× schlafen" |
+| A birthday of the birthday list | With `rituals.countdown_birthday_list` on, or the entry set to *Immer* | 🎂 "Oma wird 70 · noch 5× schlafen" |
 | The first day of Ferien | Yes, with `ambience.occasions` Ferien on | 🏖️ "Herbstferien: noch 5× schlafen" |
 | An adult coming back from `travel` lasting two nights or more | Yes, with `rituals.countdown_return` on | ✈️ "Papa ist in 2× schlafen zurück" |
 | Any event a member marks *Darauf freuen wir uns* | Marked by hand: `event.countdown` | 🦁 "Zoo: noch 9 Tage" |

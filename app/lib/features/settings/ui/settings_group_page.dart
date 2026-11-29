@@ -284,6 +284,12 @@ Widget _tileWidget(SettingsTile tile) => switch (tile) {
     icon: Icons.home_outlined,
     route: Routes.baselines,
   ),
+  SettingsTile.birthdayList => const _NavTile(
+    tile: SettingsTile.birthdayList,
+    tileKey: 'settings-birthday-list',
+    icon: Icons.cake_outlined,
+    route: Routes.birthdayList,
+  ),
   SettingsTile.reminders => const _NavTile(
     tile: SettingsTile.reminders,
     tileKey: 'settings-reminders',

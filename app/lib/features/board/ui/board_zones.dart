@@ -7,6 +7,8 @@ import 'package:wuselwall/app/theme/palette.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/ui/emoji_picture.dart';
+import 'package:wuselwall/features/birthdays/domain/birthday_entry.dart';
+import 'package:wuselwall/features/birthdays/ui/birthday_text.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/board/ui/board_fit.dart';
@@ -15,9 +17,7 @@ import 'package:wuselwall/features/board/ui/board_geometry.dart';
 import 'package:wuselwall/features/board/ui/board_grid.dart';
 import 'package:wuselwall/features/board/ui/board_primitives.dart';
 import 'package:wuselwall/features/board/ui/details/board_details.dart';
-import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/rituals/application/birthday_providers.dart';
-import 'package:wuselwall/features/rituals/domain/countdown.dart';
 import 'package:wuselwall/features/rituals/domain/event_icons.dart';
 
 /// The day names row: each column's weekday and date,
@@ -146,7 +146,7 @@ class DayHeaderRow extends ConsumerWidget {
                                         // holiday stays in the label and the day.
                                         if (birthdays[i].isNotEmpty)
                                           birthdays[i]
-                                              .map((m) => m.displayName)
+                                              .map((b) => b.name)
                                               .join(' · '),
                                       })
                                         Text(
@@ -176,37 +176,29 @@ class DayHeaderRow extends ConsumerWidget {
   }
 }
 
-/// "Paul wird 8", or whose birthday it is when the age is unknown.
-String _birthdayOf(AppLocalizations l10n, Member m, DateTime day) {
-  final age = ageOn(m.birthday!, day);
-  return age > 0
-      ? l10n.countdownBirthdayTurns(m.displayName, age)
-      : l10n.countdownBirthdayOf(m.displayName);
-}
-
 /// The line under the date: the birthdays first, then the holiday; null for neither.
 /// [short] names only whose birthday it is ("🎂 Emma"), for a column with no room for
 /// the age; the footer's countdown and the semantics label ([_label]) still say it.
 String? _secondLine(
   BuildContext context,
   BoardDay day,
-  List<Member> birthdays, {
+  List<DayBirthday> birthdays, {
   bool short = false,
 }) {
   final parts = [
-    for (final m in birthdays)
-      short ? m.displayName : _birthdayOf(context.l10n, m, day.date),
+    for (final b in birthdays)
+      short ? b.name : dayBirthdayText(context.l10n, b),
     ?day.holiday?.name,
   ];
   return parts.isEmpty ? null : parts.join(' · ');
 }
 
 /// The column's label for screen readers: the date, the birthdays and the holiday.
-String _label(BuildContext context, BoardDay day, List<Member> birthdays) {
+String _label(BuildContext context, BoardDay day, List<DayBirthday> birthdays) {
   final holiday = day.holiday;
   return [
     context.fullDate(day.date),
-    for (final m in birthdays) _birthdayOf(context.l10n, m, day.date),
+    for (final b in birthdays) dayBirthdayText(context.l10n, b),
     if (holiday != null) context.l10n.boardHolidayLabel(holiday.name),
   ].join(', ');
 }

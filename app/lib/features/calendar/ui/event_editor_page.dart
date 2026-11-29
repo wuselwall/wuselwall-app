@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wuselwall/app/router.dart';
+import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/error/result.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/matching/matching_providers.dart';
@@ -15,6 +16,8 @@ import 'package:wuselwall/core/ui/ringed_avatar.dart';
 import 'package:wuselwall/core/ui/snackbars.dart';
 import 'package:wuselwall/core/ui/suggest_field.dart';
 import 'package:wuselwall/core/ui/time_wheel.dart';
+import 'package:wuselwall/features/birthdays/application/birthday_list_providers.dart';
+import 'package:wuselwall/features/birthdays/ui/birthday_entry_sheet.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
@@ -435,6 +438,20 @@ class _EventEditorFormState extends ConsumerState<_EventEditorForm> {
   }
 
   /// Als Vorlage speichern (specs/28): what the editor shows, without its date.
+  /// *Als Geburtstag eintragen*: what the form holds becomes an entry of the birthday
+  /// list (specs/27), the title as the name and the start as the day, instead of an
+  /// event. The sheet asks for the year of birth. When it saved, the editor closes as
+  /// after a save.
+  Future<void> _makeBirthday() async {
+    _syncText();
+    final added = await showBirthdayEntrySheet(
+      context,
+      name: _draft.title.trim(),
+      day: _draft.start,
+    );
+    if (added && mounted) context.pop(true);
+  }
+
   Future<void> _saveTemplate() async {
     _syncText();
     if (_draft.title.trim().isEmpty) {
@@ -787,6 +804,27 @@ class _EventEditorFormState extends ConsumerState<_EventEditorForm> {
               onPressed: _saving ? null : _save,
               child: Text(l10n.save),
             ),
+            // A new appointment may be somebody's birthday: that belongs on the
+            // birthday list, which knows the age (specs/27).
+            if (!_isEdit &&
+                widget.args?.tradition == null &&
+                _draft.kind == EventKind.appointment &&
+                ref.watch(canEditBirthdayListProvider)) ...[
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                key: const ValueKey('event-make-birthday'),
+                onPressed: _saving ? null : _makeBirthday,
+                icon: const Icon(Icons.cake_outlined),
+                label: Text(l10n.eventMakeBirthday),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                l10n.eventMakeBirthdayHelp,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: context.ww.ink2),
+              ),
+            ],
           ],
         ),
       ),

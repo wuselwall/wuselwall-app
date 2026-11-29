@@ -55,6 +55,7 @@ Les [rituels](/fr/guide/rituals) sont tous activés au départ. Chacun se modifi
 | **Souhaits ouverts par personne** | combien de souhaits peuvent attendre à la fois (1 à 3) | 1 |
 | **Le compte à rebours commence** | combien de jours avant un compte à rebours apparaît (7 à 60) | 7 jours |
 | **Compte à rebours avant un retour** | « De retour dans 2 dodos » quand un adulte part deux nuits ou plus | activé |
+| **Compte à rebours pour la liste d’anniversaires** | décompte aussi les jours jusqu’aux anniversaires de la [liste d’anniversaires](/fr/guide/rituals#birthday-list) ; chaque entrée peut être réglée autrement | désactivé |
 
 Les questions à table suivent l’âge des enfants, d’après leur anniversaire. Si deux enfants ont 5 ans d’écart ou plus, chacun reçoit sa question : côte à côte sur le mur, une carte chacun sur **Aujourd’hui**, et sur sa propre vue un enfant ne voit que la question de son âge. Sans aucun anniversaire, les questions conviennent aux enfants de 5 à 7 ans. L’anniversaire est facultatif : saisissez-le sur la page de la personne ou en ajoutant les enfants pour la première fois.
 

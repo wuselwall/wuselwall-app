@@ -1168,6 +1168,14 @@ const _catalogue = <_Definition>[
     selfService: false,
   ),
   (
+    key: 'rituals.countdown_birthday_list',
+    scope: SettingScope.household,
+    type: SettingType.boolean,
+    defaultValue: false,
+    constraints: {},
+    selfService: false,
+  ),
+  (
     key: 'meals.wishes',
     scope: SettingScope.household,
     type: SettingType.enumeration,

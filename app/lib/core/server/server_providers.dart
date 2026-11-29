@@ -51,6 +51,11 @@ const featureTrips = 'trips';
 /// things to bring"). Announced by the migration 20261117100000.
 const featurePackItems = 'pack-items';
 
+/// The server keeps the family's birthday list: birthdays of people outside the
+/// household, with their year of birth (specs/27 "The birthday list"). Announced by the
+/// migration 20261129110000.
+const featureBirthdayList = 'birthday-list';
+
 /// The server offers opt-in weather and map services through the family's own server
 /// (ADR-023, specs/30 "Services"). Announced by the migration 20261115100000.
 const featureServices = 'services';
@@ -98,6 +103,12 @@ final tripsSupportedProvider = Provider<bool>(
 /// hidden (the packing list still shows the subjects' equipment).
 final packItemsSupportedProvider = Provider<bool>(
   (ref) => ref.watch(serverSupportsProvider(featurePackItems)),
+);
+
+/// Whether the server keeps a birthday list; without, the list, the editor's button and
+/// the setting are hidden.
+final birthdayListSupportedProvider = Provider<bool>(
+  (ref) => ref.watch(serverSupportsProvider(featureBirthdayList)),
 );
 
 /// Whether the server has the opt-in services (ADR-023); without, the settings page and
