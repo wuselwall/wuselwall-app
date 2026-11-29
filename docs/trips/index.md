@@ -13,6 +13,8 @@ Reisen sind ein Ort für alles, was ihr für einen Urlaub sammelt: Wunschziele, 
 
 Gibt es den Eintrag nicht, ist der Server eurer Familie noch älter. Er erscheint, sobald er aktualisiert ist.
 
+Eltern können Reisen unter **Einstellungen → Familie → Funktionen** ausschalten. Dann verschwinden sie überall in der App; gelöscht wird nichts. Der Termin einer geplanten oder festen Reise bleibt im Kalender stehen, ändern lässt er sich erst wieder, wenn Reisen eingeschaltet sind.
+
 ## Wer was kann {#who}
 
 **Erwachsene planen, Kinder freuen sich.**
