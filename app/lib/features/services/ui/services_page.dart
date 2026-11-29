@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/app/theme/ui_register.dart';
@@ -16,15 +17,17 @@ import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/ui/guardian_gate.dart';
 import 'package:wuselwall/features/services/application/service_actions.dart';
 import 'package:wuselwall/features/services/application/service_providers.dart';
+import 'package:wuselwall/features/services/application/services_slots.dart';
 import 'package:wuselwall/features/services/domain/service_models.dart';
 import 'package:wuselwall/features/services/ui/service_provider_card.dart';
-import 'package:wuselwall/features/services/ui/trip_home_editor.dart';
 import 'package:wuselwall/features/settings/application/settings_view.dart';
 import 'package:wuselwall/features/settings/ui/settings_view_switch.dart';
 
 /// Wetter und Karten (`Routes.servicesSettings`): a guardian switches providers on and
-/// off, stores their keys and sets the home place (ADR-023, specs/30 "Services"). Others
-/// see the same state read-only.
+/// off and stores their keys (ADR-023, specs/30 "Services"); other modules add their parts
+/// above the providers through [servicesPageSectionSlot] (the trips' home place). Others see
+/// the same state read-only. With the module off (ADR-024) the page says it is not
+/// available and asks the server nothing.
 class ServicesPage extends ConsumerWidget {
   const ServicesPage({super.key});
 
@@ -33,6 +36,7 @@ class ServicesPage extends ConsumerWidget {
     final l10n = context.l10n;
     final available =
         ref.watch(servicesSupportedProvider) &&
+        ref.watch(moduleOnProvider('services')) &&
         ref.watch(uiRegisterProvider) == UiRegister.adult;
     return Scaffold(
       appBar: AppBar(
@@ -88,8 +92,10 @@ class ServicesPage extends ConsumerWidget {
             ),
           ),
         const SizedBox(height: Tokens.space4),
-        TripHomeEditor(canEdit: canEdit),
-        const SizedBox(height: Tokens.space4),
+        for (final section in ref.slot(servicesPageSectionSlot)) ...[
+          section(canEdit),
+          const SizedBox(height: Tokens.space4),
+        ],
         Semantics(
           header: true,
           child: Text(

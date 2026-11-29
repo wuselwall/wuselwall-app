@@ -4,12 +4,12 @@ import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/error/result.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
+import 'package:wuselwall/core/links/open_links.dart';
 import 'package:wuselwall/core/ui/snackbars.dart';
 import 'package:wuselwall/features/identity/ui/guardian_gate.dart';
 import 'package:wuselwall/features/services/application/service_actions.dart';
 import 'package:wuselwall/features/services/domain/service_models.dart';
 import 'package:wuselwall/features/services/ui/service_labels.dart';
-import 'package:wuselwall/features/trips/ui/trip_links.dart';
 
 /// One provider of the services page (ADR-023): what it is, what it costs and offers, and
 /// in words what it receives; the switch, its key (write-only) and a test. In Advanced a

@@ -12,6 +12,8 @@ The services can add:
 
 You switch it on under **Settings → Calendar & school → Sharing and connections → Weather and maps**. Only parents can do that. Other adults see the page and the note **A parent can change this**.
 
+Weather and maps as a whole can be switched off under **Settings → Family → [Functions](/en/settings/household#functions)**. Your server then asks no provider and the page disappears; nothing is deleted: the providers, their order and the keys are back as soon as you switch the function on again.
+
 <Shot name="settings-services" alt="The Weather and maps page with the home place and the provider Open-Meteo, switched on, with a Test button" />
 
 ## Three promises {#promises}

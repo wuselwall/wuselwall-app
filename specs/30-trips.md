@@ -300,6 +300,37 @@ days, route 30 days, map 30 days, forecast 3 hours) in `app.service_cache`, whic
 facts and no household. A provider declares how many calls an hour and a day are polite; the
 server counts and stops (`service_limit`).
 
+### Switching the module off (ADR-024)
+
+*2026-11-29, issue #352, migration `20261130116000_module_services.sql`, pgTAP
+`370_module_services.test.sql`.* Wetter und Karten is the module `services`; a guardian
+switches it off under Einstellungen → Familie → Funktionen (`module.services`). Off, no
+provider is called for that household and nothing is deleted.
+
+- **Guarded**: `app.service_provider` (`app.module_guard`: writes refused with `WW-MOD-001`,
+  the household's devices read no row, so `api.service_providers` is empty and
+  `api.service_provider_set` fails) and `app.service_secret` (the guard's trigger only: no
+  device role reads or writes it at all, and it keeps having no policy for one). The keys and
+  the order stay stored and are back when the module is switched on.
+- **The door refuses**: `api.service_request` checks `app.require_module('services')` after
+  the actor check, because it reads the providers as their owner. The `services` and `trips`
+  Edge Functions turn that refusal into a runner without providers (`servicesOff`): every ask
+  answers `service_off`, as for a family without an enabled provider, and neither the keys nor
+  the cache are read. Discovery in the trips still ranks the bundled catalogue, without weather.
+  `api.service_secrets` answers no key for such a household (a second lock); a call counter
+  (`api.service_report`) is refused by the guard.
+- **Not guarded**: `app.service_cache`. It has no household (public facts shared by the whole
+  server), so no family's switch can decide over it, and no device role reads it. The
+  catalogue of providers (action `catalogue`) is the server's own static list and contacts
+  nobody; the app does not ask for it while the module is off.
+- **Kept**: the export still carries `service_provider` (never `service_secret`). There is no
+  job of this module. Deleting a household with the module off takes the rows along.
+- **App**: `servicesOnProvider` (server offers it and the module is on) gates the catalogue,
+  the household's states, `serviceOffersProvider` and the place search, so a trip's forecast,
+  route, map and place search get nothing without asking the server. The home place on the
+  page belongs to the trips (`app.trip_home`) and reaches the page through the slot
+  `servicesPageSectionSlot`, filled by the trips' manifest.
+
 ## Data and contract
 
 `api_version` stays 1: everything is additive. Feature flags `services` and `trips`. An older

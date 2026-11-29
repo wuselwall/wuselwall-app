@@ -44,8 +44,6 @@
     "features/search/ui/search_page.dart -> meals: core imports the module meals",
     "features/search/ui/search_page.dart -> shopping: core imports the module shopping",
     "features/search/ui/search_page.dart -> tasks: core imports the module tasks",
-    "features/services/ui/service_provider_card.dart -> trips: the module services names neither requires nor uses for trips",
-    "features/services/ui/trip_home_editor.dart -> trips: the module services names neither requires nor uses for trips",
     "features/settings/ui/learned_words_section.dart -> shopping: core imports the module shopping",
     "features/settings/ui/server_section.dart -> shopping: core imports the module shopping",
     "features/settings/ui/settings_group_page.dart -> rituals: core imports the module rituals",

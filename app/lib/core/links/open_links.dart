@@ -1,9 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// Handing a link, a phone number or an address of a trip entry to the phone's own apps
-/// (specs/30 "Options and the plan"): the browser, the dialler, the maps app. The app itself
-/// contacts none of them, and nothing here goes through the family's server.
+/// Handing a link, a phone number or an address to the phone's own apps: the browser, the
+/// dialler, the maps app. First written for a trip's entries (specs/30 "Options and the
+/// plan"), also used for a service provider's pages; shared by every feature, so it lives in
+/// core. The app itself contacts none of them, and nothing here goes through the family's
+/// server.
 ///
 /// Each returns false when nothing could be opened, so the page can say so.
 
