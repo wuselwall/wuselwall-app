@@ -581,6 +581,8 @@ class _Pinned extends StatelessWidget {
           )
         : content;
     return DecoratedBox(
+      // In front: behind, the weekend's ground covers the line in its columns.
+      position: DecorationPosition.foreground,
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: ww.line)),
       ),
