@@ -2917,6 +2917,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kidMealNoneLunch => 'Nothing is planned for lunch yet.';
 
   @override
+  String get kidMealNotPlanned => 'nothing planned yet';
+
+  @override
+  String get kidEventsTomorrowTitle => 'My appointments tomorrow';
+
+  @override
   String get kidEventsTitle => 'My appointments today';
 
   @override
@@ -5919,6 +5925,23 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get countdownBirthdayYou => 'Your birthday';
+
+  @override
+  String countdownBirthdayYouTurn(int age) {
+    String _temp0 = intl.Intl.pluralLogic(
+      age,
+      locale: localeName,
+      other: 'You turn $age',
+      one: 'You turn 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get countdownBirthdayYouToday => 'It\'s YOUR birthday!';
 
   @override
   String countdownHomecoming(String name) {

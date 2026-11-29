@@ -147,6 +147,17 @@ age and the device (`features/kid/application/child_view.dart`):
   two weekdays) and no way to another day. A child of twelve or older in the adult register
   has a Calendar tab of the same four days with only their own appointments, without the
   week and month views (`CalendarMode.nextDays`). The kid register's *Mein Tag* shows today.
+- **Today is what is still to come** (issue #319). On today's page, in the simple view and
+  on *Mein Tag*, an appointment leaves the list one hour after it ended
+  (`kidEventsFor(minutesNow:)`; an all-day one stays the day). From noon, once none of
+  today's is running or still to come, tomorrow's follow under *Meine Termine morgen*
+  (`kidLooksToTomorrow`), only where `household.kid_calendar` is on. On another day nothing
+  says "heute": a meal reads "Abendessen: …", planned or not.
+- **A child's own birthday is theirs.** Where a child reads a birthday countdown (the kid
+  register's *Worauf ich mich freue*, Wusel's line, the countdown on a child's adult Today)
+  their own says "Du wirst 8" or "Dein Geburtstag", and on the day "DU hast Geburtstag!",
+  never their name as if it were a sibling's (`countdownTitle(viewer:)`). The wall and the
+  family's shared pages keep the name.
 - **Two switches for guardians**, `household.kid_shopping` and `household.kid_calendar`
   ([21](21-household-settings.md#household-and-members)). Shopping off: no Shopping tab or card
   for a child. Calendar off: a child sees only today (no day buttons, no Calendar tab).
@@ -269,6 +280,8 @@ everywhere, so the rules are the same on every screen:
 | Meals | The next week | Previous / next week |
 | Stundenplan (adult) | The next week | The arrows beside Monday and Friday |
 | Mein Stundenplan (kid) | The next school day, Monday to Friday | The day tabs |
+| Simple view (child under twelve): the day page and a day's lessons | The next of the child's days; on the lessons, back from the first day closes them | The day buttons, *Zurück* |
+| Simple view: the points | Towards the start only: back to the day page | *Zurück* |
 | Week board (kiosk) | Next week; back is this week, never further | **Nächste Woche** beside **Alle Termine** |
 | Dienstplan picker in the event editor | The next month | Previous / next month |
 | Shopping list item (adult only) | Takes it off, with **Rückgängig** for 5 s | Item sheet (long press, or a tap in Plan) → **Entfernen** |

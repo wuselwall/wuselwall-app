@@ -62,21 +62,52 @@ kidSchoolSummary(SchoolDay? day, int minutesNow) {
   );
 }
 
+/// How long an appointment that is over stays on today's list (minutes).
+const kidEventLingers = 60;
+
+/// From when a day's afternoon counts (minutes since midnight): the earliest that
+/// tomorrow's appointments join today's.
+const kidAfternoon = 12 * 60;
+
+/// How many minutes ago, at [minutesNow] of [day], [o] ended; null while it runs or is
+/// still to come. An all-day appointment lasts the whole day, and one that goes on past
+/// [day] is not over on it. Clock times are the household's, as the server sent them.
+int? kidEndedAgo(Occurrence o, DateTime day, int minutesNow) {
+  if (o.allDay || o.localEndDate.isAfter(kidDayOf(day))) return null;
+  final ends = o.localEnds ?? o.localStarts;
+  if (ends == null) return null;
+  final ago = minutesNow - minutesOf(ends);
+  return ago >= 0 ? ago : null;
+}
+
 /// The appointments a child attends on [day]: never presence bands, always in the
-/// order all-day first, then by start time.
+/// order all-day first, then by start time. With [minutesNow] (today's list), without
+/// the ones that ended more than an hour ago: what is done makes room for what comes.
 List<Occurrence> kidEventsFor(
   List<Occurrence> all,
   String actor,
-  DateTime day,
-) {
+  DateTime day, {
+  int? minutesNow,
+}) {
   final mine = [
     for (final o in all)
-      if (!o.isPresence && o.attendeeIds.contains(actor) && o.coversDay(day)) o,
+      if (!o.isPresence &&
+          o.attendeeIds.contains(actor) &&
+          o.coversDay(day) &&
+          (minutesNow == null ||
+              (kidEndedAgo(o, day, minutesNow) ?? 0) <= kidEventLingers))
+        o,
   ];
   int key(TimeOfDay? t) => t == null ? -1 : minutesOf(t);
   mine.sort((a, b) => key(a.localStarts).compareTo(key(b.localStarts)));
   return mine;
 }
+
+/// Whether today's page looks ahead to tomorrow's appointments: in the afternoon, once
+/// none of [today]'s is running or still to come. An all-day one does not hold it back.
+bool kidLooksToTomorrow(List<Occurrence> today, DateTime day, int minutesNow) =>
+    minutesNow >= kidAfternoon &&
+    today.every((o) => o.allDay || kidEndedAgo(o, day, minutesNow) != null);
 
 /// Where a member is on the day at [index] of the board: the presence band that covers
 /// it, else their usual place (today the slot at [nowMinutes]); outside the week, their

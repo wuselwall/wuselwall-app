@@ -1645,6 +1645,11 @@
   },
   "kidMealNoneDinner": "Nothing is planned for tonight yet.",
   "kidMealNoneLunch": "Nothing is planned for lunch yet.",
+  "kidMealNotPlanned": "nothing planned yet",
+  "@kidMealNotPlanned": {
+    "description": "After a meal slot's name and a colon on a day other than today: Dinner: nothing planned yet."
+  },
+  "kidEventsTomorrowTitle": "My appointments tomorrow",
   "kidEventsTitle": "My appointments today",
   "kidAllDay": "all day",
   "kidTodayMarker": "Today",
@@ -3527,6 +3532,23 @@
         "type": "int"
       }
     }
+  },
+  "countdownBirthdayYou": "Your birthday",
+  "@countdownBirthdayYou": {
+    "description": "A birthday countdown's title as the birthday child reads it, when the age is unknown."
+  },
+  "countdownBirthdayYouTurn": "{age, plural, =1{You turn 1} other{You turn {age}}}",
+  "@countdownBirthdayYouTurn": {
+    "description": "A birthday countdown's title as the birthday child reads it, before the day.",
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "countdownBirthdayYouToday": "It's YOUR birthday!",
+  "@countdownBirthdayYouToday": {
+    "description": "A birthday countdown's title as the birthday child reads it on the day itself; the capitals stress whose day it is."
   },
   "countdownHomecoming": "{name} comes home",
   "@countdownHomecoming": {

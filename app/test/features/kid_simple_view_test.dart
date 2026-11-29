@@ -130,14 +130,16 @@ Occurrence _appointment(
 );
 
 /// The week board of the wall, with the family in household order.
-WeekBoard _wallBoard() {
+WeekBoard _wallBoard() => WeekBoard.fromJson(_wallBoardJson());
+
+Map<String, dynamic> _wallBoardJson() {
   final today = testNow();
   final monday = DateTime(
     today.year,
     today.month,
     today.day,
   ).subtract(Duration(days: today.weekday - 1));
-  return WeekBoard.fromJson({
+  return {
     'week_start': _iso(monday),
     'today': _iso(today),
     'generated_at': today.toUtc().toIso8601String(),
@@ -171,7 +173,7 @@ WeekBoard _wallBoard() {
       {'member_id': _anna, 'count': 1},
     ],
     'shopping_count': 0,
-  });
+  };
 }
 
 /// The app of the running test, unmounted at its end: the wall keeps timers in its
@@ -196,6 +198,7 @@ Future<ProviderContainer> _pump(
   FakeCalendarRepository? calendarRepository,
   FakeTasksApi? tasks,
   FakeBoardRepository? board,
+  DateTime? now,
   Size size = const Size(1000, 1600),
 }) async {
   final container = await pumpApp(
@@ -209,6 +212,7 @@ Future<ProviderContainer> _pump(
           members: _members,
         ),
         shopping: FakeShoppingRepository([item('i1', 'Milk')]),
+        now: now,
       ),
       householdSettingsRepositoryProvider.overrideWithValue(
         _Settings(_catalogue(shopping: shopping, calendar: calendar)),
@@ -403,6 +407,134 @@ void main() {
       await _tapKey(t, 'kid-simple-day-0');
       expect(find.text('Dentist Anna'), findsOneWidget);
       expect(find.text(_en.kidTasksTitle), findsOneWidget);
+    });
+
+    _test('a swipe steps through the days, as the day buttons do', (t) async {
+      final today = _today();
+      final tomorrow = DateTime(today.year, today.month, today.day + 1);
+      await _pump(
+        t,
+        calendarRepository: FakeCalendarRepository([
+          _appointment('a-today', 'Dentist Anna', today, [_anna]),
+          _appointment('a-tomorrow', 'Swimming Anna', tomorrow, [_anna]),
+        ]),
+      );
+      await _choose(t, _anna);
+      final page = find.byKey(const ValueKey('kid-simple-days'));
+
+      await t.fling(page, const Offset(-300, 0), 1000);
+      await t.pumpAndSettle();
+      expect(find.text('Swimming Anna'), findsOneWidget);
+      expect(find.text('Dentist Anna'), findsNothing);
+
+      await t.fling(page, const Offset(300, 0), 1000);
+      await t.pumpAndSettle();
+      expect(find.text('Dentist Anna'), findsOneWidget);
+
+      // Today is the first day: a swipe back stays there.
+      await t.fling(page, const Offset(300, 0), 1000);
+      await t.pumpAndSettle();
+      expect(find.text('Dentist Anna'), findsOneWidget);
+    });
+
+    _test('a swipe back closes the points', (t) async {
+      await _pump(t);
+      await _choose(t, _anna);
+      await _tapKey(t, 'kid-simple-points');
+      expect(find.byType(KidPointsPage), findsOneWidget);
+
+      await t.fling(find.byType(KidPointsPage), const Offset(300, 0), 1000);
+      await t.pumpAndSettle();
+
+      expect(find.byType(KidPointsPage), findsNothing);
+      expect(find.byKey(const ValueKey('kid-simple-days')), findsOneWidget);
+    });
+
+    _test('in the afternoon, with today\'s appointments over for an hour, '
+        'tomorrow\'s take their place', (t) async {
+      final today = _today();
+      final tomorrow = DateTime(today.year, today.month, today.day + 1);
+      await _pump(
+        t,
+        // The appointments are from 15:00 to 16:00.
+        now: DateTime(today.year, today.month, today.day, 17, 30),
+        calendarRepository: FakeCalendarRepository([
+          _appointment('a-today', 'Dentist Anna', today, [_anna]),
+          _appointment('a-tomorrow', 'Swimming Anna', tomorrow, [_anna]),
+          _appointment('b-tomorrow', 'Piano Ben', tomorrow, [_ben]),
+        ]),
+      );
+      await _choose(t, _anna);
+
+      expect(find.text('Dentist Anna'), findsNothing);
+      expect(find.text(_en.kidEventsTitle), findsNothing);
+      expect(find.text(_en.kidEventsTomorrowTitle), findsOneWidget);
+      expect(find.text('Swimming Anna'), findsOneWidget);
+      expect(find.text('Piano Ben'), findsNothing);
+    });
+
+    _test(
+      'an appointment that ended within the hour stays, beside tomorrow\'s',
+      (t) async {
+        final today = _today();
+        final tomorrow = DateTime(today.year, today.month, today.day + 1);
+        await _pump(
+          t,
+          now: DateTime(today.year, today.month, today.day, 16, 30),
+          calendarRepository: FakeCalendarRepository([
+            _appointment('a-today', 'Dentist Anna', today, [_anna]),
+            _appointment('a-tomorrow', 'Swimming Anna', tomorrow, [_anna]),
+          ]),
+        );
+        await _choose(t, _anna);
+
+        expect(find.text('Dentist Anna'), findsOneWidget);
+        expect(find.text('Swimming Anna'), findsOneWidget);
+      },
+    );
+
+    _test('does not look ahead where the family switched the calendar off', (
+      t,
+    ) async {
+      final today = _today();
+      final tomorrow = DateTime(today.year, today.month, today.day + 1);
+      await _pump(
+        t,
+        calendar: false,
+        now: DateTime(today.year, today.month, today.day, 17, 30),
+        calendarRepository: FakeCalendarRepository([
+          _appointment('a-tomorrow', 'Swimming Anna', tomorrow, [_anna]),
+        ]),
+      );
+      await _choose(t, _anna);
+
+      expect(find.text('Swimming Anna'), findsNothing);
+      expect(find.text(_en.kidEventsTomorrowTitle), findsNothing);
+    });
+
+    _test('a meal of another day is not "tonight"', (t) async {
+      final today = _today();
+      final tomorrow = DateTime(today.year, today.month, today.day + 1);
+      final json = _wallBoardJson();
+      for (final d in (json['days'] as List).cast<Map<String, dynamic>>()) {
+        d['meals'] = [
+          {'slot': 'lunch', 'title': 'Soup'},
+          {'slot': 'dinner', 'title': null},
+        ];
+      }
+      await _pump(t, board: FakeBoardRepository(WeekBoard.fromJson(json)));
+      await _choose(t, _anna);
+      expect(find.text(_en.kidMealLunch('Soup')), findsOneWidget);
+      expect(find.text(_en.kidMealNoneDinner), findsOneWidget);
+
+      // A Sunday's tomorrow is in next week's board, which this fake does not have.
+      if (tomorrow.weekday == DateTime.monday) return;
+      await _tapKey(t, 'kid-simple-day-1');
+
+      expect(find.text(_en.kidMealLunch('Soup')), findsNothing);
+      expect(find.text(_en.kidMealNoneDinner), findsNothing);
+      expect(find.text('Lunch: Soup'), findsOneWidget);
+      expect(find.text('Dinner: nothing planned yet'), findsOneWidget);
     });
 
     _test('has the Shopping card only where the family switched it on', (

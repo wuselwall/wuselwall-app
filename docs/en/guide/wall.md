@@ -10,7 +10,9 @@ A child under 12 gets the simple view as soon as they have tapped their name, on
 
 At the top, [Wusel](/en/guide/wusel) greets the child, with their points beside it. A tap on the points opens the page with rewards and badges; **Back** at the top returns to the page.
 
-Below are four day buttons: **Today**, **Tomorrow** and the two following weekdays by name. The child can look at today and the next three days, and no further. There is no other calendar for them.
+Below are four day buttons: **Today**, **Tomorrow** and the two following weekdays by name. The child can look at today and the next three days, and no further. There is no other calendar for them. Instead of tapping, the child can also **swipe**: left for the next day, right to go back. The lessons step through the days the same way, and a swipe to the right closes the points again.
+
+On **Today**, an appointment leaves the list one hour after it ended. From noon, once no appointment of today is still to come, **My appointments tomorrow** already appear below (only while the calendar for children is on). On the child's own birthday the page does not say their name but "It's YOUR birthday!".
 
 <Shot name="kid-days" alt="A child's simple view with the Tomorrow button chosen and the things for tomorrow below it" wide />
 

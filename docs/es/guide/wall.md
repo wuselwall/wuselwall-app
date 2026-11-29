@@ -10,7 +10,9 @@ Un niño menor de 12 años recibe la vista sencilla en cuanto toca su nombre, en
 
 Arriba, [Wusel](/es/guide/wusel) saluda al niño, con sus puntos al lado. Un toque en los puntos abre la página de recompensas e insignias; **Atrás**, arriba, vuelve a la página.
 
-Debajo hay cuatro botones de día: **Hoy**, **Mañana** y los dos días siguientes con su nombre. El niño puede mirar hoy y los tres días siguientes, y no más allá. No tiene otro calendario.
+Debajo hay cuatro botones de día: **Hoy**, **Mañana** y los dos días siguientes con su nombre. El niño puede mirar hoy y los tres días siguientes, y no más allá. No tiene otro calendario. En lugar de tocar, el niño también puede **deslizar**: hacia la izquierda para el día siguiente, hacia la derecha para volver. Las clases se hojean igual, y un deslizamiento hacia la derecha cierra los puntos.
+
+En **Hoy**, una cita sale de la lista una hora después de terminar. A partir del mediodía, cuando ya no queda ninguna cita por llegar hoy, debajo aparecen ya **Mis citas de mañana** (solo si el calendario para niños está activado). En su propio cumpleaños el niño no lee su nombre, sino «¡Es TU cumpleaños!».
 
 <Shot name="kid-days" alt="La vista sencilla de un niño con el botón Mañana elegido y, debajo, lo que hay para mañana" wide />
 
