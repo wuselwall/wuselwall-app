@@ -269,6 +269,15 @@ fades out at the edge where more lies beyond it (`EdgeFade` in `core/ui`), so a 
 the edge reads as "scroll for more"; a control beside the row (the list pencil) sits
 outside it and never over a chip.
 
+### Header actions
+
+A header is a sky or a module's band ([26](26-colour-and-ambience.md)), and a bare icon gets
+lost on both, most of all in the dark. A header's own actions (the search, the settings
+gear) therefore sit on a disc: fill `surfaceContainerLow` at 92 %, the same as the wall's
+next-up pill, the icon filled and in `ink`, in every theme. Disc 40 with a 24 icon inside
+the register's touch target (48, for children 56); on the wall 48 with a 30 icon inside a
+56 target (`HeaderIconButton` in `core/ui`). `ink-3` is never used for an icon on a header.
+
 ### Who is here
 
 The dock that asks who is acting and the button that lets them go

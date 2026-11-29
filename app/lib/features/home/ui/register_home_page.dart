@@ -10,6 +10,7 @@ import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/app/theme/ui_register.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
+import 'package:wuselwall/core/ui/header_icon_button.dart';
 import 'package:wuselwall/core/ui/module_band.dart';
 import 'package:wuselwall/core/ui/nav_labels.dart';
 import 'package:wuselwall/core/ui/system_bars.dart';
@@ -117,11 +118,13 @@ class RegisterHomePage extends ConsumerWidget {
       if (adult && tab != HomeTab.calendar) const _SearchButton(),
       // A family tablet with nobody selected has no gear (specs/09).
       if (ref.watch(settingsGearVisibleProvider))
-        IconButton(
+        HeaderIconButton(
           tooltip: l10n.settingsTitle,
-          icon: const Icon(Icons.settings),
+          icon: Icons.settings,
           onPressed: () => unawaited(openSettings(context, ref)),
         ),
+      // The last disc keeps its distance from the screen's edge.
+      const SizedBox(width: 8),
     ];
     // Each module has its band (specs/26): the app bar and the selected destination
     // take it, so moving between modules is moving between colours.
@@ -238,10 +241,10 @@ class _SearchButton extends StatelessWidget {
   const _SearchButton();
 
   @override
-  Widget build(BuildContext context) => IconButton(
+  Widget build(BuildContext context) => HeaderIconButton(
     key: const ValueKey('home-search'),
     tooltip: context.l10n.searchTitle,
-    icon: const Icon(Icons.search),
+    icon: Icons.search,
     onPressed: () => unawaited(context.push(Routes.search)),
   );
 }
