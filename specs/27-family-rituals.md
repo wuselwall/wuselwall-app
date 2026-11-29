@@ -133,7 +133,7 @@ The wording uses the member labels the household already uses on the board
 
 **Data.** `event.countdown BOOLEAN DEFAULT false` and `event.icon_key TEXT NULL` (one of the 158
 pictures of the `events` set, `assets/emoji/events/`, listed by group in
-`features/rituals/domain/event_icons.dart`). Both travel in `api.event_save`'s JSON. The server
+`features/calendar/domain/event_icons.dart`). Both travel in `api.event_save`'s JSON. The server
 keeps any key of the right form (`^[a-z0-9_]{1,40}$`), so a picture added later needs no
 migration, and an app that does not know a key shows no picture.
 Members who may edit their own events (`calendar.members_edit_own_events`) may mark them. A
