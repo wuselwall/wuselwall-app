@@ -21,7 +21,7 @@ Dieselben Treffer findest du auch in der [Suche über alles](/guide/concepts#sea
 ## Die Gruppen {#the-areas}
 
 - **Persönlich** (sobald jemand ausgewählt ist; auf dem eigenen Handy immer): **Wusel** und **Was Wusel trägt**, der **Ton** beim Abhaken und auf dem eigenen Handy die **Benachrichtigungen**: **Erinnerungen** auf diesem Handy, Morgenübersicht, Erinnerung vor Terminen, Einpack-Erinnerung und wann unsichere Termine nachgefragt werden. Sie gelten nur für die ausgewählte Person (siehe [Wusel und Farben](/guide/wusel#how-lively))
-- **Familie**: das **Familienprofil** (Name, Zeitzone, Datenexport, Löschen), die **Region** (Land, Kanton oder Bundesland, Gemeinde), nach der Feiertage und Schulferien gelten, die **Mitglieder**, die **übliche Woche** und zwei Schalter für Kinder (beide auch in der Ansicht **Einfach**): **Einkaufen für Kinder** (ob Kinder eine Einkaufsliste haben; in einer neuen Familie aus, Familien, die WuselWall schon nutzten, behalten sie an) und **Kalender für Kinder** (ob Kinder ihre eigenen Termine für heute und die nächsten drei Tage sehen; an; ist er aus, sehen sie nur heute). Beide gelten auch auf dem Tablet für alle, solange niemand seinen Namen getippt hat; was sie dort und an der Wand ändern, steht unter [Einkaufen und Kalender für Kinder](/guide/wall#kids-switches). Die Region wählst du beim Anlegen der ersten Schule; hier kannst du sie später ändern
+- **Familie**: das **Familienprofil** (Name, Zeitzone, Datenexport, Löschen), die **Region** (Land, Kanton oder Bundesland, Gemeinde), nach der Feiertage und Schulferien gelten, die **Mitglieder**, die **übliche Woche** die **Funktionen** (siehe [unten](#functions)) und zwei Schalter für Kinder (beide auch in der Ansicht **Einfach**): **Einkaufen für Kinder** (ob Kinder eine Einkaufsliste haben; in einer neuen Familie aus, Familien, die WuselWall schon nutzten, behalten sie an) und **Kalender für Kinder** (ob Kinder ihre eigenen Termine für heute und die nächsten drei Tage sehen; an; ist er aus, sehen sie nur heute). Beide gelten auch auf dem Tablet für alle, solange niemand seinen Namen getippt hat; was sie dort und an der Wand ändern, steht unter [Einkaufen und Kalender für Kinder](/guide/wall#kids-switches). Die Region wählst du beim Anlegen der ersten Schule; hier kannst du sie später ändern
 - **Aufgaben & Belohnungen**: Punkte für eine Pflicht und für eine Extra-Aufgabe, ob neue Aufgaben Pflicht oder Extra sind, ob Eltern Aufgaben prüfen, wie viele **Serien-Joker** es pro Monat gibt und ob **Belohnungen Freigabe brauchen**
 - **Kalender & Schule**: ob Kinder ihre eigenen Termine ändern, welche neuen Termine auf der Küchenwand erscheinen, ob Kinder Plan-Änderungen melden und ob der Hinweis **Sachen für morgen** erscheint. In der Ansicht **Erweitert** kommt **Teilen und Verbindungen** dazu: Familienkalender teilen und Kalender von außen. Auch in dieser Gruppe steht [Wetter und Karten](/settings/services) für die Reisen.
 - **Essen**: welche Mahlzeit an **Schultagen** und an **freien Tagen** (Wochenende, Feiertage, Ferien) die warme ist, mit zwei Schaltern, **Mittagessen** und **Abendessen** (Standard: abends an Schultagen, mittags an freien Tagen). Sind beide an, gibt es zwei warme Mahlzeiten: Mittag- und Abendessen stehen auf der Wand, im Essensplan und auf **Heute** beide als Hauptmahlzeiten, und die Tischfrage fragt zu beiden. Sind beide aus, gibt es keine warme Mahlzeit: Dann bleibt die Mahlzeitenzeile der Wand für den Tag leer, die Tischfrage geht zum Abendessen und ein Wunschessen landet auf dem Abendessen. Außerdem: dass **abwesend heißt nicht essen**, bis wann Betreuung mittags zählt und das Wunschessen
@@ -40,6 +40,29 @@ Auf einem Tablet für alle oder an der Wandanzeige sehen Eltern, die ihren Namen
 <Shot name="settings-tasks" alt="Die Gruppe Aufgaben & Belohnungen mit ihren Einstellungen" />
 
 Die Beschreibung jeder Einstellung steht direkt darunter. Sie erklärt, was sich ändert.
+
+## Funktionen ein- und ausschalten {#functions}
+
+Nicht jede Familie braucht alles. Unter **Einstellungen → Familie → Funktionen** hat jede Funktion der App einen eigenen Schalter, in beiden Ansichten:
+
+- **Stundenplan**: Stundenplan, Schulen und was mitzubringen ist
+- **Aufgaben**: Aufgaben, Punkte und Belohnungen
+- **Essen**: der Essensplan mit Rezepten und Ideen
+- **Einkaufsliste**: Einkaufslisten und der Einkaufsmodus
+- **Reisen**: Reisen planen, vergleichen und packen
+- **Rituale**: Tischfrage, Wochenrückblick, Vorfreude und Wunschessen
+- **Wetter und Karten**: Wetter, Ortssuche, Routen und Kartenbilder von Anbietern, die ihr einschaltet
+- **Siri und Assistenten**: Siri über Apple Kurzbefehle und die Schlüssel dafür
+
+Unter jedem Schalter steht der Hinweis: „Aus: verschwindet überall in der App. Gelöscht wird nichts.“ Schaltest du eine Funktion aus, verschwindet ihr Tab auf dem Startbildschirm und ihre Gruppe in den Einstellungen. Alles, was ihr eingetragen habt, bleibt gespeichert; schaltest du sie wieder ein, ist alles wieder da.
+
+Nur Eltern können die Funktionen ändern. Der Kalender und Wusel sind immer da und haben keinen Schalter.
+
+::: warning Noch nicht überall
+In dieser Version verschwinden der Tab und die Einstellungen einer ausgeschalteten Funktion. Ihre Karten auf **Heute**, auf der Wandanzeige und auf dem Startbildschirm der Kinder folgen in den nächsten Updates. Ein Server, der älter ist als diese Version, hat den Abschnitt **Funktionen** noch nicht.
+:::
+
+<Shot name="settings-functions" alt="Die Gruppe Familie mit dem Abschnitt Funktionen und seinen Schaltern" />
 
 ## Rituale {#rituals}
 

@@ -21,7 +21,7 @@ The same results are in the [search over everything](/en/guide/concepts#search) 
 ## The groups {#the-areas}
 
 - **Personal** (as soon as someone is chosen; always on your own phone): **Wusel** and **Wusel's outfit**, the **sound** when a chore is ticked and, on your own phone, the **notifications**: **Reminders** on this phone, the morning summary, the reminder before appointments, the packing reminder and when uncertain appointments are asked about. They apply only to the person chosen (see [Wusel and colours](/en/guide/wusel#how-lively))
-- **Family**: the **family profile** (name, time zone, data export, delete), the **region** (country, canton or state, municipality) that public and school holidays follow, the **members**, the **usual week** and two switches for children (both also in the basic view): **Shopping for children** (whether children have a shopping list; off in a new family, while families that were already using WuselWall keep it on) and **Calendar for children** (whether children see their own appointments for today and the next three days; on, and when it is off they see only today). Both also apply on the tablet for everyone while nobody has tapped their name; what they change there and on the wall is under [Shopping and calendar for children](/en/guide/wall#kids-switches). You choose the region when you add the first school; you can change it here later
+- **Family**: the **family profile** (name, time zone, data export, delete), the **region** (country, canton or state, municipality) that public and school holidays follow, the **members**, the **usual week** the **functions** (see [below](#functions)) and two switches for children (both also in the basic view): **Shopping for children** (whether children have a shopping list; off in a new family, while families that were already using WuselWall keep it on) and **Calendar for children** (whether children see their own appointments for today and the next three days; on, and when it is off they see only today). Both also apply on the tablet for everyone while nobody has tapped their name; what they change there and on the wall is under [Shopping and calendar for children](/en/guide/wall#kids-switches). You choose the region when you add the first school; you can change it here later
 - **Tasks & rewards**: points for a duty and for a bonus chore, whether new chores are duties or bonuses, whether parents check chores, how many **streak jokers** there are per month and whether **rewards need approval**
 - **Calendar & school**: whether children change their own appointments, which new appointments appear on the kitchen wall, whether children may report timetable changes and whether the **equipment hint** appears. The **Advanced** view adds **Sharing and connections**: sharing the family calendar and outside calendars. This group also holds [Weather and maps](/en/settings/services) for trips.
 - **Meals**: which meal is the **warm meal** on **school days** and on **free days** (weekends, public holidays, school holidays): two toggle buttons, **Lunch** and **Dinner** (default: dinner on school days, lunch on free days). With both on, there are two warm meals: lunch and dinner appear together as the day's main meals on the wall, in the meal plan and on **Today**, and the table question asks at both. With both off there is no warm meal: the wall's meal row stays empty for that day, the table question goes with dinner and a meal wish lands on dinner. Also: that **away means not eating**, until when care counts as lunch, and meal wishes
@@ -40,6 +40,29 @@ On a tablet for everyone or the wall display, parents who have tapped their name
 <Shot name="settings-tasks" alt="The Tasks & rewards group with its settings" />
 
 Each setting's description is right below it and explains what changes.
+
+## Switching functions on and off {#functions}
+
+Not every family needs everything. Under **Settings → Family → Functions**, each function of the app has its own switch, in both views:
+
+- **Timetable**: timetable, schools and what to bring
+- **Tasks**: chores, points and rewards
+- **Meals**: the meal plan with recipes and ideas
+- **Shopping list**: shopping lists and the shopping mode
+- **Trips**: planning, comparing and packing for trips
+- **Rituals**: table question, weekly review, countdowns and meal wishes
+- **Weather and maps**: weather, place search, routes and map pictures from providers you switch on
+- **Siri and assistants**: Siri through Apple Shortcuts and the keys for it
+
+Under each switch a note says: “Off: gone from every screen. Nothing is deleted.” When you switch a function off, its tab disappears from the home screen and its group disappears from the settings. Everything you entered stays saved; switch the function on again and it is all back.
+
+Only parents can change the functions. The calendar and Wusel are always there and have no switch.
+
+::: warning Not everywhere yet
+In this version, the tab and the settings of a switched-off function disappear. Its cards on **Today**, on the wall display and on the children’s home screen follow in the next updates. A server older than this version does not have the **Functions** section yet.
+:::
+
+<Shot name="settings-functions" alt="The Family group with the Functions section and its switches" />
 
 ## Rituals {#rituals}
 
