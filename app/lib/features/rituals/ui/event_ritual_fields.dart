@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
-import 'package:wuselwall/core/ui/emoji_picture.dart';
 import 'package:wuselwall/features/calendar/ui/editor/event_draft.dart';
-import 'package:wuselwall/features/rituals/domain/event_icons.dart';
+import 'package:wuselwall/features/rituals/ui/event_icon_picker.dart';
 
 /// The event editor's part of a lighter day (specs/27): a picture, "Darauf freuen wir
 /// uns", and whether it is one of the family's traditions, with its meal.
@@ -67,27 +66,10 @@ class _EventRitualFieldsState extends State<EventRitualFields> {
             ),
           ),
         const SizedBox(height: Tokens.space2),
-        Wrap(
-          spacing: Tokens.space1,
-          runSpacing: Tokens.space1,
-          children: [
-            _IconChoice(
-              key: const ValueKey('event-icon-none'),
-              tooltip: l10n.eventIconNone,
-              selected: d.iconKey == null,
-              onTap: () => _pick(null),
-              child: const Icon(Icons.block, size: 22),
-            ),
-            for (final key in eventIconKeys)
-              _IconChoice(
-                key: ValueKey('event-icon-$key'),
-                tooltip: eventIconName(l10n, key),
-                selected: d.iconKey == key,
-                proposed: widget.iconProposed,
-                onTap: () => _pick(key),
-                child: EmojiPicture(eventIconAsset(key)!, size: 28),
-              ),
-          ],
+        EventIconRow(
+          selected: d.iconKey,
+          proposed: widget.iconProposed,
+          onPicked: _pick,
         ),
         SwitchListTile(
           key: const ValueKey('event-countdown'),
@@ -127,56 +109,6 @@ class _EventRitualFieldsState extends State<EventRitualFields> {
           ),
         ],
       ],
-    );
-  }
-}
-
-class _IconChoice extends StatelessWidget {
-  const _IconChoice({
-    required this.tooltip,
-    required this.selected,
-    required this.onTap,
-    required this.child,
-    this.proposed = false,
-    super.key,
-  });
-
-  final String tooltip;
-  final bool selected;
-
-  /// Selected by the title's proposal: outlined only, not filled.
-  final bool proposed;
-  final VoidCallback onTap;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Semantics(
-      selected: selected,
-      button: true,
-      label: tooltip,
-      child: Tooltip(
-        message: tooltip,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(12),
-          child: Container(
-            width: 48,
-            height: 48,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              color: selected && !proposed ? scheme.primaryContainer : null,
-              border: Border.all(
-                color: selected ? scheme.primary : scheme.outlineVariant,
-                width: selected ? 2 : 1,
-              ),
-            ),
-            child: ExcludeSemantics(child: child),
-          ),
-        ),
-      ),
     );
   }
 }
