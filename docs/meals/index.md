@@ -2,6 +2,8 @@
 
 Der Essensplan beantwortet die Frage „Was gibt’s heute?“. Aus den Rezepten entsteht dabei die Einkaufsliste.
 
+Braucht eure Familie keinen Essensplan, schaltet ihn ein Elternteil unter **Einstellungen → Familie → Funktionen** aus. Gelöscht wird nichts: Schaltet ihr **Essen** wieder ein, sind Plan und Rezepte zurück.
+
 <Shot name="meals-week" alt="Essensplan der Woche mit Mahlzeiten pro Tag" wide />
 
 ## Die Woche planen
@@ -52,7 +54,7 @@ WuselWall rechnet das automatisch aus. Wer zur Essenszeit verreist oder unterweg
 
 ## Einkaufsliste füllen
 
-**Einkaufsliste füllen** zeigt vorab, was für die geplanten Mahlzeiten fehlt, für welche Mahlzeit es ist und was schon auf der Liste steht. Tippe auf **Artikel hinzufügen**, und die Zutaten kommen auf die [Einkaufsliste](/shopping/add). Freie Notizen haben keine Zutaten, Rezepte schon. Ein Artikel aus dem Essensplan trägt die Markierung **Kommt aus dem Essensplan** und zeigt, für welches Essen er gebraucht wird, etwa „Für: Lasagne · Mi“.
+**Einkaufsliste füllen** zeigt vorab, was für die geplanten Mahlzeiten fehlt, für welche Mahlzeit es ist und was schon auf der Liste steht. Tippe auf **Artikel hinzufügen**, und die Zutaten kommen auf die [Einkaufsliste](/shopping/add). Freie Notizen haben keine Zutaten, Rezepte schon. Die Schaltfläche gibt es nur, solange die **Einkaufsliste** eingeschaltet ist. Ein Artikel aus dem Essensplan trägt die Markierung **Kommt aus dem Essensplan** und zeigt, für welches Essen er gebraucht wird, etwa „Für: Lasagne · Mi“.
 
 ### Beispiel: Pasta für Mittwoch
 

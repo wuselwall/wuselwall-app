@@ -2,6 +2,8 @@
 
 El plan responde a «¿Qué hay de comer?» y alimenta la lista de la compra.
 
+Si vuestra familia no necesita un plan de comidas, un adulto lo desactiva en **Ajustes → Familia → Funciones**. No se borra nada: al activar de nuevo **Comidas**, el plan y las recetas vuelven.
+
 <Shot name="meals-week" alt="Las comidas previstas para la semana" wide />
 
 ## Planificar la semana {#planning-the-week}
@@ -38,7 +40,7 @@ WuselWall usa la presencia y los horarios de cuidado. Quien está de viaje o aus
 
 ## Rellenar la compra {#filling-the-shopping-list}
 
-La vista previa muestra ingredientes, comidas de origen y lo que ya está en la lista. Añádelos a la [compra](/es/shopping/add). Una nota libre no tiene ingredientes; una receta sí. Los productos indican que vienen del plan y para qué comida son.
+La vista previa muestra ingredientes, comidas de origen y lo que ya está en la lista. Añádelos a la [compra](/es/shopping/add). Una nota libre no tiene ingredientes; una receta sí. El botón solo aparece mientras la **Lista de la compra** está activada. Los productos indican que vienen del plan y para qué comida son.
 
 ### Ejemplo: pasta el miércoles
 

@@ -2,6 +2,8 @@
 
 The meal plan answers the question "What's for dinner?". The shopping list grows out of it.
 
+If your family has no use for a meal plan, a parent switches it off under **Settings → Family → Functions**. Nothing is deleted: switch **Meals** on again and the plan and the recipes are back.
+
 <Shot name="meals-week" alt="Meal plan for the week with meals per day" wide />
 
 ## Planning the week
@@ -52,7 +54,7 @@ WuselWall works this out automatically. Anyone who is travelling or away at meal
 
 ## Filling the shopping list
 
-**Fill shopping list** previews what the planned meals still need, which meal each item is for and what is already on the list. Tap **Add item**, and the ingredients go onto the [shopping list](/en/shopping/add). Free-text notes have no ingredients; recipes do. An item that comes from the meal plan carries the label **From the meal plan** and shows which meal it is for, for example "For: Lasagne · Wed".
+**Fill shopping list** previews what the planned meals still need, which meal each item is for and what is already on the list. Tap **Add item**, and the ingredients go onto the [shopping list](/en/shopping/add). Free-text notes have no ingredients; recipes do. The button is there only while the **Shopping list** is switched on. An item that comes from the meal plan carries the label **From the meal plan** and shows which meal it is for, for example "For: Lasagne · Wed".
 
 ### Example: pasta on Wednesday
 
