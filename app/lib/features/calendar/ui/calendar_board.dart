@@ -39,13 +39,17 @@ const _allDayRowHeight = 52.0;
 const _pinnedRowsBeforeCap = 3;
 const _pinnedCapShare = 0.35;
 
+/// A tap on a free time starts a new event on the half hour it falls in.
+const _slotMinutes = 30;
+
 /// The grid opens at 07:00, or an hour before the first timed appointment if earlier.
 const _openHour = 7;
 
 /// The day, three-day or week grid (specs/05 "Views"). From the top: a header per
 /// column, then a pinned area (one presence lane per member who has presence, then the
 /// all-day chips) that stays put while the time grid from 06:00 to 22:00 scrolls under
-/// it. Weekends sit on sunken ground, like a paper calendar.
+/// it. Weekends sit on sunken ground, like a paper calendar. A tap on a free time of a
+/// day's column asks for a new event there ([onNewEvent]).
 class CalendarBoard extends StatefulWidget {
   const CalendarBoard({
     required this.view,
@@ -53,6 +57,7 @@ class CalendarBoard extends StatefulWidget {
     required this.members,
     required this.now,
     this.bottomClearance = 0,
+    this.onNewEvent,
     super.key,
   });
 
@@ -66,6 +71,10 @@ class CalendarBoard extends StatefulWidget {
   /// Room left under the time grid's last hour, so the floating buttons never cover
   /// it once scrolled to the end.
   final double bottomClearance;
+
+  /// A free time was tapped: the day (local midnight) and the half hour it falls in,
+  /// in minutes from midnight. Null: the grid's free room does nothing.
+  final void Function(DateTime day, int startMinute)? onNewEvent;
 
   @override
   State<CalendarBoard> createState() => _CalendarBoardState();
@@ -147,6 +156,7 @@ class _CalendarBoardState extends State<CalendarBoard> {
                             members: widget.members,
                             now: widget.now,
                             isToday: dateOnly(day) == today,
+                            onNewEvent: widget.onNewEvent,
                           ),
                         ),
                     ],
@@ -625,6 +635,7 @@ class _TimeCell extends StatelessWidget {
     required this.members,
     required this.now,
     required this.isToday,
+    this.onNewEvent,
   });
 
   final DateTime day;
@@ -632,6 +643,7 @@ class _TimeCell extends StatelessWidget {
   final List<Member> members;
   final DateTime now;
   final bool isToday;
+  final void Function(DateTime day, int startMinute)? onNewEvent;
 
   @override
   Widget build(BuildContext context) {
@@ -642,6 +654,7 @@ class _TimeCell extends StatelessWidget {
         isToday &&
         nowMinute >= gridStartHour * 60 &&
         nowMinute <= gridEndHour * 60;
+    final onNewEvent = this.onNewEvent;
     return SizedBox(
       height: _gridHeight,
       child: DecoratedBox(
@@ -654,6 +667,24 @@ class _TimeCell extends StatelessWidget {
             final width = constraints.maxWidth;
             return Stack(
               children: [
+                // Under the appointments: only the free room takes the tap. It adds
+                // no semantics (the appointments inside would be controls within a
+                // control); a screen reader and a keyboard have "Neuer Termin".
+                if (onNewEvent != null)
+                  Positioned.fill(
+                    child: MouseRegion(
+                      cursor: SystemMouseCursors.click,
+                      child: GestureDetector(
+                        key: ValueKey('calendar-free-${isoDate(day)}'),
+                        behavior: HitTestBehavior.opaque,
+                        excludeFromSemantics: true,
+                        onTapUp: (tap) => onNewEvent(
+                          dateOnly(day),
+                          _slotAt(tap.localPosition.dy),
+                        ),
+                      ),
+                    ),
+                  ),
                 for (var h = gridStartHour; h <= gridEndHour; h++)
                   Positioned(
                     top: _y(h * 60),
@@ -696,6 +727,14 @@ class _TimeCell extends StatelessWidget {
 double _blockHeight(DayBlock b) {
   final span = _y(b.end) - _y(b.start) - 2;
   return math.max(span, _minimumBlockHeight);
+}
+
+/// The half hour a y offset on the grid falls in, in minutes from midnight. The room
+/// under the last hour line belongs to the day's last half hour.
+int _slotAt(double y) {
+  final minute = gridStartHour * 60 + (y / _hourHeight * 60).floor();
+  final slot = minute - minute % _slotMinutes;
+  return slot.clamp(gridStartHour * 60, gridEndHour * 60 - _slotMinutes);
 }
 
 /// Minutes from midnight to a y offset on the grid.

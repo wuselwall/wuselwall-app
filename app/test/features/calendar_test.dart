@@ -551,6 +551,78 @@ void main() {
     });
 
     testWidgets(
+      'a tap on a free time starts a new event on that day at that half hour',
+      (t) async {
+        await pumpApp(
+          t,
+          overrides: baseOverrides(
+            identity: FakeIdentityRepository(current: device()),
+          ),
+          calendar: FakeCalendarRepository([
+            occ(
+              title: 'Turnen',
+              day: dayOfThisWeek(2),
+              from: const TimeOfDay(hour: 15, minute: 0),
+              to: const TimeOfDay(hour: 16, minute: 0),
+            ),
+          ]),
+        );
+        await openTab(t, 'Kalender');
+
+        // Wednesday at 09:40: 52 px an hour from 06:00.
+        final day = dayOfThisWeek(2);
+        final free = find.byKey(ValueKey('calendar-free-${isoDate(day)}'));
+        await t.tapAt(
+          t.getTopLeft(free) +
+              const Offset(12, (9 * 60 + 40 - 6 * 60) * 52 / 60),
+        );
+        await t.pumpAndSettle();
+        expect(find.byType(EventTemplatePage), findsOneWidget);
+        await t.tap(find.byKey(const ValueKey('event-template-blank')));
+        await t.pumpAndSettle();
+
+        final args = t
+            .widget<EventEditorPage>(find.byType(EventEditorPage))
+            .args!;
+        expect(args.date, day);
+        expect(args.startMinute, 9 * 60 + 30);
+        final context = t.element(find.byType(EventEditorPage));
+        expect(
+          find.text(context.time(const TimeOfDay(hour: 9, minute: 30))),
+          findsOneWidget,
+        );
+        expect(
+          find.text(context.time(const TimeOfDay(hour: 10, minute: 30))),
+          findsOneWidget,
+        );
+      },
+    );
+
+    testWidgets('an appointment keeps its own tap inside the free room', (
+      t,
+    ) async {
+      await pumpApp(
+        t,
+        overrides: baseOverrides(
+          identity: FakeIdentityRepository(current: device()),
+        ),
+        calendar: FakeCalendarRepository([
+          occ(
+            title: 'Turnen',
+            day: dayOfThisWeek(2),
+            from: const TimeOfDay(hour: 9, minute: 0),
+            to: const TimeOfDay(hour: 10, minute: 0),
+          ),
+        ]),
+      );
+      await openTab(t, 'Kalender');
+      await t.tap(find.text('Turnen'));
+      await t.pumpAndSettle();
+      expect(find.byType(EventTemplatePage), findsNothing);
+      expect(find.widgetWithText(AppBar, 'Termin bearbeiten'), findsOneWidget);
+    });
+
+    testWidgets(
       'the new-event button opens the editor, a block opens it with its title',
       (t) async {
         await pumpApp(

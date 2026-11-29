@@ -14,6 +14,7 @@ import 'package:wuselwall/features/calendar/ui/calendar_board.dart';
 import 'package:wuselwall/features/calendar/ui/calendar_layout.dart';
 import 'package:wuselwall/features/calendar/ui/calendar_month.dart';
 import 'package:wuselwall/features/calendar/ui/calendar_section.dart';
+import 'package:wuselwall/features/calendar/ui/event_edit_args.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/kid/application/child_view.dart';
@@ -87,6 +88,13 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
         members: members,
         now: now,
         bottomClearance: clearance,
+        // A tap on a free time is "Neuer Termin" for that day and time (specs/05).
+        onNewEvent: (day, startMinute) => unawaited(
+          context.push(
+            Routes.eventNew,
+            extra: EventEditArgs(date: day, startMinute: startMinute),
+          ),
+        ),
       ),
     );
   }

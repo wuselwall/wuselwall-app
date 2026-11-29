@@ -183,6 +183,7 @@ class _EventEditorFormState extends ConsumerState<_EventEditorForm> {
         template,
         day: widget.args?.date ?? now,
         defaultHour: math.min(now.hour + 1, 23),
+        startMinute: widget.args?.startMinute,
         // Before the members have loaded, the template's people are kept as they are.
         activeMembers: members == null
             ? template.attendeeIds
@@ -208,6 +209,7 @@ class _EventEditorFormState extends ConsumerState<_EventEditorForm> {
       _draft = EventDraft.forNew(
         day: DateTime(day.year, day.month, day.day),
         startHour: math.min(now.hour + 1, 23),
+        startMinute: widget.args?.startMinute,
         attendeeIds: {?actor},
       );
     }

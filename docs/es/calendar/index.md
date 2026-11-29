@@ -35,6 +35,8 @@ Los cumpleaños aparecen siempre en el mes, aunque la celebración **Cumpleaños
 
 Toca **Nuevo evento**: empieza el día que muestra el calendario (hoy, mientras hoy esté a la vista).
 
+En las vistas de día, 3 días y semana hay un camino más rápido, en la propia cuadrícula: toca o haz clic en una hora libre de un día. El nuevo evento empieza entonces ese día, en la media hora que has tocado (tocar a las 9:40 da las 9:30), también si eliges una plantilla; una plantilla de todo el día sigue siendo de todo el día. Tocar un evento existente abre ese evento, como antes.
+
 ### Empezar con una plantilla {#templates}
 
 Primero ves unas fichas, para no escribirlo todo desde cero:

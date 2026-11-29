@@ -35,6 +35,8 @@ Les anniversaires apparaissent toujours dans le mois, même si l’occasion **An
 
 Touchez **Nouvel événement** : il commence le jour affiché par le calendrier (aujourd’hui tant qu’aujourd’hui est visible).
 
+Dans les vues Jour, 3 jours et Semaine, il y a plus rapide, directement dans la grille : touchez ou cliquez sur une heure libre d’un jour. Le nouvel événement commence alors ce jour-là, à la demi-heure touchée (toucher à 9:40 donne 9:30), même si vous choisissez un modèle ; un modèle sur toute la journée reste sur toute la journée. Toucher un événement existant ouvre cet événement, comme avant.
+
 ### Partir d’un modèle {#templates}
 
 Des tuiles s’affichent d’abord, pour ne pas tout saisir depuis le début :

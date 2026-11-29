@@ -40,6 +40,8 @@ Geburtstage stehen im Monat immer, auch wenn der Anlass **Geburtstage** unter **
 
 Tippe auf **Neuer Termin**. Der Termin beginnt an dem Tag, den der Kalender gerade zeigt (heute, solange heute zu sehen ist).
 
+Schneller geht es in der Tages-, 3-Tage- und Wochenansicht direkt im Raster: Tippe oder klicke bei einem Tag auf eine freie Zeit. Der neue Termin beginnt dann an diesem Tag zur angetippten halben Stunde (ein Tipp bei 9:40 Uhr ergibt 9:30 Uhr), auch wenn du eine Vorlage wählst; eine ganztägige Vorlage bleibt ganztägig. Ein Tipp auf einen bestehenden Termin öffnet wie bisher diesen Termin.
+
 ### Mit einer Vorlage beginnen {#templates}
 
 Zuerst siehst du Kacheln, damit du nicht alles von vorn eintippen musst:

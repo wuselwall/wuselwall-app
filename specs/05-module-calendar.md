@@ -86,6 +86,17 @@ A new event starts on a page of templates (built-in, saved by the family, or sug
 its own history) that fill in the editor; what is saved is an ordinary event
 ([28](28-event-templates.md)).
 
+**A tap on a free time** (*added 2026-11-29, issue #335, FR-1.23*). In the day, three-day and
+week grids a tap or click on the free room of a day's column is **Neuer Termin** for that
+day and time: the same page of templates opens, and the editor starts at the half hour the
+tap fell in (09:40 gives 09:30; the room under the last hour line counts as 21:30) and lasts
+an hour. A chosen template starts at the tapped time too and keeps its own length; an
+all-day template stays all-day. An appointment keeps its own tap, and a drag still scrolls
+or swipes. The free room is not a control for a screen reader or the keyboard (the
+appointments inside it would be controls within a control): the **Neuer Termin** button
+stays their way. The pinned area and the month view do not take the tap. App only: the
+time travels in `EventEditArgs.startMinute`, no server change.
+
 **Proposals while typing** (*added 2026-11-14, issue #239*). While somebody types the title or
 the place of an event, a short list under the field proposes what the family entered
 before; a tap, or the arrow keys and Enter, takes one over. Enter alone (the keyboard's
