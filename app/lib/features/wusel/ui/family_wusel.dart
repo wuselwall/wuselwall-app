@@ -195,6 +195,14 @@ class _WuselSaysState extends ConsumerState<WuselSays> {
     );
     final bubble = AnimatedSwitcher(
       duration: Tokens.motionStandard,
+      // The switcher centres a child that is narrower than its room. Below Wusel
+      // the bubble starts where Wusel starts, so its tail stays under Wusel.
+      layoutBuilder: (current, previous) => Stack(
+        alignment: widget.stacked
+            ? AlignmentDirectional.topStart
+            : AlignmentDirectional.centerStart,
+        children: [...previous, ?current],
+      ),
       child: _hidden
           ? const SizedBox.shrink()
           : Semantics(
@@ -203,6 +211,7 @@ class _WuselSaysState extends ConsumerState<WuselSays> {
               child: GestureDetector(
                 onTap: () => setState(() => _hidden = true),
                 child: CustomPaint(
+                  key: const ValueKey('wusel-bubble'),
                   painter: _BubblePainter(
                     fill: Theme.of(context).colorScheme.surfaceContainerLow,
                     border: ww.line,
@@ -223,7 +232,11 @@ class _WuselSaysState extends ConsumerState<WuselSays> {
                             Tokens.space4,
                             Tokens.space3,
                           ),
-                    child: text,
+                    // Below Wusel the bubble takes the whole width, whatever the
+                    // line's length.
+                    child: widget.stacked
+                        ? SizedBox(width: double.infinity, child: text)
+                        : text,
                   ),
                 ),
               ),
