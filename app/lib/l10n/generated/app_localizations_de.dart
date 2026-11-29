@@ -9028,6 +9028,95 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get birthdayListTitle => 'Geburtstagsliste';
+
+  @override
+  String get birthdayListSubtitle =>
+      'Geburtstage von Großeltern, Paten und Freunden, mit dem Alter';
+
+  @override
+  String get birthdayListEmpty =>
+      'Noch keine Geburtstage. Hier stehen die Geburtstage von Menschen außerhalb der Familie, zum Beispiel von Oma oder der besten Freundin. Mit dem Geburtsjahr zeigt der Kalender jedes Jahr das Alter.';
+
+  @override
+  String get birthdayListAdd => 'Geburtstag hinzufügen';
+
+  @override
+  String get birthdayEntryEditTitle => 'Geburtstag bearbeiten';
+
+  @override
+  String get birthdayEntryName => 'Name';
+
+  @override
+  String get birthdayEntryDay => 'Tag';
+
+  @override
+  String get birthdayEntryMonth => 'Monat';
+
+  @override
+  String get birthdayEntryYear => 'Geburtsjahr (wenn bekannt)';
+
+  @override
+  String get birthdayEntryYearHelp =>
+      'Mit dem Geburtsjahr steht jedes Jahr das Alter dabei.';
+
+  @override
+  String get birthdayEntryYearInvalid => 'Ein Jahr zwischen 1900 und heute';
+
+  @override
+  String get birthdayEntryDayInvalid =>
+      'Diesen Tag gibt es in dem Monat nicht.';
+
+  @override
+  String get birthdayEntryNameRequired => 'Bitte einen Namen eingeben.';
+
+  @override
+  String get birthdayEntryCountdown => 'Countdown zur Vorfreude';
+
+  @override
+  String get birthdayEntryCountdownDefault => 'Wie für die Familie eingestellt';
+
+  @override
+  String get birthdayEntryCountdownOn => 'Immer';
+
+  @override
+  String get birthdayEntryCountdownOff => 'Nie';
+
+  @override
+  String birthdayEntrySaved(String name) {
+    return '$name steht auf der Geburtstagsliste';
+  }
+
+  @override
+  String birthdayEntryRemoved(String name) {
+    return '$name von der Geburtstagsliste entfernt';
+  }
+
+  @override
+  String birthdayEntryTurns(int age) {
+    return 'wird $age';
+  }
+
+  @override
+  String get eventMakeBirthday => 'Als Geburtstag eintragen';
+
+  @override
+  String get eventMakeBirthdayHelp =>
+      'Kommt auf die Geburtstagsliste statt in den Kalender und steht dann jedes Jahr mit dem Alter da.';
+
+  @override
+  String get settingRitualsCountdownBirthdayListTitle =>
+      'Countdown für die Geburtstagsliste';
+
+  @override
+  String get settingRitualsCountdownBirthdayListHelp =>
+      'Zählt auch auf die Geburtstage der Geburtstagsliste herunter. Bei jedem Eintrag lässt es sich anders einstellen.';
+
+  @override
+  String get errBirthdayEntryInvalid =>
+      'Das lässt sich so nicht eintragen: ein Name mit höchstens 80 Zeichen, ein Tag, den es gibt, und ein Geburtsjahr ab 1900.';
 }
 
 /// The translations for German, as used in Austria (`de_AT`).
@@ -9547,4 +9636,12 @@ class AppLocalizationsDeCh extends AppLocalizationsDe {
 
   @override
   String get packItemWhatHint => 'z. B. Turnsack, unterschriebener Zettel';
+
+  @override
+  String get birthdayListSubtitle =>
+      'Geburtstage von Grosseltern, Paten und Freunden, mit dem Alter';
+
+  @override
+  String get birthdayListEmpty =>
+      'Noch keine Geburtstage. Hier stehen die Geburtstage von Menschen ausserhalb der Familie, zum Beispiel von Oma oder der besten Freundin. Mit dem Geburtsjahr zeigt der Kalender jedes Jahr das Alter.';
 }

@@ -58,6 +58,7 @@ enum SettingsTile {
   familyProfile,
   members,
   baselines,
+  birthdayList,
   reminders,
   familyQuestions,
   language,
@@ -95,6 +96,8 @@ enum SettingsTile {
     server => env.hasServer,
     // Weather and maps of the trips (ADR-023): only where the server has them.
     services => env.services,
+    // The birthday list (specs/27): only where the server keeps one.
+    birthdayList => env.birthdayList,
     // What the family taught the app is for its guardians to read and forget.
     learnedWords => env.guardian && env.localMatching,
     _ => true,
@@ -167,6 +170,7 @@ const settingsGroupSections = <SettingsGroup, List<SettingsSection>>{
       SettingKey('household.region'),
       SettingTileItem(SettingsTile.members),
       SettingTileItem(SettingsTile.baselines),
+      SettingTileItem(SettingsTile.birthdayList),
       SettingKey('household.kid_shopping'),
       SettingKey('household.kid_calendar'),
     ]),
@@ -223,6 +227,7 @@ const settingsGroupSections = <SettingsGroup, List<SettingsSection>>{
     SettingsSection(SettingsSectionId.countdowns, [
       SettingKey('rituals.countdown_days'),
       SettingKey('rituals.countdown_return'),
+      SettingKey('rituals.countdown_birthday_list'),
     ]),
   ],
   SettingsGroup.celebrations: [
@@ -372,6 +377,7 @@ class SettingsEnv {
     this.guardian = false,
     this.localMatching = true,
     this.services = false,
+    this.birthdayList = false,
   });
 
   final List<SettingEntry> entries;
@@ -392,6 +398,9 @@ class SettingsEnv {
 
   /// The server has the opt-in services of the trips (ADR-023): weather and maps.
   final bool services;
+
+  /// The server keeps a birthday list (`birthday-list`, specs/27).
+  final bool birthdayList;
 
   /// A non-guardian at a shared or kiosk device: only the settings the server lets a
   /// member change for themselves (`self_service`, member scope), no tiles.
@@ -429,6 +438,7 @@ class SettingsEnv {
     guardian: guardian,
     localMatching: localMatching,
     services: services,
+    birthdayList: birthdayList,
   );
 
   /// The definition of [key] in the catalogue, or null on a server without it.
@@ -550,5 +560,6 @@ final settingsEnvProvider = Provider.autoDispose<SettingsEnv>((ref) {
     guardian: acting != null && guardians.contains(acting),
     localMatching: ref.watch(serverSupportsProvider(featureLocalMatching)),
     services: ref.watch(servicesSupportedProvider),
+    birthdayList: ref.watch(birthdayListSupportedProvider),
   );
 });

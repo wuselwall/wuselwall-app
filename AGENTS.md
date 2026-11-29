@@ -158,6 +158,15 @@ Proposals while typing (2026-11-14, issue #239, specs/05 "Proposals while typing
 title and place and a chore's title propose what the family entered before (`SuggestField` in
 `core/ui`, ranked by `core/text/suggest.dart` from `api.events` and `api.task_definitions`; no
 server change).
+The birthday list (2026-11-29, issue #338, FR-1.24, [specs/27](specs/27-family-rituals.md#the-birthday-list)
+"The birthday list"): birthdays of people outside the household, never called members
+(`app.birthday_entry`, `api.birthday_entries`, `api.birthday_entry_save` / `_delete`, migration
+`20261129100000_birthday_list.sql`, pgTAP `330_birthday_list.test.sql`, feature flag
+`birthday-list`). Adults keep it under Einstellungen → Familie → *Geburtstagsliste*
+(`app/lib/features/birthdays/`) or make a new event an entry with the editor's *Als Geburtstag
+eintragen*. The day, three-day and week grids, the month view and the wall's day header name
+them with the age; `rituals.countdown_birthday_list` (off by default) and an entry's own
+`countdown` decide the Vorfreude. Not in the calendar feed, the search or Siri yet.
 Web accessibility completion (#268/#261, 2026-11-16): refused calendar imports offer the
 existing localized Close action alongside any trip-import action; settings row actions
 are separate accessible controls. The original full Chromium capture passed all 2,693

@@ -17,7 +17,16 @@ You enter a birthday on the person's page: **Settings → Members**, tap the per
 
 Before the day it is counted down (see [Looking forward](#countdowns)), with the age the person turns: "Emma turns 9 · 3 more sleeps". On the wall the birthday stands under the date of its day all week, with a cake: "Emma turns 9". On the day, bunting in the person's colour hangs over the wall, Wusel wears the party hat, **Today** shows a birthday card, and on the children's tablet Wusel cheers for the birthday child. With the occasion **Birthdays** switched off under **Seasons and occasions** (see [Wusel and colours](/en/guide/wusel#occasions)), none of this happens; the countdown stays, and the [calendar's month view](/en/calendar/#month) still shows the birthday with its cake and age.
 
-Grandparents and friends stay yearly events, as before; you can mark them for looking forward.
+### Birthday list {#birthday-list}
+
+The birthdays of grandparents, godparents and friends belong on the **birthday list**: **Settings → Family → Birthday list**. An entry has a name, a day and, if you know it, the year of birth. With the year of birth the right age is shown every year ("Grandma turns 70"); without it only the name ("Jonas's birthday"). Someone on the list is not part of the family in the app: no profile, no colour, no chores.
+
+- **Adding**: on the list with **Add birthday**. Or while creating an event: under **Save** the editor has the button **Make it a birthday**. It takes the title as the name and the event's day, asks for the year of birth, and creates an entry of the list instead of an event.
+- **Changing and removing**: tap the entry. Every adult may; children only see the list.
+- **Where they show**: in the calendar's day, 3-day and week views at the top of the day and in the month, each with a cake, and on the wall under the date, like the family's own birthdays. Bunting, the party hat and the cheer are for the family only.
+- **Looking forward**: whether the list's birthdays are counted down is set for all of them (**Settings → Rituals → Countdown for the birthday list**, off at first) and differently for each entry under **Countdown to look forward to**: **Always** or **Never** instead of **As set for the family**. That way the wall counts down to Grandma's birthday without the whole list counting.
+
+The list needs an up-to-date server; with an older one the app does not show it. A birthday you entered as a yearly event earlier stays an event until you delete it and put it on the list.
 
 In a [subscription to the family calendar](/en/calendar/feeds) each birthday is a yearly all-day event, without the age. When someone is **No longer with us**, their birthday is deleted.
 

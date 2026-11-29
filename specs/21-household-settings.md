@@ -285,6 +285,7 @@ Everything else here is under **Erweitert**, including each occasion and the pix
 | `ambience.new_year` | household | off | on · off | Small fireworks in the night sky on 31 December and 1 January | [26](26-colour-and-ambience.md#seasons-and-occasions) |
 | `rituals.countdown_days` | household | 7 (14 until 2026-11-04) | 7–60 | How far ahead Vorfreude starts counting | [27](27-family-rituals.md#vorfreude) |
 | `rituals.countdown_return` | household | on | on · off | "Papa ist in 2× schlafen zurück" for an adult's travel of two nights or more | [27](27-family-rituals.md#vorfreude) |
+| `rituals.countdown_birthday_list` | household | off | on · off | Whether the birthdays of the birthday list count down like a member's; an entry's own choice comes before it. *Added 2026-11-29* | [27](27-family-rituals.md#the-birthday-list) |
 | `meals.wishes` | household | children | children · everyone · off | Who may wish a meal | [27](27-family-rituals.md#wunschessen) |
 | `meals.wishes_per_week` | household | 1 | 1–3 | Open wishes per member | [27](27-family-rituals.md#wunschessen) |
 | `rituals.table_question` | household | warm meal | warm meal · lunch and dinner · off | When the Tischfrage appears | [27](27-family-rituals.md#tischfrage) |

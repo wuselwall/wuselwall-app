@@ -17,7 +17,16 @@ Den Geburtstag trägst du auf der Seite einer Person ein: **Einstellungen → Mi
 
 Vorher wird heruntergezählt (siehe [Vorfreude](#countdowns)), mit dem Alter, das die Person wird: „Emma wird 9 · noch 3× schlafen“. An der Wand steht der Geburtstag die ganze Woche unter dem Datum seines Tages, mit einem Kuchen: „Emma wird 9“. Am Tag selbst hängen Wimpel in der Farbe der Person über der Wand, Wusel trägt den Partyhut, auf **Heute** steht eine Geburtstagskarte, und auf dem Kinder-Tablet jubelt Wusel dem Geburtstagskind zu. Ist der Anlass **Geburtstage** unter **Jahreszeiten und Anlässe** ausgeschaltet (siehe [Wusel und Farben](/guide/wusel#occasions)), entfällt all das; der Countdown bleibt, und im [Monat des Kalenders](/calendar/#month) steht der Geburtstag weiterhin mit Kuchen und Alter.
 
-Großeltern und Freunde tragt ihr wie bisher als jährlichen Termin ein; den könnt ihr für die Vorfreude markieren.
+### Geburtstagsliste {#birthday-list}
+
+Die Geburtstage von Großeltern, Paten und Freunden gehören auf die **Geburtstagsliste**: **Einstellungen → Familie → Geburtstagsliste**. Ein Eintrag hat einen Namen, einen Tag und, wenn ihr es wisst, das Geburtsjahr. Mit dem Geburtsjahr steht jedes Jahr das richtige Alter dabei („Oma wird 70“), ohne nur der Name („Geburtstag von Jonas“). Wer auf der Liste steht, gehört nicht zur Familie in der App: kein Profil, keine Farbe, keine Aufgaben.
+
+- **Eintragen**: auf der Liste mit **Geburtstag hinzufügen**. Oder beim Anlegen eines Termins: Im Editor steht unter **Speichern** der Knopf **Als Geburtstag eintragen**. Er übernimmt den Titel als Namen und den Tag des Termins, fragt nach dem Geburtsjahr und legt statt eines Termins einen Eintrag der Liste an.
+- **Ändern und entfernen**: Eintrag antippen. Das dürfen alle Erwachsenen; Kinder sehen die Liste nur.
+- **Wo sie stehen**: im Kalender in der Tages-, 3-Tage- und Wochenansicht oben beim Tag und im Monat, jeweils mit einem Kuchen, und an der Wand unter dem Datum, so wie die Geburtstage der Familie. Wimpel, Partyhut und Jubel gibt es nur für die Familie.
+- **Vorfreude**: Ob auf die Geburtstage der Liste heruntergezählt wird, stellt ihr für alle ein (**Einstellungen → Rituale → Countdown für die Geburtstagsliste**, anfangs aus) und bei jedem Eintrag unter **Countdown zur Vorfreude** anders: **Immer** oder **Nie** statt **Wie für die Familie eingestellt**. So zählt die Wand auf Omas Geburtstag herunter, ohne dass die ganze Liste mitzählt.
+
+Die Liste braucht einen aktuellen Server; mit einem älteren fehlt sie in der App. Ein Geburtstag, den ihr früher als jährlichen Termin eingetragen habt, bleibt ein Termin, bis ihr ihn löscht und auf die Liste setzt.
 
 In einem [Abo des Familienkalenders](/calendar/feeds) steht jeder Geburtstag als jährlicher ganztägiger Termin, ohne Alter. Wer **Nicht mehr dabei** ist, dessen Geburtstag wird gelöscht.
 

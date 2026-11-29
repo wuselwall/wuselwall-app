@@ -199,6 +199,10 @@ SettingText settingText(AppLocalizations l10n, String key) => switch (key) {
     title: l10n.settingRitualsCountdownReturnTitle,
     help: l10n.settingRitualsCountdownReturnHelp,
   ),
+  'rituals.countdown_birthday_list' => (
+    title: l10n.settingRitualsCountdownBirthdayListTitle,
+    help: l10n.settingRitualsCountdownBirthdayListHelp,
+  ),
   'meals.wishes' => (
     title: l10n.settingMealsWishesTitle,
     help: l10n.settingMealsWishesHelp,
@@ -285,6 +289,10 @@ SettingText settingsTileText(AppLocalizations l10n, SettingsTile tile) =>
       SettingsTile.baselines => (
         title: l10n.baselineTitle,
         help: l10n.baselineSettingsSubtitle,
+      ),
+      SettingsTile.birthdayList => (
+        title: l10n.birthdayListTitle,
+        help: l10n.birthdayListSubtitle,
       ),
       SettingsTile.reminders => (
         title: l10n.reminderSettingsTitle,

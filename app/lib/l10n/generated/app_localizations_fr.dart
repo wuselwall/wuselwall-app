@@ -9057,4 +9057,92 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get birthdayListTitle => 'Liste d’anniversaires';
+
+  @override
+  String get birthdayListSubtitle =>
+      'Anniversaires des grands-parents, parrains, marraines et amis, avec leur âge';
+
+  @override
+  String get birthdayListEmpty =>
+      'Aucun anniversaire pour l’instant. Cette liste contient les anniversaires de personnes hors de la famille, comme mamie ou une meilleure amie. Avec l’année de naissance, le calendrier affiche l’âge chaque année.';
+
+  @override
+  String get birthdayListAdd => 'Ajouter un anniversaire';
+
+  @override
+  String get birthdayEntryEditTitle => 'Modifier l’anniversaire';
+
+  @override
+  String get birthdayEntryName => 'Nom';
+
+  @override
+  String get birthdayEntryDay => 'Jour';
+
+  @override
+  String get birthdayEntryMonth => 'Mois';
+
+  @override
+  String get birthdayEntryYear => 'Année de naissance (si connue)';
+
+  @override
+  String get birthdayEntryYearHelp =>
+      'Avec l’année de naissance, l’âge s’affiche chaque année.';
+
+  @override
+  String get birthdayEntryYearInvalid => 'Une année entre 1900 et aujourd’hui';
+
+  @override
+  String get birthdayEntryDayInvalid => 'Ce jour n’existe pas dans ce mois.';
+
+  @override
+  String get birthdayEntryNameRequired => 'Veuillez saisir un nom.';
+
+  @override
+  String get birthdayEntryCountdown => 'Compte à rebours';
+
+  @override
+  String get birthdayEntryCountdownDefault => 'Comme réglé pour la famille';
+
+  @override
+  String get birthdayEntryCountdownOn => 'Toujours';
+
+  @override
+  String get birthdayEntryCountdownOff => 'Jamais';
+
+  @override
+  String birthdayEntrySaved(String name) {
+    return '$name est sur la liste d’anniversaires';
+  }
+
+  @override
+  String birthdayEntryRemoved(String name) {
+    return '$name retiré de la liste d’anniversaires';
+  }
+
+  @override
+  String birthdayEntryTurns(int age) {
+    return 'aura $age ans';
+  }
+
+  @override
+  String get eventMakeBirthday => 'En faire un anniversaire';
+
+  @override
+  String get eventMakeBirthdayHelp =>
+      'Va sur la liste d’anniversaires au lieu du calendrier, puis s’affiche chaque année avec l’âge.';
+
+  @override
+  String get settingRitualsCountdownBirthdayListTitle =>
+      'Compte à rebours pour la liste d’anniversaires';
+
+  @override
+  String get settingRitualsCountdownBirthdayListHelp =>
+      'Compte aussi les jours jusqu’aux anniversaires de la liste. Chaque entrée peut être réglée autrement.';
+
+  @override
+  String get errBirthdayEntryInvalid =>
+      'Impossible de l’enregistrer : un nom de 80 caractères au plus, un jour qui existe et une année de naissance à partir de 1900.';
 }

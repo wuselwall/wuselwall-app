@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:wuselwall/features/birthdays/domain/birthday_entry.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart'
     show PresenceState;
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
@@ -7,7 +8,7 @@ import 'package:wuselwall/features/school/domain/school_models.dart';
 
 /// Where a countdown comes from (specs/27 "Vorfreude").
 enum CountdownKind {
-  /// A member's birthday.
+  /// A member's birthday, or one of the birthday list.
   birthday,
 
   /// The first day of the school holidays.
@@ -43,7 +44,8 @@ class Countdown {
   /// display name (the screen words it).
   final String title;
 
-  /// The member whose birthday or homecoming it is.
+  /// The member whose birthday or homecoming it is; null for a birthday of the
+  /// birthday list, whose [title] is the entry's name.
   final String? memberId;
 
   /// An event's content icon.
@@ -108,6 +110,8 @@ List<Countdown> countdowns({
   bool homecomings = true,
   bool birthdays = true,
   bool ferien = true,
+  List<BirthdayEntry> birthdayList = const [],
+  bool birthdayListCounts = false,
 }) {
   final t = _day(today);
   // Calendar days, not 24-hour durations: a clock change must not move the edge.
@@ -138,6 +142,22 @@ List<Countdown> countdowns({
         );
       }
     }
+  }
+
+  // The birthday list (specs/27): an entry's own choice comes before the family's.
+  for (final e in birthdayList) {
+    if (!e.countsDown(byDefault: birthdayListCounts)) continue;
+    final next = e.nextFrom(t);
+    if (!within(next)) continue;
+    out.add(
+      Countdown(
+        kind: CountdownKind.birthday,
+        date: next,
+        title: e.name,
+        iconKey: 'cake',
+        age: e.ageIn(next.year),
+      ),
+    );
   }
 
   if (ferien) {

@@ -17,7 +17,16 @@ L’anniversaire se saisit sur la page de la personne : **Paramètres → Membre
 
 Avant le jour, un compte à rebours apparaît (voir [Comptes à rebours](#countdowns)), avec l’âge que la personne va avoir : « Les 9 ans de Emma · encore 3 dodos ». Sur le mur, l’anniversaire figure toute la semaine sous la date de son jour, avec un gâteau : « Les 9 ans de Emma ». Le jour même, des fanions à la couleur de la personne ornent le mur, Wusel porte un chapeau de fête, **Aujourd’hui** affiche une carte d’anniversaire, et sur la tablette des enfants Wusel fait la fête pour l’enfant dont c’est l’anniversaire. Si la fête **Anniversaires** est désactivée sous **Saisons et fêtes** (voir [Wusel et les couleurs](/fr/guide/wusel#occasions)), rien de tout cela n’apparaît ; le compte à rebours reste, et la [vue Mois du calendrier](/fr/calendar/#month) montre toujours l’anniversaire avec son gâteau et l’âge.
 
-Grands-parents et amis restent des événements annuels, comme avant ; vous pouvez les marquer pour un compte à rebours.
+### Liste d’anniversaires {#birthday-list}
+
+Les anniversaires des grands-parents, des parrains et marraines et des amis vont sur la **liste d’anniversaires** : **Paramètres → Famille → Liste d’anniversaires**. Une entrée a un nom, un jour et, si vous la connaissez, l’année de naissance. Avec l’année de naissance, le bon âge s’affiche chaque année (« Les 70 ans de Mamie ») ; sans elle, seulement le nom (« Anniversaire de Jonas »). Une personne de la liste ne fait pas partie de la famille dans l’application : ni profil, ni couleur, ni tâches.
+
+- **Ajouter** : sur la liste, avec **Ajouter un anniversaire**. Ou en créant un événement : sous **Enregistrer**, l’éditeur propose le bouton **En faire un anniversaire**. Il reprend le titre comme nom et le jour de l’événement, demande l’année de naissance et crée une entrée de la liste au lieu d’un événement.
+- **Modifier et retirer** : touchez l’entrée. Tous les adultes le peuvent ; les enfants voient seulement la liste.
+- **Où ils s’affichent** : dans le calendrier, en haut du jour dans les vues Jour, 3 jours et Semaine, et dans le mois, chaque fois avec un gâteau, ainsi que sur le mur sous la date, comme les anniversaires de la famille. Les fanions, le chapeau de fête et les acclamations sont réservés à la famille.
+- **Compte à rebours** : vous réglez pour toute la liste si ses anniversaires sont décomptés (**Paramètres → Rituels → Compte à rebours pour la liste d’anniversaires**, désactivé au départ), et autrement pour chaque entrée sous **Compte à rebours** : **Toujours** ou **Jamais** au lieu de **Comme réglé pour la famille**. Le mur peut ainsi décompter les jours jusqu’à l’anniversaire de Mamie sans que toute la liste compte.
+
+La liste demande un serveur à jour ; avec un serveur plus ancien, l’application ne l’affiche pas. Un anniversaire saisi auparavant comme événement annuel reste un événement tant que vous ne le supprimez pas pour le mettre sur la liste.
 
 Dans un [abonnement au calendrier familial](/fr/calendar/feeds), chaque anniversaire est un événement annuel sur toute la journée, sans l’âge. Quand une personne **ne fait plus partie du foyer**, son anniversaire est effacé.
 

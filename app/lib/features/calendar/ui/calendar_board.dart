@@ -5,7 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
+import 'package:wuselwall/core/ui/emoji_picture.dart';
 import 'package:wuselwall/core/ui/touch_target.dart';
+import 'package:wuselwall/features/birthdays/domain/birthday_entry.dart';
+import 'package:wuselwall/features/birthdays/ui/birthday_text.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/board/ui/board_grid.dart' show ClipFit;
@@ -16,6 +19,7 @@ import 'package:wuselwall/features/calendar/ui/busy_until_sheet.dart';
 import 'package:wuselwall/features/calendar/ui/calendar_layout.dart';
 import 'package:wuselwall/features/calendar/ui/calendar_tiles.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
+import 'package:wuselwall/features/rituals/domain/event_icons.dart';
 
 const _gutterWidth = 44.0;
 const _hourHeight = 52.0;
@@ -31,6 +35,9 @@ const _gridHeight =
 /// One presence band row: a member's bands, one lane per member (specs/05 "Week").
 const _presenceRowHeight = 30.0;
 
+/// One row of birthdays: a cake and "Oma wird 70", read only.
+const _birthdayRowHeight = 30.0;
+
 /// One all-day action row: 48 px target plus its vertical margins.
 const _allDayRowHeight = 52.0;
 
@@ -43,8 +50,8 @@ const _pinnedCapShare = 0.35;
 const _openHour = 7;
 
 /// The day, three-day or week grid (specs/05 "Views"). From the top: a header per
-/// column, then a pinned area (one presence lane per member who has presence, then the
-/// all-day chips) that stays put while the time grid from 06:00 to 22:00 scrolls under
+/// column, then a pinned area (the day's birthdays, one presence lane per member who has
+/// presence, then the all-day chips) that stays put while the time grid from 06:00 to 22:00 scrolls under
 /// it. Weekends sit on sunken ground, like a paper calendar.
 class CalendarBoard extends StatefulWidget {
   const CalendarBoard({
@@ -53,6 +60,7 @@ class CalendarBoard extends StatefulWidget {
     required this.members,
     required this.now,
     this.bottomClearance = 0,
+    this.birthdays = const [],
     super.key,
   });
 
@@ -62,6 +70,10 @@ class CalendarBoard extends StatefulWidget {
 
   /// The current minute; the "now" line sits here on today's column.
   final DateTime now;
+
+  /// The birthdays of each day of [view], the members' and the birthday list's; empty
+  /// for none (a child's own calendar).
+  final List<List<DayBirthday>> birthdays;
 
   /// Room left under the time grid's last hour, so the floating buttons never cover
   /// it once scrolled to the end.
@@ -103,7 +115,12 @@ class _CalendarBoardState extends State<CalendarBoard> {
     final days = widget.view.days;
     final today = dateOnly(widget.now);
     final occurrences = widget.window.occurrences;
-    final pinned = _PinnedPlan.of(days, occurrences, widget.members);
+    final pinned = _PinnedPlan.of(
+      days,
+      occurrences,
+      widget.members,
+      widget.birthdays,
+    );
 
     final board = LayoutBuilder(
       builder: (context, constraints) {
@@ -320,12 +337,13 @@ class _Lane {
 /// What the pinned area shows for the visible columns. Built once per frame from the
 /// window, so the lanes and rows are the same whatever the scroll position.
 class _PinnedPlan {
-  _PinnedPlan._(this.lanes, this.chips, this.chipRows);
+  _PinnedPlan._(this.lanes, this.chips, this.chipRows, this.birthdays);
 
   factory _PinnedPlan.of(
     List<DateTime> days,
     List<Occurrence> occurrences,
     List<Member> members,
+    List<List<DayBirthday>> birthdays,
   ) {
     final origin = dateOnly(days.first);
     final last = days.length - 1;
@@ -365,19 +383,30 @@ class _PinnedPlan {
       lane.rows = _packRows(lane.spans);
     }
     final chipRows = _packRows(chips);
-    return _PinnedPlan._(laneList, chips, chipRows);
+    return _PinnedPlan._(laneList, chips, chipRows, [
+      for (var i = 0; i < days.length; i++)
+        i < birthdays.length ? birthdays[i] : const <DayBirthday>[],
+    ]);
   }
 
   final List<_Lane> lanes;
   final List<_Span> chips;
   final int chipRows;
 
-  bool get isEmpty => lanes.isEmpty && chips.isEmpty;
+  /// Each visible day's birthdays.
+  final List<List<DayBirthday>> birthdays;
+
+  /// The most birthdays one of the days has.
+  int get birthdayRows =>
+      birthdays.fold(0, (rows, day) => math.max(rows, day.length));
+
+  bool get isEmpty => lanes.isEmpty && chips.isEmpty && birthdayRows == 0;
 
   /// Rows the user sees: a lane is one row, however many sub-rows it needs.
-  int get rowCount => lanes.length + chipRows;
+  int get rowCount => birthdayRows + lanes.length + chipRows;
 
   double get height =>
+      birthdayRows * _birthdayRowHeight +
       lanes.fold(0.0, (h, l) => h + l.rows * _presenceRowHeight) +
       chipRows * _allDayRowHeight;
 }
@@ -453,6 +482,24 @@ class _Pinned extends StatelessWidget {
         ];
 
         var top = 0.0;
+        // Birthdays first, as the wall's day names have them under the date.
+        for (var i = 0; i < plan.birthdays.length; i++) {
+          for (var r = 0; r < plan.birthdays[i].length; r++) {
+            children.add(
+              Positioned(
+                left: left(i) + 1,
+                width: colWidth - 2,
+                top: r * _birthdayRowHeight + 2,
+                height: _birthdayRowHeight - 4,
+                child: _BirthdayChip(
+                  birthday: plan.birthdays[i][r],
+                  narrow: colWidth < narrowColumn,
+                ),
+              ),
+            );
+          }
+        }
+        top += plan.birthdayRows * _birthdayRowHeight;
         for (final lane in plan.lanes) {
           final color = _colourOfMember(lane.memberId, members);
           final laneHeight = lane.rows * _presenceRowHeight;
@@ -585,6 +632,54 @@ class _Pinned extends StatelessWidget {
         border: Border(bottom: BorderSide(color: ww.line)),
       ),
       child: area,
+    );
+  }
+}
+
+/// One birthday of a day in the pinned area: a cake and "Oma wird 70". A narrow column
+/// shows the cake alone; the tooltip and the screen reader keep the words.
+class _BirthdayChip extends StatelessWidget {
+  const _BirthdayChip({required this.birthday, required this.narrow});
+
+  final DayBirthday birthday;
+  final bool narrow;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = dayBirthdayText(context.l10n, birthday);
+    final style = Theme.of(context).textTheme.bodySmall?.copyWith(
+      color: Theme.of(context).colorScheme.onSurface,
+      fontWeight: FontWeight.w600,
+    );
+    return Tooltip(
+      message: text,
+      excludeFromSemantics: true,
+      child: Semantics(
+        label: text,
+        excludeSemantics: true,
+        child: ClipFit(
+          child: Row(
+            mainAxisAlignment: narrow
+                ? MainAxisAlignment.center
+                : MainAxisAlignment.start,
+            children: [
+              if (!narrow) const SizedBox(width: 4),
+              EmojiPicture(eventIconAsset('cake')!, size: 16),
+              if (!narrow) ...[
+                const SizedBox(width: 4),
+                Flexible(
+                  child: Text(
+                    text,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: style,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

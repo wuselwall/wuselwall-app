@@ -9034,4 +9034,93 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get birthdayListTitle => 'Lista de cumpleaños';
+
+  @override
+  String get birthdayListSubtitle =>
+      'Cumpleaños de abuelos, padrinos y amigos, con su edad';
+
+  @override
+  String get birthdayListEmpty =>
+      'Aún no hay cumpleaños. Esta lista guarda los cumpleaños de personas de fuera de la familia, como la abuela o una mejor amiga. Con el año de nacimiento, el calendario muestra la edad cada año.';
+
+  @override
+  String get birthdayListAdd => 'Añadir cumpleaños';
+
+  @override
+  String get birthdayEntryEditTitle => 'Editar cumpleaños';
+
+  @override
+  String get birthdayEntryName => 'Nombre';
+
+  @override
+  String get birthdayEntryDay => 'Día';
+
+  @override
+  String get birthdayEntryMonth => 'Mes';
+
+  @override
+  String get birthdayEntryYear => 'Año de nacimiento (si se sabe)';
+
+  @override
+  String get birthdayEntryYearHelp =>
+      'Con el año de nacimiento, cada año se muestra la edad.';
+
+  @override
+  String get birthdayEntryYearInvalid => 'Un año entre 1900 y hoy';
+
+  @override
+  String get birthdayEntryDayInvalid => 'Ese mes no tiene ese día.';
+
+  @override
+  String get birthdayEntryNameRequired => 'Escribe un nombre.';
+
+  @override
+  String get birthdayEntryCountdown => 'Cuenta atrás';
+
+  @override
+  String get birthdayEntryCountdownDefault =>
+      'Como está ajustado para la familia';
+
+  @override
+  String get birthdayEntryCountdownOn => 'Siempre';
+
+  @override
+  String get birthdayEntryCountdownOff => 'Nunca';
+
+  @override
+  String birthdayEntrySaved(String name) {
+    return '$name está en la lista de cumpleaños';
+  }
+
+  @override
+  String birthdayEntryRemoved(String name) {
+    return '$name se ha quitado de la lista de cumpleaños';
+  }
+
+  @override
+  String birthdayEntryTurns(int age) {
+    return 'cumple $age';
+  }
+
+  @override
+  String get eventMakeBirthday => 'Convertir en cumpleaños';
+
+  @override
+  String get eventMakeBirthdayHelp =>
+      'Va a la lista de cumpleaños en lugar del calendario, y luego aparece cada año con la edad.';
+
+  @override
+  String get settingRitualsCountdownBirthdayListTitle =>
+      'Cuenta atrás para la lista de cumpleaños';
+
+  @override
+  String get settingRitualsCountdownBirthdayListHelp =>
+      'También cuenta los días hasta los cumpleaños de la lista. Cada entrada se puede ajustar de otra forma.';
+
+  @override
+  String get errBirthdayEntryInvalid =>
+      'No se puede guardar: un nombre de 80 caracteres como mucho, un día que exista y un año de nacimiento desde 1900.';
 }

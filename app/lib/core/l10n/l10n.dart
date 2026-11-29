@@ -119,6 +119,7 @@ extension FailureL10n on Failure {
       'trip_home_invalid' => l10n.errTripHomeInvalid,
       'adults_only' => l10n.errAdultsOnly,
       'pack_item_invalid' => l10n.errPackItemInvalid,
+      'birthday_entry_invalid' => l10n.errBirthdayEntryInvalid,
       'pack_item_not_found' => l10n.errPackItemNotFound,
       'pack_item_not_yours' => l10n.errPackItemNotYours,
       'service_invalid' => l10n.errServiceInvalid,

@@ -22,6 +22,7 @@ import 'package:wuselwall/core/supabase/supabase_providers.dart';
 import 'package:wuselwall/features/account/application/account_admin_providers.dart';
 import 'package:wuselwall/features/account/data/account_admin_repository.dart';
 import 'package:wuselwall/features/account/domain/member_security.dart';
+import 'package:wuselwall/features/birthdays/data/birthday_list_repository.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/board/data/board_repository.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
@@ -57,6 +58,7 @@ import 'package:wuselwall/features/today/data/getting_started_repository.dart';
 import 'package:wuselwall/features/today/data/notices_repository.dart';
 import 'package:wuselwall/features/trips/data/trips_repository.dart';
 
+import 'fake_birthday_list.dart';
 import 'fake_event_templates.dart';
 import 'fake_external_calendars.dart';
 import 'fake_getting_started.dart';
@@ -1262,6 +1264,7 @@ Future<ProviderContainer> pumpApp(
   FakeNoticesRepository? notices,
   FakeRegionRepository? region,
   FakeEventTemplatesRepository? eventTemplates,
+  FakeBirthdayListRepository? birthdayList,
   Size size = const Size(1000, 1600),
 }) async {
   tester.view.physicalSize = size;
@@ -1308,6 +1311,9 @@ Future<ProviderContainer> pumpApp(
       ),
       eventTemplatesRepositoryProvider.overrideWithValue(
         eventTemplates ?? FakeEventTemplatesRepository(),
+      ),
+      birthdayListRepositoryProvider.overrideWithValue(
+        birthdayList ?? FakeBirthdayListRepository(),
       ),
     ],
   );

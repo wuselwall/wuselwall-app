@@ -7,6 +7,8 @@ import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/ui/async_value_view.dart';
 import 'package:wuselwall/core/ui/swipe_stepper.dart';
+import 'package:wuselwall/features/birthdays/application/birthday_list_providers.dart';
+import 'package:wuselwall/features/birthdays/domain/birthday_entry.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/calendar/application/calendar_providers.dart';
@@ -17,6 +19,7 @@ import 'package:wuselwall/features/calendar/ui/calendar_section.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/kid/application/child_view.dart';
+import 'package:wuselwall/features/rituals/application/birthday_providers.dart';
 
 /// The calendar tab's body: the grid for the chosen mode. The home page owns the app
 /// bar (its toolbar is [CalendarToolbar]), so this has no Scaffold of its own.
@@ -76,6 +79,12 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
     final members = ref.watch(membersProvider).value ?? const <Member>[];
     // Minute resolution: the now line moves, the grid does not rebuild every second.
     final now = ref.watch(nowProvider.select(_toMinute));
+    // Birthdays are information here, as in the month: shown whatever the birthday
+    // ambience says. A child's own days carry none.
+    final listed = ref.watch(birthdayEntriesProvider);
+    final birthdays = onlyOf != null
+        ? const <List<DayBirthday>>[]
+        : [for (final day in view.days) dayBirthdays(day, members, listed)];
     // The last window stays, dimmed, while the next one loads.
     return AsyncValueView(
       value: occurrences,
@@ -87,6 +96,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
         members: members,
         now: now,
         bottomClearance: clearance,
+        birthdays: birthdays,
       ),
     );
   }
