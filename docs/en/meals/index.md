@@ -2,7 +2,7 @@
 
 The meal plan answers the question "What's for dinner?". The shopping list grows out of it.
 
-If your family has no use for a meal plan, a parent switches it off under **Settings → Family → Functions**. Nothing is deleted: switch **Meals** on again and the plan and the recipes are back.
+If your family has no use for a meal plan, parents switch it off under **Settings → Family → Functions**. Nothing is deleted: switch **Meals** on again and the plan and the recipes are back.
 
 <Shot name="meals-week" alt="Meal plan for the week with meals per day" wide />
 

@@ -2,7 +2,7 @@
 
 El plan responde a «¿Qué hay de comer?» y alimenta la lista de la compra.
 
-Si vuestra familia no necesita un plan de comidas, un adulto lo desactiva en **Ajustes → Familia → Funciones**. No se borra nada: al activar de nuevo **Comidas**, el plan y las recetas vuelven.
+Si vuestra familia no necesita un plan de comidas, los padres lo desactivan en **Ajustes → Familia → Funciones**. No se borra nada: al activar de nuevo **Comidas**, el plan y las recetas vuelven.
 
 <Shot name="meals-week" alt="Las comidas previstas para la semana" wide />
 

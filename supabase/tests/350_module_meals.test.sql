@@ -1,5 +1,5 @@
 begin;
-select plan(48);
+select plan(50);
 
 -- The meal plan behind its switch (ADR-024, migrations/20261130112000_module_meals.sql): on,
 -- nothing changes; switched off by a guardian, the household's devices read no recipe and no
@@ -157,14 +157,13 @@ select is((pg_temp.key_context(array['meals']) -> 'members') is not null, true,
   'off: the rest of the assistant''s context stays');
 
 -- The shopping list keeps working: forgetting a tile that a recipe names. Its ON DELETE SET
--- NULL is an UPDATE of the ingredient inside the cascade, which app.module_guard_row lets
--- through only for a DELETE so far (issue #345: the guard of 20261130100000_modules.sql has to
--- let a cascade's SET NULL through as well). Marked TODO until it does.
+-- NULL updates the ingredient inside the cascade, which the guard lets through.
 select pg_temp.act_as_dev('papa');
-select todo_start('the module guard refuses the SET NULL of a cascade (#345)');
 select lives_ok($$ select api.catalog_item_delete(null, pg_temp.id('tile')) $$,
   'off: the shopping list forgets a tile a recipe names');
-select todo_end();
+select pg_temp.owner();
+select is((select catalog_item_id from app.recipe_ingredient where raw_name = 'Hackfleisch'), null::uuid,
+  'off: the ingredient stays, without its tile');
 
 select pg_temp.owner();
 select is((select count(*)::int from app.meal_plan_entry where household_id = pg_temp.id('hh_a')), 3,
@@ -191,10 +190,10 @@ select lives_ok($$ select api.meal_set(null, jsonb_build_object('on_date', pg_te
 select lives_ok($$ select api.set_setting(null, 'module.meals', 'false') $$, 'off once more');
 select pg_temp.owner();
 -- The cook's ON DELETE SET NULL, as with the tile above.
-select todo_start('the module guard refuses the SET NULL of a cascade (#345)');
 select lives_ok($$ delete from app.profile where id = pg_temp.id('emma') $$,
   'off: a member who cooks can be deleted');
-select todo_end();
+select is((select count(*)::int from app.meal_plan_entry where cook_profile_id is not null), 0,
+  'off: no meal names the deleted cook');
 select is((select count(*)::int from app.meal_plan_entry where household_id = pg_temp.id('hh_a')), 4,
   'off: the meals stay without their cook');
 select lives_ok($$ delete from app.household where id = pg_temp.id('hh_a') $$,

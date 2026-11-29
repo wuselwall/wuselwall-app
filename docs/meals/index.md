@@ -2,7 +2,7 @@
 
 Der Essensplan beantwortet die Frage „Was gibt’s heute?“. Aus den Rezepten entsteht dabei die Einkaufsliste.
 
-Braucht eure Familie keinen Essensplan, schaltet ihn ein Elternteil unter **Einstellungen → Familie → Funktionen** aus. Gelöscht wird nichts: Schaltet ihr **Essen** wieder ein, sind Plan und Rezepte zurück.
+Braucht eure Familie keinen Essensplan, schalten ihn die Eltern unter **Einstellungen → Familie → Funktionen** aus. Gelöscht wird nichts: Schaltet ihr **Essen** wieder ein, sind Plan und Rezepte zurück.
 
 <Shot name="meals-week" alt="Essensplan der Woche mit Mahlzeiten pro Tag" wide />
 

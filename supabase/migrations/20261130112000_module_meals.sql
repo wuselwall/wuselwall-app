@@ -8,7 +8,9 @@
 --     Their api views (api.recipes, api.recipe_ingredients, api.meal_plan_entries,
 --     api.meal_history) read as the device and come back empty; every write function
 --     (recipe_save, recipe_delete, meal_set, meal_clear, meal_move, meal_eating_set) is
---     refused with WW-MOD-001 at the first row it writes.
+--     refused with WW-MOD-001 at the first row it writes. Cascades still pass while it is off:
+--     deleting the household takes the rows along, and deleting a member or a shopping tile
+--     clears the cook or the ingredient's tile (ON DELETE SET NULL).
 --
 -- Not guarded:
 --   * app.meal_wish and app.tradition_meal belong to the rituals module (Wunschessen and the

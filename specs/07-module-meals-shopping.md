@@ -255,10 +255,10 @@ under Einstellungen → Familie → Funktionen. Off hides it and deletes nothing
   seam (`api.meal_shopping_preview`, `api.meal_shopping_generate`, `app.meal_shopping_rows`,
   `app.shopping_item.source_meal_entry_ids`) is the shopping module's intake contract
   (#345).
-- **Open**: a cascade's `ON DELETE SET NULL` is an update the guard still refuses, so while
-  Essen is off, forgetting a shopping tile that a recipe names, or deleting a member who is
-  a meal's cook, fails with `WW-MOD-001` until the guard lets such cascades through
-  (pgTAP `350_module_meals`, marked TODO).
+- **Cascades pass while off**: deleting the household takes the plan along, and a
+  cascade's `ON DELETE SET NULL` (forgetting a shopping tile that a recipe names, deleting a
+  member who is a meal's cook) clears the reference, because the guard lets writes from a
+  cascade through (pgTAP `350_module_meals`).
 - **In the app** the module's reads (`mealEntriesProvider`, `recipesProvider`,
   `mealHistoryProvider`) answer with nothing and never ask the server while it is off. The
   plan offers **Einkaufsliste füllen** only while the shopping module is on. What the

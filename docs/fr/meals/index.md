@@ -2,7 +2,7 @@
 
 Les menus répondent à « Qu’est-ce qu’on mange ? » et alimentent la liste de courses.
 
-Si votre famille n’a pas besoin de menus, un parent les désactive dans **Paramètres → Famille → Fonctions**. Rien n’est supprimé : réactivez **Repas** et le menu et les recettes reviennent.
+Si votre famille n’a pas besoin de menus, les parents les désactivent dans **Paramètres → Famille → Fonctions**. Rien n’est supprimé : réactivez **Repas** et le menu et les recettes reviennent.
 
 <Shot name="meals-week" alt="Les repas prévus pour la semaine" wide />
 
