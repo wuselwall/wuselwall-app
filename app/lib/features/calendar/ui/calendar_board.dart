@@ -39,13 +39,18 @@ const _allDayRowHeight = 52.0;
 const _pinnedRowsBeforeCap = 3;
 const _pinnedCapShare = 0.35;
 
+/// A tap on a free time starts a new event on the half hour it falls in.
+const _slotMinutes = 30;
+
 /// The grid opens at 07:00, or an hour before the first timed appointment if earlier.
 const _openHour = 7;
 
 /// The day, three-day or week grid (specs/05 "Views"). From the top: a header per
 /// column, then a pinned area (one presence lane per member who has presence, then the
 /// all-day chips) that stays put while the time grid from 06:00 to 22:00 scrolls under
-/// it. Weekends sit on sunken ground, like a paper calendar.
+/// it. Weekends sit on sunken ground, like a paper calendar. A tap on a free time of a
+/// day's column marks that half hour with a plus; a tap on the mark asks for a new event
+/// there ([onNewEvent]). Two taps, so a touch that was meant to scroll opens nothing.
 class CalendarBoard extends StatefulWidget {
   const CalendarBoard({
     required this.view,
@@ -53,6 +58,7 @@ class CalendarBoard extends StatefulWidget {
     required this.members,
     required this.now,
     this.bottomClearance = 0,
+    this.onNewEvent,
     super.key,
   });
 
@@ -67,6 +73,10 @@ class CalendarBoard extends StatefulWidget {
   /// it once scrolled to the end.
   final double bottomClearance;
 
+  /// The mark on a free time was tapped: the day (local midnight) and the half hour, in
+  /// minutes from midnight. Null: the grid's free room does nothing.
+  final void Function(DateTime day, int startMinute)? onNewEvent;
+
   @override
   State<CalendarBoard> createState() => _CalendarBoardState();
 }
@@ -77,10 +87,33 @@ class _CalendarBoardState extends State<CalendarBoard> {
     initialScrollOffset: _initialOffset(),
   );
 
+  /// The free time marked by a first tap, waiting for the second: the day and the half
+  /// hour. Gone when other days come into view.
+  ({DateTime day, int minute})? _marked;
+
+  @override
+  void didUpdateWidget(CalendarBoard old) {
+    super.didUpdateWidget(old);
+    final marked = _marked;
+    if (marked != null && !widget.view.days.contains(marked.day)) {
+      _marked = null;
+    }
+  }
+
   @override
   void dispose() {
     _scroll.dispose();
     super.dispose();
+  }
+
+  void _mark(DateTime day, int minute) =>
+      setState(() => _marked = (day: day, minute: minute));
+
+  void _create() {
+    final marked = _marked;
+    if (marked == null) return;
+    setState(() => _marked = null);
+    widget.onNewEvent?.call(marked.day, marked.minute);
   }
 
   /// The grid's offset for the opening view: 07:00, or an hour before the earliest
@@ -147,6 +180,13 @@ class _CalendarBoardState extends State<CalendarBoard> {
                             members: widget.members,
                             now: widget.now,
                             isToday: dateOnly(day) == today,
+                            markedMinute: _marked?.day == dateOnly(day)
+                                ? _marked!.minute
+                                : null,
+                            onMark: widget.onNewEvent == null
+                                ? null
+                                : (minute) => _mark(dateOnly(day), minute),
+                            onCreate: _create,
                           ),
                         ),
                     ],
@@ -627,6 +667,9 @@ class _TimeCell extends StatelessWidget {
     required this.members,
     required this.now,
     required this.isToday,
+    this.markedMinute,
+    this.onMark,
+    this.onCreate,
   });
 
   final DateTime day;
@@ -634,6 +677,15 @@ class _TimeCell extends StatelessWidget {
   final List<Member> members;
   final DateTime now;
   final bool isToday;
+
+  /// The half hour of this day a first tap marked, in minutes from midnight.
+  final int? markedMinute;
+
+  /// A free time was tapped: its half hour. Null: the free room does nothing.
+  final void Function(int startMinute)? onMark;
+
+  /// The mark was tapped.
+  final VoidCallback? onCreate;
 
   @override
   Widget build(BuildContext context) {
@@ -644,6 +696,8 @@ class _TimeCell extends StatelessWidget {
         isToday &&
         nowMinute >= gridStartHour * 60 &&
         nowMinute <= gridEndHour * 60;
+    final onMark = this.onMark;
+    final marked = markedMinute;
     return SizedBox(
       height: _gridHeight,
       child: DecoratedBox(
@@ -656,6 +710,18 @@ class _TimeCell extends StatelessWidget {
             final width = constraints.maxWidth;
             return Stack(
               children: [
+                // Under the appointments: only the free room takes the tap. It adds
+                // no semantics (the appointments inside would be controls within a
+                // control); the mark it places is the control.
+                if (onMark != null)
+                  Positioned.fill(
+                    child: GestureDetector(
+                      key: ValueKey('calendar-free-${isoDate(day)}'),
+                      behavior: HitTestBehavior.opaque,
+                      excludeFromSemantics: true,
+                      onTapUp: (tap) => onMark(_slotAt(tap.localPosition.dy)),
+                    ),
+                  ),
                 for (var h = gridStartHour; h <= gridEndHour; h++)
                   Positioned(
                     top: _y(h * 60),
@@ -677,6 +743,19 @@ class _TimeCell extends StatelessWidget {
                       height: _blockHeight(b),
                     ),
                   ),
+                if (marked != null)
+                  Positioned(
+                    top: _y(marked) + 1,
+                    height: _minimumBlockHeight,
+                    left: 1,
+                    right: 1,
+                    child: _NewEventMark(
+                      label:
+                          '${context.l10n.calendarNewEvent}, '
+                          '${context.time(TimeOfDay(hour: marked ~/ 60, minute: marked % 60))}',
+                      onTap: onCreate,
+                    ),
+                  ),
                 if (showNow)
                   Positioned(
                     top: _y(nowMinute),
@@ -694,10 +773,58 @@ class _TimeCell extends StatelessWidget {
   }
 }
 
+/// The mark a first tap leaves on a free time: a plus, in the place and at the height of
+/// an hour-long appointment's touch target. A tap on it starts the new event.
+class _NewEventMark extends StatelessWidget {
+  const _NewEventMark({required this.label, required this.onTap});
+
+  /// "Neuer Termin, 09:30", for the tooltip and the screen reader.
+  final String label;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Tooltip(
+      message: label,
+      excludeFromSemantics: true,
+      child: Semantics(
+        container: true,
+        button: true,
+        label: label,
+        excludeSemantics: true,
+        onTap: onTap,
+        child: Material(
+          key: const ValueKey('calendar-new-event-mark'),
+          color: cs.primaryContainer,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+            side: BorderSide(color: cs.primary),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            excludeFromSemantics: true,
+            onTap: onTap,
+            child: Center(child: Icon(Icons.add, color: cs.onPrimaryContainer)),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// A block's height: its span, with at least a 48 px touch target.
 double _blockHeight(DayBlock b) {
   final span = _y(b.end) - _y(b.start) - 2;
   return math.max(span, _minimumBlockHeight);
+}
+
+/// The half hour a y offset on the grid falls in, in minutes from midnight. The room
+/// under the last hour line belongs to the day's last half hour.
+int _slotAt(double y) {
+  final minute = gridStartHour * 60 + (y / _hourHeight * 60).floor();
+  final slot = minute - minute % _slotMinutes;
+  return slot.clamp(gridStartHour * 60, gridEndHour * 60 - _slotMinutes);
 }
 
 /// Minutes from midnight to a y offset on the grid.

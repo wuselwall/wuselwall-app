@@ -168,6 +168,10 @@ Proposals while typing (2026-11-14, issue #239, specs/05 "Proposals while typing
 title and place and a chore's title propose what the family entered before (`SuggestField` in
 `core/ui`, ranked by `core/text/suggest.dart` from `api.events` and `api.task_definitions`; no
 server change).
+A tap on a free time (2026-11-29, issue #335, FR-1.23, specs/05 "A tap on a free time"): in the
+day, three-day and week grids a tap on a day's free room marks the half hour with a plus and a
+second tap on the mark opens *Neuer Termin* for that day and time (two taps, so a touch meant
+to scroll opens nothing; `CalendarBoard.onNewEvent`, `EventEditArgs.startMinute`; no server change).
 Web accessibility completion (#268/#261, 2026-11-16): refused calendar imports offer the
 existing localized Close action alongside any trip-import action; settings row actions
 are separate accessible controls. The original full Chromium capture passed all 2,693

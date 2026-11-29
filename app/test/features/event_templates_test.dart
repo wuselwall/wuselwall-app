@@ -111,6 +111,55 @@ void main() {
       expect(draft.keyTouched, isFalse);
     });
 
+    test(
+      'a tapped time comes before the template\'s own, keeping its length',
+      () {
+        final t = EventStarter.cleaning.template(
+          title: 'Putzhilfe',
+          members: _family,
+          actor: 'p-1',
+        );
+        final draft = EventDraft.fromTemplate(
+          t,
+          day: _day,
+          defaultHour: 10,
+          startMinute: 14 * 60 + 30,
+          activeMembers: {'p-1', 'p-2', 'p-3'},
+        );
+        expect(draft.start, DateTime(2026, 10, 14, 14, 30));
+        expect(draft.end, DateTime(2026, 10, 14, 17, 30));
+      },
+    );
+
+    test('an all-day template stays all day after a tapped time', () {
+      final t = EventStarter.birthday.template(
+        title: 'Geburtstag',
+        members: _family,
+        actor: 'p-1',
+      );
+      final draft = EventDraft.fromTemplate(
+        t,
+        day: _day,
+        defaultHour: 10,
+        startMinute: 14 * 60 + 30,
+        activeMembers: {'p-1', 'p-2', 'p-3'},
+      );
+      expect(draft.isAllDay, isTrue);
+      expect(draft.start, _day);
+      expect(draft.end, _day);
+    });
+
+    test('an empty event starts at the tapped time for an hour', () {
+      final draft = EventDraft.forNew(
+        day: _day,
+        startHour: 10,
+        startMinute: 14 * 60 + 30,
+        attendeeIds: {'p-1'},
+      );
+      expect(draft.start, DateTime(2026, 10, 14, 14, 30));
+      expect(draft.end, DateTime(2026, 10, 14, 15, 30));
+    });
+
     test('the cleaner comes weekly on the day, for whoever enters it', () {
       final t = EventStarter.cleaning.template(
         title: 'Putzhilfe',
