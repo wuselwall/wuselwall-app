@@ -11,13 +11,13 @@ import 'package:wuselwall/core/error/result.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/ui/motion.dart';
 import 'package:wuselwall/core/ui/snackbars.dart';
+import 'package:wuselwall/features/birthdays/domain/birthday_dates.dart';
 import 'package:wuselwall/features/board/ui/board_grid.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/rituals/application/ritual_providers.dart';
 import 'package:wuselwall/features/rituals/data/rituals_repository.dart';
-import 'package:wuselwall/features/rituals/domain/countdown.dart';
 import 'package:wuselwall/features/rituals/domain/table_question.dart';
 import 'package:wuselwall/features/wusel/application/wusel_settings.dart';
 

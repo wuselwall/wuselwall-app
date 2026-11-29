@@ -8,6 +8,7 @@ Für alle gilt:
 - **Niemand wird verglichen.** Nichts zählt eine Person gegen eine andere.
 - **Keine Benachrichtigungen.** Rituale erscheinen dort, wo ihr ohnehin hinschaut: an der Wand, auf **Heute** und in der Ansicht der Kinder (bei Kindern ab 12 auf **Mein Tag**).
 - **Alles ist abschaltbar**, jedes für sich, unter **Einstellungen → Rituale** (siehe [Alle Einstellungen](/settings/household#rituals)). Am Anfang ist alles an.
+- **Die Rituale als Ganzes** schaltet ihr unter **Einstellungen → Familie → Funktionen** aus (siehe [Funktionen ein- und ausschalten](/settings/household#functions)): Dann gibt es keine Vorfreude, keine Familientraditionen, kein Wunschessen, keine Tischfrage und keinen Wochenrückblick mehr. Gelöscht wird nichts; schaltet ihr sie wieder ein, ist alles wieder da. Die Geburtstage gehören nicht dazu und bleiben.
 
 <Shot name="wall-board" alt="Wandanzeige mit Wusel in der Kopfzeile, einer Familientradition am Freitag, einem Wunschessen mit Stern und dem Geburtstags-Countdown in der Fußzeile" wide />
 

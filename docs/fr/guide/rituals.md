@@ -8,6 +8,7 @@ Pour tous :
 - **Personne n’est comparé.** Rien ne compte une personne contre une autre.
 - **Pas de notifications.** Les rituels apparaissent là où vous regardez déjà : sur le mur, dans **Aujourd’hui** et dans la vue des enfants (dans **Ma journée** pour les enfants de 12 ans et plus).
 - **Tout se désactive**, chacun séparément, dans **Paramètres → Rituels** (voir [Tous les paramètres](/fr/settings/household#rituals)). Au départ, tout est activé.
+- **Les rituels dans leur ensemble** se désactivent dans **Paramètres → Famille → Fonctions** (voir [Activer et désactiver des fonctions](/fr/settings/household#functions)) : il n’y a alors plus de comptes à rebours, de traditions familiales, de repas souhaités, de question à table ni de bilan de la semaine. Rien n’est supprimé ; réactivez-les et tout revient. Les anniversaires n’en font pas partie et restent.
 
 <Shot name="wall-board" alt="L’écran mural avec Wusel dans l’en-tête, une tradition familiale le vendredi, un repas souhaité avec une étoile et le compte à rebours d’un anniversaire en pied de page" wide />
 

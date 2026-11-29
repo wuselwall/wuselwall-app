@@ -1,8 +1,8 @@
+import 'package:wuselwall/features/birthdays/application/birthday_providers.dart'
+    show birthdaysOn;
 import 'package:wuselwall/features/birthdays/domain/birthday_entry.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
-import 'package:wuselwall/features/rituals/application/birthday_providers.dart'
-    show birthdaysOn;
 import 'package:wuselwall/features/school/domain/school_models.dart';
 
 /// The month grid's 42 days: six weeks from the Monday on or before the first of

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/theme/app_theme.dart';
 import 'package:wuselwall/app/theme/palette.dart';
 import 'package:wuselwall/app/theme/ui_register.dart';
@@ -70,6 +71,7 @@ Future<void> _pump(
   Widget child, {
   required List<Countdown> countdowns,
   TripToday? card,
+  Map<String, bool> switches = const {},
 }) async {
   tester.view.physicalSize = const Size(1200, 800);
   tester.view.devicePixelRatio = 1;
@@ -80,6 +82,7 @@ Future<void> _pump(
         ritualTodayProvider.overrideWithValue(_today),
         countdownsProvider.overrideWithValue(countdowns),
         tripTodayProvider.overrideWithValue(card),
+        moduleSwitchesProvider.overrideWithValue(switches),
       ],
       child: MaterialApp(
         theme: AppTheme.build(UiRegister.adult, Shade.light),
@@ -154,6 +157,17 @@ void main() {
       await _pump(t, const TodayCountdown(), countdowns: [sardinia, zoo]);
       expect(find.text('Sardinien'), findsOneWidget);
       expect(find.text('Zoo'), findsNothing);
+    });
+
+    testWidgets('with the trips off there is no card to skip for', (t) async {
+      await _pump(
+        t,
+        const TodayCountdown(),
+        countdowns: [sardinia, zoo],
+        card: _todayCard,
+        switches: const {'trips': false},
+      );
+      expect(find.text('Sardinien'), findsOneWidget);
     });
 
     testWidgets('keeps the countdown of another trip', (t) async {

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wuselwall/features/calendar/application/calendar_providers.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/meals/domain/meal_models.dart';
+import 'package:wuselwall/features/rituals/application/ritual_providers.dart';
 
 /// A tradition's meal, offered on the tradition's day (specs/27 "Familientraditionen":
 /// the planner's one-tap suggestion). Never planned by itself.
@@ -39,6 +40,9 @@ class TraditionMealSuggestion {
 /// never an error in the planner.
 final traditionMealSuggestionsProvider = Provider.autoDispose
     .family<List<TraditionMealSuggestion>, DateTime>((ref, weekStart) {
+      if (!ref.watch(ritualsOnProvider)) {
+        return const <TraditionMealSuggestion>[];
+      }
       final window = (
         from: weekStart,
         to: DateTime(weekStart.year, weekStart.month, weekStart.day + 6),

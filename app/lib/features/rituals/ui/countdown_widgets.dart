@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/ui/emoji_picture.dart';
@@ -208,7 +209,10 @@ class TodayCountdown extends ConsumerWidget {
     final today = ref.watch(ritualTodayProvider);
     // The trip card above already says how long until the trip: its own calendar entry is
     // not shown a second time (the wall and the kids' home still look forward to it).
-    final tripId = ref.watch(tripTodayProvider.select((t) => t?.trip.id));
+    // With the trips off there is no such card (ADR-024 `uses`).
+    final tripId = ref.watch(moduleOnProvider('trips'))
+        ? ref.watch(tripTodayProvider.select((t) => t?.trip.id))
+        : null;
     final c = ref
         .watch(countdownsProvider)
         .where((c) => tripId == null || c.tripId != tripId)

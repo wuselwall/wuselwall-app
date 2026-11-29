@@ -9,7 +9,7 @@
     "meals": { "folders": ["meals"], "requires": [], "uses": ["shopping"] },
     "school": { "folders": ["school"], "requires": [], "uses": [] },
     "trips": { "folders": ["trips"], "requires": [], "uses": ["services", "shopping"] },
-    "rituals": { "folders": ["rituals"], "requires": [], "uses": ["meals", "tasks"] },
+    "rituals": { "folders": ["rituals"], "requires": [], "uses": ["meals", "school", "tasks", "trips"] },
     "services": { "folders": ["services"], "requires": [], "uses": [] },
     "assistants": { "folders": ["shortcuts"], "requires": [], "uses": [] }
   }
