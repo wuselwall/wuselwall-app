@@ -1750,6 +1750,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mealsRecipeNew => 'Nueva receta';
 
   @override
+  String get mealsRecipeOpen => 'Ver la receta';
+
+  @override
   String get mealsRecipeEdit => 'Editar receta';
 
   @override
@@ -3074,6 +3077,54 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mealsIdeasMore => 'Otras ideas';
+
+  @override
+  String get mealsIdeasVegetarian => 'Vegetariano';
+
+  @override
+  String get mealsIdeasMeat => 'Carne';
+
+  @override
+  String get mealsIdeasPoultry => 'Ave';
+
+  @override
+  String get mealsIdeasFish => 'Pescado';
+
+  @override
+  String get mealsIdeasNone => 'No hay más ideas de este tipo.';
+
+  @override
+  String mealsIdeaIngredients(int servings) {
+    return 'Para comprar, $servings raciones';
+  }
+
+  @override
+  String get mealsIdeaAsRecipe => 'Guardar como receta';
+
+  @override
+  String get mealsIdeaAsRecipeHelp =>
+      'Así sus ingredientes pueden ir a la lista de la compra. Puedes cambiar la receta cuando quieras.';
+
+  @override
+  String get starterUnitTbsp => 'cda.';
+
+  @override
+  String get starterUnitTsp => 'cdta.';
+
+  @override
+  String get starterUnitCan => 'lata';
+
+  @override
+  String get starterUnitClove => 'diente';
+
+  @override
+  String get starterUnitBunch => 'manojo';
+
+  @override
+  String get starterUnitSlice => 'loncha';
+
+  @override
+  String get starterUnitPack => 'paquete';
 
   @override
   String get mealsUxSuggestOften => 'Favoritos de la familia';

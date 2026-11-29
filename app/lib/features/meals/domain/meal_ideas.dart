@@ -1,4 +1,5 @@
 import 'package:wuselwall/core/text/fold.dart';
+import 'package:wuselwall/features/meals/data/starter_meals.dart';
 import 'package:wuselwall/features/meals/domain/meal_models.dart';
 
 // The starter meals (specs/07 "Starter meals"): typical family dishes of the family's
@@ -38,21 +39,42 @@ String starterMealsCountry({
 bool starterMealsFit(PlanSlot slot) =>
     slot == PlanSlot.lunch || slot == PlanSlot.dinner;
 
+/// What the ideas can be narrowed to: what the dish is made with.
+enum DishFilter {
+  vegetarian,
+  meat,
+  poultry,
+  fish;
+
+  /// Whether [dish] passes. Vegetarian takes the vegan dishes too.
+  bool admits(StarterDish dish) => switch (this) {
+    vegetarian => dish.meatless,
+    meat => dish.diet == 'meat',
+    poultry => dish.diet == 'poultry',
+    fish => dish.diet == 'fish',
+  };
+}
+
 /// The dishes of [dishes] (most common first) a family may still be told about: none
-/// whose folded name is in [known], the family's own meals.
-List<String> unknownDishes(List<String> dishes, Iterable<String> known) {
+/// whose folded name is in [known], the family's own meals, and with a [filter] only
+/// those it admits.
+List<StarterDish> unknownDishes(
+  List<StarterDish> dishes,
+  Iterable<String> known, {
+  DishFilter? filter,
+}) {
   final folded = {for (final k in known) fold(k)};
   return [
     for (final d in dishes)
-      if (!folded.contains(fold(d))) d,
+      if (!folded.contains(d.folded) && (filter?.admits(d) ?? true)) d,
   ];
 }
 
 /// The [count] ideas of [page] (0 for the most common), from [dishes] in their order.
 /// Past the last page it starts again, so "other ideas" never runs dry; a last page
 /// with fewer dishes is shown as it is.
-List<String> mealIdeasPage(
-  List<String> dishes,
+List<StarterDish> mealIdeasPage(
+  List<StarterDish> dishes,
   int page, {
   int count = mealIdeaCount,
 }) {
@@ -65,8 +87,8 @@ List<String> mealIdeasPage(
 /// The dishes of [dishes] that match what is typed, at most [limit]: a name that starts
 /// with [query] before one with a word that does, before one that contains it; equal
 /// scores keep their order. Nothing without a query.
-List<String> matchingDishes(
-  List<String> dishes,
+List<StarterDish> matchingDishes(
+  List<StarterDish> dishes,
   String query, {
   int limit = 5,
 }) {
@@ -79,9 +101,14 @@ List<String> matchingDishes(
     return null;
   }
 
-  final scored = <(int, int, String)>[
+  final scored = <(int, int, StarterDish)>[
     for (final (i, d) in dishes.indexed)
-      if (score(fold(d)) case final s?) (s, i, d),
+      if (score(d.folded) case final s?) (s, i, d),
   ]..sort((a, b) => a.$1 != b.$1 ? a.$1.compareTo(b.$1) : a.$2.compareTo(b.$2));
   return [for (final s in scored.take(limit)) s.$3];
 }
+
+/// An amount as a person writes it: "2", "0.5", never "2.0".
+String starterAmount(double amount) => amount == amount.roundToDouble()
+    ? amount.round().toString()
+    : amount.toString();

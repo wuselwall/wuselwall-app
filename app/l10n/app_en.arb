@@ -1030,6 +1030,7 @@
   "mealsRecipeSearch": "Search recipes",
   "mealsRecipesEmpty": "No recipes yet. A dish name is enough for a meal; a recipe adds its ingredients to the shopping list.",
   "mealsRecipeNew": "New recipe",
+  "mealsRecipeOpen": "View recipe",
   "mealsRecipeEdit": "Edit recipe",
   "mealsRecipeTitleField": "Title",
   "mealsIngredients": "Ingredients",
@@ -1729,6 +1730,28 @@
   "schoolsUiUndo": "Undo",
   "mealsIdeasLabel": "Ideas",
   "mealsIdeasMore": "Other ideas",
+  "mealsIdeasVegetarian": "Vegetarian",
+  "mealsIdeasMeat": "Meat",
+  "mealsIdeasPoultry": "Poultry",
+  "mealsIdeasFish": "Fish",
+  "mealsIdeasNone": "No more ideas of this kind.",
+  "mealsIdeaIngredients": "To buy for {servings} servings",
+  "@mealsIdeaIngredients": {
+    "placeholders": {
+      "servings": {
+        "type": "int"
+      }
+    }
+  },
+  "mealsIdeaAsRecipe": "Save as a recipe",
+  "mealsIdeaAsRecipeHelp": "Then its ingredients can go on the shopping list. You can change the recipe at any time.",
+  "starterUnitTbsp": "tbsp",
+  "starterUnitTsp": "tsp",
+  "starterUnitCan": "tin",
+  "starterUnitClove": "clove",
+  "starterUnitBunch": "bunch",
+  "starterUnitSlice": "slice",
+  "starterUnitPack": "pack",
   "mealsUxSuggestOften": "Family favourites",
   "mealsUxSuggestRare": "Not had in a while",
   "mealsUxClearedSnack": "{title} removed",

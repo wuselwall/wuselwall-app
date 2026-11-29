@@ -34,7 +34,11 @@ Weißt du nicht, was es geben soll, lass den Namen der Mahlzeit leer. Dann zeigt
 
 Ein Tipp füllt Name und Rezept aus. Grundlage ist euer Essensplan der vergangenen Tage.
 
-Darunter stehen beim Mittag- und Abendessen **Ideen**: Gerichte, die Familien in eurem Land oft kochen, damit der Plan auch am ersten Tag nicht leer anfängt. **Andere Ideen** zeigt sechs weitere, und beim Tippen erscheinen die passenden. Was ihr selbst schon kocht, steht nur in euren eigenen Reihen. Das Land kommt aus der Region, die ihr in den [Einstellungen](/settings/household) gewählt habt; die Liste ist in der App enthalten, es wird nichts aus dem Netz geladen.
+Darunter stehen beim Mittag- und Abendessen **Ideen**: Gerichte, die Familien in eurem Land oft kochen, damit der Plan auch am ersten Tag nicht leer anfängt. **Andere Ideen** zeigt sechs weitere, und beim Tippen erscheinen die passenden. Mit **Vegetarisch**, **Fleisch**, **Geflügel** und **Fisch** grenzt du die Ideen ein; ein zweiter Tipp hebt das wieder auf. Was ihr selbst schon kocht, steht nur in euren eigenen Reihen. Das Land kommt aus der Region, die ihr in den [Einstellungen](/settings/household) gewählt habt; die Liste ist in der App enthalten, es wird nichts aus dem Netz geladen.
+
+Nach dem Tipp auf eine Idee steht darunter, was ihr dafür **für 4 Portionen einkauft** (ohne Salz, Öl und andere Grundzutaten). Bleibt **Als Rezept speichern** an, wird das Gericht beim Speichern eines eurer [Rezepte](#rezepte), und seine Zutaten können wie bei jedem Rezept auf die Einkaufsliste. Die Mengen sind übliche Richtwerte, keine erprobten Rezepte: Passt etwas nicht, ändert ihr das Rezept. Ohne den Schalter bleibt es beim Namen.
+
+Hat eine Mahlzeit ein Rezept, öffnet **Rezept ansehen** im selben Blatt das Rezept; mit Zurück bist du wieder beim Blatt, und deine Eingaben sind noch da. Bei einer gerade übernommenen Idee gibt es das Rezept ab dem Speichern: Tippe die Mahlzeit danach noch einmal an.
 
 <Shot name="meals-suggest" alt="Eine Mahlzeit planen, mit den Reihen Oft bei uns, Lange nicht gegessen und Ideen" />
 

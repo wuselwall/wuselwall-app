@@ -3062,6 +3062,12 @@ abstract class AppLocalizations {
   /// **'New recipe'**
   String get mealsRecipeNew;
 
+  /// No description provided for @mealsRecipeOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'View recipe'**
+  String get mealsRecipeOpen;
+
   /// No description provided for @mealsRecipeEdit.
   ///
   /// In en, this message translates to:
@@ -5347,6 +5353,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other ideas'**
   String get mealsIdeasMore;
+
+  /// No description provided for @mealsIdeasVegetarian.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetarian'**
+  String get mealsIdeasVegetarian;
+
+  /// No description provided for @mealsIdeasMeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Meat'**
+  String get mealsIdeasMeat;
+
+  /// No description provided for @mealsIdeasPoultry.
+  ///
+  /// In en, this message translates to:
+  /// **'Poultry'**
+  String get mealsIdeasPoultry;
+
+  /// No description provided for @mealsIdeasFish.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish'**
+  String get mealsIdeasFish;
+
+  /// No description provided for @mealsIdeasNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No more ideas of this kind.'**
+  String get mealsIdeasNone;
+
+  /// No description provided for @mealsIdeaIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'To buy for {servings} servings'**
+  String mealsIdeaIngredients(int servings);
+
+  /// No description provided for @mealsIdeaAsRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as a recipe'**
+  String get mealsIdeaAsRecipe;
+
+  /// No description provided for @mealsIdeaAsRecipeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Then its ingredients can go on the shopping list. You can change the recipe at any time.'**
+  String get mealsIdeaAsRecipeHelp;
+
+  /// No description provided for @starterUnitTbsp.
+  ///
+  /// In en, this message translates to:
+  /// **'tbsp'**
+  String get starterUnitTbsp;
+
+  /// No description provided for @starterUnitTsp.
+  ///
+  /// In en, this message translates to:
+  /// **'tsp'**
+  String get starterUnitTsp;
+
+  /// No description provided for @starterUnitCan.
+  ///
+  /// In en, this message translates to:
+  /// **'tin'**
+  String get starterUnitCan;
+
+  /// No description provided for @starterUnitClove.
+  ///
+  /// In en, this message translates to:
+  /// **'clove'**
+  String get starterUnitClove;
+
+  /// No description provided for @starterUnitBunch.
+  ///
+  /// In en, this message translates to:
+  /// **'bunch'**
+  String get starterUnitBunch;
+
+  /// No description provided for @starterUnitSlice.
+  ///
+  /// In en, this message translates to:
+  /// **'slice'**
+  String get starterUnitSlice;
+
+  /// No description provided for @starterUnitPack.
+  ///
+  /// In en, this message translates to:
+  /// **'pack'**
+  String get starterUnitPack;
 
   /// No description provided for @mealsUxSuggestOften.
   ///
