@@ -319,6 +319,60 @@ void main() {
     await unmountApp(tester, container);
   });
 
+  for (final width in [320.0, 390.0, 430.0, 479.0]) {
+    testWidgets('the bubble lines up with Wusel on a phone $width wide', (
+      tester,
+    ) async {
+      final container = await pumpApp(
+        tester,
+        overrides: baseOverrides(identity: _KidIdentity()),
+        tasks: _chores(),
+        size: Size(width, 844),
+      );
+      await _pickEmma(tester);
+      final greeting = find.byKey(const ValueKey('kid-greeting'));
+      final says = tester.getRect(
+        find.descendant(of: greeting, matching: find.byType(WuselSays)),
+      );
+      final wusel = tester.getRect(
+        find.descendant(of: greeting, matching: find.byType(FamilyWusel)),
+      );
+      final bubble = tester.getRect(find.byKey(const ValueKey('wusel-bubble')));
+      // A short line ("Hallo Emma!") still fills the row Wusel stands on.
+      expect(bubble.left, says.left);
+      expect(bubble.right, says.right);
+      expect(wusel.left, bubble.left);
+      expect(bubble.top, greaterThanOrEqualTo(wusel.bottom));
+      // The tail sits under Wusel's middle.
+      final says_ = tester.widget<WuselSays>(
+        find.descendant(of: greeting, matching: find.byType(WuselSays)),
+      );
+      expect(wusel.center.dx, bubble.left + says_.size / 2);
+      await unmountApp(tester, container);
+    });
+  }
+
+  testWidgets('on a tablet the bubble stands beside Wusel, at its middle', (
+    tester,
+  ) async {
+    final container = await pumpApp(
+      tester,
+      overrides: baseOverrides(identity: _KidIdentity()),
+      tasks: _chores(),
+      size: const Size(820, 1180),
+    );
+    await _pickEmma(tester);
+    final greeting = find.byKey(const ValueKey('kid-greeting'));
+    final wusel = tester.getRect(
+      find.descendant(of: greeting, matching: find.byType(FamilyWusel)),
+    );
+    final bubble = tester.getRect(find.byKey(const ValueKey('wusel-bubble')));
+    expect(bubble.left, greaterThanOrEqualTo(wusel.right));
+    expect(bubble.left - wusel.right, lessThanOrEqualTo(8));
+    expect(bubble.center.dy, moreOrLessEquals(wusel.center.dy, epsilon: 0.5));
+    await unmountApp(tester, container);
+  });
+
   testWidgets('a phone keeps the kid home upright, a tablet turns freely', (
     tester,
   ) async {
