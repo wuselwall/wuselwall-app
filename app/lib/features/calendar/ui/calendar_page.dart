@@ -88,7 +88,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
         members: members,
         now: now,
         bottomClearance: clearance,
-        // A tap on a free time is "Neuer Termin" for that day and time (specs/05).
+        // The mark on a free time is "Neuer Termin" for that day and time (specs/05).
         onNewEvent: (day, startMinute) => unawaited(
           context.push(
             Routes.eventNew,

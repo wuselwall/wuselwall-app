@@ -40,7 +40,7 @@ Birthdays always appear in the month, even with the **Birthdays** occasion switc
 
 Tap **New event**. It starts on the day the calendar is showing (today, while today is in view).
 
-In the day, 3-day and week views there is a quicker way, right in the grid: tap or click a free time on a day. The new event then starts on that day at the half hour you tapped (a tap at 9:40 gives 9:30), also when you choose a template; an all-day template stays all day. A tap on an existing appointment opens that appointment, as before.
+In the day, 3-day and week views there is a quicker way, right in the grid: tap or click a free time on a day. A box with a **+** appears there; a second tap on that box opens **New event**. That way nothing opens when a tap slips while you scroll; a tap on another free time moves the box. The new event starts on that day at the half hour you tapped (a tap at 9:40 gives 9:30), also when you choose a template; an all-day template stays all day. A tap on an existing appointment opens that appointment, as before.
 
 ### Starting from a template {#templates}
 

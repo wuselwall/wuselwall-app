@@ -551,7 +551,7 @@ void main() {
     });
 
     testWidgets(
-      'a tap on a free time starts a new event on that day at that half hour',
+      'a tap on a free time marks it, a tap on the mark starts the event there',
       (t) async {
         await pumpApp(
           t,
@@ -569,13 +569,35 @@ void main() {
         );
         await openTab(t, 'Kalender');
 
-        // Wednesday at 09:40: 52 px an hour from 06:00.
+        // Wednesday at 12:10, then at 09:40: 52 px an hour from 06:00.
         final day = dayOfThisWeek(2);
         final free = find.byKey(ValueKey('calendar-free-${isoDate(day)}'));
         await t.tapAt(
           t.getTopLeft(free) +
+              const Offset(12, (12 * 60 + 10 - 6 * 60) * 52 / 60),
+        );
+        await t.pumpAndSettle();
+        // The first tap only marks the half hour: nothing opens.
+        final mark = find.byKey(const ValueKey('calendar-new-event-mark'));
+        expect(find.byType(EventTemplatePage), findsNothing);
+        expect(mark, findsOneWidget);
+        expect(
+          find.bySemanticsLabel(RegExp('^Neuer Termin, ')),
+          findsOneWidget,
+        );
+
+        // Another free time moves the mark.
+        final before = t.getTopLeft(mark);
+        await t.tapAt(
+          t.getTopLeft(free) +
               const Offset(12, (9 * 60 + 40 - 6 * 60) * 52 / 60),
         );
+        await t.pumpAndSettle();
+        expect(mark, findsOneWidget);
+        expect(t.getTopLeft(mark).dy, lessThan(before.dy));
+        expect(t.getSize(mark).height, greaterThanOrEqualTo(48));
+
+        await t.tap(mark);
         await t.pumpAndSettle();
         expect(find.byType(EventTemplatePage), findsOneWidget);
         await t.tap(find.byKey(const ValueKey('event-template-blank')));
