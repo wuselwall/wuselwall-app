@@ -208,6 +208,46 @@ const sets = {
     laundry: 'Basket/Flat/basket_flat.svg', garden: 'Seedling/Flat/seedling_flat.svg',
     car: 'Automobile/Flat/automobile_flat.svg', work: 'Briefcase/Flat/briefcase_flat.svg',
     shopping: 'Shopping bags/Flat/shopping_bags_flat.svg',
+    // Holidays and celebrations (issue #318). Unicode has no Easter egg: a rabbit behind a
+    // nest of eggs, layered like the cleaner.
+    christmas: 'Christmas tree/Flat/christmas_tree_flat.svg',
+    nikolaus: 'Santa claus/Default/Flat/santa_claus_flat_default.svg',
+    advent: 'Candle/Flat/candle_flat.svg',
+    easter: [
+      { file: 'Rabbit/Flat/rabbit_flat.svg', size: 0.72, left: 0, top: 0 },
+      { file: 'Nest with eggs/Flat/nest_with_eggs_flat.svg', size: 0.64, left: 0.36, top: 0.4 },
+    ],
+    new_year: 'Fireworks/Flat/fireworks_flat.svg', carnival: 'Clown face/Flat/clown_face_flat.svg',
+    halloween: 'Jack-o-lantern/Flat/jack-o-lantern_flat.svg',
+    lantern: 'Red paper lantern/Flat/red_paper_lantern_flat.svg',
+    valentine: 'Heart with ribbon/Flat/heart_with_ribbon_flat.svg',
+    wedding: 'Wedding/Flat/wedding_flat.svg', church: 'Church/Flat/church_flat.svg',
+    menorah: 'Menorah/Flat/menorah_flat.svg', diwali: 'Diya lamp/Flat/diya_lamp_flat.svg',
+    eid: 'Star and crescent/Flat/star_and_crescent_flat.svg',
+    // Appointments.
+    eye: 'Glasses/Flat/glasses_flat.svg', vaccine: 'Syringe/Flat/syringe_flat.svg',
+    hospital: 'Hospital/Flat/hospital_flat.svg',
+    physio: 'Person getting massage/Default/Flat/person_getting_massage_flat_default.svg',
+    talk: 'Speech balloon/Flat/speech_balloon_flat.svg',
+    beauty: 'Nail polish/Default/Flat/nail_polish_flat_default.svg',
+    repair: 'Hammer and wrench/Flat/hammer_and_wrench_flat.svg',
+    office: 'Classical building/Flat/classical_building_flat.svg', bank: 'Bank/Flat/bank_flat.svg',
+    law: 'Balance scale/Flat/balance_scale_flat.svg', meeting: 'Handshake/Flat/handshake_flat.svg',
+    call: 'Telephone receiver/Flat/telephone_receiver_flat.svg',
+    // More sports.
+    basketball: 'Basketball/Flat/basketball_flat.svg', skating: 'Ice skate/Flat/ice_skate_flat.svg',
+    sled: 'Sled/Flat/sled_flat.svg',
+    gymnastics: 'Person cartwheeling/Default/Flat/person_cartwheeling_flat_default.svg',
+    martial_arts: 'Martial arts uniform/Flat/martial_arts_uniform_flat.svg',
+    climbing: 'Person climbing/Default/Flat/person_climbing_flat_default.svg',
+    running: 'Person running/Default/Flat/person_running_flat_default.svg',
+    yoga: 'Person in lotus position/Default/Flat/person_in_lotus_position_flat_default.svg',
+    // Instruments. Unicode has no trombone: the trumpet stands for the brass.
+    singing: 'Microphone/Flat/microphone_flat.svg',
+    piano: 'Musical keyboard/Flat/musical_keyboard_flat.svg', violin: 'Violin/Flat/violin_flat.svg',
+    trumpet: 'Trumpet/Flat/trumpet_flat.svg', flute: 'Flute/Flat/flute_flat.svg',
+    saxophone: 'Saxophone/Flat/saxophone_flat.svg', drums: 'Drum/Flat/drum_flat.svg',
+    accordion: 'Accordion/Flat/accordion_flat.svg', maracas: 'Maracas/Flat/maracas_flat.svg',
   },
   // Dishes: the pictures of recipes, meal suggestions and meal wishes (specs/27
   // "Wunschessen"); meal_wish.icon_key, and the icon_key app.meal_icon_for() picks from a

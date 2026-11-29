@@ -125,7 +125,7 @@ before the exact Damerau-Levenshtein distance. The four domains:
 |---|---|---|
 | `shopping` | the 60 shopping pictures | words in six tags, and the icon's seeded categories, most likely first (`milk -> dairy`), which gives a new item its category (the `i(icon, keys)` table of #195 moves here) |
 | `meals` | the 35 meal pictures | dishes in six tags |
-| `events` | the 36 event pictures (and `star`, the fallback) | title words: *Geburtstag* → `cake`, *Schwimmkurs* → `swim`, *Chilbi* → `ferris`, *Zahnarzt* → `dentist`, *Putzfrau* → `cleaner` (against *Frühjahrsputz* → `broom`) |
+| `events` | 79 of the 80 event pictures (all but `star`, the fallback) | title words: *Geburtstag* → `cake`, *Schwimmkurs* → `swim`, *Chilbi* → `ferris`, *Zahnarzt* → `dentist`, *Putzfrau* → `cleaner` (against *Frühjahrsputz* → `broom`); since #318 the feasts (*Weihnachten* → `christmas`, *Samichlaus* → `nikolaus`, *Hochzeit* → `wedding`, *Taufe* → `church`), more appointments (*Augenarzt* → `eye`, *Physio* → `physio`, *Handwerker* → `repair`) and the instruments (*Klavierstunde* → `piano`, *Posaunenunterricht* → `trumpet`, brass standing for the trombone) each have their own picture, moved out of `gift`, `balloon`, `doctor`, `football`, `music` and `car` |
 | `tasks` | the 18 task pictures | chore words: *Spülmaschine ausräumen* → `dishes`, *Ufzgi* → `book` |
 
 A regional word (`de-CH`, `de-AT`) is matched for every family: the tag documents where the

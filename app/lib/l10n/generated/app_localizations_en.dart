@@ -6207,7 +6207,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventIcon_tent => 'Camping';
 
   @override
-  String get eventIcon_football => 'Sport';
+  String get eventIcon_football => 'Football';
 
   @override
   String get eventIcon_music => 'Music';
@@ -6264,7 +6264,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventIcon_tennis => 'Tennis';
 
   @override
-  String get eventIcon_guitar => 'Instrument';
+  String get eventIcon_guitar => 'Guitar';
 
   @override
   String get eventIcon_laundry => 'Laundry';
@@ -6283,6 +6283,176 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventIcon_star => 'Special';
+
+  @override
+  String get eventIcon_christmas => 'Christmas';
+
+  @override
+  String get eventIcon_nikolaus => 'St Nicholas';
+
+  @override
+  String get eventIcon_advent => 'Advent';
+
+  @override
+  String get eventIcon_easter => 'Easter';
+
+  @override
+  String get eventIcon_new_year => 'New Year';
+
+  @override
+  String get eventIcon_carnival => 'Carnival';
+
+  @override
+  String get eventIcon_halloween => 'Halloween';
+
+  @override
+  String get eventIcon_lantern => 'Lantern walk';
+
+  @override
+  String get eventIcon_valentine => 'Valentine’s Day';
+
+  @override
+  String get eventIcon_wedding => 'Wedding';
+
+  @override
+  String get eventIcon_church => 'Church';
+
+  @override
+  String get eventIcon_menorah => 'Hanukkah';
+
+  @override
+  String get eventIcon_diwali => 'Diwali';
+
+  @override
+  String get eventIcon_eid => 'Ramadan and Eid';
+
+  @override
+  String get eventIcon_eye => 'Optician';
+
+  @override
+  String get eventIcon_vaccine => 'Vaccination';
+
+  @override
+  String get eventIcon_hospital => 'Hospital';
+
+  @override
+  String get eventIcon_physio => 'Physio';
+
+  @override
+  String get eventIcon_talk => 'Talk';
+
+  @override
+  String get eventIcon_beauty => 'Beauty';
+
+  @override
+  String get eventIcon_repair => 'Repairs';
+
+  @override
+  String get eventIcon_office => 'Town hall';
+
+  @override
+  String get eventIcon_bank => 'Bank';
+
+  @override
+  String get eventIcon_law => 'Lawyer';
+
+  @override
+  String get eventIcon_meeting => 'Meeting';
+
+  @override
+  String get eventIcon_call => 'Call';
+
+  @override
+  String get eventIcon_basketball => 'Basketball';
+
+  @override
+  String get eventIcon_skating => 'Skating';
+
+  @override
+  String get eventIcon_sled => 'Sledging';
+
+  @override
+  String get eventIcon_gymnastics => 'Gymnastics';
+
+  @override
+  String get eventIcon_martial_arts => 'Martial arts';
+
+  @override
+  String get eventIcon_climbing => 'Climbing';
+
+  @override
+  String get eventIcon_running => 'Running';
+
+  @override
+  String get eventIcon_yoga => 'Yoga';
+
+  @override
+  String get eventIcon_singing => 'Singing';
+
+  @override
+  String get eventIcon_piano => 'Piano';
+
+  @override
+  String get eventIcon_violin => 'Violin';
+
+  @override
+  String get eventIcon_trumpet => 'Trumpet, trombone';
+
+  @override
+  String get eventIcon_flute => 'Flute';
+
+  @override
+  String get eventIcon_saxophone => 'Saxophone';
+
+  @override
+  String get eventIcon_drums => 'Drums';
+
+  @override
+  String get eventIcon_accordion => 'Accordion';
+
+  @override
+  String get eventIcon_maracas => 'Rhythm';
+
+  @override
+  String get eventIconGroup_family => 'Your recent and frequent';
+
+  @override
+  String get eventIconGroup_celebrations => 'Celebrations and holidays';
+
+  @override
+  String get eventIconGroup_appointments => 'Appointments';
+
+  @override
+  String get eventIconGroup_schoolWork => 'School and work';
+
+  @override
+  String get eventIconGroup_sport => 'Sport';
+
+  @override
+  String get eventIconGroup_music => 'Music';
+
+  @override
+  String get eventIconGroup_outings => 'Outings and free time';
+
+  @override
+  String get eventIconGroup_home => 'Home and errands';
+
+  @override
+  String get eventIconMore => 'More';
+
+  @override
+  String get eventIconMoreTooltip => 'All pictures';
+
+  @override
+  String get eventIconChooserTitle => 'Choose a picture';
+
+  @override
+  String get eventIconSearchHint => 'Search, e.g. trombone';
+
+  @override
+  String eventIconSearchEmpty(String query) {
+    return 'No picture matches “$query”.';
+  }
 
   @override
   String get iconProposedFromTitle =>

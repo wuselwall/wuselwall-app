@@ -148,6 +148,11 @@ here"): on a shared device and the wall the avatars no longer sit in a band unde
 chosen, then leaves, and a button at the bottom end (avatar, name, a door; `actingDone`) gives the
 device back to nobody. The page reads the covered room as `MediaQuery` bottom padding. The demo has
 `?scenario=tablet` (a shared tablet in the adult register).
+Event pictures (2026-11-29, issue #318, specs/27 "Choosing the picture"): 80 pictures in seven
+groups (`eventIconsByGroup`, holidays, appointments and instruments among them); the editor and
+the trip sheet show a short row of the family's own (most recent, then most used) and common
+pictures, and *Mehr* opens a full-screen chooser with a search over names and dictionary words
+(`features/rituals/ui/event_icon_picker.dart`).
 Proposals while typing (2026-11-14, issue #239, specs/05 "Proposals while typing"): an event's
 title and place and a chore's title propose what the family entered before (`SuggestField` in
 `core/ui`, ranked by `core/text/suggest.dart` from `api.events` and `api.task_definitions`; no

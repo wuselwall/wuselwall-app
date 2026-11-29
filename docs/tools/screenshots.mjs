@@ -415,6 +415,13 @@ const shots = [
     await scrollUntil(p, t.tradition, { any: true }); await tapAny(p, t.tradition, { exact: false });
     await scrollDown(p, 3000); await p.mouse.move(386, 840); await settle(p);
   } },
+  // The full-screen picture chooser behind the row's "Mehr" (issue #318): the family's own
+  // pictures, then every picture by group. The tile is tapped through its semantics node (by its
+  // tooltip, "Alle Bilder"), so it need not be scrolled into view.
+  { name: 'calendar-pictures', scenario: 'adult', viewport: PHONE, steps: async (p, t) => {
+    await tapAny(p, t.calendar); await tapAny(p, t.newEvent); await tapAny(p, t.blankEvent, { exact: false });
+    await tapAny(p, t.allPictures); await p.mouse.move(0, 0); await settle(p);
+  } },
   // Kalender → Neue Tradition: the six starters and the family's own.
   { name: 'calendar-tradition', scenario: 'adult', viewport: PHONE, steps: async (p, t) => { await tapAny(p, t.calendar); await tapAny(p, t.newEvent); await tapAny(p, t.newTradition, { exact: false }); } },
   // Further down the kid's day: her meal wish card.
@@ -488,6 +495,7 @@ for (const lang of Object.keys(T)) {
   T[lang].tripTodayTodos = arb.tripTodayTodos;
   T[lang].todayAgendaTitle = arb.todayAgendaTitle;
   T[lang].eventTitleLabel = arb.eventTitleLabel;
+  T[lang].allPictures = arb.eventIconMoreTooltip;
   T[lang].kidSimpleTomorrow = arb.kidSimpleTomorrow;
   T[lang].pictureTitle = { de: 'Kino mit Emma', en: 'Cinema with Olivia', fr: 'Cinéma avec Emma', es: 'Cine con Olivia' }[lang];
 }

@@ -96,8 +96,22 @@ The wording uses the member labels the household already uses on the board
   (its greeting holds the screen's Wusel) and Today (its birthday card, the getting-started
   cheer and the empty state may hold it) add none.
 
-**Data.** `event.countdown BOOLEAN DEFAULT false` and `event.icon_key TEXT NULL` (one of the 20
-pictures of the `events` set, `assets/emoji/events/`). Both travel in `api.event_save`'s JSON.
+**Data.** `event.countdown BOOLEAN DEFAULT false` and `event.icon_key TEXT NULL` (one of the 80
+pictures of the `events` set, `assets/emoji/events/`, listed by group in
+`features/rituals/domain/event_icons.dart`). Both travel in `api.event_save`'s JSON. The server
+keeps any key of the right form (`^[a-z0-9_]{1,40}$`), so a picture added later needs no
+migration, and an app that does not know a key shows no picture.
+
+**Choosing the picture** (issue #318). The editor and the trip sheet show a short row: *Kein
+Bild*, ten pictures and *Mehr*. The ten are the family's own, from its earlier appointments
+(`api.events`, the history the title proposals use): the four used most recently, then the
+others by how often, filled up with common ones (`eventIconCommon`). A chosen or proposed
+picture that is not among them takes the last place, so a tap never reorders the row. *Mehr*
+opens a full-screen chooser: the family's pictures, then every picture in its group
+(celebrations and holidays, appointments, school and work, sport, music, outings, home), each
+with its name, and a search over the names in the device's language and the `events`
+dictionary's words in every language (specs/29), so "Posaune" finds the brass picture, which
+stands for every brass instrument because Unicode has no trombone.
 Members who may edit their own events (`calendar.members_edit_own_events`) may mark them. A
 presence entry carries none of the flags: `api.event_save` refuses them (`20261025100000`); the
 way home counts down by itself. The

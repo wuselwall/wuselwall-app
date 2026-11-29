@@ -89,11 +89,13 @@ For this appointment it replaces your personal setting **Reminder before appoint
 
 At the bottom of the editor are three things that make the day lighter (see [Rituals](/en/guide/rituals)):
 
-- **Picture**: one of 37 pictures, such as a cake, the zoo, the dentist, a bike or the cleaner coming. It is shown with the event on **Today**, in the calendar, on the wall and with its countdown. While you type the title, WuselWall proposes a fitting picture, such as the tooth for “Dentist”. It then also shows at the start of the title field and is only outlined until you tap a picture or **No picture** yourself; after that your choice stays. If nothing fits, it stays **No picture**.
+- **Picture**: one of 80 pictures, such as a cake, the dentist, a bike, the cleaner coming, Christmas, St Nicholas, Easter, the hairdresser, a piano, a violin or a trumpet. The row shows the ten pictures your family chose most recently and most often, filled up with common ones. **More** opens every picture, in groups (celebrations and holidays, appointments, school and work, sport, music, outings, home), with their names and a search: “trombone” finds the trumpet, “Santa” finds St Nicholas. It is shown with the event on **Today**, in the calendar, on the wall and with its countdown. While you type the title, WuselWall proposes a fitting picture, such as the tooth for “Dentist”. It then also shows at the start of the title field and is only outlined until you tap a picture or **No picture** yourself; after that your choice stays. If nothing fits, it stays **No picture**.
 - **We are looking forward to it**: the event counts down on the wall and on the children's tablet, for example "Trip to the zoo: 3 more sleeps".
 - **Family tradition**: something the family does again and again, such as game night. A tradition is always on the wall, with a ribbon. Under **With a meal** you enter the meal that belongs to it and choose **Lunch** or **Dinner**.
 
 <Shot name="calendar-rituals" alt="Bottom of the event editor with picture, We are looking forward to it and a family tradition with a meal" />
+
+<Shot name="calendar-pictures" alt="Picture chooser with a search, the family’s own pictures and the groups celebrations and holidays and appointments" />
 
 ## New tradition {#new-tradition}
 

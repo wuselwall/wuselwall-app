@@ -86,11 +86,13 @@ Pour ce rendez-vous, il remplace votre réglage personnel **Avant un rendez-vous
 
 En bas de l’éditeur, trois réglages rendent le quotidien plus léger (voir [Rituels](/fr/guide/rituals)) :
 
-- **Image** : une des 37 images, comme un gâteau, le zoo, le dentiste, un vélo ou l’aide ménagère qui vient. Elle accompagne l’événement dans **Aujourd’hui**, dans le calendrier, sur le mur et son compte à rebours. Pendant que tu tapes le titre, WuselWall propose une image qui convient, par exemple la dent pour « Dentiste ». Elle apparaît alors aussi au début du champ du titre et reste seulement entourée jusqu’à ce que tu touches toi-même une image ou **Pas d’image** ; ensuite ton choix reste. Si rien ne convient, c’est **Pas d’image**.
+- **Image** : une des 80 images, comme un gâteau, le dentiste, un vélo, l’aide ménagère qui vient, Noël, la Saint-Nicolas, Pâques, le coiffeur, un piano, un violon ou une trompette. La rangée montre les dix images que vous avez choisies le plus récemment et le plus souvent, complétées par des images courantes. **Plus** ouvre toutes les images, par groupes (fêtes et jours fériés, rendez-vous, école et travail, sport, musique, sorties et loisirs, maison), avec leur nom et une recherche : « trombone » trouve la trompette, « Père Noël » la Saint-Nicolas. Elle accompagne l’événement dans **Aujourd’hui**, dans le calendrier, sur le mur et son compte à rebours. Pendant que tu tapes le titre, WuselWall propose une image qui convient, par exemple la dent pour « Dentiste ». Elle apparaît alors aussi au début du champ du titre et reste seulement entourée jusqu’à ce que tu touches toi-même une image ou **Pas d’image** ; ensuite ton choix reste. Si rien ne convient, c’est **Pas d’image**.
 - **On a hâte** : l’événement a un compte à rebours sur l’écran mural et la tablette des enfants, par exemple « Sortie au zoo : encore 3 dodos ».
 - **Tradition familiale** : ce que la famille fait encore et encore, comme la soirée jeux. Une tradition est toujours sur le mur, avec un ruban. **Avec un repas** indique le plat qui l’accompagne, au **Déjeuner** ou au **Dîner**.
 
 <Shot name="calendar-rituals" alt="Le bas de l’éditeur d’événement avec l’image, On a hâte et une tradition familiale avec un repas" />
+
+<Shot name="calendar-pictures" alt="Choix de l’image avec une recherche, les images de la famille et les groupes fêtes et jours fériés et rendez-vous" />
 
 ## Nouvelle tradition {#new-tradition}
 
