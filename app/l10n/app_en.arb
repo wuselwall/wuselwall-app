@@ -1724,6 +1724,28 @@
   "schoolsUiUndo": "Undo",
   "mealsIdeasLabel": "Ideas",
   "mealsIdeasMore": "Other ideas",
+  "mealsIdeasVegetarian": "Vegetarian",
+  "mealsIdeasMeat": "Meat",
+  "mealsIdeasPoultry": "Poultry",
+  "mealsIdeasFish": "Fish",
+  "mealsIdeasNone": "No more ideas of this kind.",
+  "mealsIdeaIngredients": "To buy for {servings} servings",
+  "@mealsIdeaIngredients": {
+    "placeholders": {
+      "servings": {
+        "type": "int"
+      }
+    }
+  },
+  "mealsIdeaAsRecipe": "Save as a recipe",
+  "mealsIdeaAsRecipeHelp": "Then its ingredients can go on the shopping list. You can change the recipe at any time.",
+  "starterUnitTbsp": "tbsp",
+  "starterUnitTsp": "tsp",
+  "starterUnitCan": "tin",
+  "starterUnitClove": "clove",
+  "starterUnitBunch": "bunch",
+  "starterUnitSlice": "slice",
+  "starterUnitPack": "pack",
   "mealsUxSuggestOften": "Family favourites",
   "mealsUxSuggestRare": "Not had in a while",
   "mealsUxClearedSnack": "{title} removed",

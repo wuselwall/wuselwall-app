@@ -34,7 +34,9 @@ Not sure what to have? Leave the meal's name empty. WuselWall then shows two row
 
 A tap fills in the name and the recipe. The basis is your meal plan of the past days.
 
-Below them, lunch and dinner show **Ideas**: dishes families in your country often cook, so the plan does not start empty on the first day. **Other ideas** shows six more, and the matching ones appear as you type. What you already cook stays in your own rows only. The country comes from the region you chose in the [settings](/en/settings/household); the list is part of the app, nothing is loaded from the internet.
+Below them, lunch and dinner show **Ideas**: dishes families in your country often cook, so the plan does not start empty on the first day. **Other ideas** shows six more, and the matching ones appear as you type. **Vegetarian**, **Meat**, **Poultry** and **Fish** narrow the ideas; a second tap takes it back. What you already cook stays in your own rows only. The country comes from the region you chose in the [settings](/en/settings/household); the list is part of the app, nothing is loaded from the internet.
+
+After you tap an idea, the sheet lists what **to buy for 4 servings** (without salt, oil and other basics). With **Save as a recipe** left on, saving makes the dish one of your [recipes](#recipes), and its ingredients can go on the shopping list like any recipe's. The amounts are usual guide values, not tested recipes: change the recipe if something is off. With the switch off, only the name is kept.
 
 <Shot name="meals-suggest" alt="Planning a meal, with the rows Family favourites, Not had in a while and Ideas" />
 

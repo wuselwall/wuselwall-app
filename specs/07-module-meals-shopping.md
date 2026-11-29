@@ -67,7 +67,7 @@ A new family's meal editor has an empty title and no history, so "what are we ea
 Thursday" starts from nothing. The editor therefore offers the dishes families of the
 household's country typically cook (issue #321):
 
-- **Source.** `dictionary/starter/meals.txt`, rendered by `scripts/starter-meals.mjs` into
+- **Source.** `dictionary/starter/meals.txt`, rendered with the two files below by `scripts/starter-meals.mjs` into
   `app/assets/matching/starter_meals.json`: per country (DE, AT, CH, FR, ES, IT, GB, US) at
   least 50 dishes, most common first, each in German, English, French and Spanish, in the
   words of that country. The file is bundled; nothing is fetched and the server is not
@@ -86,12 +86,41 @@ household's country typically cook (issue #321):
   anywhere; folded like every search).
 - **Never twice.** A dish whose folded name is in the family's history or among its recipes
   is not offered, so the row empties itself of what the family already cooks.
-- **A tap** fills the title as free text, exactly as if it had been typed; nothing else
-  about the meal changes, and a starter dish has no recipe.
+- **A tap** fills the title, exactly as if it had been typed; nothing else about the meal
+  changes.
+- **Pictures and kinds (issue #329).** Every dish has a picture, one of the dish pictures
+  the app already has (specs/27), chosen when the file is rendered: the meal dictionary's
+  picture for the dish's name, looking at what the dish is before what comes with it
+  ("Schnitzel mit Pommes" is a schnitzel), else one for its tags. Every dish says what it
+  is made with (exactly one of meat, poultry, fish, vegetarian, vegan, as it is usually
+  made) and what kind it is (pasta, rice, potato, bread, soup, salad, oven, sweet, cold,
+  quick, kids, festive). With an empty title, four chips above the ideas narrow them:
+  **Vegetarisch** (vegan dishes included), **Fleisch**, **Geflügel**, **Fisch**; one at a
+  time, a second tap takes it back, and the paging starts again. The kinds are in the
+  bundle and not yet a filter.
+- **What to buy.** `dictionary/starter/recipes.txt` gives each dish the two to ten things
+  one buys for it, with amounts for four servings: no salt, pepper, oil or other basics,
+  and no cooking steps — a shopping aid, not a cookbook. The amounts are ordinary home
+  amounts written from general knowledge, not tested recipes. They refer to
+  `dictionary/starter/ingredients.txt`, the **ingredient inventory**: each ingredient
+  once, with its supermarket category and its shopping-list name in the four languages
+  and, where they differ, the Swiss and Austrian word (the starter catalogue's names
+  where it has the thing, so the list recognises it). The inventory is the base of a
+  later pantry; today only the recipes use it.
+- **Taking a dish over.** While the title is the picked dish's name, the editor lists what
+  to buy ("Einkaufen für 4 Portionen: 400 g Spaghetti, …", named by the device's language
+  and regional German) and a switch **Als Rezept speichern**, on by default. Saved with
+  it, the dish becomes one of the family's recipes (`api.recipe_save`: the title, four
+  servings, the ingredients with amount and unit, a count without a unit) and the meal
+  links it, so the existing shopping generation (FR-3.6) works for it and the family
+  corrects the recipe like any other. With the switch off, or the name changed, it is
+  free text as before. A dish that is already a recipe of the family is not offered, so
+  nothing is created twice.
 - **The wish and the wall** are unchanged: a child's Wunschessen still chooses from the
   family's own meals.
 
-The rules are pure functions in `app/lib/features/meals/domain/meal_ideas.dart`.
+The rules are pure functions in `app/lib/features/meals/domain/meal_ideas.dart`. No server
+change: a server learns nothing of the starter dishes until one is saved as a recipe.
 
 ## Capture: the tile picker
 

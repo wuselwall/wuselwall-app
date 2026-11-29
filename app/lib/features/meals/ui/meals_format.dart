@@ -15,6 +15,20 @@ extension MealsFormat on BuildContext {
   }
 
   /// "Mittagessen", "Abendessen", … for the four slots of a day.
+  /// A unit of the starter recipes as a recipe keeps it (specs/07 "Starter meals"):
+  /// null for a count, the letters for grams and millilitres, a word otherwise.
+  String? starterUnit(String unit) => switch (unit) {
+    'pc' => null,
+    'tbsp' => l10n.starterUnitTbsp,
+    'tsp' => l10n.starterUnitTsp,
+    'can' => l10n.starterUnitCan,
+    'clove' => l10n.starterUnitClove,
+    'bunch' => l10n.starterUnitBunch,
+    'slice' => l10n.starterUnitSlice,
+    'pack' => l10n.starterUnitPack,
+    _ => unit,
+  };
+
   String planSlotLabel(PlanSlot slot) => switch (slot) {
     PlanSlot.breakfast => l10n.mealsSlotBreakfast,
     PlanSlot.lunch => l10n.mealsSlotLunch,

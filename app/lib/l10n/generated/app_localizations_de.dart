@@ -3067,6 +3067,54 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mealsIdeasMore => 'Andere Ideen';
 
   @override
+  String get mealsIdeasVegetarian => 'Vegetarisch';
+
+  @override
+  String get mealsIdeasMeat => 'Fleisch';
+
+  @override
+  String get mealsIdeasPoultry => 'Geflügel';
+
+  @override
+  String get mealsIdeasFish => 'Fisch';
+
+  @override
+  String get mealsIdeasNone => 'Dazu gibt es keine weitere Idee.';
+
+  @override
+  String mealsIdeaIngredients(int servings) {
+    return 'Einkaufen für $servings Portionen';
+  }
+
+  @override
+  String get mealsIdeaAsRecipe => 'Als Rezept speichern';
+
+  @override
+  String get mealsIdeaAsRecipeHelp =>
+      'Dann können die Zutaten auf die Einkaufsliste. Das Rezept kannst du jederzeit ändern.';
+
+  @override
+  String get starterUnitTbsp => 'EL';
+
+  @override
+  String get starterUnitTsp => 'TL';
+
+  @override
+  String get starterUnitCan => 'Dose';
+
+  @override
+  String get starterUnitClove => 'Zehe';
+
+  @override
+  String get starterUnitBunch => 'Bund';
+
+  @override
+  String get starterUnitSlice => 'Scheibe';
+
+  @override
+  String get starterUnitPack => 'Packung';
+
+  @override
   String get mealsUxSuggestOften => 'Oft bei uns';
 
   @override

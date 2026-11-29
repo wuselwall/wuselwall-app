@@ -24,7 +24,9 @@ Touchez un souhait, choisissez un jour et un repas : il est planifié. Chaque re
 
 Laissez le nom vide pour voir les **favoris familiaux**, cuisinés ces 90 derniers jours, et les plats **pas préparés depuis longtemps**, depuis plus de 60 jours. Un toucher reprend le nom et la recette ; les propositions viennent de vos menus passés.
 
-En dessous, le déjeuner et le dîner affichent des **Idées** : des plats que les familles de votre pays cuisinent souvent, pour que le menu ne parte pas de zéro le premier jour. **D’autres idées** en montre six autres, et celles qui correspondent apparaissent pendant la saisie. Ce que vous cuisinez déjà reste dans vos propres rangées. Le pays vient de la région choisie dans les [paramètres](/fr/settings/household) ; la liste fait partie de l’application, rien n’est chargé depuis Internet.
+En dessous, le déjeuner et le dîner affichent des **Idées** : des plats que les familles de votre pays cuisinent souvent, pour que le menu ne parte pas de zéro le premier jour. **D’autres idées** en montre six autres, et celles qui correspondent apparaissent pendant la saisie. **Végétarien**, **Viande**, **Volaille** et **Poisson** restreignent les idées ; un second toucher annule. Ce que vous cuisinez déjà reste dans vos propres rangées. Le pays vient de la région choisie dans les [paramètres](/fr/settings/household) ; la liste fait partie de l’application, rien n’est chargé depuis Internet.
+
+Après avoir touché une idée, la feuille indique ce qu’il faut **acheter pour 4 portions** (sans sel, huile ni autres produits de base). Si **Enregistrer comme recette** reste activé, le plat devient à l’enregistrement l’une de vos [recettes](#recipes), et ses ingrédients peuvent aller sur la liste de courses comme pour toute recette. Les quantités sont des repères habituels, pas des recettes testées : modifiez la recette si besoin. Sans l’interrupteur, seul le nom est gardé.
 
 <Shot name="meals-suggest" alt="Les suggestions de favoris familiaux et de plats oubliés" />
 
