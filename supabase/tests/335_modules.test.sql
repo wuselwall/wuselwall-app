@@ -1,5 +1,5 @@
 begin;
-select plan(24);
+select plan(27);
 
 -- Modules (ADR-024), migrations/20261130100000_modules.sql: the switches, who may change them,
 -- and what a guarded table does while its module is off. The guard is tried on a table of this
@@ -74,7 +74,8 @@ end $$;
 create table app.module_probe (
   id           uuid primary key default gen_random_uuid(),
   household_id uuid not null references app.household on delete cascade,
-  note         text
+  note         text,
+  created_by_profile_id uuid references app.profile on delete set null
 );
 alter table app.module_probe enable row level security;
 alter table app.module_probe force row level security;
@@ -126,6 +127,20 @@ select ok(app.module_on((select b from hh), 'tasks') and not app.module_on((sele
 select pg_temp.as_a();
 select lives_ok($$ select api.set_setting(null, 'module.tasks', 'true') $$, 'a guardian switches it on again');
 select is((select note from app.module_probe), 'one', 'on again: the earlier row is back');
+
+-- ---- removing a member clears their name from the rows even while off ----------------------
+select pg_temp.owner();
+insert into app.profile (household_id, display_name, role) select a, 'Gast', 'member' from hh;
+update app.module_probe set created_by_profile_id = (select id from app.profile where display_name = 'Gast')
+  where note = 'one';
+insert into app.household_setting (household_id, key, value) select a, 'module.tasks', 'false'::jsonb from hh
+  on conflict on constraint household_setting_scope_key do update set value = excluded.value;
+select throws_ok($$ update app.module_probe set note = 'changed' where note = 'one' $$, 'P0001',
+  'WW-MOD-001 module tasks is switched off', 'off: a direct update is still refused');
+select lives_ok($$ delete from app.profile where display_name = 'Gast' $$,
+  'off: a member named on a row can be removed');
+select is((select created_by_profile_id from app.module_probe where note = 'one'), null,
+  'and the row no longer names them');
 
 -- ---- deleting the household takes the rows along even while off ---------------------------
 select pg_temp.owner();

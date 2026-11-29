@@ -75,9 +75,11 @@ declare
   v_row       jsonb := to_jsonb(case when tg_op = 'DELETE' then old else new end);
   v_household uuid  := coalesce((v_row ->> 'household_id')::uuid, app.jwt_household());
 begin
-  -- Deleting a household or a member takes the module's rows along, whatever the switch says.
-  if tg_op = 'DELETE' and pg_trigger_depth() > 1 then
-    return old;
+  -- Deleting a household or a member takes the module's rows along (cascade) or clears its
+  -- name from them (set null), whatever the switch says: such a write arrives from inside
+  -- another trigger. An insert never passes this way.
+  if tg_op in ('DELETE', 'UPDATE') and pg_trigger_depth() > 1 then
+    return case when tg_op = 'DELETE' then old else new end;
   end if;
   if not app.module_on(v_household, tg_argv[0]) then
     raise exception 'WW-MOD-001 module % is switched off', tg_argv[0]
