@@ -2,6 +2,8 @@
 
 Les parents saisissent l’emploi du temps ; chaque enfant consulte sa semaine et les changements. L’écran de cuisine les affiche aussi.
 
+Si votre famille n’a pas besoin d’emploi du temps, un parent le désactive sous [Paramètres → Famille → Fonctions](/fr/settings/household). Il disparaît alors de tous les écrans, avec la liste des affaires à emporter et le rappel de la veille. Rien n’est supprimé : réactivé, tout revient.
+
 <Shot name="school-week" alt="L’emploi du temps d’un enfant avec un cours annulé et un remplacement" wide />
 
 ## Configurer l’école {#setting-up}
