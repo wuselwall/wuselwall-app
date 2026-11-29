@@ -2,6 +2,8 @@
 
 L’espace **Tâches** comprend **Aujourd’hui**, les **approbations**, les **tâches**, les **récompenses** et les **points**.
 
+Si votre famille n’a pas besoin des tâches, un parent les désactive dans **Paramètres → Famille → Fonctions**. Elles disparaissent alors de tous les écrans. Rien n’est supprimé : une fois réactivées, les tâches, les points, les séries et les récompenses sont de retour.
+
 <Shot name="tasks-today" alt="Les tâches du jour pour la famille" wide />
 
 ## Aujourd’hui {#today}

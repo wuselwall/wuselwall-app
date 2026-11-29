@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/core/error/result.dart';
 import 'package:wuselwall/core/supabase/api_client.dart';
 import 'package:wuselwall/core/supabase/supabase_providers.dart';
@@ -245,6 +246,56 @@ class TasksRepository {
       _api.rpc('tasks_seed_starter', params: {'p_actor': actor}, parse: (_) {});
 }
 
-final tasksRepositoryProvider = Provider<TasksRepository>(
-  (ref) => TasksRepository(ref.watch(apiClientProvider)),
-);
+/// The tasks module's repository, or, while the family has switched Ämtli off
+/// (ADR-024), [SwitchedOffTasksRepository]: every reader of the module (its own
+/// providers, the reminders it plans, the shells that still show it) then gets nothing,
+/// without a call to the server. Typed, because the module list it reads names this
+/// module's manifest, whose providers read this one.
+final Provider<TasksRepository> tasksRepositoryProvider =
+    Provider<TasksRepository>((ref) {
+      final api = ref.watch(apiClientProvider);
+      return ref.watch(moduleOnProvider('tasks'))
+          ? TasksRepository(api)
+          : SwitchedOffTasksRepository(api);
+    });
+
+/// The repository while Ämtli is off: every read answers empty and asks the server
+/// nothing. A write still goes to the server, which refuses it with WW-MOD-001 (shown
+/// as `errModuleOff`); no screen of the module offers one while it is
+/// off.
+class SwitchedOffTasksRepository extends TasksRepository {
+  const SwitchedOffTasksRepository(super.api);
+
+  @override
+  Future<Result<List<TaskDefinition>>> definitions() async => const Ok([]);
+
+  @override
+  Future<Result<List<TaskDefinition>>> allDefinitions({
+    int limit = 500,
+  }) async => const Ok([]);
+
+  @override
+  Future<Result<List<TaskInstance>>> instancesOn(DateTime day) async =>
+      const Ok([]);
+
+  @override
+  Future<Result<List<TaskInstance>>> pendingVerifications() async =>
+      const Ok([]);
+
+  @override
+  Future<Result<List<PointBalance>>> balances() async => const Ok([]);
+
+  @override
+  Future<Result<List<PointTransaction>>> ledger({int limit = 300}) async =>
+      const Ok([]);
+
+  @override
+  Future<Result<List<Reward>>> rewards() async => const Ok([]);
+
+  @override
+  Future<Result<List<RewardRedemption>>> redemptions({int limit = 200}) async =>
+      const Ok([]);
+
+  @override
+  Future<Result<List<Streak>>> streaks() async => const Ok([]);
+}

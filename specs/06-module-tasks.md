@@ -193,3 +193,40 @@ badges, the kid task screen and the kiosk board.
 **Out:** the family goal bar, ageing bonuses on open tasks, photo proof of completion,
 task dependencies, time estimates, seasonal point resets, allowance payouts, and
 anything resembling a leaderboard.
+
+## Switching the module off (ADR-024)
+
+*2026-11-29, issue #344; migration `20261130110000_module_tasks.sql`, pgTAP
+`340_module_tasks.test.sql`.* A guardian switches Ämtli off with the household setting
+`module.tasks` (Einstellungen → Familie → Funktionen). Off hides the module and keeps its data.
+
+**Guarded** (`app.module_guard`): all nine tables of this module — `task_definition`,
+`task_instance`, `point_transaction`, `reward`, `reward_redemption`, `streak`,
+`badge_definition`, `badge_award`, `tasks_day_closed`. While off, the household's devices read
+no row of them (every `api` view of the module is empty, `api.board_week` counts no open task)
+and every write is refused with `WW-MOD-001` (hint `module_off`), whoever writes. Deleting the
+household still takes the rows along. Only this module writes these tables and nothing of core
+or another module needs them while Ämtli is off, so none is left unguarded. Not guarded: the
+`tasks.*` settings, which live in core's settings table.
+
+**Functions that skip Ämtli while it is off**, so that they keep working:
+
+- the nightly job: `api.tasks_schedule_all` lists only households with Ämtli on, so
+  `tasks-nightly` neither materialises nor closes a day there and never meets the guard; a family's
+  switch cannot make the job fail for the others. `api.tasks_materialise` and
+  `api.tasks_close_day` answer "nothing done" for such a household (`created: 0`,
+  `module_off: true`) for a caller that raced the switch;
+- the starter content (`app.tasks_seed_starter_for`) adds nothing, so a household created with
+  Ämtli off is created without an error;
+- Siri and the assistants (`app.key_context`, read with the service role): no chores and 0
+  points, so Siri answers "no open chores";
+- the weekly review (`api.week_review`, rituals): no chores counted, no badge, streak, reward or
+  chore highlight.
+
+The export still carries everything. Switched on again, everything is back; open tasks whose
+window passed while Ämtli was off expire at the first nightly close after, as missed days do
+(a joker or a broken chain, once per chore).
+
+**In the app**, `tasksRepositoryProvider` hands out a repository whose reads are empty and ask the
+server nothing while `moduleOnProvider('tasks')` is false. Every reader of the module goes through
+it: its own providers, the reminders planned for tasks and the shells that still read it.
