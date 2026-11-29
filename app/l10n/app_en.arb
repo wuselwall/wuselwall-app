@@ -1722,6 +1722,8 @@
   "schoolsUiDayCopied": "Day copied",
   "schoolsUiDaySwapped": "Days swapped",
   "schoolsUiUndo": "Undo",
+  "mealsIdeasLabel": "Ideas",
+  "mealsIdeasMore": "Other ideas",
   "mealsUxSuggestOften": "Family favourites",
   "mealsUxSuggestRare": "Not had in a while",
   "mealsUxClearedSnack": "{title} removed",

@@ -5324,6 +5324,18 @@ abstract class AppLocalizations {
   /// **'Undo'**
   String get schoolsUiUndo;
 
+  /// No description provided for @mealsIdeasLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas'**
+  String get mealsIdeasLabel;
+
+  /// No description provided for @mealsIdeasMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Other ideas'**
+  String get mealsIdeasMore;
+
   /// No description provided for @mealsUxSuggestOften.
   ///
   /// In en, this message translates to:

@@ -2,7 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wuselwall/core/realtime/household_channel.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/meals/data/meals_repository.dart';
+import 'package:wuselwall/features/meals/data/starter_meals.dart';
+import 'package:wuselwall/features/meals/domain/meal_ideas.dart';
 import 'package:wuselwall/features/meals/domain/meal_models.dart';
+import 'package:wuselwall/features/settings/application/app_locale_provider.dart';
 import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
 import 'package:wuselwall/features/settings/domain/household_setting.dart';
 
@@ -49,6 +52,26 @@ final mealHistoryProvider = FutureProvider.autoDispose<List<MealHistoryEntry>>((
 ) async {
   _refreshOnMeals(ref);
   return (await ref.watch(mealsRepositoryProvider).history()).unwrap();
+});
+
+final starterMealsProvider = FutureProvider<StarterMeals>(
+  (ref) => starterMealsLoader(),
+);
+
+/// The typical family dishes of the family's country in the app's language, most common
+/// first (specs/07 "Starter meals"); nothing while the bundle loads.
+final starterDishesProvider = Provider<List<String>>((ref) {
+  final bundle = ref.watch(starterMealsProvider).value;
+  if (bundle == null) return const [];
+  final language = ref.watch(appLocaleProvider).languageCode;
+  return bundle.dishes(
+    starterMealsCountry(
+      familyCountry: ref.watch(householdCountryProvider),
+      languageCode: language,
+      hasCountry: bundle.has,
+    ),
+    language,
+  );
 });
 
 void _refreshOnMeals(Ref ref) {

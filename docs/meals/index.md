@@ -34,7 +34,9 @@ Weißt du nicht, was es geben soll, lass den Namen der Mahlzeit leer. Dann zeigt
 
 Ein Tipp füllt Name und Rezept aus. Grundlage ist euer Essensplan der vergangenen Tage.
 
-<Shot name="meals-suggest" alt="Eine Mahlzeit planen, mit den Reihen Oft bei uns und Lange nicht gegessen" />
+Darunter stehen beim Mittag- und Abendessen **Ideen**: Gerichte, die Familien in eurem Land oft kochen, damit der Plan auch am ersten Tag nicht leer anfängt. **Andere Ideen** zeigt sechs weitere, und beim Tippen erscheinen die passenden. Was ihr selbst schon kocht, steht nur in euren eigenen Reihen. Das Land kommt aus der Region, die ihr in den [Einstellungen](/settings/household) gewählt habt; die Liste ist in der App enthalten, es wird nichts aus dem Netz geladen.
+
+<Shot name="meals-suggest" alt="Eine Mahlzeit planen, mit den Reihen Oft bei uns, Lange nicht gegessen und Ideen" />
 
 ## Wer isst mit?
 

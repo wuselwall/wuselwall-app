@@ -24,6 +24,8 @@ Touchez un souhait, choisissez un jour et un repas : il est planifié. Chaque re
 
 Laissez le nom vide pour voir les **favoris familiaux**, cuisinés ces 90 derniers jours, et les plats **pas préparés depuis longtemps**, depuis plus de 60 jours. Un toucher reprend le nom et la recette ; les propositions viennent de vos menus passés.
 
+En dessous, le déjeuner et le dîner affichent des **Idées** : des plats que les familles de votre pays cuisinent souvent, pour que le menu ne parte pas de zéro le premier jour. **D’autres idées** en montre six autres, et celles qui correspondent apparaissent pendant la saisie. Ce que vous cuisinez déjà reste dans vos propres rangées. Le pays vient de la région choisie dans les [paramètres](/fr/settings/household) ; la liste fait partie de l’application, rien n’est chargé depuis Internet.
+
 <Shot name="meals-suggest" alt="Les suggestions de favoris familiaux et de plats oubliés" />
 
 ## Qui mange ? {#who-is-eating}

@@ -84,6 +84,9 @@ const SEARCH = {
   es: { searchHint: '¿Qué buscas?', searchWord: 'pasta' },
 };
 for (const [lang, labels] of Object.entries(SEARCH)) Object.assign(T[lang], labels);
+// The warm meals of the meal plan: their editor shows the country's dishes (specs/07 "Starter meals").
+const WARM_MEAL = { de: /Mittagessen|Abendessen/, en: /Lunch|Dinner/, fr: /Déjeuner|Dîner/, es: /Almuerzo|Cena/ };
+for (const [lang, warmMeal] of Object.entries(WARM_MEAL)) T[lang].warmMeal = warmMeal;
 
 async function open(page, scenario, route = '', query = '') {
   // still=1: nothing moves and Wusel's words are fixed, so every run gives the same picture.
@@ -333,8 +336,9 @@ const shots = [
     }
   } },
   // The add action is a popup on each day: its name doubles the tooltip, so match it loosely,
-  // then pick the first free slot, which opens the meal editor with the suggestions.
-  { name: 'meals-suggest', scenario: 'adult', viewport: PHONE, steps: async (p, t) => { await tapAny(p, t.meals); await press(p, t.addMeal, { exact: false }); await p.getByRole('menuitem').first().click(); await settle(p, 1200); } },
+  // then pick the first free warm meal, which opens the meal editor with the suggestions and
+  // the country's dishes.
+  { name: 'meals-suggest', scenario: 'adult', viewport: PHONE, steps: async (p, t) => { await tapAny(p, t.meals); await press(p, t.addMeal, { exact: false }); await p.getByRole('menuitem', { name: t.warmMeal }).first().click(); await settle(p, 1200); } },
   { name: 'tasks-today', scenario: 'adult', viewport: TABLET, steps: async (p, t) => tapAny(p, t.tasks, { exact: false }) },
   { name: 'meals-week', scenario: 'adult', viewport: TABLET, steps: async (p, t) => tapAny(p, t.meals, { exact: false }) },
   { name: 'meals-shopping-preview', scenario: 'adult', viewport: PHONE, reopenForDark: true, steps: async (p, t) => {

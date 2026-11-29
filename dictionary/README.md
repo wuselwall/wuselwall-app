@@ -137,3 +137,40 @@ bowl for `@cereal`; *Studentenfutter* is nuts (pantry first), bin bags are house
 first, the sponge's aisle is cleaning. Every other word of the two SQL lists of #196 and the two
 legacy icon lists keeps its first category and its picture. *Rüebli* with its umlaut never
 matched the old SQL (`fold` gives `rueebli`, the list had `ruebli`), both spellings are here now.
+
+## Starter meals
+
+`starter/meals.txt` is the baseline of a family's meal plan (issue #321): per country the dishes families
+typically cook at home for lunch or dinner, so the meal editor has ideas before the family has a
+history of its own (specs/07 "Starter meals").
+
+```
+[CH]                       # a country: the first part of household.region
+  de: Spaghetti Bolognese, Rösti mit Spiegelei, Hörnli mit Gehacktem, …    # most common first
+  en: Spaghetti bolognese, Rösti with fried egg, Macaroni with minced beef, …
+  fr: Spaghettis bolognaise, Rösti avec œuf au plat, Cornettes à la viande hachée, …
+  es: Espaguetis a la boloñesa, Rösti con huevo frito, Macarrones con carne picada, …
+```
+
+- Every country has all four languages, with the same dish at the same place in each, at least 50
+  dishes, no name twice in a line, no name longer than 40 characters, no comma in a name.
+- A name is what a family writes on the weekly plan, in the words of that country: *Poulet* and
+  *Hörnli* in `[CH]`, *Erdäpfel* and *Faschiertes* in `[AT]`, *chips* in `[GB]`, *fries* in `[US]`. A
+  descriptive name is translated; a proper name stays (*Rösti*, *Paella*, *Shepherd's pie*).
+- Warm main meals and a few cold suppers. No desserts, side dishes or brands, and hardly a festive dish.
+- The app shows a country's list to the families whose region is in it. Liechtenstein reads `[CH]` and
+  Ireland `[GB]`; any other country gets the home of the app's language (`[DE]`, `[GB]`, `[FR]`, `[ES]`),
+  which `scripts/starter-meals.test.mjs` therefore requires. A new country is a new block, no app change.
+- The lists were collected from family-cooking sites and surveys of each country (2026-11-29) and
+  ordered by judgement where no survey ranks them. Like the regional lines above they are the
+  operator's and the families' to review: a dish nobody cooks is removed, not argued.
+
+```
+node scripts/starter-meals.mjs build     # validate, render app/assets/matching/starter_meals.json
+node scripts/starter-meals.mjs check     # CI: the committed asset equals a fresh render
+node scripts/starter-meals.mjs stats     # dishes per country
+node --test scripts/starter-meals.test.mjs
+```
+
+The rendered file: `{ "version": 1, "source": …, "countries": { "<country>": { "<language>": [ "Spaghetti
+Bolognese", … ] } } }`.

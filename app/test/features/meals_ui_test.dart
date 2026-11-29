@@ -14,6 +14,7 @@ import 'package:wuselwall/features/home/application/home_tab.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/meals/application/meals_providers.dart';
+import 'package:wuselwall/features/meals/data/starter_meals.dart';
 import 'package:wuselwall/features/meals/domain/meal_models.dart';
 import 'package:wuselwall/features/meals/ui/meals_page.dart';
 import 'package:wuselwall/features/settings/data/household_settings_repository.dart';
@@ -431,6 +432,75 @@ void main() {
     expect(saved.recipeId, isNull);
     expect(t.takeException(), isNull);
     await unmountApp(t, container);
+  });
+
+  group('the country\'s dishes', () {
+    // Eight dishes for a family in Germany; the test config bundles none.
+    void bundleDishes() {
+      final before = starterMealsLoader;
+      starterMealsLoader = () async => StarterMeals.parse(
+        '{"version":1,"countries":{"DE":{"de":["Spaghetti Bolognese",'
+        '"Pizza","Schnitzel","Kartoffelsuppe","Pfannkuchen","Lasagne",'
+        '"Fischstäbchen","Bratkartoffeln"]}}}',
+      );
+      addTearDown(() => starterMealsLoader = before);
+    }
+
+    testWidgets('fill an empty editor, without what the family cooks, and '
+        'turn the page', (t) async {
+      bundleDishes();
+      final meals = FakeMealsRepository(
+        history: [
+          MealHistoryEntry(
+            title: 'pizza',
+            times: 2,
+            firstOn: daysAgo(30),
+            lastOn: daysAgo(3),
+          ),
+        ],
+      );
+      final container = await pumpMeals(t, meals);
+
+      await t.tap(find.text('Noch nichts geplant').first);
+      await t.pumpAndSettle();
+      expect(find.text('Ideen'), findsOneWidget);
+      // The family's own Pizza is in "Oft bei uns" and not among the ideas.
+      expect(find.widgetWithText(ActionChip, 'Pizza'), findsNothing);
+      expect(find.widgetWithText(ActionChip, 'Spaghetti Bolognese'), findsOne);
+      expect(find.widgetWithText(ActionChip, 'Fischstäbchen'), findsOne);
+      expect(find.widgetWithText(ActionChip, 'Bratkartoffeln'), findsNothing);
+
+      await t.tap(find.text('Andere Ideen'));
+      await t.pumpAndSettle();
+      expect(find.widgetWithText(ActionChip, 'Bratkartoffeln'), findsOne);
+      expect(find.widgetWithText(ActionChip, 'Schnitzel'), findsNothing);
+
+      await t.tap(find.widgetWithText(ActionChip, 'Bratkartoffeln'));
+      await t.pumpAndSettle();
+      await t.tap(find.widgetWithText(FilledButton, 'Speichern'));
+      await t.pumpAndSettle();
+      final saved = meals.setMeals.single;
+      expect(saved.freeText, 'Bratkartoffeln');
+      expect(saved.recipeId, isNull);
+      expect(t.takeException(), isNull);
+      await unmountApp(t, container);
+    });
+
+    testWidgets('are offered while typing', (t) async {
+      bundleDishes();
+      final container = await pumpMeals(t, FakeMealsRepository());
+
+      await t.tap(find.text('Noch nichts geplant').first);
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(TextField).first, 'kart');
+      await t.pumpAndSettle();
+      expect(find.widgetWithText(ActionChip, 'Kartoffelsuppe'), findsOne);
+      expect(find.widgetWithText(ActionChip, 'Bratkartoffeln'), findsOne);
+      expect(find.widgetWithText(ActionChip, 'Lasagne'), findsNothing);
+      expect(find.text('Andere Ideen'), findsNothing);
+      expect(t.takeException(), isNull);
+      await unmountApp(t, container);
+    });
   });
 
   testWidgets('with no history the editor shows no suggestion rows', (t) async {

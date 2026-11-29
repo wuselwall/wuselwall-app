@@ -1670,6 +1670,8 @@
   "schoolsUiDayCopied": "Día copiado",
   "schoolsUiDaySwapped": "Días intercambiados",
   "schoolsUiUndo": "Deshacer",
+  "mealsIdeasLabel": "Ideas",
+  "mealsIdeasMore": "Otras ideas",
   "mealsUxSuggestOften": "Favoritos de la familia",
   "mealsUxSuggestRare": "Hace tiempo que no lo comemos",
   "mealsUxClearedSnack": "{title}: eliminado",
