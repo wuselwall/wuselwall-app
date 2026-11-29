@@ -106,6 +106,7 @@ String? settingsSectionTitle(AppLocalizations l10n, SettingsSectionId id) =>
       SettingsSectionId.tableQuestion => l10n.settingsSectionTableQuestion,
       SettingsSectionId.weekReview => l10n.settingsSectionWeekReview,
       SettingsSectionId.countdowns => l10n.settingsSectionCountdowns,
+      SettingsSectionId.functions => l10n.settingsSectionFunctions,
       SettingsSectionId.learnedWords => l10n.settingsSectionLearnedWords,
       SettingsSectionId.holidays => l10n.settingsSectionHolidays,
       SettingsSectionId.throughTheYear => l10n.settingsSectionThroughYear,

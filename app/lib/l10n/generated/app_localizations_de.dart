@@ -9572,6 +9572,54 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get errBirthdayEntryInvalid =>
       'Das lässt sich so nicht eintragen: ein Name mit höchstens 80 Zeichen, ein Tag, den es gibt, und ein Geburtsjahr ab 1900.';
+
+  @override
+  String get settingsSectionFunctions => 'Funktionen';
+
+  @override
+  String get moduleRitualsName => 'Rituale';
+
+  @override
+  String get moduleServicesName => 'Wetter und Karten';
+
+  @override
+  String get moduleAssistantsName => 'Siri und Assistenten';
+
+  @override
+  String get moduleTasksHelp => 'Aufgaben, Punkte und Belohnungen.';
+
+  @override
+  String get moduleShoppingHelp => 'Einkaufslisten und der Einkaufsmodus.';
+
+  @override
+  String get moduleMealsHelp => 'Der Essensplan mit Rezepten und Ideen.';
+
+  @override
+  String get moduleSchoolHelp =>
+      'Stundenplan, Schulen und was mitzubringen ist.';
+
+  @override
+  String get moduleTripsHelp => 'Reisen planen, vergleichen und packen.';
+
+  @override
+  String get moduleRitualsHelp =>
+      'Tischfrage, Wochenrückblick, Vorfreude und Wunschessen.';
+
+  @override
+  String get moduleServicesHelp =>
+      'Wetter, Ortssuche, Routen und Kartenbilder von Anbietern, die ihr einschaltet.';
+
+  @override
+  String get moduleAssistantsHelp =>
+      'Siri über Apple Kurzbefehle und die Schlüssel dafür.';
+
+  @override
+  String get moduleOffNote =>
+      'Aus: verschwindet überall in der App. Gelöscht wird nichts.';
+
+  @override
+  String get errModuleOff =>
+      'Diese Funktion ist für eure Familie ausgeschaltet.';
 }
 
 /// The translations for German, as used in Austria (`de_AT`).

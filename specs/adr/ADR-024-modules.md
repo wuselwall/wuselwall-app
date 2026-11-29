@@ -32,10 +32,12 @@ itself.
    devices and pairing, invitations, Settings, **the calendar** (events, presence, the usual
    week, templates, the month view, sharing one event, the ICS feed and subscribed calendars),
    **Wusel** with celebrations and sounds (his behaviour is a matter of settings), regions and
-   holidays, reminders, and the shells: the home, Today, the wall, the kid home, search, export.
+   holidays, the birthday list, reminders, and the shells: the home, Today, the wall, the kid
+   home, search, export.
 
 3. **The modules** are: `tasks` (Ämtli), `shopping` (Einkaufen), `meals` (Essen), `school`
-   (Stundenplan), `trips` (Reisen), `rituals` (Rituale, birthdays included), `services` (Wetter
+   (Stundenplan), `trips` (Reisen), `rituals` (Rituale: the table question, the weekly review,
+   countdowns, traditions, meal wishes), `services` (Wetter
    und Karten) and `assistants` (Siri and the assistants, one module). A later feature arrives
    as a module (pocket money, #346).
 
@@ -43,15 +45,23 @@ itself.
    (must be on) and `uses` (used when on), and its *capabilities*: a tab of the adult home,
    cards on Today, zones on the wall, tiles on the kid home, its own group in Settings, its
    notification kinds and notices, its search source, its routes, its tiles in "Neuer Termin",
-   its getting-started steps, and the contracts it offers. Each capability is a small interface
-   owned by the shell that shows it. A shell reads the list of enabled modules and names none.
+   its getting-started steps, and the contracts it offers. Each capability is a **slot**
+   (`ModuleSlot<T>` in `app/lib/core/modules/`) declared by the shell that shows it, with the
+   type of what goes in; a module's manifest (`FamilyModule`, `features/<folder>/<id>_module.dart`)
+   lists its contributions. A shell reads its slots (`ref.slot(...)`), which hold what the
+   enabled modules put in, and names none of them. `app/lib/app/modules.dart` is the one list of
+   modules.
 
 5. **A module's settings are its own group**, present only while the module is on. The same
    holds for its notification settings and its rows in the settings search.
 
 6. **The switch is per household**: a setting `module.<id>`, changed by a guardian. The server
-   enforces it (the module's write functions refuse with `WW-MOD-001`, its reads are empty, its
-   jobs skip the household); the app follows it. The per-audience switches for children stay
+   enforces it at the module's tables: `app.module_guard(table, module)` gives a table a row
+   trigger that refuses every write with `WW-MOD-001` while the household's module is off, and a
+   restrictive RLS policy through which the household's devices read nothing. No function is
+   rewritten for it; a function that touches no guarded table calls `app.require_module`. A job
+   skips the households that switched its module off (`app.module_on`). The app follows the
+   switch: it reads `module.<id>` with the other settings. The per-audience switches for children stay
    and combine with it. There is no switch per device or per person.
 
 7. **Off keeps the data.** Switching a module off hides it; switching it on brings everything
@@ -95,9 +105,8 @@ itself.
 - An older app against a server where a module is off still shows the tab; reads come back
   empty and writes fail with `WW-MOD-001`. The migration that brings the switch raises
   `api_version`.
-- Existing migrations are not moved. Ownership on the server (tables, `api` functions, setting
-  prefixes, error prefixes, Realtime topics, Edge Functions, pgTAP files) is a list checked by
-  a test, introduced with the first switch (#344).
+- Existing migrations are not moved. `app.module_table` lists which table belongs to which
+  module, filled by `app.module_guard`.
 
 ## Alternatives considered
 

@@ -3325,5 +3325,19 @@
   "eventMakeBirthdayHelp": "Kommt auf die Geburtstagsliste statt in den Kalender und steht dann jedes Jahr mit dem Alter da.",
   "settingRitualsCountdownBirthdayListTitle": "Countdown für die Geburtstagsliste",
   "settingRitualsCountdownBirthdayListHelp": "Zählt auch auf die Geburtstage der Geburtstagsliste herunter. Bei jedem Eintrag lässt es sich anders einstellen.",
-  "errBirthdayEntryInvalid": "Das lässt sich so nicht eintragen: ein Name mit höchstens 80 Zeichen, ein Tag, den es gibt, und ein Geburtsjahr ab 1900."
+  "errBirthdayEntryInvalid": "Das lässt sich so nicht eintragen: ein Name mit höchstens 80 Zeichen, ein Tag, den es gibt, und ein Geburtsjahr ab 1900.",
+  "settingsSectionFunctions": "Funktionen",
+  "moduleRitualsName": "Rituale",
+  "moduleServicesName": "Wetter und Karten",
+  "moduleAssistantsName": "Siri und Assistenten",
+  "moduleTasksHelp": "Aufgaben, Punkte und Belohnungen.",
+  "moduleShoppingHelp": "Einkaufslisten und der Einkaufsmodus.",
+  "moduleMealsHelp": "Der Essensplan mit Rezepten und Ideen.",
+  "moduleSchoolHelp": "Stundenplan, Schulen und was mitzubringen ist.",
+  "moduleTripsHelp": "Reisen planen, vergleichen und packen.",
+  "moduleRitualsHelp": "Tischfrage, Wochenrückblick, Vorfreude und Wunschessen.",
+  "moduleServicesHelp": "Wetter, Ortssuche, Routen und Kartenbilder von Anbietern, die ihr einschaltet.",
+  "moduleAssistantsHelp": "Siri über Apple Kurzbefehle und die Schlüssel dafür.",
+  "moduleOffNote": "Aus: verschwindet überall in der App. Gelöscht wird nichts.",
+  "errModuleOff": "Diese Funktion ist für eure Familie ausgeschaltet."
 }

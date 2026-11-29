@@ -4,10 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/theme/ui_register.dart';
+import 'package:wuselwall/core/modules/family_module.dart';
 import 'package:wuselwall/core/time/clock.dart';
 import 'package:wuselwall/demo/demo_repositories.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
+import 'package:wuselwall/features/home/application/home_slots.dart';
 import 'package:wuselwall/features/home/application/home_tab.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
@@ -59,10 +62,22 @@ List<SettingEntry> _settings({
   bool shopping = false,
   bool calendar = true,
   bool withCalendarRow = true,
+  Set<String> modulesOff = const {},
 }) => [
   for (final e in demoSettingCatalogue())
     if (e.key == kidCalendarKey && !withCalendarRow)
       ...<SettingEntry>[]
+    else if (modulesOff.contains(moduleOfSwitch(e.key)))
+      SettingEntry(
+        key: e.key,
+        scope: e.scope,
+        type: e.type,
+        constraints: e.constraints,
+        selfService: e.selfService,
+        defaultValue: e.defaultValue,
+        value: false,
+        isDefault: false,
+      )
     else if (e.key == kidShoppingKey || e.key == kidCalendarKey)
       SettingEntry(
         key: e.key,
@@ -348,6 +363,56 @@ void main() {
         acting: _ben,
       );
       expect(c.read(uiRegisterProvider), UiRegister.kiosk);
+    });
+  });
+
+  group('what the family switched off (ADR-024)', () {
+    const tabOf = {
+      'school': HomeTab.schedule,
+      'tasks': HomeTab.tasks,
+      'meals': HomeTab.meals,
+      'shopping': HomeTab.shopping,
+    };
+
+    test('each module with a tab loses exactly that tab when off', () async {
+      for (final MapEntry(key: id, value: tab) in tabOf.entries) {
+        final c = await _container(
+          acting: _papa,
+          settings: _settings(modulesOff: {id}),
+        );
+        expect(c.read(homeTabsProvider), [
+          for (final t in HomeTab.values)
+            if (t != tab) t,
+        ], reason: id);
+        expect(c.read(moduleOnProvider(id)), isFalse);
+      }
+    });
+
+    test('with every module off, Today and the calendar remain', () async {
+      final c = await _container(
+        acting: _papa,
+        settings: _settings(modulesOff: {for (final m in familyModules) m.id}),
+      );
+      expect(c.read(homeTabsProvider), [HomeTab.today, HomeTab.calendar]);
+      expect(c.read(enabledModulesProvider), isEmpty);
+    });
+
+    test('a module left out of the app has no tab either', () async {
+      final c = await _container(acting: _papa);
+      expect(c.read(homeTabsProvider), HomeTab.values);
+      final without = ProviderContainer(
+        overrides: [
+          familyModulesProvider.overrideWithValue([
+            for (final m in familyModules)
+              if (m.id != 'tasks') m,
+          ]),
+        ],
+      );
+      addTearDown(without.dispose);
+      expect(
+        without.read(homeSectionsProvider).keys,
+        isNot(contains(HomeTab.tasks)),
+      );
     });
   });
 

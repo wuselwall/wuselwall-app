@@ -5940,5 +5940,19 @@
   "eventMakeBirthdayHelp": "Goes on the birthday list instead of the calendar, and then shows every year with the age.",
   "settingRitualsCountdownBirthdayListTitle": "Countdown for the birthday list",
   "settingRitualsCountdownBirthdayListHelp": "Also counts down to the birthdays of the birthday list. Each entry can be set differently.",
-  "errBirthdayEntryInvalid": "That can’t be saved: a name of up to 80 characters, a day that exists, and a year of birth from 1900."
+  "errBirthdayEntryInvalid": "That can’t be saved: a name of up to 80 characters, a day that exists, and a year of birth from 1900.",
+  "settingsSectionFunctions": "Functions",
+  "moduleRitualsName": "Rituals",
+  "moduleServicesName": "Weather and maps",
+  "moduleAssistantsName": "Siri and assistants",
+  "moduleTasksHelp": "Chores, points and rewards.",
+  "moduleShoppingHelp": "Shopping lists and the shopping mode.",
+  "moduleMealsHelp": "The meal plan with recipes and ideas.",
+  "moduleSchoolHelp": "Timetable, schools and what to bring.",
+  "moduleTripsHelp": "Planning, comparing and packing for trips.",
+  "moduleRitualsHelp": "Table question, weekly review, countdowns and meal wishes.",
+  "moduleServicesHelp": "Weather, place search, routes and map pictures from providers you switch on.",
+  "moduleAssistantsHelp": "Siri through Apple Shortcuts and the keys for it.",
+  "moduleOffNote": "Off: gone from every screen. Nothing is deleted.",
+  "errModuleOff": "This function is switched off for your family."
 }

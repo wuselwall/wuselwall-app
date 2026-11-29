@@ -16060,6 +16060,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That can’t be saved: a name of up to 80 characters, a day that exists, and a year of birth from 1900.'**
   String get errBirthdayEntryInvalid;
+
+  /// No description provided for @settingsSectionFunctions.
+  ///
+  /// In en, this message translates to:
+  /// **'Functions'**
+  String get settingsSectionFunctions;
+
+  /// No description provided for @moduleRitualsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Rituals'**
+  String get moduleRitualsName;
+
+  /// No description provided for @moduleServicesName.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather and maps'**
+  String get moduleServicesName;
+
+  /// No description provided for @moduleAssistantsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Siri and assistants'**
+  String get moduleAssistantsName;
+
+  /// No description provided for @moduleTasksHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Chores, points and rewards.'**
+  String get moduleTasksHelp;
+
+  /// No description provided for @moduleShoppingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping lists and the shopping mode.'**
+  String get moduleShoppingHelp;
+
+  /// No description provided for @moduleMealsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The meal plan with recipes and ideas.'**
+  String get moduleMealsHelp;
+
+  /// No description provided for @moduleSchoolHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Timetable, schools and what to bring.'**
+  String get moduleSchoolHelp;
+
+  /// No description provided for @moduleTripsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning, comparing and packing for trips.'**
+  String get moduleTripsHelp;
+
+  /// No description provided for @moduleRitualsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Table question, weekly review, countdowns and meal wishes.'**
+  String get moduleRitualsHelp;
+
+  /// No description provided for @moduleServicesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather, place search, routes and map pictures from providers you switch on.'**
+  String get moduleServicesHelp;
+
+  /// No description provided for @moduleAssistantsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Siri through Apple Shortcuts and the keys for it.'**
+  String get moduleAssistantsHelp;
+
+  /// No description provided for @moduleOffNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: gone from every screen. Nothing is deleted.'**
+  String get moduleOffNote;
+
+  /// No description provided for @errModuleOff.
+  ///
+  /// In en, this message translates to:
+  /// **'This function is switched off for your family.'**
+  String get errModuleOff;
 }
 
 class _AppLocalizationsDelegate

@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/core/config/config_providers.dart';
 import 'package:wuselwall/core/notifications/notification_scheduler_provider.dart';
 import 'package:wuselwall/core/server/server_providers.dart';
@@ -34,6 +35,7 @@ enum SettingsGroup {
 /// The headings inside a group page. [none] is a section without a heading.
 enum SettingsSectionId {
   none,
+  functions,
   wusel,
   sound,
   notifications,
@@ -174,6 +176,18 @@ const settingsGroupSections = <SettingsGroup, List<SettingsSection>>{
       SettingKey('household.kid_shopping'),
       SettingKey('household.kid_calendar'),
     ]),
+    // The family's switches for whole functions (ADR-024). A server older than them
+    // has no such keys and the section does not show.
+    SettingsSection(SettingsSectionId.functions, [
+      SettingKey('module.school'),
+      SettingKey('module.tasks'),
+      SettingKey('module.meals'),
+      SettingKey('module.shopping'),
+      SettingKey('module.trips'),
+      SettingKey('module.rituals'),
+      SettingKey('module.services'),
+      SettingKey('module.assistants'),
+    ]),
   ],
   SettingsGroup.tasks: [
     SettingsSection(SettingsSectionId.none, [
@@ -308,6 +322,14 @@ const unusedSettingKeys = {
 /// The settings Basic shows: what most families decide once. Everything else, and any
 /// setting a newer catalogue adds, waits under Advanced and applies all the same.
 const basicSettingKeys = {
+  'module.school',
+  'module.tasks',
+  'module.meals',
+  'module.shopping',
+  'module.trips',
+  'module.rituals',
+  'module.services',
+  'module.assistants',
   'household.region',
   'household.kid_shopping',
   'household.kid_calendar',
@@ -350,7 +372,7 @@ SettingsGroup? groupForUnknownKey(String key) {
   final prefix = key.split('.').first;
   return switch (prefix) {
     'member' || 'notify' => SettingsGroup.personal,
-    'household' => SettingsGroup.family,
+    'household' || 'module' => SettingsGroup.family,
     'tasks' => SettingsGroup.tasks,
     'calendar' || 'school' => SettingsGroup.calendar,
     'meals' => SettingsGroup.meals,
@@ -361,6 +383,32 @@ SettingsGroup? groupForUnknownKey(String key) {
     _ => null,
   };
 }
+
+/// The module a catalogue setting belongs to (ADR-024), or null for a core setting. A
+/// module's settings show only while it is on. The switch `module.<id>` itself is core.
+String? moduleOfSettingKey(String key) => switch (key) {
+  'household.kid_shopping' || 'notify.shopping_start' => 'shopping',
+  'notify.packing_reminder' => 'school',
+  'meals.wishes' || 'meals.wishes_per_week' => 'rituals',
+  _ => switch (key.split('.').first) {
+    'tasks' => 'tasks',
+    'meals' => 'meals',
+    'shopping' => 'shopping',
+    'school' => 'school',
+    'trips' => 'trips',
+    'rituals' => 'rituals',
+    'services' => 'services',
+    _ => null,
+  },
+};
+
+/// The module a tile belongs to, or null for a core tile.
+String? moduleOfSettingsTile(SettingsTile tile) => switch (tile) {
+  SettingsTile.learnedWords => 'shopping',
+  SettingsTile.services => 'services',
+  SettingsTile.familyQuestions => 'rituals',
+  _ => null,
+};
 
 /// What the groups need to know about this device and the moment: the view, who is
 /// acting, what the device is, and the catalogue the server sent.
@@ -378,6 +426,7 @@ class SettingsEnv {
     this.localMatching = true,
     this.services = false,
     this.birthdayList = false,
+    this.modulesOff = const {},
   });
 
   final List<SettingEntry> entries;
@@ -401,6 +450,9 @@ class SettingsEnv {
 
   /// The server keeps a birthday list (`birthday-list`, specs/27).
   final bool birthdayList;
+
+  /// The modules the family switched off (ADR-024): their settings and tiles do not show.
+  final Set<String> modulesOff;
 
   /// A non-guardian at a shared or kiosk device: only the settings the server lets a
   /// member change for themselves (`self_service`, member scope), no tiles.
@@ -439,6 +491,7 @@ class SettingsEnv {
     localMatching: localMatching,
     services: services,
     birthdayList: birthdayList,
+    modulesOff: modulesOff,
   );
 
   /// The definition of [key] in the catalogue, or null on a server without it.
@@ -449,6 +502,7 @@ class SettingsEnv {
   /// setting a device).
   bool showsKey(String key) {
     if (unusedSettingKeys.contains(key)) return false;
+    if (modulesOff.contains(moduleOfSettingKey(key))) return false;
     final definition = resolve(key);
     if (definition == null) return false;
     if (!advanced && !_basic(key)) return false;
@@ -496,7 +550,10 @@ List<VisibleSection> visibleSections(SettingsGroup group, SettingsEnv env) {
         if (switch (item) {
           SettingKey(:final key) => env.showsKey(key),
           SettingTileItem(:final tile) =>
-            !env.ownOnly && (env.advanced || tile.basic) && tile.visible(env),
+            !env.ownOnly &&
+                (env.advanced || tile.basic) &&
+                !env.modulesOff.contains(moduleOfSettingsTile(tile)) &&
+                tile.visible(env),
         })
           item,
     ];
@@ -561,5 +618,9 @@ final settingsEnvProvider = Provider.autoDispose<SettingsEnv>((ref) {
     localMatching: ref.watch(serverSupportsProvider(featureLocalMatching)),
     services: ref.watch(servicesSupportedProvider),
     birthdayList: ref.watch(birthdayListSupportedProvider),
+    modulesOff: {
+      for (final entry in ref.watch(moduleSwitchesProvider).entries)
+        if (!entry.value) entry.key,
+    },
   );
 });

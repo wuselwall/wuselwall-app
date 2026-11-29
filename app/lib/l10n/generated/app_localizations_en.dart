@@ -9513,4 +9513,50 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errBirthdayEntryInvalid =>
       'That can’t be saved: a name of up to 80 characters, a day that exists, and a year of birth from 1900.';
+
+  @override
+  String get settingsSectionFunctions => 'Functions';
+
+  @override
+  String get moduleRitualsName => 'Rituals';
+
+  @override
+  String get moduleServicesName => 'Weather and maps';
+
+  @override
+  String get moduleAssistantsName => 'Siri and assistants';
+
+  @override
+  String get moduleTasksHelp => 'Chores, points and rewards.';
+
+  @override
+  String get moduleShoppingHelp => 'Shopping lists and the shopping mode.';
+
+  @override
+  String get moduleMealsHelp => 'The meal plan with recipes and ideas.';
+
+  @override
+  String get moduleSchoolHelp => 'Timetable, schools and what to bring.';
+
+  @override
+  String get moduleTripsHelp => 'Planning, comparing and packing for trips.';
+
+  @override
+  String get moduleRitualsHelp =>
+      'Table question, weekly review, countdowns and meal wishes.';
+
+  @override
+  String get moduleServicesHelp =>
+      'Weather, place search, routes and map pictures from providers you switch on.';
+
+  @override
+  String get moduleAssistantsHelp =>
+      'Siri through Apple Shortcuts and the keys for it.';
+
+  @override
+  String get moduleOffNote =>
+      'Off: gone from every screen. Nothing is deleted.';
+
+  @override
+  String get errModuleOff => 'This function is switched off for your family.';
 }

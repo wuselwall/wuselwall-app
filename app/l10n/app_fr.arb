@@ -4054,5 +4054,19 @@
   "eventMakeBirthdayHelp": "Va sur la liste d’anniversaires au lieu du calendrier, puis s’affiche chaque année avec l’âge.",
   "settingRitualsCountdownBirthdayListTitle": "Compte à rebours pour la liste d’anniversaires",
   "settingRitualsCountdownBirthdayListHelp": "Compte aussi les jours jusqu’aux anniversaires de la liste. Chaque entrée peut être réglée autrement.",
-  "errBirthdayEntryInvalid": "Impossible de l’enregistrer : un nom de 80 caractères au plus, un jour qui existe et une année de naissance à partir de 1900."
+  "errBirthdayEntryInvalid": "Impossible de l’enregistrer : un nom de 80 caractères au plus, un jour qui existe et une année de naissance à partir de 1900.",
+  "settingsSectionFunctions": "Fonctions",
+  "moduleRitualsName": "Rituels",
+  "moduleServicesName": "Météo et cartes",
+  "moduleAssistantsName": "Siri et assistants",
+  "moduleTasksHelp": "Tâches, points et récompenses.",
+  "moduleShoppingHelp": "Listes de courses et le mode courses.",
+  "moduleMealsHelp": "Le plan des repas avec recettes et idées.",
+  "moduleSchoolHelp": "Emploi du temps, écoles et affaires à apporter.",
+  "moduleTripsHelp": "Préparer, comparer et faire les valises pour les voyages.",
+  "moduleRitualsHelp": "Question à table, bilan de la semaine, comptes à rebours et souhaits de repas.",
+  "moduleServicesHelp": "Météo, recherche de lieux, itinéraires et cartes de fournisseurs que vous activez.",
+  "moduleAssistantsHelp": "Siri via Raccourcis Apple et les clés associées.",
+  "moduleOffNote": "Désactivé : disparaît de tous les écrans. Rien n’est supprimé.",
+  "errModuleOff": "Cette fonction est désactivée pour votre famille."
 }

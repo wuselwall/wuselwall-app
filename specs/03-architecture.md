@@ -162,13 +162,13 @@ project.
 
 | | Folders of `app/lib/features` | Requires | Uses when on |
 |---|---|---|---|
-| core | `account`, `board`, `calendar`, `home`, `household`, `identity`, `invitations`, `kid`, `region`, `reminders`, `search`, `settings`, `setup`, `system`, `today`, `wusel` | | |
+| core | `account`, `birthdays`, `board`, `calendar`, `home`, `household`, `identity`, `invitations`, `kid`, `region`, `reminders`, `search`, `settings`, `setup`, `system`, `today`, `wusel` | | |
 | `tasks` (Ämtli) | `tasks` | – | – |
 | `shopping` (Einkaufen) | `shopping` | – | – |
 | `meals` (Essen) | `meals` | – | `shopping` |
 | `school` (Stundenplan) | `school` | – | – |
 | `trips` (Reisen) | `trips` | – | `services`, `shopping` |
-| `rituals` (Rituale) | `rituals`, `birthdays` | – | `meals`, `tasks` |
+| `rituals` (Rituale) | `rituals` | – | `meals`, `tasks` |
 | `services` (Wetter und Karten) | `services` | – | – |
 | `assistants` (Siri und Assistenten) | `shortcuts` | – | – |
 
@@ -177,8 +177,12 @@ The table's source is `scripts/module-boundaries.json`. The rules, checked by
 
 - A module imports core, itself, and the modules it names under requires or uses. Nothing else.
 - Core never imports a module: a shell (the home, Today, the wall, the kid home, search,
-  Settings) shows what the enabled modules contribute through capabilities
-  (built in #343) and names none of them.
+  Settings) declares **slots** (`ModuleSlot<T>`, `app/lib/core/modules/family_module.dart`) and
+  shows what the enabled modules put into them (`ref.slot(homeSectionSlot)`); it names no
+  module. A module's manifest (`FamilyModule` in `features/<folder>/<id>_module.dart`) lists
+  its contributions; `app/lib/app/modules.dart` is the one list of manifests and holds
+  `enabledModulesProvider`. The adult home's tabs are the first slot; the other shells follow
+  module by module.
 - `app/lib/core` imports no feature. `app/lib/app` may name all of them.
 - Imports that broke a rule when it arrived are in `scripts/module-boundaries.allow.json`.
   That list only shrinks; never add a line to it.
@@ -196,8 +200,14 @@ never writes an event and never learns that a calendar exists. The calendar's oc
 model asks it for projected lessons for a window and merges them with expanded events (see
 [05](05-module-calendar.md#occurrence-sources)); the same seam takes imported ICS feeds.
 
-The household switch (`module.<id>`, [21](21-household-settings.md#functions)) is not built
-yet (#344).
+The household switch is the setting `module.<id>` ([21](21-household-settings.md#functions),
+migration `20261130100000_modules.sql`, feature `modules`). On the server a module puts each of
+its tables under the switch with `app.module_guard('app.<table>', '<module>')`: while the
+household's module is off, a row trigger refuses writes with `WW-MOD-001` (hint `module_off`)
+and a restrictive policy leaves the household's devices nothing to read; the data stays and the
+service role still reads it. `app.module_on(household, module)` is for jobs, which skip such
+households, and `app.require_module(module)` for a function that touches no guarded table.
+`app.module_table` records the owner of each guarded table.
 
 ## Cross-cutting concerns
 

@@ -112,7 +112,8 @@ belongs to; *self* means a member may change it for themselves.
 
 ### Functions
 
-*Decided 2026-11-29 ([ADR-024](adr/ADR-024-modules.md)); not built yet (#344).* One
+*Decided 2026-11-29 ([ADR-024](adr/ADR-024-modules.md)); the switches are in the catalogue
+(migration `20261130100000_modules.sql`) and each module comes under its switch in its own change.* One
 household setting per module, changed by a guardian under Einstellungen → Familie →
 *Funktionen*. Off hides the module everywhere (tab, Today, wall, kid home, its settings group,
 its notifications, search) and keeps its data. A module's other settings below apply only

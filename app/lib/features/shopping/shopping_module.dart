@@ -1,0 +1,20 @@
+import 'package:flutter/material.dart';
+import 'package:wuselwall/core/modules/family_module.dart';
+import 'package:wuselwall/features/home/application/home_slots.dart';
+import 'package:wuselwall/features/home/application/home_tab.dart';
+import 'package:wuselwall/features/shopping/ui/shopping_section.dart';
+
+/// The manifest of this module (ADR-024): what the rest of the app knows about it. What
+/// it adds to a shell goes into [FamilyModule.contributions], through the shell's slots.
+final shoppingModule = FamilyModule(
+  id: 'shopping',
+  name: (l10n) => l10n.shoppingTitle,
+  description: (l10n) => l10n.moduleShoppingHelp,
+  icon: Icons.shopping_basket,
+  contributions: [
+    homeSectionSlot.add((
+      tab: HomeTab.shopping,
+      section: shoppingSection,
+    ), order: 50),
+  ],
+);

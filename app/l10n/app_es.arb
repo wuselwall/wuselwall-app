@@ -4054,5 +4054,19 @@
   "eventMakeBirthdayHelp": "Va a la lista de cumpleaños en lugar del calendario, y luego aparece cada año con la edad.",
   "settingRitualsCountdownBirthdayListTitle": "Cuenta atrás para la lista de cumpleaños",
   "settingRitualsCountdownBirthdayListHelp": "También cuenta los días hasta los cumpleaños de la lista. Cada entrada se puede ajustar de otra forma.",
-  "errBirthdayEntryInvalid": "No se puede guardar: un nombre de 80 caracteres como mucho, un día que exista y un año de nacimiento desde 1900."
+  "errBirthdayEntryInvalid": "No se puede guardar: un nombre de 80 caracteres como mucho, un día que exista y un año de nacimiento desde 1900.",
+  "settingsSectionFunctions": "Funciones",
+  "moduleRitualsName": "Rituales",
+  "moduleServicesName": "Tiempo y mapas",
+  "moduleAssistantsName": "Siri y asistentes",
+  "moduleTasksHelp": "Tareas, puntos y recompensas.",
+  "moduleShoppingHelp": "Listas de la compra y el modo de compra.",
+  "moduleMealsHelp": "El plan de comidas con recetas e ideas.",
+  "moduleSchoolHelp": "Horario, colegios y lo que hay que llevar.",
+  "moduleTripsHelp": "Planificar, comparar y hacer la maleta para los viajes.",
+  "moduleRitualsHelp": "Pregunta en la mesa, repaso de la semana, cuentas atrás y deseos de comida.",
+  "moduleServicesHelp": "Tiempo, búsqueda de lugares, rutas y mapas de proveedores que activáis.",
+  "moduleAssistantsHelp": "Siri mediante Atajos de Apple y sus claves.",
+  "moduleOffNote": "Desactivado: desaparece de todas las pantallas. No se borra nada.",
+  "errModuleOff": "Esta función está desactivada para vuestra familia."
 }

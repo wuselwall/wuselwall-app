@@ -19,22 +19,16 @@ import 'package:wuselwall/features/board/ui/kiosk_canvas.dart';
 import 'package:wuselwall/features/board/ui/kiosk_display.dart';
 import 'package:wuselwall/features/board/ui/last_updated.dart';
 import 'package:wuselwall/features/board/ui/week_board_page.dart';
-import 'package:wuselwall/features/calendar/ui/calendar_section.dart';
 import 'package:wuselwall/features/home/application/home_section.dart';
+import 'package:wuselwall/features/home/application/home_slots.dart';
 import 'package:wuselwall/features/home/application/home_tab.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/ui/acting_profile_bar.dart';
 import 'package:wuselwall/features/kid/ui/kid_home.dart';
 import 'package:wuselwall/features/kid/ui/kid_simple_home.dart';
-import 'package:wuselwall/features/meals/ui/meals_section.dart';
-import 'package:wuselwall/features/school/ui/schedule_section.dart';
 import 'package:wuselwall/features/settings/application/settings_access.dart';
 import 'package:wuselwall/features/settings/ui/look_chooser.dart';
 import 'package:wuselwall/features/settings/ui/open_settings.dart';
-import 'package:wuselwall/features/shopping/ui/shopping_section.dart';
-import 'package:wuselwall/features/tasks/application/tasks_providers.dart';
-import 'package:wuselwall/features/tasks/ui/tasks_section.dart';
-import 'package:wuselwall/features/today/ui/today_section.dart';
 import 'package:wuselwall/features/wusel/ui/ambience_sky.dart';
 import 'package:wuselwall/features/wusel/ui/pixel_shift.dart';
 
@@ -101,9 +95,14 @@ class RegisterHomePage extends ConsumerWidget {
     final chosen = adult ? ref.watch(homeTabProvider) : HomeTab.shopping;
     // A tab switched off for whoever is here now (a child took the tablet): Today.
     final tab = tabs.contains(chosen) ? chosen : HomeTab.today;
-    final section = homeSections[tab]!;
-    // What waits for the acting guardian, on the Tasks destination (specs/16 step 10.5).
-    final approvals = adult ? ref.watch(guardianApprovalsProvider).total : 0;
+    final sections = ref.watch(homeSectionsProvider);
+    final section = sections[tab]!;
+    // What waits on a destination, such as a guardian's approvals on Tasks (specs/16
+    // step 10.5): each section counts its own.
+    final badges = {
+      for (final t in tabs)
+        if (adult) t: sections[t]!.badge?.call(ref) ?? 0,
+    };
 
     final controls = <Widget>[
       if (kDebugMode)
@@ -196,7 +195,8 @@ class RegisterHomePage extends ConsumerWidget {
                 _AdultNavRail(
                   tabs: tabs,
                   tab: tab,
-                  approvals: approvals,
+                  sections: sections,
+                  badges: badges,
                   onSelect: (t) => ref.read(homeTabProvider.notifier).select(t),
                 ),
                 const VerticalDivider(width: 1),
@@ -225,7 +225,8 @@ class RegisterHomePage extends ConsumerWidget {
             ? _AdultNavBar(
                 tabs: tabs,
                 tab: tab,
-                approvals: approvals,
+                sections: sections,
+                badges: badges,
                 onSelect: (t) => ref.read(homeTabProvider.notifier).select(t),
               )
             : null,
@@ -255,14 +256,16 @@ class _AdultNavRail extends StatelessWidget {
   const _AdultNavRail({
     required this.tabs,
     required this.tab,
-    required this.approvals,
+    required this.sections,
+    required this.badges,
     required this.onSelect,
   });
 
   /// The destinations offered to whoever is at the device ([homeTabsProvider]).
   final List<HomeTab> tabs;
   final HomeTab tab;
-  final int approvals;
+  final Map<HomeTab, HomeSection> sections;
+  final Map<HomeTab, int> badges;
   final ValueChanged<HomeTab> onSelect;
 
   @override
@@ -279,14 +282,12 @@ class _AdultNavRail extends StatelessWidget {
               for (final t in tabs)
                 NavigationRailDestination(
                   icon: Badge.count(
-                    count: approvals,
-                    isLabelVisible: t == HomeTab.tasks && approvals > 0,
-                    child: Icon(homeSections[t]!.icon),
+                    count: badges[t] ?? 0,
+                    isLabelVisible: (badges[t] ?? 0) > 0,
+                    child: Icon(sections[t]!.icon),
                   ),
                   label: Text(
-                    (homeSections[t]!.navLabel ?? homeSections[t]!.label)(
-                      context.l10n,
-                    ),
+                    (sections[t]!.navLabel ?? sections[t]!.label)(context.l10n),
                   ),
                 ),
             ],
@@ -304,19 +305,21 @@ class _AdultNavBar extends StatelessWidget {
   const _AdultNavBar({
     required this.tabs,
     required this.tab,
-    required this.approvals,
+    required this.sections,
+    required this.badges,
     required this.onSelect,
   });
 
   /// The destinations offered to whoever is at the device ([homeTabsProvider]).
   final List<HomeTab> tabs;
   final HomeTab tab;
-  final int approvals;
+  final Map<HomeTab, HomeSection> sections;
+  final Map<HomeTab, int> badges;
   final ValueChanged<HomeTab> onSelect;
 
   String _label(AppLocalizations l10n, HomeTab t, {bool short = false}) {
     if (short && t == HomeTab.schedule) return l10n.scheduleNavLabel;
-    return (homeSections[t]!.navLabel ?? homeSections[t]!.label)(l10n);
+    return (sections[t]!.navLabel ?? sections[t]!.label)(l10n);
   }
 
   @override
@@ -371,12 +374,12 @@ class _AdultNavBar extends StatelessWidget {
                 for (final t in tabs)
                   NavigationDestination(
                     icon: Badge.count(
-                      count: approvals,
-                      isLabelVisible: t == HomeTab.tasks && approvals > 0,
-                      child: Icon(homeSections[t]!.icon),
+                      count: badges[t] ?? 0,
+                      isLabelVisible: (badges[t] ?? 0) > 0,
+                      child: Icon(sections[t]!.icon),
                     ),
                     label: unbreakable(_label(l10n, t, short: short)),
-                    tooltip: homeSections[t]!.label(l10n),
+                    tooltip: sections[t]!.label(l10n),
                   ),
               ],
             ),
@@ -395,14 +398,4 @@ AppModule homeTabModule(HomeTab tab) => switch (tab) {
   HomeTab.tasks => AppModule.tasks,
   HomeTab.meals => AppModule.meals,
   HomeTab.shopping => AppModule.shopping,
-};
-
-/// Each destination's section, owned by its feature.
-final homeSections = <HomeTab, HomeSection>{
-  HomeTab.today: todaySection,
-  HomeTab.calendar: calendarSection,
-  HomeTab.schedule: scheduleSection,
-  HomeTab.tasks: tasksSection,
-  HomeTab.meals: mealsSection,
-  HomeTab.shopping: shoppingSection,
 };

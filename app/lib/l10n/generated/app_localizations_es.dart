@@ -9578,4 +9578,52 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get errBirthdayEntryInvalid =>
       'No se puede guardar: un nombre de 80 caracteres como mucho, un día que exista y un año de nacimiento desde 1900.';
+
+  @override
+  String get settingsSectionFunctions => 'Funciones';
+
+  @override
+  String get moduleRitualsName => 'Rituales';
+
+  @override
+  String get moduleServicesName => 'Tiempo y mapas';
+
+  @override
+  String get moduleAssistantsName => 'Siri y asistentes';
+
+  @override
+  String get moduleTasksHelp => 'Tareas, puntos y recompensas.';
+
+  @override
+  String get moduleShoppingHelp => 'Listas de la compra y el modo de compra.';
+
+  @override
+  String get moduleMealsHelp => 'El plan de comidas con recetas e ideas.';
+
+  @override
+  String get moduleSchoolHelp => 'Horario, colegios y lo que hay que llevar.';
+
+  @override
+  String get moduleTripsHelp =>
+      'Planificar, comparar y hacer la maleta para los viajes.';
+
+  @override
+  String get moduleRitualsHelp =>
+      'Pregunta en la mesa, repaso de la semana, cuentas atrás y deseos de comida.';
+
+  @override
+  String get moduleServicesHelp =>
+      'Tiempo, búsqueda de lugares, rutas y mapas de proveedores que activáis.';
+
+  @override
+  String get moduleAssistantsHelp =>
+      'Siri mediante Atajos de Apple y sus claves.';
+
+  @override
+  String get moduleOffNote =>
+      'Desactivado: desaparece de todas las pantallas. No se borra nada.';
+
+  @override
+  String get errModuleOff =>
+      'Esta función está desactivada para vuestra familia.';
 }
