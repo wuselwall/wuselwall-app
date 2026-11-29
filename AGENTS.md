@@ -365,6 +365,17 @@ See [specs/03-architecture.md](specs/03-architecture.md),
   public holiday cache; `calendar-import` verifies the guardian's JWT and stores only that
   one calendar.
 - Migrations are forward-only and must stay compatible with the previous app release.
+- **Features are core or modules** ([ADR-024](specs/adr/ADR-024-modules.md), 2026-11-29;
+  the map is `scripts/module-boundaries.json`). Modules: `tasks`, `shopping`, `meals`,
+  `school`, `trips`, `rituals` (with `birthdays`), `services`, `assistants`; the calendar,
+  Wusel and the shells (home, Today, wall, kid home, search, Settings) are core. A module
+  imports core, itself and the modules it names under `requires`/`uses`; core never imports a
+  module; `app/lib/core` imports no feature. Two modules meet through a contract (needs an
+  answer) or an event (announces a fact), never through each other's tables, providers or
+  widgets. `scripts/module-boundaries.test.mjs` checks the imports; its allow-list of old
+  violations only shrinks (`node scripts/module-boundaries.mjs --write` after removing one,
+  never to admit a new one). A new feature folder goes into the map. Built so far: the test
+  only (#341); manifests #343, the household switch `module.<id>` #344.
 - **No household is hard-coded.** Anything one household would answer differently from
   another is a setting with a curated default ([specs/20](specs/21-household-settings.md)):
   a `setting_definition` row written by a migration, read through `api.settings`. Never

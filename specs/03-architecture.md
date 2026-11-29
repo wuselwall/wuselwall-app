@@ -156,29 +156,48 @@ publisher is GitHub Pages at `docs.wuselwall.app`; see [ADR-019](adr/ADR-019-web
 
 ## Module boundaries
 
-The same six bounded contexts as before, now expressed as groups of tables, views and
-functions in the database (prefixed by module: `app.shopping_item`,
-`api.shopping_add_item`) plus the matching `features/` folder in the app:
+[ADR-024](adr/ADR-024-modules.md) (2026-11-29) draws the boundaries. The app is **core** plus
+**modules**; a module is a feature a family can switch off, compiled in and written by the
+project.
 
-| Module | Owns | May read from | Never touches |
+| | Folders of `app/lib/features` | Requires | Uses when on |
 |---|---|---|---|
-| `identity` | household, members, devices, PINs, audit log | — | anything |
-| `calendar` | calendars, events, occurrences, feed tokens, the composed occurrence read model | `identity`, `school` (read-only, for projection) | tasks, meals |
-| `school` | schools, bell times, terms, subjects, timetables, lessons, exceptions, holidays | `identity` | calendar, tasks, meals, shopping |
-| `tasks` | task definitions, instances, points ledger, rewards, streaks, badges | `identity` | calendar, meals |
-| `meals` | recipes, ingredients, meal plan entries | `identity` | tasks |
-| `shopping` | lists, items, catalogue, store layouts | `identity`, `meals` (read-only, for generation) | tasks, calendar |
+| core | `account`, `board`, `calendar`, `home`, `household`, `identity`, `invitations`, `kid`, `region`, `reminders`, `search`, `settings`, `setup`, `system`, `today`, `wusel` | | |
+| `tasks` (Ämtli) | `tasks` | – | – |
+| `shopping` (Einkaufen) | `shopping` | – | – |
+| `meals` (Essen) | `meals` | – | `shopping` |
+| `school` (Stundenplan) | `school` | – | – |
+| `trips` (Reisen) | `trips` | – | `services`, `shopping` |
+| `rituals` (Rituale) | `rituals`, `birthdays` | – | `meals`, `tasks` |
+| `services` (Wetter und Karten) | `services` | – | – |
+| `assistants` (Siri und Assistenten) | `shortcuts` | – | – |
 
-`school` is a *source*, not a peer: it never writes an event and never learns that a
-calendar exists. The calendar's occurrence read model (an Edge Function using the shared
-recurrence code) asks it for projected lessons for a window and merges them with expanded
-events (see [05](05-module-calendar.md#occurrence-sources)). The same seam takes imported
-ICS feeds in M2.
+The table's source is `scripts/module-boundaries.json`. The rules, checked by
+`scripts/module-boundaries.test.mjs` in CI's `scripts` check:
 
-Cross-module effects stay inside one transaction: "meal plan generated shopping items" is
-`api.meals_commit_plan` calling the shopping module's internal function
-(`app.shopping_add_generated`), not a client making two calls. Internal functions live in
-`app` and are not callable from outside.
+- A module imports core, itself, and the modules it names under requires or uses. Nothing else.
+- Core never imports a module: a shell (the home, Today, the wall, the kid home, search,
+  Settings) shows what the enabled modules contribute through capabilities
+  (built in #343) and names none of them.
+- `app/lib/core` imports no feature. `app/lib/app` may name all of them.
+- Imports that broke a rule when it arrived are in `scripts/module-boundaries.allow.json`.
+  That list only shrinks; never add a line to it.
+
+Two modules meet through a **contract** (one asks, the other answers, in one transaction) or
+an **event** (one announces, anyone may listen), never through each other's tables, providers
+or widgets. On the server a contract is an internal function in `app`, not callable from
+outside: "the meal plan puts ingredients on the list" is the meal plan calling the shopping
+module's intake, not a client making two calls and not the meal plan writing shopping rows
+(today it still does; #345).
+
+On the server a module is a group of tables, views and functions prefixed by its name
+(`app.shopping_item`, `api.shopping_add_item`). `school` stays a *source*, not a peer: it
+never writes an event and never learns that a calendar exists. The calendar's occurrence read
+model asks it for projected lessons for a window and merges them with expanded events (see
+[05](05-module-calendar.md#occurrence-sources)); the same seam takes imported ICS feeds.
+
+The household switch (`module.<id>`, [21](21-household-settings.md#functions)) is not built
+yet (#344).
 
 ## Cross-cutting concerns
 

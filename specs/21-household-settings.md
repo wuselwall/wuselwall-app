@@ -110,6 +110,21 @@ belongs to; *self* means a member may change it for themselves.
 | `board.member_label` | household | full name | name · initial | The kitchen is private, and a name is easier to read than an initial at two metres. A household with frequent visitors may prefer initials | Q27 |
 | `member.completion_sound` | member, self | on | on · off | Ticking a chore off makes a short sound. The sound is part of the motivation for a young child; a child may switch it off | [06](06-module-tasks.md#screens) |
 
+### Functions
+
+*Decided 2026-11-29 ([ADR-024](adr/ADR-024-modules.md)); not built yet (#344).* One
+household setting per module, changed by a guardian under Einstellungen → Familie →
+*Funktionen*. Off hides the module everywhere (tab, Today, wall, kid home, its settings group,
+its notifications, search) and keeps its data. A module's other settings below apply only
+while it is on.
+
+| Key | Scope | Default | Values | Why |
+|---|---|---|---|---|
+| `module.tasks`, `module.shopping`, `module.meals`, `module.school`, `module.trips`, `module.rituals`, `module.services`, `module.assistants` | household | on for existing families; chosen at household creation by new ones | on · off | Families differ in what they want from the app; a function nobody uses is clutter on every screen |
+| `module.<id>` of a module added by a later release | household | off | on · off | A new function is offered, not imposed |
+
+The calendar and Wusel are not functions: they are part of every installation.
+
 ### Tasks and gamification (M1.2)
 
 | Key | Scope | Default | Range | Context | Source |
