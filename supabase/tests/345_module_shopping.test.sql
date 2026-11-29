@@ -1,5 +1,5 @@
 begin;
-select plan(71);
+select plan(73);
 
 -- Einkaufen behind its switch (ADR-024, issue #345), migrations/20261130111000_module_shopping.sql:
 -- the guarded tables, the intake contract the meal plan uses, what a household with the module
@@ -287,6 +287,11 @@ select lives_ok($$ select api.member_deactivate(null, pg_temp.id('oma')) $$, 'of
 reset role;
 select is((select added_by from app.shopping_item where name = 'Butter'), pg_temp.id('oma'),
   'and the item they added still names them');
+-- A profile deleted outright (no function does so today) only loses its name on the items.
+select pg_temp.owner();
+select lives_ok($$ delete from app.profile where id = pg_temp.id('oma') $$,
+  'off: a deleted profile''s name is cleared from the items it added');
+select is((select added_by from app.shopping_item where name = 'Butter'), null, 'and the item stays');
 
 -- ---- 4. on again --------------------------------------------------------------------------------
 select pg_temp.act_as_dev('papa');
