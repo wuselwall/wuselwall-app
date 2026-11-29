@@ -41,10 +41,13 @@ class IdentityRepository {
         'members',
         cacheKey: includeInactive ? 'members:all' : 'members',
         parse: Member.fromJson,
-        // The household's own order (specs/21): every member list follows it.
+        // The household's own order (specs/21): every member list follows it. `order`
+        // sorts descending unless told otherwise.
         build: (q) {
           final rows = includeInactive ? q : q.eq('active', true);
-          return rows.order('sort_order').order('display_name');
+          return rows
+              .order('sort_order', ascending: true)
+              .order('display_name', ascending: true);
         },
       );
 
