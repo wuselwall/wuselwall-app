@@ -257,10 +257,10 @@ unknown key gets the same answer as before, so keys still cannot be probed. Behi
 `api.mcp_propose`), refuses such a key with `WW-MOD-001` before it counts the use.
 
 **A key stops with its holder or family also while off.** Deactivating a member, an adult
-leaving or deleting the account, and deleting the family revoke that person's or family's keys.
-The guard refuses that update while the module is off, which would stop these core actions; the
-two triggers then delete the keys they would have revoked instead. Such a key never works again
-either way, so a restored family or a re-activated member does not get it back.
+leaving or deleting the account, and deleting the family revoke that person's or family's keys
+exactly as with the module on: the revoking triggers on `app.profile` and `app.household` are
+unchanged, and the guard lets an update that arrives from inside a trigger through. A revoked key
+stays revoked after the module is switched on again.
 
 **Not guarded:** `app.proposal` belongs to the timetable import (module `school`) although an
 assistant may write one through `api.mcp_propose`; that call is refused earlier, by

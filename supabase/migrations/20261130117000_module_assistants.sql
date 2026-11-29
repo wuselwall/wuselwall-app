@@ -18,22 +18,19 @@
 --     household's language: it answers the household's locale for a working key of a household
 --     that switched the module off, and null otherwise (an unknown key included: the key's own
 --     call then answers as before). The service role only.
---   * A key stops with its holder or its family (shortcut_tokens_follow_profile and
---     _follow_household revoke it). The guard refuses that update while the module is off, which
---     would stop a member's deactivation, leaving, account deletion and a family's deletion, all
---     core. While off, the two triggers therefore delete the keys they would have revoked (a
---     delete from inside a trigger passes the guard, as cascades do): such a key is never usable
---     again either way, and a restored family or a re-activated member does not get it back.
---     While on, they revoke as before.
+--   * A key still stops with its holder or its family while the module is off:
+--     shortcut_tokens_follow_profile and _follow_household (20261016110000_shortcuts.sql) revoke it
+--     from inside their triggers, and the guard lets such a trigger-nested update through. They are
+--     unchanged.
 --
 -- Not guarded: app.proposal (20261022100000_proposals.sql) belongs to the timetable import
 -- (module school) even though an assistant may write one through api.mcp_propose; that call is
 -- refused earlier, by app.key_actor. The household export still carries the keys (it reads as
 -- the owner). The module has no job.
 --
--- api_version: unchanged. Additive: one new api function for the service role, two triggers'
--- bodies and app.key_actor's check; an older app reads an empty key list and sees a general
--- failure when it creates or revokes a key while the module is off.
+-- api_version: unchanged. Additive: one new api function for the service role and app.key_actor's
+-- check; an older app reads an empty key list and sees a general failure when it creates or
+-- revokes a key while the module is off.
 -- Portable: plain plpgsql, no superuser right.
 
 select app.module_guard('app.shortcut_token', 'assistants');
@@ -107,40 +104,3 @@ $$;
 
 revoke all on function api.assistants_off(text, text) from public, anon, authenticated;
 grant execute on function api.assistants_off(text, text) to service_role;
-
--- ------------------------------------------------------------------ closed doors, also while off
-
--- As in 20261016110000_shortcuts.sql; while the module is off, the keys are deleted instead of
--- revoked (the guard refuses the update; see the head of this file).
-create or replace function app.shortcut_tokens_follow_profile() returns trigger
-language plpgsql security definer set search_path = '' as $$
-begin
-  if (old.active and not new.active)
-     or (old.auth_user_id is not null and new.auth_user_id is null) then
-    if app.module_on(new.household_id, 'assistants') then
-      update app.shortcut_token set revoked_at = now()
-       where profile_id = new.id and revoked_at is null;
-    else
-      delete from app.shortcut_token where profile_id = new.id and revoked_at is null;
-    end if;
-  end if;
-  return new;
-end $$;
-
--- As in 20261016110000_shortcuts.sql, with the same change.
-create or replace function app.shortcut_tokens_follow_household() returns trigger
-language plpgsql security definer set search_path = '' as $$
-begin
-  if old.deleted_at is null and new.deleted_at is not null then
-    if app.module_on(new.id, 'assistants') then
-      update app.shortcut_token set revoked_at = now()
-       where household_id = new.id and revoked_at is null;
-    else
-      delete from app.shortcut_token where household_id = new.id and revoked_at is null;
-    end if;
-  end if;
-  return new;
-end $$;
-
-revoke all on function app.shortcut_tokens_follow_profile(), app.shortcut_tokens_follow_household()
-  from public, anon, authenticated;

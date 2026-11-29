@@ -1,11 +1,11 @@
 begin;
-select plan(41);
+select plan(46);
 
 -- Siri und Assistenten behind the family's switch (ADR-024),
 -- migrations/20261130117000_module_assistants.sql: on, switched off by a guardian (the keys
 -- read as none, no key is made or revoked, no key's call runs, household B untouched), a member
--- leaving and the family deleted while off, on again (the keys are back), and deleting a
--- household while off. The module has no job.
+-- leaving, a member deactivated and the family deleted while off (their keys are revoked as
+-- with the module on), on again (the keys are back), and deleting a household while off. The module has no job.
 -- Start from an empty system, whatever the database already holds (all rolled back).
 delete from app.household;
 delete from app.setup_token;
@@ -63,7 +63,7 @@ exception when others then
   return v_hint;
 end $$;
 
--- ---- household A: Papa (guardian, phone), Paul (adult member, phone) --------------------------
+-- ---- household A: Papa (guardian, phone), Paul (adult member, phone), Emma (child) -----------
 create temp table sa as
   select api.setup_household('dev-setup', 'A', 'a@example.org', 'longpassword1', 'Papa', '#111111', '123456') r;
 grant all on sa to public;
@@ -72,8 +72,10 @@ insert into ids select 'papa', (r ->> 'profile_id')::uuid from sa;
 insert into users values ('paul', app.create_auth_user('paul@example.org', 'longpassword1'));
 insert into app.profile (household_id, display_name, role, kind, auth_user_id)
   values (pg_temp.id('hh_a'), 'Paul', 'member', 'adult', (select usr from users where name = 'paul'));
-insert into ids select 'paul', p.id from app.profile p
- where p.household_id = pg_temp.id('hh_a') and p.display_name = 'Paul';
+insert into app.profile (household_id, display_name, role, kind, auth_user_id)
+  values (pg_temp.id('hh_a'), 'Emma', 'member', 'child', null);
+insert into ids select lower(p.display_name), p.id from app.profile p
+ where p.household_id = pg_temp.id('hh_a') and p.display_name in ('Paul', 'Emma');
 insert into app.device (household_id, auth_user_id, label, class, register, profile_id)
   select pg_temp.id('hh_a'), p.auth_user_id, 'A-Phone', 'personal', 'adult', p.id
     from app.profile p where p.id = pg_temp.id('papa');
@@ -116,7 +118,10 @@ insert into tok (name, id, token)
 insert into tok (name, id, token)
   select 'paul', (r ->> 'id')::uuid, r ->> 'token'
     from (select api.shortcut_token_create(null, pg_temp.id('paul'), 'Paul-iPhone') r) s;
-select is((select count(*)::int from api.shortcut_tokens), 3, 'on: the family reads its keys');
+insert into tok (name, id, token)
+  select 'emma', (r ->> 'id')::uuid, r ->> 'token'
+    from (select api.shortcut_token_create(null, pg_temp.id('emma'), 'Emma-iPad') r) s;
+select is((select count(*)::int from api.shortcut_tokens), 4, 'on: the family reads its keys');
 reset role;
 select pg_temp.act_as_dev('b');
 insert into tok (name, id, token)
@@ -190,12 +195,12 @@ select is((select status from app.task_instance where id = pg_temp.id('task_papa
 select is((select count(*)::int from app.proposal where household_id = pg_temp.id('hh_a')), 0,
   'off: no proposal was stored');
 select is((select count(*)::int from app.shortcut_token k join used u using (id)
-            where k.use_count = u.use_count and k.last_used_at is not distinct from u.last_used_at), 4,
+            where k.use_count = u.use_count and k.last_used_at is not distinct from u.last_used_at), 5,
   'off: a refused call counts no use');
 select is((select count(*)::int from app.shortcut_token where household_id = pg_temp.id('hh_a') and revoked_at is null),
-  3, 'off: the keys are kept');
+  4, 'off: the keys are kept');
 select pg_temp.act_as_dev('papa');
-select is((select jsonb_array_length(api.household_export(null) -> 'tables' -> 'shortcut_token')), 3,
+select is((select jsonb_array_length(api.household_export(null) -> 'tables' -> 'shortcut_token')), 4,
   'off: the export still carries the keys');
 reset role;
 
@@ -208,25 +213,33 @@ reset role;
 select pg_temp.act_as_dev('b');
 select is((select count(*)::int from api.shortcut_tokens), 1, 'off in A: B reads its key');
 
--- ---- a member leaves while off ---------------------------------------------------------------
+-- ---- a member leaves, another is deactivated, while off ---------------------------------------
 reset role;
 select pg_temp.owner();
 select lives_ok($$ update app.profile set auth_user_id = null where id = pg_temp.id('paul') $$,
   'off: a member''s account can be unlinked');
-select is((select count(*)::int from app.shortcut_token where profile_id = pg_temp.id('paul')), 0,
-  'off: the member''s key goes with him instead of being revoked');
+select is((select count(*)::int from app.shortcut_token where profile_id = pg_temp.id('paul') and revoked_at is not null),
+  1, 'off: the key of the member who left is revoked, as with the module on');
+select lives_ok($$ update app.profile set active = false where id = pg_temp.id('emma') $$,
+  'off: a member can be deactivated');
+select is((select count(*)::int from app.shortcut_token where profile_id = pg_temp.id('emma') and revoked_at is not null),
+  1, 'off: the deactivated member''s key is revoked');
+select is((select count(*)::int from app.shortcut_token where profile_id = pg_temp.id('papa') and revoked_at is null),
+  2, 'off: the other keys stay as they were');
 
 -- ---- on again -------------------------------------------------------------------------------
 reset role;
 select pg_temp.act_as_dev('papa');
 select lives_ok($$ select api.set_setting(null, 'module.assistants', 'true') $$, 'a guardian switches it on again');
-select is((select count(*)::int from api.shortcut_tokens), 2, 'on again: the earlier keys are back');
+select is((select count(*)::int from api.shortcut_tokens), 4, 'on again: the earlier keys are back');
+select is((select count(*)::int from api.shortcut_tokens where revoked_at is not null), 2,
+  'on again: the revoked ones show as revoked');
 reset role;
 select pg_temp.act_as_service();
 select is(pg_temp.error_hint(format($$ select api.shortcut_context(%L, '{}', null, 1) $$, pg_temp.token('papa'))),
   'no error', 'on again: the shortcut reads');
 select is(pg_temp.error_hint(format($$ select api.shortcut_context(%L, '{}', null, 1) $$, pg_temp.token('paul'))),
-  'shortcut_token_invalid', 'on again: the key of the member who left stays gone');
+  'shortcut_token_invalid', 'on again: the key of the member who left stays revoked');
 
 -- ---- a family deleted while off ----------------------------------------------------------------
 reset role;
@@ -235,12 +248,14 @@ insert into app.household_setting (household_id, key, value)
   values (pg_temp.id('hh_b'), 'module.assistants', 'false'::jsonb);
 select lives_ok($$ update app.household set deleted_at = now() where id = pg_temp.id('hh_b') $$,
   'off: a family can be deleted');
+select is((select count(*)::int from app.shortcut_token where household_id = pg_temp.id('hh_b') and revoked_at is not null),
+  1, 'off: the deleted family''s key is revoked');
 select lives_ok($$ update app.household set deleted_at = null where id = pg_temp.id('hh_b') $$,
   'and restored');
 delete from app.household_setting where household_id = pg_temp.id('hh_b') and key = 'module.assistants';
 select pg_temp.act_as_service();
 select is(pg_temp.error_hint(format($$ select api.shortcut_context(%L, '{}', null, 1) $$, pg_temp.token('bea'))),
-  'shortcut_token_invalid', 'a restored family''s key from before stays unusable after switching on');
+  'shortcut_token_invalid', 'a restored family''s key stays revoked after switching on');
 reset role;
 select pg_temp.act_as_dev('papa');
 select api.set_setting(null, 'module.assistants', 'false');
