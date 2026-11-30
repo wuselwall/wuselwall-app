@@ -102,12 +102,63 @@ void main() {
       expect(t.takeException(), isNull);
     });
 
-    testWidgets('a link nobody knows stays where it always landed', (t) async {
+    testWidgets('a link nobody knows leads home too, without an error', (
+      t,
+    ) async {
       final c = await _app(t, off: {'trips': false});
+      for (final path in [
+        '/nowhere/at/all',
+        '/setup/nothing',
+        '/settings/x/y',
+      ]) {
+        c.read(routerProvider).go(path);
+        await t.pumpAndSettle();
+        expect(_location(c), Routes.home, reason: path);
+        expect(find.byType(RegisterHomePage), findsOneWidget, reason: path);
+      }
+      expect(t.takeException(), isNull);
+    });
+
+    testWidgets('the links of pairing and of the settings still open', (
+      t,
+    ) async {
+      final c = await _app(t);
+      for (final path in [
+        Routes.devicePair,
+        Routes.settingsMembers,
+        Routes.holidays,
+        Routes.search,
+      ]) {
+        c.read(routerProvider).go(path);
+        await t.pumpAndSettle();
+        expect(_location(c), path, reason: path);
+      }
+      c.read(routerProvider).go('${Routes.devicePair}?kind=wall_display');
+      await t.pumpAndSettle();
+      expect(_location(c), Routes.devicePair);
+      expect(t.takeException(), isNull);
+    });
+
+    testWidgets('signed out, an unknown link leads to the front door and an '
+        'invitation\'s page still opens', (t) async {
+      final c = await pumpApp(
+        t,
+        overrides: baseOverrides(
+          identity: FakeIdentityRepository(),
+          signedIn: false,
+        ),
+      );
+      await t.pumpAndSettle();
       c.read(routerProvider).go('/nowhere/at/all');
       await t.pumpAndSettle();
-      expect(_location(c), '/nowhere/at/all');
-      expect(find.byType(RegisterHomePage), findsNothing);
+      expect(_location(c), Routes.setup);
+      c.read(routerProvider).go('/setup/nothing');
+      await t.pumpAndSettle();
+      expect(_location(c), Routes.setup);
+      c.read(routerProvider).go(Routes.inviteCode);
+      await t.pumpAndSettle();
+      expect(_location(c), Routes.inviteCode);
+      expect(t.takeException(), isNull);
     });
 
     testWidgets('a module left out of the app has no pages either', (t) async {

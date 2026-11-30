@@ -291,6 +291,9 @@ final routerProvider = Provider<GoRouter>((ref) {
 
   String? redirect(widgets.BuildContext context, GoRouterState state) {
     final path = state.matchedLocation;
+    // No page has this location (a link of a newer or older app, a mistyped address):
+    // it goes where an empty location would, never to go_router's error page.
+    final unknown = state.error != null;
     final session = ref.read(sessionStateProvider);
     // A setup link brought the key: the claim (S1) replaces the front door until the
     // person leaves it or the key is used (specs/20 "Claiming the server").
@@ -328,12 +331,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       Ready() =>
         settingsRedirect(ref.read(settingsAccessProvider), path) ??
             _offModuleRedirect(ref, path) ??
-            _readyRedirect(ref, path),
+            _readyRedirect(ref, path) ??
+            (unknown ? Routes.home : null),
       // SignedOut, or an error on first load (the splash page shows it).
       _ =>
         session.hasError
             ? (path == Routes.splash ? null : Routes.splash)
             : (Routes.isSetup(path) &&
+                      !unknown &&
                       path != Routes.mfa &&
                       path != Routes.register &&
                       path != Routes.newFamily
@@ -617,8 +622,8 @@ bool _sameModules(List<FamilyModule>? a, List<FamilyModule> b) =>
 
 /// Home, for a page of a module that is off (ADR-024): the page does not exist then, and a
 /// link to it, or the page someone had open when the family switched the module off,
-/// leads home rather than to an error. Null for every other location, including one no
-/// module knows (that one stays as it always was).
+/// leads home rather than to an error. Null for every other location (one no page knows
+/// goes home through the redirect's last rule).
 String? _offModuleRedirect(Ref ref, String path) {
   final enabled = {for (final m in ref.read(enabledModulesProvider)) m.id};
   for (final module in {...familyModules, ...ref.read(familyModulesProvider)}) {
