@@ -7076,6 +7076,60 @@ abstract class AppLocalizations {
   /// **'You can invite adults later.'**
   String get householdMembersHelp;
 
+  /// No description provided for @householdFunctionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What should WuselWall do for you?'**
+  String get householdFunctionsTitle;
+
+  /// No description provided for @householdFunctionsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The calendar and Today are always there. Choose what else you need.'**
+  String get householdFunctionsIntro;
+
+  /// No description provided for @householdFunctionsLater.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this any time under Settings → Family → Functions.'**
+  String get householdFunctionsLater;
+
+  /// No description provided for @householdFunctionsContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get householdFunctionsContinue;
+
+  /// No description provided for @householdFunctionsSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving …'**
+  String get householdFunctionsSaving;
+
+  /// No description provided for @householdFunctionsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn’t work. Try again, or go on and change it later under Settings → Family → Functions.'**
+  String get householdFunctionsFailed;
+
+  /// No description provided for @householdFunctionsContinueAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue anyway'**
+  String get householdFunctionsContinueAnyway;
+
+  /// No description provided for @householdFunctionsAlsoOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{modules} needs {required} and is now off too.} other{{modules} need {required} and are now off too.}}'**
+  String householdFunctionsAlsoOff(int count, String modules, String required);
+
+  /// No description provided for @householdFunctionsAlsoOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{module} needs {required}, so that is on now too.} other{{module} needs {required}, so those are on now too.}}'**
+  String householdFunctionsAlsoOn(int count, String module, String required);
+
   /// No description provided for @householdDeviceLabel.
   ///
   /// In en, this message translates to:

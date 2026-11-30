@@ -4172,6 +4172,52 @@ class AppLocalizationsEs extends AppLocalizations {
       'Puedes invitar a los adultos más adelante.';
 
   @override
+  String get householdFunctionsTitle => '¿Qué queréis que haga WuselWall?';
+
+  @override
+  String get householdFunctionsIntro =>
+      'El calendario y Hoy siempre están. Elegid lo que necesitéis además.';
+
+  @override
+  String get householdFunctionsLater =>
+      'Podéis cambiarlo cuando queráis en Ajustes → Familia → Funciones.';
+
+  @override
+  String get householdFunctionsContinue => 'Continuar';
+
+  @override
+  String get householdFunctionsSaving => 'Guardando…';
+
+  @override
+  String get householdFunctionsFailed =>
+      'No ha funcionado. Vuelve a intentarlo o continúa: puedes cambiarlo más tarde en Ajustes → Familia → Funciones.';
+
+  @override
+  String get householdFunctionsContinueAnyway => 'Continuar de todos modos';
+
+  @override
+  String householdFunctionsAlsoOff(int count, String modules, String required) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$modules necesitan $required y ahora también están desactivados.',
+      one: '$modules necesita $required y ahora también está desactivado.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String householdFunctionsAlsoOn(int count, String module, String required) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$module necesita $required, que ahora también están activados.',
+      one: '$module necesita $required, que ahora también está activado.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String householdDeviceLabel(String owner, String device) {
     return '$owner $device';
   }

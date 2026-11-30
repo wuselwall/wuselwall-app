@@ -15,9 +15,11 @@ import 'package:wuselwall/features/calendar/ui/settings/external_calendar_form_p
 import 'package:wuselwall/features/calendar/ui/settings/external_calendars_page.dart';
 import 'package:wuselwall/features/calendar/ui/settings/feed_tokens_page.dart';
 import 'package:wuselwall/features/home/ui/register_home_page.dart';
+import 'package:wuselwall/features/household/application/functions_choice.dart';
 import 'package:wuselwall/features/household/application/household_providers.dart';
 import 'package:wuselwall/features/household/domain/household_models.dart';
 import 'package:wuselwall/features/household/ui/deleted_family_page.dart';
+import 'package:wuselwall/features/household/ui/functions_page.dart';
 import 'package:wuselwall/features/household/ui/members_page.dart';
 import 'package:wuselwall/features/household/ui/new_family_page.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
@@ -99,6 +101,7 @@ abstract final class Routes {
   static const joinInvite = '/setup/join';
   static const inviteCode = '/setup/invite';
   static const welcomeMembers = '/welcome/members';
+  static const welcomeFunctions = '/welcome/functions';
   static const home = '/';
   static const settings = '/settings';
 
@@ -295,6 +298,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     ..listen(sessionStateProvider, (_, _) => refresh.value++)
     ..listen(pendingFirstRunProvider, (_, _) => refresh.value++)
     ..listen(signInChoiceOwedProvider, (_, _) => refresh.value++)
+    ..listen(functionsChoiceOwedProvider, (_, _) => refresh.value++)
     // Whoever acts decides what settings they may open; a change (the wall's idle
     // return, a switch to someone else) moves a settings page they may no longer see.
     ..listen(settingsAccessProvider, (_, _) => refresh.value++)
@@ -340,6 +344,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         // A founder who has just created the household sees H2 once, before Today.
         Ready() when ref.read(onboardingPlanProvider) != null =>
           path == Routes.welcomeMembers ? null : Routes.welcomeMembers,
+        // Then the functions, once, on the device that created the family.
+        Ready() when ref.read(functionsChoiceOwedProvider) =>
+          path == Routes.welcomeFunctions ? null : Routes.welcomeFunctions,
         Ready() =>
           settingsRedirect(ref.read(settingsAccessProvider), path) ??
               _readyRedirect(ref, path),
@@ -457,6 +464,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       _materialRoute(
         path: Routes.welcomeMembers,
         builder: (_, _) => const MembersPage(),
+      ),
+      _materialRoute(
+        path: Routes.welcomeFunctions,
+        builder: (_, _) => const FunctionsPage(),
       ),
       _materialRoute(
         path: Routes.home,

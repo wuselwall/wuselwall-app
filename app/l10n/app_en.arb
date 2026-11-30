@@ -2391,6 +2391,41 @@
   "householdMembersDone": "Done",
   "householdMembersSkip": "Skip",
   "householdMembersHelp": "You can invite adults later.",
+  "householdFunctionsTitle": "What should WuselWall do for you?",
+  "householdFunctionsIntro": "The calendar and Today are always there. Choose what else you need.",
+  "householdFunctionsLater": "You can change this any time under Settings → Family → Functions.",
+  "householdFunctionsContinue": "Continue",
+  "householdFunctionsSaving": "Saving …",
+  "householdFunctionsFailed": "That didn’t work. Try again, or go on and change it later under Settings → Family → Functions.",
+  "householdFunctionsContinueAnyway": "Continue anyway",
+  "householdFunctionsAlsoOff": "{count, plural, =1{{modules} needs {required} and is now off too.} other{{modules} need {required} and are now off too.}}",
+  "@householdFunctionsAlsoOff": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "modules": {
+        "type": "String"
+      },
+      "required": {
+        "type": "String"
+      }
+    }
+  },
+  "householdFunctionsAlsoOn": "{count, plural, =1{{module} needs {required}, so that is on now too.} other{{module} needs {required}, so those are on now too.}}",
+  "@householdFunctionsAlsoOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "module": {
+        "type": "String"
+      },
+      "required": {
+        "type": "String"
+      }
+    }
+  },
   "householdDeviceLabel": "{owner} {device}",
   "@householdDeviceLabel": {
     "placeholders": {
