@@ -234,6 +234,38 @@ supermarket availability, meal-plan templates, AI meal suggestion. FR-3.8 (sugge
 history, "not cooked in 60 days") is the highest-value follow-up and needs no AI at all —
 just a query.
 
+## Switching the module off (ADR-024, 2026-11-30)
+
+The meal plan is the module `meals` (Essen); a guardian switches it with `module.meals`
+under Einstellungen → Familie → Funktionen. Off hides it and deletes nothing.
+
+- **Guarded** (migration `20261130112000_module_meals.sql`, `app.module_guard`):
+  `app.recipe`, `app.recipe_ingredient` and `app.meal_plan_entry`. While off, the
+  household's devices read none of their rows (`api.recipes`, `api.recipe_ingredients`,
+  `api.meal_plan_entries` and `api.meal_history` come back empty, so an older app shows an
+  empty plan), and every write (`recipe_save`, `recipe_delete`, `meal_set`, `meal_clear`,
+  `meal_move`, `meal_eating_set`) is refused with `WW-MOD-001`.
+- **Left out while off**, by readers that act as the owner: the assistant's and Siri's
+  context (`app.key_context`: the parts `meals` and `recipes` answer with empty lists) and
+  the week review (`api.week_review`: no meals, no "cooked" or "wish on the table"
+  highlight). The week board reads the plan with the caller's JWT and finds nothing. The
+  household export still carries the plan.
+- **Not guarded**: `app.meal_wish` and `app.tradition_meal` belong to the rituals module
+  (Wunschessen, traditions), even though they point at a meal or a recipe; the shopping
+  seam (`api.meal_shopping_preview`, `api.meal_shopping_generate`, `app.meal_shopping_rows`,
+  `app.shopping_item.source_meal_entry_ids`) is the shopping module's intake contract
+  (#345).
+- **Cascades pass while off**: deleting the household takes the plan along, and a
+  cascade's `ON DELETE SET NULL` (forgetting a shopping tile that a recipe names, deleting a
+  member who is a meal's cook) clears the reference, because the guard lets writes from a
+  cascade through (pgTAP `350_module_meals`).
+- **In the app** the module's reads (`mealEntriesProvider`, `recipesProvider`,
+  `mealHistoryProvider`) answer with nothing and never ask the server while it is off. The
+  plan offers **Einkaufsliste füllen** only while the shopping module is on. What the
+  rituals show in the plan (the wishes above the week, a tradition's meal on its day, "Wunsch
+  von …" on a meal) comes through the plan's slots (`features/meals/application/meals_slots.dart`)
+  and is absent while the rituals are off.
+
 ---
 
 # Shopping List (A4)

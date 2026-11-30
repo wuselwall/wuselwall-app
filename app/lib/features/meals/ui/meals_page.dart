@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/app/theme/palette.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
@@ -9,23 +10,20 @@ import 'package:wuselwall/core/error/result.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/time/clock.dart';
 import 'package:wuselwall/core/ui/async_value_view.dart';
-import 'package:wuselwall/core/ui/emoji_picture.dart';
 import 'package:wuselwall/core/ui/snackbars.dart';
 import 'package:wuselwall/core/ui/swipe_stepper.dart';
 import 'package:wuselwall/core/ui/touch_target.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
-import 'package:wuselwall/features/calendar/domain/event_icons.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/meals/application/meals_providers.dart';
+import 'package:wuselwall/features/meals/application/meals_slots.dart';
 import 'package:wuselwall/features/meals/data/meals_repository.dart';
 import 'package:wuselwall/features/meals/domain/meal_models.dart';
 import 'package:wuselwall/features/meals/ui/meal_editor_sheet.dart';
 import 'package:wuselwall/features/meals/ui/meals_format.dart';
 import 'package:wuselwall/features/meals/ui/shopping_preview_sheet.dart';
-import 'package:wuselwall/features/rituals/application/tradition_meal_providers.dart';
-import 'package:wuselwall/features/rituals/ui/meal_wish_widgets.dart';
 
 /// The week's navigation, in the app bar: the week before, the week after, and a tap on
 /// the range to come back to this week.
@@ -111,13 +109,15 @@ class _MealsWeekBodyState extends ConsumerState<MealsWeekBody> {
               spacing: Tokens.space2,
               runSpacing: Tokens.space2,
               children: [
-                FilledButton.icon(
-                  icon: const Icon(Icons.shopping_basket),
-                  label: Text(l10n.mealsFillShopping),
-                  onPressed: entries.hasValue
-                      ? () => _openPreview(context, ref, weekStart)
-                      : null,
-                ),
+                // The ingredients go to the shopping list only while the family has one.
+                if (ref.watch(moduleOnProvider('shopping')))
+                  FilledButton.icon(
+                    icon: const Icon(Icons.shopping_basket),
+                    label: Text(l10n.mealsFillShopping),
+                    onPressed: entries.hasValue
+                        ? () => _openPreview(context, ref, weekStart)
+                        : null,
+                  ),
                 OutlinedButton.icon(
                   icon: const Icon(Icons.menu_book),
                   label: Text(l10n.mealsRecipes),
@@ -127,8 +127,8 @@ class _MealsWeekBodyState extends ConsumerState<MealsWeekBody> {
             ),
           ),
         ),
-        // The children's wishes, waiting for a day (specs/27).
-        MealWishTray(weekStart: weekStart),
+        // What other modules show above the week: the children's wishes (specs/27).
+        for (final header in ref.slot(mealsWeekHeaderSlot)) header(weekStart),
         Expanded(
           // A swipe is the toolbar's week before and after (specs/09 "Gestures"). A
           // meal is dragged after a long press, so the two never meet.
@@ -320,13 +320,14 @@ class _DayCell extends ConsumerWidget {
       for (final s in PlanSlot.values)
         if (!warm.contains(s) && !others.any((e) => e.slot == s)) s,
     ];
-    // A tradition's meal on its day, while that meal is still open (specs/27).
-    final traditionMeals = [
-      for (final s in ref.watch(traditionMealSuggestionsProvider(weekStart)))
-        if (_sameDay(s.date, date) &&
-            !dayEntries.any((e) => e.slot == s.slot && e.hasDish))
-          s,
-    ];
+    // What other modules show under the day's meals: a tradition's meal (specs/27).
+    final day = (
+      date: date,
+      weekStart: weekStart,
+      entries: dayEntries,
+      warm: warm,
+    );
+    final extras = ref.slot(mealsDaySlot);
 
     return DragTarget<_MealRef>(
       onWillAcceptWithDetails: (d) =>
@@ -377,18 +378,7 @@ class _DayCell extends ConsumerWidget {
                   const SizedBox(height: Tokens.space2),
                 _SlotCard(date: date, slot: e.slot, entry: e),
               ],
-              for (final s in traditionMeals)
-                Padding(
-                  padding: const EdgeInsets.only(top: Tokens.space2),
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: _TraditionMealChip(
-                      suggestion: s,
-                      warm: warm.contains(s.slot),
-                      onPressed: () => _planTradition(context, ref, s),
-                    ),
-                  ),
-                ),
+              for (final extra in extras) extra(day),
               if (freeSlots.isNotEmpty)
                 Align(
                   alignment: AlignmentDirectional.centerStart,
@@ -437,30 +427,6 @@ class _DayCell extends ConsumerWidget {
         );
       },
     );
-  }
-
-  /// Plans the tradition's meal in its slot: one tap, the usual meal_set.
-  Future<void> _planTradition(
-    BuildContext context,
-    WidgetRef ref,
-    TraditionMealSuggestion s,
-  ) async {
-    final result = await ref
-        .read(mealsRepositoryProvider)
-        .setMeal(
-          actor: ref.read(actingProfileProvider),
-          date: date,
-          slot: s.slot,
-          recipeId: s.recipeId,
-          freeText: s.recipeId == null ? s.title : null,
-        );
-    if (!context.mounted) return;
-    switch (result) {
-      case Ok():
-        ref.invalidate(mealEntriesProvider(weekStart));
-      case Err(:final failure):
-        context.showFailure(failure);
-    }
   }
 
   Future<void> _move(
@@ -545,8 +511,8 @@ class _SlotCard extends ConsumerWidget {
                 context.planSlotLabel(slot),
                 style: theme.textTheme.labelSmall?.copyWith(color: ww.ink2),
               ),
-              if (entry?.wishedBy case final wisher?)
-                _WishedBy(profileId: wisher),
+              if (entry != null)
+                for (final mark in ref.slot(mealsEntryMarkSlot)) mark(entry),
               Text(
                 entry?.title ?? l10n.mealsNothingYet,
                 maxLines: 2,
@@ -606,73 +572,6 @@ class _SlotCard extends ConsumerWidget {
       ),
       childWhenDragging: Opacity(opacity: 0.4, child: card),
       child: card,
-    );
-  }
-}
-
-/// The one-tap suggestion of a tradition's meal ("🍕 Pizza") on its day; outside the
-/// warm meal it names its slot too.
-class _TraditionMealChip extends StatelessWidget {
-  const _TraditionMealChip({
-    required this.suggestion,
-    required this.warm,
-    required this.onPressed,
-  });
-
-  final TraditionMealSuggestion suggestion;
-  final bool warm;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = suggestion;
-    final icon = eventIconAsset(s.iconKey);
-    return Tooltip(
-      message: context.l10n.mealsTraditionSuggestion(s.title, s.tradition),
-      child: ActionChip(
-        avatar: icon == null
-            ? const Icon(Icons.add, size: 18)
-            : EmojiPicture(icon, size: 18),
-        label: Text(
-          warm ? s.title : '${s.title} · ${context.planSlotLabel(s.slot)}',
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        onPressed: onPressed,
-      ),
-    );
-  }
-}
-
-/// "Wunsch von Olivia" above a meal that was a child's wish (specs/27).
-class _WishedBy extends ConsumerWidget {
-  const _WishedBy({required this.profileId});
-
-  final String profileId;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final member = ref
-        .watch(membersProvider)
-        .value
-        ?.where((m) => m.id == profileId)
-        .firstOrNull;
-    if (member == null) return const SizedBox.shrink();
-    final ink = context.ww.member(member.color).ink;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(Icons.star_rounded, size: 16, color: ink),
-        const SizedBox(width: 2),
-        Flexible(
-          child: Text(
-            context.l10n.mealsWishedBy(member.displayName),
-            style: Theme.of(context).textTheme.labelSmall,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-      ],
     );
   }
 }
