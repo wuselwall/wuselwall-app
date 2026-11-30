@@ -380,6 +380,40 @@ All of it is additive, so `api_version` stays 1 (the repository's convention). T
 the new fields, and a tradition looks like a recurring event to it. The data export
 (`export-zip`) includes the new tables, and household deletion removes them.
 
+## Switching the module off (ADR-024)
+
+*2026-11-30, issue #351, migration `20261130115000_module_rituals.sql`, pgTAP 365.* The rituals
+are the module `rituals`; a guardian switches them off as a whole under Einstellungen →
+Familie → Funktionen (`module.rituals`). Off hides, nothing is deleted, and switching on again
+brings everything back.
+
+- **Guarded** (`app.module_guard`): `table_question`, `meal_wish` and `tradition_meal`. While
+  off, every write of the rituals' functions (and of any job) is refused with `WW-MOD-001`
+  and the family's devices read none of their rows. The guard lets through an update or a
+  delete that comes from inside another trigger, and the meal plan relies on it while the
+  rituals are off: a recipe it deletes clears a wish's or a tradition meal's recipe, a meal it
+  changes or deletes gives its wish back; a household deleted takes everything along.
+- **Not guarded, switched off in the functions instead**: `event.countdown` and
+  `event.tradition` are columns of the calendar (core). `api.events` shows both as false while
+  off, so no reader (the app, the `occurrences`, `board-week` and `search` functions, an older
+  app) sees a countdown or a tradition; `api.event_save` ignores the keys `countdown`,
+  `tradition` and `tradition_meal` and keeps the stored values, and a stored tradition no
+  longer forces importance `key`. `meal_plan_entry.wished_by_profile_id` belongs to the meal
+  plan; `api.meal_move` carries no wish across a swap while off (the wish goes back to its
+  wisher).
+- **Not part of the module**: birthdays (a member's and the birthday list), Wusel, the
+  celebrations, the sky and its occasions (`ambience.*`), and an event's picture. They are core
+  and stay when the rituals are off. The Ferien ribbon of the sky is core too.
+- **Read functions**: `api.week_review` answers null while off, which an older app reads as
+  "nothing to look back at"; it counts chores, badges, streaks and rewards only while `tasks` is
+  on and lists meals, cooks and wishes only while `meals` is on.
+- **The app**: the module's providers answer their empty value without a request while off
+  (no wishes, questions, look-back, countdowns, traditions or tradition meals). The rituals use
+  `meals`, `tasks`, `school` (the holidays for the Ferien countdown, read from the timetable's
+  data) and `trips` (Today's countdown skips the trip its card shows); with `school` off there
+  is no Ferien countdown and no request for it, with `trips` off nothing is skipped. The
+  rituals plan no notifications and run no job.
+
 ## Considered and not chosen
 
 Offered on 2026-10-24 and left out by the user. Each would come back only with a reason

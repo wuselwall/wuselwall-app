@@ -9,6 +9,6 @@ final ritualsModule = FamilyModule(
   name: (l10n) => l10n.moduleRitualsName,
   description: (l10n) => l10n.moduleRitualsHelp,
   icon: Icons.forum_outlined,
-  uses: const {'meals', 'tasks'},
+  uses: const {'meals', 'school', 'tasks', 'trips'},
   contributions: [...ritualsMealsContributions],
 );

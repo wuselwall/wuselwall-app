@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:wuselwall/features/birthdays/domain/birthday_dates.dart';
 import 'package:wuselwall/features/birthdays/domain/birthday_entry.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart'
     show PresenceState;
@@ -75,28 +76,6 @@ class Countdown {
 }
 
 DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
-
-/// The next birthday of [birthday] on or after [today].
-DateTime nextBirthday(DateTime birthday, DateTime today) {
-  final t = _day(today);
-  var next = DateTime(t.year, birthday.month, birthday.day);
-  // A birthday on 29 February is celebrated on 1 March in other years (DateTime rolls
-  // over), which is what most families do.
-  if (next.isBefore(t)) {
-    next = DateTime(t.year + 1, birthday.month, birthday.day);
-  }
-  return next;
-}
-
-/// How old someone born on [birthday] is on [date]: whole years, counting the
-/// birthday itself. A 29 February birthday is reached on 1 March in other years, as
-/// [nextBirthday] has it.
-int ageOn(DateTime birthday, DateTime date) {
-  final d = _day(date);
-  final thisYear = DateTime(d.year, birthday.month, birthday.day);
-  final age = d.year - birthday.year;
-  return d.isBefore(thisYear) ? age - 1 : age;
-}
 
 /// Everything to look forward to from [today] until [horizonDays] ahead, nearest first
 /// (specs/27 "Vorfreude"). Nothing in the past and nothing "missed": a countdown is

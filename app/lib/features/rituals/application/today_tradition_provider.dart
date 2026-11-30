@@ -8,6 +8,7 @@ import 'package:wuselwall/features/rituals/application/ritual_providers.dart';
 /// Vorfreude (the same window, so no second request); a cancelled occurrence is no
 /// tradition today. With several, the first in the calendar's order.
 final todayTraditionProvider = Provider.autoDispose<String?>((ref) {
+  if (!ref.watch(ritualsOnProvider)) return null;
   final today = ref.watch(ritualTodayProvider);
   final window = countdownWindow(today, ref.watch(countdownHorizonProvider));
   final occurrences =

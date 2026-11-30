@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wuselwall/app/theme/night.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
+import 'package:wuselwall/features/birthdays/application/birthday_providers.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/board/ui/board_footer.dart';
@@ -14,7 +15,6 @@ import 'package:wuselwall/features/board/ui/board_meal.dart';
 import 'package:wuselwall/features/board/ui/board_presence.dart';
 import 'package:wuselwall/features/board/ui/board_zones.dart';
 import 'package:wuselwall/features/board/ui/kiosk_canvas.dart';
-import 'package:wuselwall/features/rituals/application/birthday_providers.dart';
 
 /// The kiosk week board, drawn at canvas size (wrap it in [KioskCanvas]).
 ///

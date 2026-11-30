@@ -8,6 +8,7 @@ Para todos vale:
 - **Nadie se compara.** Nada cuenta a una persona frente a otra.
 - **Sin notificaciones.** Los rituales aparecen donde ya miráis: en la pared, en **Hoy** y en la vista de los niños (en **Mi día** para los niños de 12 años o más).
 - **Todo se puede desactivar**, cada uno por separado, en **Ajustes → Rituales** (ver [Todos los ajustes](/es/settings/household#rituals)). Al principio todo está activado.
+- **Los rituales en conjunto** se desactivan en **Ajustes → Familia → Funciones** (ver [Activar y desactivar funciones](/es/settings/household#functions)): entonces ya no hay cuentas atrás, tradiciones familiares, comida deseada, pregunta en la mesa ni repaso de la semana. No se borra nada; si los volvéis a activar, todo vuelve. Los cumpleaños no forman parte de ellos y se quedan.
 
 <Shot name="wall-board" alt="La pantalla de pared con Wusel en la cabecera, una tradición familiar el viernes, una comida deseada con estrella y la cuenta atrás de un cumpleaños en el pie" wide />
 
