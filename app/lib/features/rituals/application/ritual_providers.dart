@@ -20,8 +20,11 @@ import 'package:wuselwall/features/rituals/domain/table_question.dart';
 import 'package:wuselwall/features/school/application/school_providers.dart';
 import 'package:wuselwall/features/school/domain/school_models.dart';
 import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
-import 'package:wuselwall/features/wusel/application/ambience.dart';
 import 'package:wuselwall/features/wusel/application/wusel_settings.dart';
+
+// Moved to the birthdays (core); kept here for the files that still read it from here.
+export 'package:wuselwall/features/birthdays/application/birthday_providers.dart'
+    show birthdaysTodayMembersProvider;
 
 /// Whether the family has the rituals on (ADR-024). Off, the module's providers answer
 /// their empty value without asking the server: no countdown, no wish, no question, no
@@ -109,30 +112,6 @@ final countdownsProvider = Provider.autoDispose<List<Countdown>>((ref) {
     birthdayListCounts: day.value('rituals.countdown_birthday_list') == true,
   );
 });
-
-/// The active members whose birthday is today, in board order. Birthdays are core: this
-/// does not follow the rituals' switch.
-final birthdaysTodayMembersProvider = Provider.autoDispose<List<Member>>((ref) {
-  final today = ref.watch(ritualTodayProvider);
-  final members = [
-    for (final m in ref.watch(membersProvider).value ?? const <Member>[])
-      if (m.active &&
-          m.birthday != null &&
-          nextBirthday(m.birthday!, today) == today)
-        m,
-  ]..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
-  return members;
-});
-
-/// Today's first or last day of the school holidays, for the sky's ribbon. The sky is
-/// core (ambience), so this does not follow the rituals' switch; it needs the holidays,
-/// which come while the school module is on.
-final ferienEdgeTodayProvider = Provider.autoDispose<FerienEdge?>(
-  (ref) => ferienEdgeOn(
-    ref.watch(_holidaysProvider),
-    ref.watch(ritualTodayProvider),
-  ),
-);
 
 /// The household's open and recently planned meal wishes; empty on a server without
 /// them, so the wish cards stay away rather than showing an error.

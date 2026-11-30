@@ -29,12 +29,6 @@
     "features/kid/ui/kid_today_page.dart -> rituals: core imports the module rituals",
     "features/kid/ui/kid_today_page.dart -> school: core imports the module school",
     "features/kid/ui/kid_today_page.dart -> tasks: core imports the module tasks",
-    "features/reminders/application/reminder_providers.dart -> school: core imports the module school",
-    "features/reminders/application/reminder_providers.dart -> tasks: core imports the module tasks",
-    "features/reminders/domain/reminder_plan.dart -> tasks: core imports the module tasks",
-    "features/search/ui/search_page.dart -> meals: core imports the module meals",
-    "features/search/ui/search_page.dart -> shopping: core imports the module shopping",
-    "features/search/ui/search_page.dart -> tasks: core imports the module tasks",
     "features/settings/ui/learned_words_section.dart -> shopping: core imports the module shopping",
     "features/settings/ui/server_section.dart -> shopping: core imports the module shopping",
     "features/settings/ui/settings_group_page.dart -> rituals: core imports the module rituals",
@@ -46,9 +40,6 @@
     "features/today/ui/today_page.dart -> meals: core imports the module meals",
     "features/today/ui/today_page.dart -> rituals: core imports the module rituals",
     "features/today/ui/today_page.dart -> tasks: core imports the module tasks",
-    "features/today/ui/today_page.dart -> trips: core imports the module trips",
-    "features/wusel/application/ambience.dart -> rituals: core imports the module rituals",
-    "features/wusel/application/ambience.dart -> school: core imports the module school",
-    "features/wusel/ui/board_wusel.dart -> rituals: core imports the module rituals"
+    "features/today/ui/today_page.dart -> trips: core imports the module trips"
   ]
 }

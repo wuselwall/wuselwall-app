@@ -211,3 +211,11 @@ List<Countdown> countdowns({
   });
   return out;
 }
+
+/// The countdown Wusel waves for on [today]: the nearest one, when it is tomorrow or
+/// today. The countdowns come nearest first.
+Countdown? waveFor(List<Countdown> countdowns, DateTime today) =>
+    switch (countdowns.firstOrNull) {
+      final c? when c.daysFrom(today) <= 1 => c,
+      _ => null,
+    };

@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wuselwall/app/theme/night.dart';
 import 'package:wuselwall/app/theme/palette.dart';
-import 'package:wuselwall/features/school/domain/school_models.dart';
 import 'package:wuselwall/features/wusel/application/ambience.dart';
 import 'package:wuselwall/features/wusel/application/wusel_settings.dart';
 
@@ -301,17 +300,8 @@ void main() {
   });
 
   group('the Ferien ribbon\'s days', () {
-    HolidayRecord ferien(
-      DateTime from,
-      DateTime to, {
-      String kind = 'holiday',
-    }) => HolidayRecord(
-      id: '$from',
-      name: 'Herbstferien',
-      startsOn: from,
-      endsOn: to,
-      kind: kind,
-    );
+    HolidaySpan ferien(DateTime from, DateTime to, {String kind = 'holiday'}) =>
+        (startsOn: from, endsOn: to, kind: kind);
     final autumn = ferien(DateTime(2026, 10, 10), DateTime(2026, 10, 25));
 
     test('the first and the last day, nothing before, between or after', () {
