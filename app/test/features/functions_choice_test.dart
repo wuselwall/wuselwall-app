@@ -278,6 +278,65 @@ void main() {
       await unmountApp(t, pumped.container);
     });
 
+    // Pocket money (specs/31) is off by default, also for a new family: offered with its
+    // name and sentence, not chosen, and with its Swiss name in de-CH.
+    for (final (locale, name) in [
+      (const Locale('de'), 'Taschengeld'),
+      (const Locale('de', 'CH'), 'Sackgeld'),
+      (const Locale('en'), 'Pocket money'),
+    ]) {
+      testWidgets('pocket money is offered unchosen, in $locale as $name', (
+        t,
+      ) async {
+        final semantics = t.ensureSemantics();
+        final l10n = lookupAppLocalizations(locale);
+        final pumped = await _pump(
+          t,
+          locale: locale,
+          settings: moduleSettingRows(
+            ids: [...allModuleIds, 'pocket_money'],
+            defaults: {'pocket_money': false},
+          ),
+        );
+        final money = familyModules.firstWhere((m) => m.id == 'pocket_money');
+        expect(money.name(l10n), name);
+        expect(await _isOn(t, 'pocket_money'), isFalse);
+        expect(
+          t.getSemantics(_tile('pocket_money')),
+          isSemantics(
+            label: '$name\n${money.description(l10n)}',
+            hasToggledState: true,
+            isToggled: false,
+            hasTapAction: true,
+            hasFocusAction: true,
+            isFocusable: true,
+          ),
+        );
+        for (final id in allModuleIds) {
+          expect(await _isOn(t, id), isTrue, reason: id);
+        }
+        await _tap(t, find.byKey(const ValueKey('functions-continue')));
+        expect(pumped.api.named('set_setting'), isEmpty);
+        await unmountApp(t, pumped.container);
+        semantics.dispose();
+      });
+    }
+
+    testWidgets('choosing pocket money writes its switch on', (t) async {
+      final pumped = await _pump(
+        t,
+        settings: moduleSettingRows(
+          ids: [...allModuleIds, 'pocket_money'],
+          defaults: {'pocket_money': false},
+        ),
+      );
+      await _tap(t, _tile('pocket_money'));
+      expect(await _isOn(t, 'pocket_money'), isTrue);
+      await _tap(t, find.byKey(const ValueKey('functions-continue')));
+      expect(_written(pumped.api), {'module.pocket_money': true});
+      await unmountApp(t, pumped.container);
+    });
+
     testWidgets('a module the server has no switch for is not shown', (
       t,
     ) async {

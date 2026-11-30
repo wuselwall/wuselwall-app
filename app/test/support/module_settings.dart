@@ -1,6 +1,7 @@
 import 'package:wuselwall/core/modules/family_module.dart';
 
-/// The eight modules of ADR-024, in the app's order.
+/// The eight modules of ADR-024 that are on by default, in the app's order. Pocket money
+/// (specs/31), off by default, is added where a test means it.
 const allModuleIds = [
   'school',
   'tasks',
