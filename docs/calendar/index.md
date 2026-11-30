@@ -40,6 +40,8 @@ Geburtstage stehen im Monat immer, auch wenn der Anlass **Geburtstage** unter **
 
 Tippe auf **Neuer Termin**. Der Termin beginnt an dem Tag, den der Kalender gerade zeigt (heute, solange heute zu sehen ist).
 
+Tippe in der Tages-, 3-Tage- oder Wochenansicht auf das Datum über einer Spalte. Der Editor öffnet sich für diesen Tag mit **Ganztägig** bereits ausgewählt.
+
 Schneller geht es in der Tages-, 3-Tage- und Wochenansicht direkt im Raster: Tippe oder klicke bei einem Tag auf eine freie Zeit. Dort erscheint ein Feld mit einem **+**; ein zweiter Tipp auf dieses Feld öffnet **Neuer Termin**. So öffnet sich nichts, wenn du beim Blättern einmal danebentippst; ein Tipp auf eine andere freie Zeit versetzt das Feld. Der neue Termin beginnt an diesem Tag zur angetippten halben Stunde (ein Tipp bei 9:40 Uhr ergibt 9:30 Uhr), auch wenn du eine Vorlage wählst; eine ganztägige Vorlage bleibt ganztägig. Ein Tipp auf einen bestehenden Termin öffnet wie bisher diesen Termin.
 
 ### Mit einer Vorlage beginnen {#templates}
@@ -109,7 +111,7 @@ Nach der Wahl öffnet sich der gewohnte Editor, schon ausgefüllt: der Name, das
 
 ## Termine bis …
 
-Tippe auf die Überschrift eines Tages, um **Termine bis** zu setzen: Ab dieser Uhrzeit bist du nicht verfügbar. Das erscheint auf der Küchenwand, zum Beispiel als „Termine bis 17“. Es zeigt nur die Uhrzeit, keine Termine und keine Details. Mit **Für die ganze Woche übernehmen (Mo–Fr)** gilt es für jeden Werktag der Woche.
+Halte das Datum über einer Spalte gedrückt, um **Termine bis** zu setzen: Ab dieser Uhrzeit bist du nicht verfügbar. Das erscheint auf der Küchenwand, zum Beispiel als „Termine bis 17“. Es zeigt nur die Uhrzeit, keine Termine und keine Details. Mit **Für die ganze Woche übernehmen (Mo–Fr)** gilt es für jeden Werktag der Woche.
 
 ## Übliche Woche
 

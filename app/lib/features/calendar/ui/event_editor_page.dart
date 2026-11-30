@@ -213,6 +213,7 @@ class _EventEditorFormState extends ConsumerState<_EventEditorForm> {
         day: DateTime(day.year, day.month, day.day),
         startHour: math.min(now.hour + 1, 23),
         startMinute: widget.args?.startMinute,
+        allDay: widget.args?.allDay ?? false,
         attendeeIds: {?actor},
       );
     }

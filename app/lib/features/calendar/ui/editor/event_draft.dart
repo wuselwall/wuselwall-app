@@ -36,14 +36,24 @@ class EventDraft {
     this.reminderMinutes,
   }) : duration = _positive(end.difference(start)) ?? const Duration(hours: 1);
 
-  /// A new event on [day] (local), lasting an hour from [startMinute] (minutes from
-  /// midnight) when a time was tapped, else from [startHour].
+  /// A new event on [day] (local). A timed event lasts an hour from [startMinute]
+  /// (minutes from midnight), or from [startHour] if no time was tapped.
   factory EventDraft.forNew({
     required DateTime day,
     required int startHour,
     required Set<String> attendeeIds,
     int? startMinute,
+    bool allDay = false,
   }) {
+    if (allDay) {
+      final date = dateOnly(day);
+      return EventDraft(
+        start: date,
+        end: date,
+        isAllDay: true,
+        attendeeIds: attendeeIds,
+      );
+    }
     final minute = startMinute ?? startHour * 60;
     final start = DateTime(
       day.year,
