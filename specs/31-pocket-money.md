@@ -229,7 +229,7 @@ manifest `pocket_money_module.dart` and `pocket_money_routes.dart`); the rest of
 only in `app/modules.dart`, the router's `Routes` and `app/app.dart` (the host below).
 
 **When it is on.** `pocketMoneyOnProvider`: the server announces `pocket-money`, the family's
-settings have loaded, and `module.pocket_money` is on. A server older than the module has no
+settings have loaded with the switch in them, and `module.pocket_money` is on. A server older than the module has no
 switch, which would count as on: the feature decides there; and while the settings load the
 module waits, so a family that has it off never sees it come and go. While it is off the
 repository is `SwitchedOffPocketMoneyRepository` (every read empty, nothing asked) and the routes

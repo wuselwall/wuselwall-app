@@ -203,13 +203,20 @@ class PocketMoneyRepository {
 
 /// Whether this family keeps pocket money: the server has it (specs/31) and the family
 /// switched it on (ADR-024, `module.pocket_money`, off by default). A server older than
-/// the module has no switch, which would count as on: the feature decides there. While
-/// the family's settings load, the switches are not known yet and every module counts
-/// as on; pocket money, which starts off, waits instead, so it never shows and goes.
+/// the module has no switch, which would count as on: the feature decides there, and the
+/// switch must be in the catalogue. While the family's settings load, the switches are not
+/// known yet and every module counts as on; pocket money, which starts off, waits instead,
+/// so it never shows and goes.
 final pocketMoneyOnProvider = Provider<bool>(
   (ref) =>
       ref.watch(serverSupportsProvider(featurePocketMoney)) &&
-      ref.watch(householdSettingsProvider.select((s) => s.hasValue)) &&
+      ref.watch(
+        householdSettingsProvider.select(
+          (s) =>
+              s.value?.any((e) => e.key == 'module.$pocketMoneyModuleId') ??
+              false,
+        ),
+      ) &&
       ref.watch(moduleOnProvider(pocketMoneyModuleId)),
 );
 
