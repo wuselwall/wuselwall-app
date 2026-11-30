@@ -1,4 +1,6 @@
+import 'package:flutter/material.dart' show DateUtils;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wuselwall/core/time/clock.dart';
 import 'package:wuselwall/features/birthdays/application/birthday_list_providers.dart';
 import 'package:wuselwall/features/birthdays/domain/birthday_dates.dart';
 import 'package:wuselwall/features/birthdays/domain/birthday_entry.dart';
@@ -23,6 +25,16 @@ List<Member> birthdaysOn(DateTime day, Iterable<Member> members) {
         m,
   ]..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
 }
+
+/// The active members whose birthday is today, in board order: the sky's balloons,
+/// Wusel's party hat and the birthday cards. Birthdays are core: no module's switch
+/// hides them.
+final birthdaysTodayMembersProvider = Provider.autoDispose<List<Member>>(
+  (ref) => birthdaysOn(
+    ref.watch(nowProvider.select(DateUtils.dateOnly)),
+    ref.watch(membersProvider).value ?? const <Member>[],
+  ),
+);
 
 /// The members' birthdays on [day] and then the birthday list's, as a calendar
 /// surface says them ("Paul wird 8", "Oma wird 70").

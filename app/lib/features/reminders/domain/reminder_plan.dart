@@ -2,7 +2,6 @@ import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:wuselwall/features/board/domain/week_board.dart' show parseTime;
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/calendar/domain/event_reminder.dart';
-import 'package:wuselwall/features/tasks/domain/tasks_models.dart';
 import 'package:wuselwall/l10n/generated/app_localizations.dart';
 
 /// One notification the phone will show (specs/09 "Realtime and notifications").
@@ -26,22 +25,20 @@ class ReminderPlan {
   final List<Reminder> reminders;
 }
 
-/// What one child is to pack for a day: the equipment of that day's lessons (FR-7.12, the
-/// projection's `equipment`, already empty when the household switched the hint off),
-/// then the things a person noted for the day (FR-7.15).
-class PackList {
-  const PackList({
-    required this.day,
-    required this.profileId,
-    required this.name,
-    required this.items,
-  });
+/// What a module adds to the morning summary (specs/21, Notifications): how many of the
+/// person's chores are open on each day ([choresByDay], by local date), and what waits
+/// for them to approve ([waiting]), which only the next summary names.
+class MorningAddition {
+  const MorningAddition({this.choresByDay = const {}, this.waiting = 0});
 
-  /// The day the things are for.
-  final DateTime day;
-  final String profileId;
-  final String name;
-  final List<String> items;
+  static const none = MorningAddition();
+
+  final Map<DateTime, int> choresByDay;
+  final int waiting;
+
+  /// The open chores on [day].
+  int choresOn(DateTime day) =>
+      choresByDay[DateTime(day.year, day.month, day.day)] ?? 0;
 }
 
 /// Most notifications kept at once. iOS keeps only the 64 that come soonest, so the plan
@@ -57,18 +54,18 @@ const planDays = 7;
 final reminderWindowDays = planDays + longestReminderChoice.inDays;
 
 /// The morning summary and the event reminders for [actor] (specs/21, Notifications),
-/// computed from what the app already has: the calendar window and the open chores.
+/// computed from what the app already has: the calendar window, and what the modules
+/// that are on add.
 ///
-/// [occurrences] covers today through [reminderWindowDays]; [tasks] is every instance of
-/// the [planDays]. A null [morningAt] switches the summary off. [eventMinutes] is the
-/// person's lead time for every appointment, null for none; an event that carries a
-/// reminder of its own (specs/05 "A reminder for one event") uses that instead, whatever
-/// the person chose, and an all-day event with one reminds at [allDayReminderAt].
-/// [packingAt] is the evening "Für morgen einpacken" (`notify.packing_reminder`): on the
-/// evening before each day of [packs] that has something to pack; a null switches it off.
-/// [pendingApprovals] is what waited for [actor] as a guardian when the plan was made
-/// (zero for anyone else): only the next morning summary names it, since a later one
-/// would be guessing (specs/16 step 10.5), and that summary comes even on an empty day.
+/// [occurrences] covers today through [reminderWindowDays]. A null [morningAt] switches
+/// the summary off. [eventMinutes] is the person's lead time for every appointment, null
+/// for none; an event that carries a reminder of its own (specs/05 "A reminder for one
+/// event") uses that instead, whatever the person chose, and an all-day event with one
+/// reminds at [allDayReminderAt]. [morning] is what the modules add to each morning
+/// summary: the open chores of the day count beside the appointments, and what waits
+/// for approval is named only by the next summary, since a later one would be guessing
+/// (specs/16 step 10.5), and that summary comes even on an empty day. [planned] are the
+/// modules' own reminders (the evening packing reminder), kept with the others.
 /// Presence entries and cancelled events get no event reminder, and all-day events only
 /// their own; an event counts for [actor] when it is theirs or for the whole family.
 ReminderPlan planReminders({
@@ -78,10 +75,8 @@ ReminderPlan planReminders({
   required TimeOfDay? morningAt,
   required int? eventMinutes,
   required List<Occurrence> occurrences,
-  required List<TaskInstance> tasks,
-  TimeOfDay? packingAt,
-  List<PackList> packs = const [],
-  int pendingApprovals = 0,
+  List<MorningAddition> morning = const [],
+  List<Reminder> planned = const [],
 }) {
   final today = DateTime(now.year, now.month, now.day);
   final end = DateTime(today.year, today.month, today.day + planDays);
@@ -93,7 +88,7 @@ ReminderPlan planReminders({
   ];
 
   if (morningAt != null) {
-    var approvals = pendingApprovals;
+    var approvals = morning.fold(0, (sum, m) => sum + m.waiting);
     for (var i = 0; i < planDays; i++) {
       final day = DateTime(today.year, today.month, today.day + i);
       final at = DateTime(
@@ -109,16 +104,10 @@ ReminderPlan planReminders({
           if (!o.localStartDate.isAfter(day) && !o.localEndDate.isBefore(day))
             o,
       ]..sort(_byStart);
-      final openChores = [
-        for (final t in tasks)
-          if (t.assignedProfileId == actor &&
-              t.isOpen &&
-              _sameDay(t.dueOn, day))
-            t,
-      ];
+      final openChores = morning.fold(0, (sum, m) => sum + m.choresOn(day));
       final waiting = approvals;
       approvals = 0;
-      final busy = dayEvents.isNotEmpty || openChores.isNotEmpty;
+      final busy = dayEvents.isNotEmpty || openChores > 0;
       if (!busy && waiting == 0) continue;
       final firstLine = dayEvents.isEmpty
           ? l10n.reminderMorningNoEvents
@@ -128,7 +117,7 @@ ReminderPlan planReminders({
         Reminder(
           when: at,
           title: busy
-              ? _morningTitle(l10n, dayEvents.length, openChores.length)
+              ? _morningTitle(l10n, dayEvents.length, openChores)
               : l10n.reminderMorningApprovals(waiting),
           body: busy && waiting > 0
               ? '$firstLine · ${l10n.reminderMorningApprovals(waiting)}'
@@ -146,39 +135,7 @@ ReminderPlan planReminders({
     );
   }
 
-  if (packingAt != null) {
-    final byDay = <DateTime, List<PackList>>{};
-    for (final p in packs) {
-      if (p.items.isEmpty) continue;
-      final day = DateTime(p.day.year, p.day.month, p.day.day);
-      (byDay[day] ??= []).add(p);
-    }
-    for (final MapEntry(key: day, value: lists) in byDay.entries) {
-      final at = DateTime(
-        day.year,
-        day.month,
-        day.day - 1,
-        packingAt.hour,
-        packingAt.minute,
-      );
-      if (!at.isAfter(now) || !at.isBefore(end)) continue;
-      // A child's own phone lists the things; a parent's names each child.
-      final own = lists.length == 1 && lists.single.profileId == actor;
-      reminders.add(
-        Reminder(
-          when: at,
-          title: l10n.reminderPackTitle,
-          body: own
-              ? lists.single.items.join(', ')
-              : lists
-                    .map(
-                      (p) => l10n.reminderPackChild(p.name, p.items.join(', ')),
-                    )
-                    .join(' · '),
-        ),
-      );
-    }
-  }
+  reminders.addAll(planned);
 
   reminders.sort((a, b) => a.when.compareTo(b.when));
   return ReminderPlan(
@@ -251,9 +208,6 @@ int _byStart(Occurrence a, Occurrence b) {
   if (a.allDay != b.allDay) return a.allDay ? -1 : 1;
   return a.start.compareTo(b.start);
 }
-
-bool _sameDay(DateTime a, DateTime b) =>
-    a.year == b.year && a.month == b.month && a.day == b.day;
 
 String _morningTitle(AppLocalizations l10n, int events, int chores) {
   if (events > 0 && chores > 0) {
