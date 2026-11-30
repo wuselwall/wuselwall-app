@@ -13,6 +13,8 @@ Los viajes son un solo lugar para todo lo que reunís para unas vacaciones: los 
 
 Si falta la entrada, el servidor de vuestra familia aún es más antiguo. Aparece en cuanto se actualiza.
 
+Los padres pueden desactivar los viajes en **Ajustes → Familia → Funciones**. Entonces desaparecen de todas las pantallas; no se borra nada. El evento de un viaje planeado o decidido sigue en el calendario y se puede cambiar de nuevo cuando los viajes vuelven a estar activados.
+
 ## Quién puede hacer qué {#who}
 
 **Los adultos planifican, los niños se ilusionan.**

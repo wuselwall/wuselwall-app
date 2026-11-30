@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/theme/ui_register.dart';
 import 'package:wuselwall/core/realtime/household_channel.dart';
 import 'package:wuselwall/core/server/server_providers.dart';
@@ -12,12 +13,21 @@ import 'package:wuselwall/features/trips/domain/trip_models.dart';
 import 'package:wuselwall/features/trips/domain/trip_plan.dart';
 import 'package:wuselwall/features/trips/domain/trip_today.dart';
 
-/// Whether the trips are on offer on this device: the server has them (specs/30) and the
-/// device shows the adult register. Children look forward to a fixed trip in the
+/// Whether this family has the trips: the server has them (specs/30) and the family has
+/// not switched the module off (ADR-024, `module.trips`). While it is off, every provider
+/// of the module answers its empty value without asking the server, and a trip's calendar
+/// entry stays in the calendar as an ordinary, read-only entry.
+final tripsOnProvider = Provider<bool>(
+  (ref) =>
+      ref.watch(tripsSupportedProvider) && ref.watch(moduleOnProvider('trips')),
+);
+
+/// Whether the trips are on offer on this device: the family has them ([tripsOnProvider])
+/// and the device shows the adult register. Children look forward to a fixed trip in the
 /// calendar; the wall shows its calendar entry; neither plans.
 final tripsOfferedProvider = Provider<bool>(
   (ref) =>
-      ref.watch(tripsSupportedProvider) &&
+      ref.watch(tripsOnProvider) &&
       ref.watch(uiRegisterProvider) == UiRegister.adult,
 );
 
@@ -32,10 +42,10 @@ void _refreshOnTrips(Ref ref) {
 }
 
 /// Every trip of the household, ideas, planned and fixed, past ones included, in the
-/// order they were made; empty on a server without the trips. A failure is an error
-/// value, for the page to show with a retry.
+/// order they were made; empty on a server without the trips and while the family has
+/// switched them off. A failure is an error value, for the page to show with a retry.
 final tripsProvider = FutureProvider.autoDispose<List<Trip>>((ref) async {
-  if (!ref.watch(tripsSupportedProvider)) return const [];
+  if (!ref.watch(tripsOnProvider)) return const [];
   _refreshOnTrips(ref);
   return (await ref.watch(tripsRepositoryProvider).trips()).unwrap();
 });
@@ -44,7 +54,7 @@ final tripsProvider = FutureProvider.autoDispose<List<Trip>>((ref) async {
 final allTripEntriesProvider = FutureProvider.autoDispose<List<TripEntry>>((
   ref,
 ) async {
-  if (!ref.watch(tripsSupportedProvider)) return const [];
+  if (!ref.watch(tripsOnProvider)) return const [];
   _refreshOnTrips(ref);
   return (await ref.watch(tripsRepositoryProvider).entries()).unwrap();
 });
@@ -53,7 +63,7 @@ final allTripEntriesProvider = FutureProvider.autoDispose<List<TripEntry>>((
 final allTripCombosProvider = FutureProvider.autoDispose<List<TripCombo>>((
   ref,
 ) async {
-  if (!ref.watch(tripsSupportedProvider)) return const [];
+  if (!ref.watch(tripsOnProvider)) return const [];
   _refreshOnTrips(ref);
   return (await ref.watch(tripsRepositoryProvider).combos()).unwrap();
 });
@@ -62,14 +72,15 @@ final allTripCombosProvider = FutureProvider.autoDispose<List<TripCombo>>((
 final allTripChecksProvider = FutureProvider.autoDispose<List<TripCheck>>((
   ref,
 ) async {
-  if (!ref.watch(tripsSupportedProvider)) return const [];
+  if (!ref.watch(tripsOnProvider)) return const [];
   _refreshOnTrips(ref);
   return (await ref.watch(tripsRepositoryProvider).checks()).unwrap();
 });
 
-/// The household's home place; null when none is set (or on an older server).
+/// The household's home place; null when none is set (or on an older server, or while
+/// the trips are off).
 final tripHomeProvider = FutureProvider.autoDispose<TripHome?>((ref) async {
-  if (!ref.watch(tripsSupportedProvider)) return null;
+  if (!ref.watch(tripsOnProvider)) return null;
   _refreshOnTrips(ref);
   return (await ref.watch(tripsRepositoryProvider).home()).unwrap();
 });
@@ -159,9 +170,10 @@ final tripPlanningProvider = Provider.autoDispose<TripPlanningLine?>((ref) {
 });
 
 /// When the family could travel (`trips` function, action `windows`); refreshed when
-/// the calendar or the school's holidays change.
+/// the calendar or the school's holidays change. Empty while the trips are off.
 final tripWindowsProvider = FutureProvider.autoDispose
     .family<List<TripWindow>, TripWindowsArgs>((ref, args) async {
+      if (!ref.watch(tripsOnProvider)) return const [];
       // Windows read the calendar and the school's Ferien, not the trips.
       ref.watch(deviceKeyProvider);
       final householdId = ref.watch(deviceProvider).value?.householdId;
@@ -182,9 +194,11 @@ const discoverPendingRetry = Duration(seconds: 30);
 
 /// Where it is warm and dry in a window (`trips` function, action `discover`). While
 /// [DiscoverResult.pending] is above zero the page asks again after
-/// [discoverPendingRetry] (`ref.invalidate(tripDiscoverProvider(args))`).
+/// [discoverPendingRetry] (`ref.invalidate(tripDiscoverProvider(args))`). Nothing found
+/// while the trips are off.
 final tripDiscoverProvider = FutureProvider.autoDispose
     .family<DiscoverResult, TripDiscoverArgs>((ref, args) async {
+      if (!ref.watch(tripsOnProvider)) return const DiscoverResult();
       final actor = ref.watch(actingProfileProvider);
       return (await ref
               .watch(tripsRepositoryProvider)

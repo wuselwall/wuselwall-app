@@ -13,6 +13,8 @@ Trips are one place for everything you collect for a holiday: places you would l
 
 If the entry is missing, your family's server is still older. It appears as soon as the server is updated.
 
+Parents can switch trips off under **Settings → Family → Functions**. They are then gone from every screen; nothing is deleted. The appointment of a planned or decided trip stays in the calendar and can be changed again once trips are switched on.
+
 ## Who can do what {#who}
 
 **Adults plan, children look forward.**

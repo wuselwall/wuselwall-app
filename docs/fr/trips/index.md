@@ -13,6 +13,8 @@ Les voyages sont un seul endroit pour tout ce que vous rassemblez pour des vacan
 
 Si l’entrée manque, le serveur de votre famille est encore plus ancien. Elle apparaît dès qu’il est mis à jour.
 
+Les parents peuvent désactiver les voyages dans **Paramètres → Famille → Fonctions**. Ils disparaissent alors de tous les écrans ; rien n’est supprimé. Le rendez-vous d’un voyage prévu ou décidé reste dans le calendrier et redevient modifiable quand les voyages sont réactivés.
+
 ## Qui peut faire quoi {#who}
 
 **Les adultes planifient, les enfants se réjouissent.**
