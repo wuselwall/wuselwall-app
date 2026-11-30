@@ -220,6 +220,26 @@ SettingText settingText(AppLocalizations l10n, String key) => switch (key) {
     title: l10n.modulePocketMoneyName,
     help: '${l10n.modulePocketMoneyHelp} ${l10n.moduleOffNote}',
   ),
+  'pocket_money.currency' => (
+    title: l10n.settingPocketMoneyCurrencyTitle,
+    help: l10n.settingPocketMoneyCurrencyHelp,
+  ),
+  'pocket_money.allow_advance' => (
+    title: l10n.settingPocketMoneyAdvanceTitle,
+    help: l10n.settingPocketMoneyAdvanceHelp,
+  ),
+  'pocket_money.on_wall' => (
+    title: l10n.settingPocketMoneyOnWallTitle,
+    help: l10n.settingPocketMoneyOnWallHelp,
+  ),
+  'notify.pocket_money_request' => (
+    title: l10n.settingNotifyPocketMoneyRequestTitle,
+    help: l10n.settingNotifyPocketMoneyRequestHelp,
+  ),
+  'notify.pocket_money_booked' => (
+    title: l10n.settingNotifyPocketMoneyBookedTitle,
+    help: l10n.settingNotifyPocketMoneyBookedHelp,
+  ),
   'household.kid_shopping' => (
     title: l10n.settingHouseholdKidShoppingTitle,
     help: l10n.settingHouseholdKidShoppingHelp,
@@ -294,6 +314,11 @@ String settingValueLabel(AppLocalizations l10n, String value) =>
       'everyone' => l10n.settingValueEveryone,
       'warm_meal' => l10n.settingValueWarmMeal,
       'main_meals' => l10n.settingValueMainMeals,
+      // The currencies of pocket money (`pocket_money.currency`).
+      'CHF' => l10n.moneyCurrencyChf,
+      'EUR' => l10n.moneyCurrencyEur,
+      'GBP' => l10n.moneyCurrencyGbp,
+      'USD' => l10n.moneyCurrencyUsd,
       _ => value,
     };
 
@@ -374,6 +399,10 @@ SettingText settingsTileText(AppLocalizations l10n, SettingsTile tile) =>
       SettingsTile.tripHome => (
         title: l10n.tripHomeSettingsTitle,
         help: l10n.tripHomeSettingsSubtitle,
+      ),
+      SettingsTile.pocketMoney => (
+        title: l10n.pocketMoneySettingsTile,
+        help: l10n.pocketMoneySettingsTileHelp,
       ),
       SettingsTile.learnedWords => (
         title: l10n.settingsSectionLearnedWords,

@@ -318,7 +318,8 @@ Widget _tileWidget(SettingsTile tile) => switch (tile) {
   SettingsTile.services ||
   SettingsTile.learnedWords ||
   SettingsTile.shortcutKeys ||
-  SettingsTile.tripHome => _ModuleTile(tile),
+  SettingsTile.tripHome ||
+  SettingsTile.pocketMoney => _ModuleTile(tile),
   SettingsTile.language => const LanguageTile(),
   SettingsTile.appearance => const AppearanceTile(),
   SettingsTile.devices => const DevicesSection(),

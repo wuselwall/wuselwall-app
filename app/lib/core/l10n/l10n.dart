@@ -129,6 +129,20 @@ extension FailureL10n on Failure {
       'service_key_missing' => l10n.errServiceKeyMissing,
       'service_limit' => l10n.errServiceLimit,
       'service_failed' => l10n.errServiceFailed,
+      // Pocket money (specs/31 "Errors", WW-MONEY-001 to 013).
+      'money_invalid' => l10n.errMoneyInvalid,
+      'money_not_child' => l10n.errMoneyNotChild,
+      'money_balance_insufficient' => l10n.errMoneyBalanceInsufficient,
+      'money_opening_exists' => l10n.errMoneyOpeningExists,
+      'money_key_reused' => l10n.errMoneyKeyReused,
+      'money_request_open' => l10n.errMoneyRequestOpen,
+      'money_request_not_found' => l10n.errMoneyRequestNotFound,
+      'money_request_not_open' => l10n.errMoneyRequestNotOpen,
+      'money_reason_required' => l10n.errMoneyReasonRequired,
+      'money_goal_not_found' => l10n.errMoneyGoalNotFound,
+      'money_currency_locked' => l10n.errMoneyCurrencyLocked,
+      'money_not_yours' => l10n.errMoneyNotYours,
+      'money_rule_not_found' => l10n.errMoneyRuleNotFound,
       _ => null,
     };
     if (byCode != null) return byCode;

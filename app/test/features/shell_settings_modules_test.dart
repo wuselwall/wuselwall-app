@@ -53,6 +53,7 @@ const _groupOf = {
   'meals': SettingsGroup.meals,
   'shopping': SettingsGroup.shopping,
   'rituals': SettingsGroup.rituals,
+  'pocket_money': SettingsGroup.pocketMoney,
 };
 
 /// The rows a module adds to a core group, or draws in its own.
@@ -62,6 +63,7 @@ const _tilesOf = {
   'trips': [SettingsTile.tripHome],
   'services': [SettingsTile.services],
   'assistants': [SettingsTile.shortcutKeys],
+  'pocket_money': [SettingsTile.pocketMoney],
 };
 
 Set<String> _modulesOf(SettingsItem item) => switch (item) {

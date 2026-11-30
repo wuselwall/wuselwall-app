@@ -24,6 +24,7 @@ enum SettingsGroup {
   calendar,
   meals,
   shopping,
+  pocketMoney,
   rituals,
   celebrations,
   kitchen,
@@ -75,6 +76,7 @@ enum SettingsTile {
   services,
   schoolHolidays,
   learnedWords,
+  pocketMoney,
   signInMethods,
   security,
   leaveFamily,
@@ -105,6 +107,7 @@ enum SettingsTile {
     familyQuestions ||
     shortcutKeys ||
     tripHome ||
+    pocketMoney ||
     services => true,
     _ => false,
   };
@@ -126,6 +129,8 @@ enum SettingsTile {
     learnedWords => env.guardian && env.localMatching,
     // A key is made on the phone or tablet the shortcut runs on, never on the wall.
     shortcutKeys => env.deviceClass != DeviceClass.kiosk,
+    // The children's accounts: only where the server keeps them (specs/31).
+    pocketMoney => env.resolve('pocket_money.currency') != null,
     _ => true,
   };
 }
@@ -187,6 +192,8 @@ const settingsGroupSections = <SettingsGroup, List<SettingsSection>>{
       SettingKey('notify.event_reminder'),
       SettingKey('notify.packing_reminder'),
       SettingKey('notify.shopping_start'),
+      SettingKey('notify.pocket_money_request'),
+      SettingKey('notify.pocket_money_booked'),
       SettingKey('calendar.tentative_nudge'),
     ], gate: _personalPhone),
     // A key belongs to one person: whoever is acting makes their own (specs/12).
@@ -259,6 +266,16 @@ const settingsGroupSections = <SettingsGroup, List<SettingsSection>>{
   SettingsGroup.shopping: [
     SettingsSection(SettingsSectionId.learnedWords, [
       SettingTileItem(SettingsTile.learnedWords),
+    ]),
+  ],
+  // Pocket money's own group (specs/31), only while the module is on: its keys and its
+  // row belong to the module.
+  SettingsGroup.pocketMoney: [
+    SettingsSection(SettingsSectionId.none, [
+      SettingTileItem(SettingsTile.pocketMoney),
+      SettingKey('pocket_money.currency'),
+      SettingKey('pocket_money.allow_advance'),
+      SettingKey('pocket_money.on_wall'),
     ]),
   ],
   SettingsGroup.rituals: [
@@ -378,6 +395,11 @@ const basicSettingKeys = {
   'notify.morning_summary',
   'notify.event_reminder',
   'notify.shopping_start',
+  'notify.pocket_money_request',
+  'notify.pocket_money_booked',
+  'pocket_money.currency',
+  'pocket_money.allow_advance',
+  'pocket_money.on_wall',
   // A lighter day (specs/21): switching Wusel off must be easy to find.
   'member.wusel',
   'rituals.table_question',
@@ -414,6 +436,7 @@ SettingsGroup? groupForUnknownKey(String key) {
     'rituals' => SettingsGroup.rituals,
     'ambience' => SettingsGroup.celebrations,
     'board' => SettingsGroup.kitchen,
+    'pocket_money' => SettingsGroup.pocketMoney,
     'device' => SettingsGroup.devices,
     _ => null,
   };
@@ -455,6 +478,7 @@ String? moduleOfSettingsTile(SettingsTile tile) => switch (tile) {
   SettingsTile.familyQuestions => 'rituals',
   SettingsTile.shortcutKeys => 'assistants',
   SettingsTile.tripHome => 'trips',
+  SettingsTile.pocketMoney => 'pocket_money',
   _ => null,
 };
 

@@ -5964,6 +5964,564 @@
   "moduleAssistantsHelp": "Siri through Apple Shortcuts and the keys for it.",
   "modulePocketMoneyName": "Pocket money",
   "modulePocketMoneyHelp": "An account for each child, with a regular allowance, payouts and a savings goal.",
+  "settingsGroupPocketMoneyShortTitle": "Pocket money",
+  "@settingsGroupPocketMoneyShortTitle": {
+    "description": "The group title on a narrow bar beside the Advanced chip"
+  },
+  "pocketMoneyMine": "My pocket money",
+  "@pocketMoneyMine": {
+    "description": "Title of the child's own account and its tile"
+  },
+  "pocketMoneyYouHave": "You have",
+  "@pocketMoneyYouHave": {
+    "description": "Above the balance on the child's own account"
+  },
+  "pocketMoneyBalance": "Balance",
+  "pocketMoneyIntro": "You hold the money; the app keeps each child’s account.",
+  "pocketMoneyNoChildren": "Pocket money is for the children of the family. Add a child to the family first.",
+  "pocketMoneyNoAccount": "This account is not here.",
+  "pocketMoneyNext": "{amount} on {date}",
+  "@pocketMoneyNext": {
+    "description": "The next allowance on the overview: amount and day",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyHas": "{name} has {amount}.",
+  "@pocketMoneyHas": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyToAccount": "Open account",
+  "pocketMoneyAmount": "Amount",
+  "pocketMoneyAmountMissing": "Enter an amount.",
+  "pocketMoneyAllowance": "Regular amount",
+  "@pocketMoneyAllowance": {
+    "description": "Heading of the allowance rule on a child account"
+  },
+  "pocketMoneyRuleNone": "No regular amount yet.",
+  "pocketMoneyRuleSet": "Set a regular amount",
+  "pocketMoneyRuleChange": "Change",
+  "pocketMoneyRulePause": "Pause",
+  "pocketMoneyRuleResume": "Resume",
+  "pocketMoneyRulePaused": "Paused",
+  "pocketMoneyRulePausedLine": "{rule} · paused",
+  "@pocketMoneyRulePausedLine": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyRuleNextLine": "{rule} · next on {date}",
+  "@pocketMoneyRuleNextLine": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyRuleWeekly": "{amount} every {weekday}",
+  "@pocketMoneyRuleWeekly": {
+    "description": "A weekly allowance; weekday is the full weekday name",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyRuleMonthly": "{amount} on day {day} of every month",
+  "@pocketMoneyRuleMonthly": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "pocketMoneyRuleMonthlyLast": "{amount} on the last day of every month",
+  "@pocketMoneyRuleMonthlyLast": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyRuleTitle": "Regular amount for {name}",
+  "@pocketMoneyRuleTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyRuleWeeklyLabel": "Weekly",
+  "pocketMoneyRuleMonthlyLabel": "Monthly",
+  "pocketMoneyRuleMonthDay": "Day of the month",
+  "pocketMoneyRuleDayOfMonth": "Day {day}",
+  "@pocketMoneyRuleDayOfMonth": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "pocketMoneyRuleLastDay": "Last day of the month",
+  "pocketMoneyRuleStarts": "Starts on",
+  "pocketMoneyRuleStartsHelp": "Not before today. What {name} has until then is the starting balance.",
+  "@pocketMoneyRuleStartsHelp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyRuleStartedHelp": "The start stays as it is unless you choose a new one.",
+  "pocketMoneyRuleSaved": "Saved.",
+  "pocketMoneyRuleSavedNext": "Saved. Next on {date}.",
+  "@pocketMoneyRuleSavedNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyRulePausedDone": "Paused for {name}. Paused days are not made up later.",
+  "@pocketMoneyRulePausedDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyRuleResumedDone": "Running again for {name}.",
+  "@pocketMoneyRuleResumedDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyBook": "Book",
+  "pocketMoneyBookTitle": "Book for {name}",
+  "@pocketMoneyBookTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyBooked": "Booked. New balance: {amount}.",
+  "@pocketMoneyBooked": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyReasonGift": "Gift",
+  "pocketMoneyReasonPayout": "Paid out",
+  "pocketMoneyReasonPurchase": "Bought for the child",
+  "pocketMoneyReasonAdjustment": "Correction",
+  "pocketMoneyReasonOpening": "Starting balance",
+  "pocketMoneyAdjustAdd": "Add",
+  "pocketMoneyAdjustSubtract": "Take away",
+  "pocketMoneyOpeningHelp": "What {name} has today, booked once when the account starts.",
+  "@pocketMoneyOpeningHelp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyGiftFrom": "From whom?",
+  "pocketMoneyGiftFromHint": "e.g. Grandma",
+  "pocketMoneyNoteWhat": "What for?",
+  "pocketMoneyNoteWhatHint": "e.g. sweets",
+  "pocketMoneyNoteWhy": "Why the correction?",
+  "pocketMoneyNoteOptional": "Note (optional)",
+  "pocketMoneyNoteRequired": "A correction needs a note.",
+  "pocketMoneyBelowZero": "That is more than {name} has ({amount}).",
+  "@pocketMoneyBelowZero": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyHistory": "Bookings",
+  "pocketMoneyHistoryEmpty": "No bookings yet.",
+  "pocketMoneyHistoryMore": "Show older",
+  "pocketMoneyWordAllowance": "Pocket money",
+  "@pocketMoneyWordAllowance": {
+    "description": "A booked allowance in the history"
+  },
+  "pocketMoneyWordOpening": "Starting balance",
+  "pocketMoneyWordGift": "Gift",
+  "pocketMoneyWordGiftFrom": "From {name}",
+  "@pocketMoneyWordGiftFrom": {
+    "description": "A gift in the history; name is who gave it, as the parent wrote it",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyWordPayout": "Paid out",
+  "pocketMoneyWordPayoutFor": "Paid out: {note}",
+  "@pocketMoneyWordPayoutFor": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyWordPurchase": "Bought",
+  "pocketMoneyWordPurchaseFor": "Bought: {note}",
+  "@pocketMoneyWordPurchaseFor": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyWordAdjustment": "Correction",
+  "pocketMoneyWordAdjustmentFor": "Correction: {note}",
+  "@pocketMoneyWordAdjustmentFor": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyAskPayout": "Ask for a payout",
+  "pocketMoneyAskTitle": "How much would you like?",
+  "pocketMoneyAskTooMuch": "You have {amount}. Ask for that much or less.",
+  "@pocketMoneyAskTooMuch": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyAskConfirm": "Ask for {amount}?",
+  "@pocketMoneyAskConfirm": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyAskNote": "What is it for? (optional)",
+  "pocketMoneyAskSend": "Ask",
+  "pocketMoneyAskSent": "Asked. A parent decides.",
+  "pocketMoneyAskWaiting": "You asked for {amount}. A parent decides.",
+  "@pocketMoneyAskWaiting": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyAskWithdraw": "Take it back",
+  "pocketMoneyAskWithdrawn": "Taken back.",
+  "pocketMoneyRequestLine": "{name} would like {amount}",
+  "@pocketMoneyRequestLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyRequestNote": "For: {note}",
+  "@pocketMoneyRequestNote": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyNoticeDecide": "Decide",
+  "pocketMoneyApprove": "Pay out",
+  "pocketMoneyApproved": "{amount} paid out to {name}.",
+  "@pocketMoneyApproved": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyDecline": "Decline",
+  "pocketMoneyDeclineTitle": "Decline the request",
+  "pocketMoneyDeclineLabel": "Why not? {name} reads it.",
+  "@pocketMoneyDeclineLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyDeclineHint": "A short sentence",
+  "pocketMoneyDeclined": "Declined. {name} reads why.",
+  "@pocketMoneyDeclined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyDecidedYes": "{name} paid out {amount} to you.",
+  "@pocketMoneyDecidedYes": {
+    "description": "The child's notice; name is the parent who decided",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyDecidedNo": "{name} said no to {amount}: {reason}",
+  "@pocketMoneyDecidedNo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "todayNoticeMoneyRequest": "{name} would like {amount} from their pocket money.",
+  "@todayNoticeMoneyRequest": {
+    "description": "Notice on Today for parents; name is the child",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "todayNoticeMoneyRequestNote": "{name} would like {amount} from their pocket money, for: {note}",
+  "@todayNoticeMoneyRequestNote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyGoal": "Savings goal",
+  "pocketMoneyGoalNone": "No savings goal yet.",
+  "pocketMoneyGoalSet": "Set a goal",
+  "pocketMoneyGoalChange": "Change goal",
+  "pocketMoneyGoalClose": "Close goal",
+  "pocketMoneyGoalCloseConfirm": "Close the goal “{title}”? Nothing is booked.",
+  "@pocketMoneyGoalCloseConfirm": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyGoalClosed": "Goal closed.",
+  "pocketMoneyGoalSaved": "Goal saved.",
+  "pocketMoneyGoalTitleOwn": "What are you saving for?",
+  "pocketMoneyGoalTitleFor": "What is {name} saving for?",
+  "@pocketMoneyGoalTitleFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyGoalTitleHint": "e.g. a Lego set",
+  "pocketMoneyGoalTitleMissing": "Say what the goal is.",
+  "pocketMoneyGoalPrice": "Price",
+  "pocketMoneyGoalPicture": "Picture",
+  "pocketMoneyGoalLeft": "{amount} to go",
+  "@pocketMoneyGoalLeft": {
+    "description": "Under the goal bar: what is still missing",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyGoalEnough": "Enough saved!",
+  "pocketMoneyGoalOf": "{saved} of {price}",
+  "@pocketMoneyGoalOf": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyGoalPercent": "{percent} percent saved",
+  "@pocketMoneyGoalPercent": {
+    "description": "Spoken by screen readers for the goal bar",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "pocketMoneyGoalCheer": "You did it! You have enough for: {title}",
+  "@pocketMoneyGoalCheer": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyLater": "Later",
+  "pocketMoneyNotifyRequestTitle": "{name} would like {amount}",
+  "@pocketMoneyNotifyRequestTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pocketMoneyNotifyRequestBody": "Open WuselWall to decide.",
+  "pocketMoneyNotifyDecidedBody": "Open WuselWall to see your account.",
+  "pocketMoneyNotifyAllowanceTitle": "Pocket money day",
+  "pocketMoneyNotifyAllowanceBody": "{amount} comes to your account today.",
+  "@pocketMoneyNotifyAllowanceBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsGroupPocketMoneySubtitle": "Children’s accounts, currency, advances",
+  "pocketMoneySettingsTile": "Children’s accounts",
+  "pocketMoneySettingsTileHelp": "Balance, regular amount, bookings and savings goal of each child",
+  "settingPocketMoneyCurrencyTitle": "Currency",
+  "settingPocketMoneyCurrencyHelp": "The currency of every account. The first booking fixes it; after that it cannot change.",
+  "settingPocketMoneyAdvanceTitle": "Allow advances",
+  "settingPocketMoneyAdvanceHelp": "A payout or a purchase may take a balance below zero. Off: never more than the child has.",
+  "settingPocketMoneyOnWallTitle": "Savings goals on the kitchen wall",
+  "settingPocketMoneyOnWallHelp": "Each child’s goal as a bar when the child taps its name on the wall, without any amount. Every visitor reads what a kitchen wall shows.",
+  "settingNotifyPocketMoneyRequestTitle": "When a child asks for a payout",
+  "settingNotifyPocketMoneyRequestHelp": "For parents: a card on Today and, while the app runs, a message on your phone.",
+  "settingNotifyPocketMoneyBookedTitle": "When my pocket money comes",
+  "settingNotifyPocketMoneyBookedHelp": "For children: a message on your phone on the morning your pocket money comes, and when a parent answers your request.",
+  "moneyCurrencyChf": "Swiss franc (CHF)",
+  "moneyCurrencyEur": "Euro (EUR)",
+  "moneyCurrencyGbp": "Pound sterling (GBP)",
+  "moneyCurrencyUsd": "US dollar (USD)",
+  "moneySpokenChf": "{count, plural, =1{1 franc} other{{count} francs}}",
+  "@moneySpokenChf": {
+    "description": "An amount as a screen reader says it, whole units; the cents follow as a number",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moneySpokenEur": "{count, plural, =1{1 euro} other{{count} euros}}",
+  "@moneySpokenEur": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moneySpokenGbp": "{count, plural, =1{1 pound} other{{count} pounds}}",
+  "@moneySpokenGbp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moneySpokenUsd": "{count, plural, =1{1 dollar} other{{count} dollars}}",
+  "@moneySpokenUsd": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moneySpokenMinus": "minus {amount}",
+  "@moneySpokenMinus": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "amountPadDone": "Done",
+  "amountPadBack": "Delete the last digit",
+  "amountPadDecimal": "Decimal point",
+  "amountPadEmpty": "No amount yet",
+  "amountPadMax": "At most {amount}",
+  "@amountPadMax": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "errMoneyInvalid": "This amount or entry is not valid.",
+  "errMoneyNotChild": "Pocket money is only for the children of the family.",
+  "errMoneyBalanceInsufficient": "That is more than there is on the account.",
+  "errMoneyOpeningExists": "There is already a different starting balance.",
+  "errMoneyKeyReused": "This booking was already made with other values. Look at the bookings.",
+  "errMoneyRequestOpen": "There is already an open request.",
+  "errMoneyRequestNotFound": "This request is no longer there.",
+  "errMoneyRequestNotOpen": "This request has already been decided.",
+  "errMoneyReasonRequired": "Say why in a short sentence.",
+  "errMoneyGoalNotFound": "There is no open goal.",
+  "errMoneyCurrencyLocked": "The currency is fixed since the first booking and cannot change any more.",
+  "errMoneyNotYours": "This is someone else’s account.",
+  "errMoneyRuleNotFound": "There is no regular amount to pause.",
   "moduleOffNote": "Off: gone from every screen. Nothing is deleted.",
   "errModuleOff": "This function is switched off for your family."
 }
