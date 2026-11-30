@@ -2,6 +2,8 @@
 
 The timetable shows each child their week: which lessons, which subjects and what is different. Adults maintain it. The kitchen wall displays it.
 
+If your family has no use for a timetable, a parent switches it off under [Settings → Family → Functions](/en/settings/household). It is then gone from every screen, the packing list and the evening reminder included. Nothing is deleted: switched on again, everything is back.
+
 <Shot name="school-week" alt="A child's timetable for the week, with a cancelled lesson and a substitute" wide />
 
 ## Setting up

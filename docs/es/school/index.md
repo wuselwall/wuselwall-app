@@ -2,6 +2,8 @@
 
 Los padres mantienen el horario. Cada niño consulta su semana y los cambios, también en la pantalla de cocina.
 
+Si vuestra familia no necesita horario, una madre o un padre lo desactiva en [Ajustes → Familia → Funciones](/es/settings/household). Desaparece entonces de todas las pantallas, también la lista de cosas para llevar y el recordatorio de la víspera. No se borra nada: al activarlo de nuevo, todo vuelve.
+
 <Shot name="school-week" alt="El horario de un niño con una clase cancelada y una suplencia" wide />
 
 ## Configurar el colegio {#setting-up}

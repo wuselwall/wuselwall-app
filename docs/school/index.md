@@ -2,6 +2,8 @@
 
 Der Stundenplan zeigt jedem Kind seine Woche: welche Stunden, welche Fächer und was anders ist. Eltern pflegen ihn. Die Küchenwand zeigt ihn an.
 
+Braucht eure Familie keinen Stundenplan, schaltet ihn ein Elternteil unter [Einstellungen → Familie → Funktionen](/settings/household) aus. Dann verschwindet er überall in der App, auch die Packliste und die Erinnerung am Vorabend. Gelöscht wird nichts: Eingeschaltet ist alles wieder da.
+
 <Shot name="school-week" alt="Stundenplan eines Kindes für die Woche, mit Entfall und Vertretung" wide />
 
 ## Einrichten

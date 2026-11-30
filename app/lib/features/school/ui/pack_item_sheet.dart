@@ -37,6 +37,8 @@ final canNotePackItemProvider = Provider<bool>((ref) {
   final actor = ref.watch(actingProfileProvider);
   if (actor == null) return false;
   if (!ref.watch(packItemsSupportedProvider)) return false;
+  // A family without the Stundenplan notes nothing to bring (ADR-024).
+  if (!ref.watch(schoolOnProvider)) return false;
   final members = ref.watch(membersProvider).value ?? const <Member>[];
   return packChildrenFor(members, actor).isNotEmpty;
 });

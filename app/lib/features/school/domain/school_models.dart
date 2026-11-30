@@ -439,6 +439,17 @@ class SchoolData {
     required this.holidays,
   });
 
+  /// No school: what a family that switched the Stundenplan off reads (ADR-024). Its
+  /// [holidays] stay, since they belong to the region and the calendar.
+  const SchoolData.none({this.holidays = const []})
+    : schools = const [],
+      periods = const [],
+      terms = const [],
+      subjects = const [],
+      timetables = const [],
+      lessons = const [],
+      exceptions = const [];
+
   final List<SchoolRecord> schools;
   final List<PeriodRecord> periods;
   final List<TermRecord> terms;
@@ -504,6 +515,9 @@ class SchoolWeek {
         PackItem.fromJson(p as Map<String, dynamic>),
     ],
   );
+
+  /// No school days and nothing to bring: the answer while the Stundenplan is off.
+  static const none = SchoolWeek(timetables: [], days: []);
 
   final List<BoardTimetable> timetables;
   final List<SchoolWeekDay> days;
