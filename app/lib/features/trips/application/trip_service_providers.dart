@@ -1,9 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wuselwall/core/time/clock.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
-import 'package:wuselwall/features/services/application/service_providers.dart';
-import 'package:wuselwall/features/services/data/services_repository.dart';
-import 'package:wuselwall/features/services/domain/service_models.dart';
+import 'package:wuselwall/features/services/services.dart';
 import 'package:wuselwall/features/trips/application/trip_providers.dart';
 import 'package:wuselwall/features/trips/domain/trip_dates.dart';
 

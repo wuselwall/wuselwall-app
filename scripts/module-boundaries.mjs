@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // The boundaries between the app's features (ADR-024). Reads every Dart file under
 // app/lib, finds imports that cross a boundary and compares them with the allow-list of
-// violations that existed when the rule arrived.
+// violations that existed when the rule arrived. A module imports core, itself, and of a
+// module it requires or uses only that module's public file (features/<folder>/<id>.dart);
+// core imports no module, and lib/core no feature.
 //
 //   node scripts/module-boundaries.mjs          print the violations and the list's size
 //   node scripts/module-boundaries.mjs --write  rewrite the allow-list from the code
@@ -44,6 +46,12 @@ export function imports(file, source) {
 const featureOf = (path) => path.match(/^features\/([^/]+)\//)?.[1];
 
 /**
+ * The one file of a module that another module may import (ADR-024): features/<folder>/<id>.dart,
+ * in the module's folder, exporting what the modules that use it need.
+ */
+export const publicFile = (folder, id) => `features/${folder}/${id}.dart`;
+
+/**
  * The boundary violations of a set of files ({ path below lib/: source }), each as
  * "<file> -> <feature folder>: <reason>", sorted.
  */
@@ -64,8 +72,10 @@ export function violations(files, map) {
       else if (from === 'core') reason = `core imports the module ${to}`;
       else {
         const module = map.modules[from];
-        if (module.requires.includes(to) || module.uses.includes(to)) continue;
-        reason = `the module ${from} names neither requires nor uses for ${to}`;
+        if (!module.requires.includes(to) && !module.uses.includes(to)) {
+          reason = `the module ${from} names neither requires nor uses for ${to}`;
+        } else if (target === publicFile(toFolder, to)) continue;
+        else reason = `the module ${from} imports ${target} of the module ${to}; import only its public file ${publicFile(toFolder, to)}`;
       }
       found.add(`${file} -> ${toFolder}: ${reason}`);
     }
