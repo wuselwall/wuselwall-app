@@ -3,8 +3,8 @@
 *Added 2026-11-30 (issue #346). A module in the sense of [ADR-024](adr/ADR-024-modules.md),
 switch `module.pocket_money`, off by default. Server: migration
 `20261201100000_pocket_money.sql` (pgTAP 390), feature flag `pocket-money`, the fifth scheduled
-job `wuselwall-pocket-money`. App: `app/lib/features/pocket_money/` (so far only the module's
-manifest; the screens are listed under [What the app still builds](#what-the-app-still-builds)).*
+job `wuselwall-pocket-money`. App: `app/lib/features/pocket_money/`, built 2026-12-01 (see
+[The app](#the-app)).*
 
 ## What it is
 
@@ -221,29 +221,100 @@ or reset it (`money_currency_locked`), so a family that moves keeps its accounts
 Besides: `module_off` (WW-MOD-001) while the module is off, `guardian_required`,
 `kiosk_forbidden`, `actor_required`, `device_revoked`. SQLSTATE 22023 where not named.
 
-## What the app still builds
+## The app
 
-From issue #346, in two more pull requests:
+*Built 2026-12-01 (issue #346), in the same pull request as the server part.* Everything lives
+in `app/lib/features/pocket_money/` (`data`, `domain`, `application`, `ui`, `contributions`, the
+manifest `pocket_money_module.dart` and `pocket_money_routes.dart`); the rest of the app names it
+only in `app/modules.dart`, the router's `Routes` and `app/app.dart` (the host below).
 
-- `app/lib/features/pocket_money/{data,domain,ui}` with `pocket_money.dart` as its public file;
-  a repository over the functions above returning `Result<T, Failure>`, the WW-MONEY codes
-  mapped in `core/errors.dart`; reads through the read cache (the child sees its balance without
-  network, marked stale); writes need the server, no outbox.
-- Amounts entered with a number pad sheet in `core/ui` (digits and the currency's decimal
-  separator) and shown with `intl`'s currency format for the household's locale.
-- **Guardian side:** the settings group *Taschengeld* (each child's allowance, the currency, the
-  switches), the overview of all children (from Heute's card, the member's page and Settings;
-  no tab), the booking sheet (gift, purchase, payout, adjustment, opening), the decide sheet
-  with the PIN, the request card on Heute and the `money_request` notice.
-- **Child side:** the balance-and-goal tile on the kid home and in the simple view (larger
-  numbers, the goal's picture), the account with the last bookings in plain words
-  ("Taschengeld", "Ausgezahlt: Kiosk", "Von Oma"), the request sheet, the `money_decided`
-  notice, the goal sheet with the picture chooser of #318, the celebration when `reached_at`
-  appears (once, within the celebration budget of [26](26-colour-and-ambience.md)) with the
-  offer to ask for the payout (the event `pocket_money.goal_reached`).
-- **The wall:** the goal bar in the child's detail while `pocket_money.on_wall` is on.
-- The local notifications for `notify.pocket_money_request` and `notify.pocket_money_booked`.
-- Strings in all four languages ("Sackgeld" for de-CH, "Taschengeld" otherwise), demo data
-  and `?scenario=` entries, the guide page *Taschengeld* in four languages, and the lines in
-  01, 23 and 14 (Q6) that say where the line to budgeting and to points runs.
-- Siri ("Wie viel Taschengeld hat Lotta?") is left for later, through the assistants module.
+**When it is on.** `pocketMoneyOnProvider`: the server announces `pocket-money`, the family's
+settings have loaded, and `module.pocket_money` is on. A server older than the module has no
+switch, which would count as on: the feature decides there; and while the settings load the
+module waits, so a family that has it off never sees it come and go. While it is off the
+repository is `SwitchedOffPocketMoneyRepository` (every read empty, nothing asked) and the routes
+are not in the router.
+
+**Data.** `PocketMoneyRepository` over the eight functions and the two reads, `Result<T>`;
+the models read the JSON above (`domain/pocket_money_models.dart`). Both reads go through the
+read cache, keyed by the acting person (`pocket-money:<actor>`, the history's first page
+`pocket-money-history:<actor>:<child>`), so a child sees its balance without network and the
+homes' stale strip says since when. Writes need the server; a booking's key is a UUID made when
+the sheet opens and sent again on a retry. The realtime topic `pocket_money` refreshes the
+accounts, the history and the notices. Every `money_*` hint has its sentence in
+`core/l10n/l10n.dart`.
+
+**Money as text** (`core/money/money.dart`): `formatMoney`, `parseMoney`, `moneyInputText` and
+`spokenMoney` on integers of minor units with `intl`'s currency format of the screen's language
+("CHF 12.50" in Swiss German, "12,50 €" in German); a whole amount has no decimals; a negative
+one carries its minus in front. A screen reader hears amounts in words ("12 Franken 50"):
+`MoneyAmount` and `SpokenMoneyText` give every sentence with an amount a spoken label. Amounts
+are typed on the number pad `core/ui/amount_pad.dart` (`showAmountPad`): digits, the language's
+decimal separator, a key back, at most the server's cap, an optional check with its own
+sentence; no keyboard.
+
+**Parents (adult register).** `/pocket-money` (`PocketMoneyPage`): each child with balance, the
+next allowance, an open request and the goal's bar. `/pocket-money/child/<id>`
+(`MoneyAccountPage`): balance, the rule (set, change, pause, resume: amount, weekly on a
+weekday or monthly on a day 1–28 or the last, a start not in the past), *Buchen*
+(`BookingSheet`: gift "Von …", payout, purchase, correction with its note, the opening balance
+until the history shows one), the open request with *Auszahlen* and *Ablehnen*, the goal, and
+the history in pages. Every guardian write asks `ensureGuardian` first (the PIN on a shared
+device). Another adult reads the same pages without the actions. Entry points: the
+`money_request` notice on Heute (`todayNoticeSlot`; *Entscheiden* opens `DecideSheet`) and the
+row *Konten der Kinder* of the group *Taschengeld* in Einstellungen (`settingsTileSlot`,
+`SettingsTile.pocketMoney`). No adult tab. The settings shell has no slot for a member's page,
+so the member page has no entry.
+
+**Children.** The same account page for the child itself: what it has, the goal (set, change
+and close alone, `GoalSheet` with goal pictures from the event set and the full chooser of
+#318), the bookings in plain words ("Taschengeld", "Von Oma", "Ausgezahlt: Kiosk"), *Auszahlen
+lassen* (`askForPayout`: the pad refuses more than the balance unless advances are allowed, an
+optional note, one open request, *Zurücknehmen*). The tile `KidMoneyTile` (balance, goal bar,
+"Noch CHF 9.50 bis zum Ziel"): on "Mein Tag" through `kidAfterMealSlot` (order 100, after the
+meal and the wish, before the appointments: never above the chores or school); in the simple
+view through `kidSimpleEndSlot` (order 100, after the shopping list, today only), larger and
+with the goal's picture. The decision (`money_decided`) is `KidMoneyDecisionCard` under the
+greeting (`kidUnderGreetingSlot`, order 30, after the badge and the family's moments) with
+*Gesehen*; on a child's phone in the adult register it is a notice on Heute, and the balance a
+block after the agenda (`todaySummarySlot`, order 20). With the module off none of these is
+there and nothing else moves. A child's device asks only for its own account and history; a
+sibling's page says it is not there and asks nothing.
+
+**The celebration.** When the goal has `reached_at`, the child's own home (the tile, or the
+Heute block) celebrates once (`celebrateGoalOnce`): one claim per goal on the device
+(`GoalCelebrationStore`, secure storage, the newest 50 goals), the budget of specs/26
+(`Celebration.claimMoment('goal-reached/<id>')`), nothing at night (the moment waits for the
+morning); confetti, Wusel cheering, the badge sound, then *Auszahlen lassen* with the goal's
+price or *Später*.
+
+**The wall.** The board has no slot for content in a child's detail, so the wall itself shows
+nothing. With `pocket_money.on_wall`, a child who taps its name on the wall gets the simple view,
+whose tile then shows only the goal's bar and title from the wall's answer, without any amount,
+and opens nothing.
+
+**Notifications** (no push, Q47). `PocketMoneyHost` in `app/app.dart`, like the shopping trip's:
+a new `money_request` (to a guardian, as the server filters by `notify.pocket_money_request`)
+or `money_decided` (to the child, unless `notify.pocket_money_booked` is off) is a banner while
+the app is in front and a local notification on a personal phone while it runs out of sight;
+what is there at the start is not announced. The allowance is announced by the reminder plan
+(`reminderPlannerSlot`, `planAllowanceDays`): on the child's own phone at 07:30 of each due day
+in the plan's window, from the rule, with `notify.pocket_money_booked` on. A gift or another
+booking while the app is closed is not announced.
+
+**Settings.** The group *Taschengeld* (`SettingsGroup.pocketMoney`, `/settings/pocket-money`) is
+there only while the module is on, with the row *Konten der Kinder*, `pocket_money.currency`
+(its help says the first booking fixes it), `pocket_money.allow_advance` and
+`pocket_money.on_wall`; the two notification switches are under Personal → Notifications. The
+search finds them.
+
+**Words.** Every string in DE/EN/FR/ES; `app_de_CH.arb` says "Sackgeld" for every German
+"Taschengeld" (a test checks it), Austrian German keeps "Taschengeld". No screen of the module
+mentions points.
+
+**Demo.** `?pocketmoney=on` switches the module on in the demo (`demo/demo_pocket_money.dart`):
+the daughter has a weekly allowance, saves for a Lego set and has asked for a payout; the son
+has a monthly one and saves for a football. The guide page *Taschengeld* (`docs/pocket-money/`)
+has its shots in `docs/tools/screenshots.mjs`.
+
+Siri ("Wie viel Taschengeld hat Lotta?") is left for later, through the assistants module.
