@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/core/modules/family_module.dart';
+import 'package:wuselwall/features/birthdays/ui/birthday_today_card.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/meals/application/meals_providers.dart';
 import 'package:wuselwall/features/meals/domain/meal_models.dart';
@@ -202,6 +203,7 @@ FamilyModule _markers({required void Function() onRefresh}) => FamilyModule(
   contributions: [
     todayAlertSlot.add(const Text('marker-alert'), order: 10),
     todayCardSlot.add(const Text('marker-card'), order: 15),
+    todayMomentSlot.add(const Text('marker-moment'), order: 15),
     todayAgendaSlot.add(
       (ref, today, actor) async => TodayBlock(
         title: (_) => 'marker-agenda',
@@ -329,6 +331,8 @@ void main() {
     final setup = _onToday(find.byType(GettingStartedCard));
     final trips = _onToday(find.byType(TripTodayCard));
     final card = _onToday(find.text('marker-card'));
+    final birthday = _onToday(find.byType(BirthdayTodayCard));
+    final moment = _onToday(find.text('marker-moment'));
     final rituals = _onToday(find.byType(RitualCards));
     final events = _onToday(find.text(_de.todayAgendaTitle));
     final tasks = _onToday(find.text(_de.todayTasksTitle));
@@ -349,6 +353,8 @@ void main() {
       setup,
       trips,
       card,
+      birthday,
+      moment,
       rituals,
       events,
       tasks,

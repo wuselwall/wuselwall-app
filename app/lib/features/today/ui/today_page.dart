@@ -11,6 +11,7 @@ import 'package:wuselwall/core/ui/emoji_picture.dart';
 import 'package:wuselwall/core/ui/empty_view.dart';
 import 'package:wuselwall/core/ui/motion.dart';
 import 'package:wuselwall/core/wusel/wusel.dart';
+import 'package:wuselwall/features/birthdays/ui/birthday_today_card.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/calendar/domain/event_icons.dart';
 import 'package:wuselwall/features/today/application/today_providers.dart';
@@ -64,6 +65,8 @@ class TodayPage extends ConsumerWidget {
                 const GettingStartedCard(),
                 if (ferienWusel) const _FerienWusel(),
                 ...ref.slot(todayCardSlot),
+                const BirthdayTodayCard(),
+                ...ref.slot(todayMomentSlot),
                 if (!empty)
                   AsyncValueView<TodayAgenda>(
                     value: agenda,

@@ -9,16 +9,21 @@ import 'package:wuselwall/features/today/domain/notice.dart';
 // `ref.slot(...)` and names no module; a module that is off adds nothing. The slots sit
 // where the page interleaves its own parts with the modules': the notices, then
 // [todayAlertSlot], the getting-started card and the Ferien's Wusel, then
-// [todayCardSlot], then the agenda (the appointments, [todayAgendaSlot],
-// [todaySummarySlot]).
+// [todayCardSlot], the birthday card, [todayMomentSlot], then the agenda (the
+// appointments, [todayAgendaSlot], [todaySummarySlot]).
 
 /// A card that tells whoever is here what waits for them, under the notices and above
 /// the getting-started card: the chores and wishes a guardian has to decide.
 const todayAlertSlot = ModuleSlot<Widget>('today.alert');
 
-/// A card after the getting-started card and the Ferien's Wusel, before the agenda: the
-/// next trip, the rituals of the day. It draws nothing on a day it has nothing for.
+/// A card after the getting-started card and the Ferien's Wusel, before the birthday
+/// card: the next trip. It draws nothing on a day it has nothing for.
 const todayCardSlot = ModuleSlot<Widget>('today.card');
+
+/// A card after the birthday card (core), before the agenda: the family's moments of the
+/// day (the look-back, the table question, a countdown, a wish). It draws nothing on a
+/// day it has nothing for.
+const todayMomentSlot = ModuleSlot<Widget>('today.moment');
 
 /// One block of the agenda: a heading and its rows, in one card.
 class TodayBlock {
