@@ -206,20 +206,23 @@ const scrollDown = async (page, px = 600) => {
 };
 // Scrolls until a control (a button, or any labelled node when `name` is a RegExp) is fully on screen.
 // The semantics tree keeps nodes that are scrolled away, so the test is the box, not the presence.
-const scrollToButton = async (page, name, { exact = true } = {}) => {
+// The wheel turns at `x` (the left edge by default); a page whose list is narrower than the
+// window, such as the children's home on a tablet, needs it inside the list.
+const scrollToButton = async (page, name, { exact = true, x = 4 } = {}) => {
   const vp = page.viewportSize();
   const target = page.getByRole('button', { name, exact }).first();
   const box = async () => target.boundingBox({ timeout: 2000 }).catch(() => null);
   for (let i = 0; i < 60; i++) {
     const b = await box();
     if (b && b.y >= 80 && b.y + b.height < vp.height * 0.85) break;
-    await page.mouse.move(4, vp.height * 0.6);
+    await page.mouse.move(x, vp.height * 0.6);
     await page.mouse.wheel(0, b && b.y < 80 ? -300 : 500);
     await settle(page);
   }
 };
 // The kid home's tile is named by its whole text (title, balance, goal): match the start of it.
-const scrollToTile = (page, title) => scrollToButton(page, new RegExp(`^${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`), { exact: false });
+// The kid home's list is a centred column on a tablet: the wheel turns in its middle.
+const scrollToTile = (page, title) => scrollToButton(page, new RegExp(`^${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`), { exact: false, x: page.viewportSize().width / 2 });
 // Scrolls until a heading is on screen, then brings it near the top. The semantics tree
 // keeps nodes that are scrolled away, so the test is the heading's box, not its presence.
 // The wheel turns at the left edge, where no control (a stepper, a time field) takes it,
