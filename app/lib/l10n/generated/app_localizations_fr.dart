@@ -2058,8 +2058,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get schoolHolidays => 'Vacances et jours sans école';
 
   @override
-  String get settingsHolidaysSubtitle =>
-      'Les importer ou les saisir à la main, pour chaque école';
+  String get settingsHolidaysSubtitle => 'Les importer ou les saisir à la main';
 
   @override
   String get schoolAddHoliday => 'Ajouter des vacances';
@@ -3434,6 +3433,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get regionImportNeedsRegion =>
       'Choisis d’abord une région pour l’école.';
+
+  @override
+  String get holidaysImportNeedsHouseholdRegion =>
+      'Choisis d’abord la région de la famille (Paramètres → Famille).';
 
   @override
   String get regionImportTitle => 'Vacances scolaires';

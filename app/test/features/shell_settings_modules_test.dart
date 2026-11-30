@@ -13,7 +13,7 @@ import 'package:wuselwall/core/modules/family_module.dart';
 import 'package:wuselwall/core/server/server_info.dart';
 import 'package:wuselwall/demo/demo_repositories.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
-import 'package:wuselwall/features/school/ui/school_setup_page.dart';
+import 'package:wuselwall/features/region/ui/holidays_page.dart';
 import 'package:wuselwall/features/settings/application/settings_groups.dart';
 import 'package:wuselwall/features/settings/application/settings_slots.dart';
 import 'package:wuselwall/features/settings/application/settings_view.dart';
@@ -409,25 +409,31 @@ void main() {
   group('Ferien have a row in Kalender & Schule (part 4)', () {
     final tile = find.byKey(const ValueKey('settings-school-holidays'));
 
-    testWidgets('opening the Stundenplan page that keeps them', (t) async {
+    // Holidays are core (ADR-024): the row opens the family's own page, whatever is
+    // switched off.
+    testWidgets('opening the family\'s holidays page', (t) async {
       await _app(t, route: Routes.settingsCalendar);
       await _scrollTo(t, tile);
       expect(find.text(_de.schoolHolidays), findsOneWidget);
       await t.tap(tile);
       await t.pumpAndSettle();
-      expect(find.byType(SchoolSetupPage), findsOneWidget);
-      // On top of the settings: Back returns to them.
+      expect(find.byType(HolidaysPage), findsOneWidget);
+      // Back returns to the settings.
       await t.tap(find.byType(BackButton));
       await t.pumpAndSettle();
       expect(tile, findsOneWidget);
     });
 
-    testWidgets('gone while the Stundenplan is off', (t) async {
+    testWidgets('still there while the Stundenplan is off', (t) async {
       final c = await _app(t, route: Routes.settingsCalendar);
       c.read(_switches.notifier).set('school', on: false);
       await t.pumpAndSettle();
-      expect(tile, findsNothing);
-      expect(_rows(_env(c)), isNot(contains('calendar/schoolHolidays')));
+      await _scrollTo(t, tile);
+      expect(tile, findsOneWidget);
+      expect(_rows(_env(c)), contains('calendar/schoolHolidays'));
+      await t.tap(tile);
+      await t.pumpAndSettle();
+      expect(find.byType(HolidaysPage), findsOneWidget);
     });
   });
 

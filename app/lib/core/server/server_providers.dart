@@ -60,6 +60,11 @@ const featureBirthdayList = 'birthday-list';
 /// (ADR-023, specs/30 "Services"). Announced by the migration 20261115100000.
 const featureServices = 'services';
 
+/// The server imports a region's school holidays for the whole household, without naming
+/// a school, so Ferien are taken from the family's region with the Stundenplan off (ADR-024).
+/// Announced by the migration 20261130130000.
+const featureHouseholdHolidays = 'household-holidays';
+
 /// The server finds appointments by what they say (FR-10.2, specs/05 "Finding an
 /// appointment"). Announced by the functions themselves: it needs no migration.
 const featureSearch = 'search';

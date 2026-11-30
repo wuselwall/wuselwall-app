@@ -4,6 +4,7 @@ import 'package:wuselwall/features/home/application/home_slots.dart';
 import 'package:wuselwall/features/home/application/home_tab.dart';
 import 'package:wuselwall/features/school/contributions/board.dart';
 import 'package:wuselwall/features/school/contributions/calendar.dart';
+import 'package:wuselwall/features/school/contributions/holidays.dart';
 import 'package:wuselwall/features/school/contributions/kid.dart';
 import 'package:wuselwall/features/school/contributions/reminders.dart';
 import 'package:wuselwall/features/school/contributions/wusel.dart';
@@ -25,6 +26,7 @@ final schoolModule = FamilyModule(
     ), order: 20),
     ...schoolBoardContributions,
     ...schoolCalendarContributions,
+    ...schoolHolidaysContributions,
     ...schoolKidContributions,
     ...schoolRemindersContributions,
     ...schoolWuselContributions,

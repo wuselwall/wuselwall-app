@@ -2036,8 +2036,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schoolHolidays => 'Holidays and free days';
 
   @override
-  String get settingsHolidaysSubtitle =>
-      'Import them or enter them by hand, for each school';
+  String get settingsHolidaysSubtitle => 'Import them or enter them by hand';
 
   @override
   String get schoolAddHoliday => 'Add holiday';
@@ -3399,6 +3398,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get regionImportNeedsRegion => 'Choose a region for the school first.';
+
+  @override
+  String get holidaysImportNeedsHouseholdRegion =>
+      'Choose the family\'s region first (Settings → Family).';
 
   @override
   String get regionImportTitle => 'School holidays';

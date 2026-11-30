@@ -51,5 +51,7 @@ class HolidayRecord {
     'starts_on': isoDate(startsOn),
     'ends_on': isoDate(endsOn),
     'kind': kind,
+    // An imported holiday stays imported when the family changes its dates.
+    'source': source,
   };
 }

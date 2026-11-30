@@ -1187,7 +1187,7 @@
   "schoolSubjectInUse": "This subject is still in a timetable. Remove it there first.",
   "schoolInvalid": "These details do not fit together.",
   "schoolHolidays": "Holidays and free days",
-  "settingsHolidaysSubtitle": "Import them or enter them by hand, for each school",
+  "settingsHolidaysSubtitle": "Import them or enter them by hand",
   "schoolAddHoliday": "Add holiday",
   "schoolHolidayEdit": "Holiday",
   "schoolHolidayName": "Name",
@@ -1993,6 +1993,10 @@
   },
   "regionImportAction": "Import school holidays",
   "regionImportNeedsRegion": "Choose a region for the school first.",
+  "holidaysImportNeedsHouseholdRegion": "Choose the family's region first (Settings → Family).",
+  "@holidaysImportNeedsHouseholdRegion": {
+    "description": "Under the family's Ferien (Einstellungen), the import by region needs the family's region first."
+  },
   "regionImportTitle": "School holidays",
   "regionImportIntro": "Public holidays of the region apply automatically. Here you bring in the school holidays.",
   "regionImportSwissHint": "School holidays in Switzerland can differ by municipality. Check the dates.",

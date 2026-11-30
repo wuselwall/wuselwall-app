@@ -34,6 +34,7 @@ import 'package:wuselwall/features/invitations/domain/invitation.dart';
 import 'package:wuselwall/features/invitations/ui/invite_code_page.dart';
 import 'package:wuselwall/features/invitations/ui/invite_pending_page.dart';
 import 'package:wuselwall/features/invitations/ui/join_invite_page.dart';
+import 'package:wuselwall/features/region/ui/holidays_page.dart';
 import 'package:wuselwall/features/reminders/ui/reminders_page.dart';
 import 'package:wuselwall/features/search/ui/search_page.dart';
 import 'package:wuselwall/features/settings/application/settings_access.dart';
@@ -130,6 +131,9 @@ abstract final class Routes {
   static const baselines = '/settings/baselines';
   static const birthdayList = '/settings/birthdays';
   static const reminders = '/settings/reminders';
+
+  /// Ferien and free days of the family (core, specs/15 "Holidays"); a guardian's page.
+  static const holidays = '/settings/holidays';
   static const shortcuts = '/settings/shortcuts';
 
   /// Wetter und Karten: the opt-in services (ADR-023); a guardian's page.
@@ -518,6 +522,10 @@ final routerProvider = Provider<GoRouter>((ref) {
     materialRoute(
       path: Routes.reminders,
       builder: (_, _) => const RemindersPage(),
+    ),
+    materialRoute(
+      path: Routes.holidays,
+      builder: (_, _) => const HolidaysPage(),
     ),
     materialRoute(
       path: Routes.search,

@@ -3623,7 +3623,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsHolidaysSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Import them or enter them by hand, for each school'**
+  /// **'Import them or enter them by hand'**
   String get settingsHolidaysSubtitle;
 
   /// No description provided for @schoolAddHoliday.
@@ -5905,6 +5905,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a region for the school first.'**
   String get regionImportNeedsRegion;
+
+  /// Under the family's Ferien (Einstellungen), the import by region needs the family's region first.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the family\'s region first (Settings → Family).'**
+  String get holidaysImportNeedsHouseholdRegion;
 
   /// No description provided for @regionImportTitle.
   ///

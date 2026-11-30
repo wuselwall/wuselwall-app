@@ -260,27 +260,6 @@ class SchoolRepository {
     params: {'p_actor': actor, 'p_id': id},
     parse: (_) {},
   );
-
-  Future<Result<String>> saveHoliday({
-    required String? actor,
-    required HolidayRecord holiday,
-  }) => _api.rpc(
-    'school_holiday_save',
-    params: {
-      'p_actor': actor,
-      'p_holiday': holiday.toJson(id: holiday.id),
-    },
-    parse: _id,
-  );
-
-  Future<Result<void>> deleteHoliday({
-    required String? actor,
-    required String id,
-  }) => _api.rpc(
-    'school_holiday_delete',
-    params: {'p_actor': actor, 'p_id': id},
-    parse: (_) {},
-  );
 }
 
 String _id(Object? json) => (json! as Map<String, dynamic>)['id'] as String;

@@ -231,8 +231,8 @@ const settingsGroupSections = <SettingsGroup, List<SettingsSection>>{
       SettingKey('calendar.key_default'),
       SettingKey('school.members_report_changes'),
       SettingKey('school.equipment_hint'),
-      // Ferien and free days are the family's (specs/15 "Holidays"); for now they are
-      // edited on the Stundenplan's page, so the row is there while the Stundenplan is.
+      // Ferien and free days are the family's (specs/15 "Holidays"), core (ADR-024):
+      // their page is there whatever is switched off.
       SettingTileItem(SettingsTile.schoolHolidays),
     ]),
     SettingsSection(SettingsSectionId.connections, [
@@ -444,7 +444,6 @@ String? moduleOfSettingsTile(SettingsTile tile) => switch (tile) {
   SettingsTile.learnedWords => 'shopping',
   SettingsTile.services => 'services',
   SettingsTile.familyQuestions => 'rituals',
-  SettingsTile.schoolHolidays => 'school',
   SettingsTile.shortcutKeys => 'assistants',
   SettingsTile.tripHome => 'trips',
   _ => null,

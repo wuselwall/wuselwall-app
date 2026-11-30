@@ -18,26 +18,30 @@ abstract class RegionRepository {
   /// Fills or refreshes the server's cache for [country].
   Future<Result<FeedStatus>> refresh(String country);
 
-  /// The feed rows that cover [region] between [from] and [to] (inclusive), for [schoolId].
+  /// The feed rows that cover [region] between [from] and [to] (inclusive), for [schoolId],
+  /// or for the whole household when it is null (a server with `household-holidays`).
   Future<Result<List<HolidayCandidate>>> importPreview({
     required String? actor,
-    required String schoolId,
+    required String? schoolId,
     required String region,
     required DateTime from,
     required DateTime to,
   });
 
-  /// Imports the rows [feedIds] into [schoolId] in [language]. Returns how many were added.
+  /// Imports the rows [feedIds] into [schoolId] in [language], or for every school of the
+  /// household when it is null. Returns how many were added.
   Future<Result<int>> importHolidays({
     required String? actor,
-    required String schoolId,
+    required String? schoolId,
     required List<String> feedIds,
     required String language,
   });
 }
 
 /// The Supabase implementation: `api.regions` and `api.holiday_feed_status` for reads,
-/// `holidays-sync` for the cache, and `api.holiday_import_preview` and `api.holiday_import`.
+/// `holidays-sync` for the cache, and `api.holiday_import_preview` and `api.holiday_import`
+/// for one school, `api.household_holiday_import_preview` and `api.household_holiday_import`
+/// for the whole household.
 class SupabaseRegionRepository implements RegionRepository {
   const SupabaseRegionRepository(this._api);
 
@@ -93,15 +97,17 @@ class SupabaseRegionRepository implements RegionRepository {
   @override
   Future<Result<List<HolidayCandidate>>> importPreview({
     required String? actor,
-    required String schoolId,
+    required String? schoolId,
     required String region,
     required DateTime from,
     required DateTime to,
   }) => _api.rpc(
-    'holiday_import_preview',
+    schoolId == null
+        ? 'household_holiday_import_preview'
+        : 'holiday_import_preview',
     params: {
       'p_actor': actor,
-      'p_school_id': schoolId,
+      'p_school_id': ?schoolId,
       'p_region': region,
       'p_from': _ymd(from),
       'p_to': _ymd(to),
@@ -115,14 +121,14 @@ class SupabaseRegionRepository implements RegionRepository {
   @override
   Future<Result<int>> importHolidays({
     required String? actor,
-    required String schoolId,
+    required String? schoolId,
     required List<String> feedIds,
     required String language,
   }) => _api.rpc(
-    'holiday_import',
+    schoolId == null ? 'household_holiday_import' : 'holiday_import',
     params: {
       'p_actor': actor,
-      'p_school_id': schoolId,
+      'p_school_id': ?schoolId,
       'p_feed_ids': feedIds,
       'p_lang': language,
     },

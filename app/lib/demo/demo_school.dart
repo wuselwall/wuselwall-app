@@ -22,6 +22,18 @@ class DemoHolidaysRepository implements HolidaysRepository {
 
   @override
   Future<Result<List<HolidayRecord>>> holidays() => school.holidays();
+
+  @override
+  Future<Result<String>> saveHoliday({
+    required String? actor,
+    required HolidayRecord holiday,
+  }) async => Ok(holiday.id.isEmpty ? 'holiday-new' : holiday.id);
+
+  @override
+  Future<Result<void>> deleteHoliday({
+    required String? actor,
+    required String id,
+  }) async => const Ok(null);
 }
 
 class DemoSchoolRepository implements SchoolRepository {
@@ -420,18 +432,6 @@ class DemoSchoolRepository implements SchoolRepository {
     _exceptions.removeWhere((e) => e['id'] == id);
     return const Ok(null);
   }
-
-  @override
-  Future<Result<String>> saveHoliday({
-    required String? actor,
-    required HolidayRecord holiday,
-  }) async => Ok(holiday.id.isEmpty ? 'holiday-new' : holiday.id);
-
-  @override
-  Future<Result<void>> deleteHoliday({
-    required String? actor,
-    required String id,
-  }) async => const Ok(null);
 }
 
 String _subjectId(String code) => 'sub-${code.replaceAll('/', '-')}';

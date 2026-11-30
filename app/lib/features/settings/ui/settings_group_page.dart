@@ -318,9 +318,7 @@ Widget _tileWidget(SettingsTile tile) => switch (tile) {
     tile: SettingsTile.schoolHolidays,
     tileKey: 'settings-school-holidays',
     icon: Icons.beach_access_outlined,
-    route: Routes.schoolSetup,
-    // The Stundenplan's page has no way back of its own: it goes on top.
-    push: true,
+    route: Routes.holidays,
   ),
   SettingsTile.familyQuestions ||
   SettingsTile.learnedWords ||
@@ -351,16 +349,12 @@ class _NavTile extends ConsumerWidget {
     required this.icon,
     required this.route,
     this.basicSubtitle,
-    this.push = false,
   });
 
   final SettingsTile tile;
   final String tileKey;
   final IconData icon;
   final String route;
-
-  /// Opens [route] on top of this page instead of in its place.
-  final bool push;
   final String Function(AppLocalizations l10n)? basicSubtitle;
 
   @override
@@ -378,7 +372,7 @@ class _NavTile extends ConsumerWidget {
       title: Text(text.title),
       subtitle: Text(basic == null || advanced ? text.help : basic(l10n)),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => push ? unawaited(context.push(route)) : context.go(route),
+      onTap: () => context.go(route),
     );
   }
 }

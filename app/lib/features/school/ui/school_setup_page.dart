@@ -12,12 +12,13 @@ import 'package:wuselwall/core/ui/async_value_view.dart';
 import 'package:wuselwall/core/ui/content_width.dart';
 import 'package:wuselwall/core/ui/snackbars.dart';
 import 'package:wuselwall/core/ui/time_wheel.dart';
+import 'package:wuselwall/core/ui/titled_section.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
-import 'package:wuselwall/features/region/ui/holiday_import_sheet.dart';
+import 'package:wuselwall/features/region/ui/holidays_page.dart';
 import 'package:wuselwall/features/region/ui/region_field.dart';
 import 'package:wuselwall/features/school/application/school_providers.dart';
 import 'package:wuselwall/features/school/data/school_repository.dart';
@@ -187,7 +188,11 @@ class _SchoolSetupPageState extends ConsumerState<SchoolSetupPage> {
                       school: school,
                     ),
                     _Terms(data: d, school: school),
-                    _Holidays(data: d, school: school),
+                    // The holidays are core (ADR-024): the family's own block, shown here
+                    // for this school as it is under Einstellungen.
+                    HolidaysSection(
+                      school: (id: school.id, region: school.regionCode),
+                    ),
                   ],
                   if (!first) _Subjects(data: d),
                 ],
@@ -229,7 +234,7 @@ class _NextSteps extends ConsumerWidget {
           m,
     ];
     if (kids.isEmpty) return const SizedBox.shrink();
-    return _Section(
+    return TitledSection(
       title: l10n.schoolNextSteps,
       children: [
         for (final k in kids)
@@ -340,34 +345,6 @@ Future<bool> _write(
   }
 }
 
-class _Section extends StatelessWidget {
-  const _Section({required this.title, required this.children, this.action});
-
-  final String title;
-  final List<Widget> children;
-  final Widget? action;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 24),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(title, style: Theme.of(context).textTheme.titleLarge),
-            ),
-            ?action,
-          ],
-        ),
-        const SizedBox(height: 8),
-        ...children,
-      ],
-    ),
-  );
-}
-
 /// The school's name and region. Keyed by the school's id by the page, so switching
 /// schools starts from that school's values. [school] null is the empty form for a new
 /// school, which proposes the household's region; [onCreated] receives the new id once it
@@ -474,7 +451,7 @@ class _SchoolFormState extends ConsumerState<_SchoolForm>
     final l10n = context.l10n;
     final settings =
         ref.watch(householdSettingsProvider).value ?? const <SettingEntry>[];
-    return _Section(
+    return TitledSection(
       title: widget.school == null
           ? l10n.schoolsUiNewSchool
           : l10n.schoolSectionSchool,
@@ -644,7 +621,7 @@ class _BellTimesState extends ConsumerState<_BellTimes>
     // change), and a counter there would keep counting ("10. Stunde").
     var lessonNo = 0;
     final numbers = [for (final r in _rows) r.isBreak ? 0 : ++lessonNo];
-    return _Section(
+    return TitledSection(
       title: l10n.schoolBellTimes,
       children: [
         for (var i = 0; i < _rows.length; i++)
@@ -750,7 +727,7 @@ class _Terms extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final terms = data.terms.where((t) => t.schoolId == school.id).toList();
-    return _Section(
+    return TitledSection(
       title: l10n.schoolTerms,
       action: IconButton(
         tooltip: l10n.schoolAddTerm,
@@ -1095,7 +1072,7 @@ class _Subjects extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    return _Section(
+    return TitledSection(
       title: l10n.schoolSubjects,
       action: IconButton(
         tooltip: l10n.schoolAddSubject,
@@ -1274,195 +1251,6 @@ class _SubjectDialogState extends State<_SubjectDialog> {
                     : _equipment.text.trim(),
                 notableDefault: _notable,
                 aliases: widget.subject?.aliases ?? const [],
-              ),
-            );
-          },
-          child: Text(l10n.save),
-        ),
-      ],
-    );
-  }
-}
-
-class _Holidays extends ConsumerWidget {
-  const _Holidays({required this.data, required this.school});
-
-  final SchoolData data;
-  final SchoolRecord school;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final holidays = data.holidays
-        .where((h) => h.schoolId == null || h.schoolId == school.id)
-        .toList();
-    final region = school.regionCode;
-    return _Section(
-      title: l10n.schoolHolidays,
-      action: IconButton(
-        tooltip: l10n.schoolAddHoliday,
-        icon: const Icon(Icons.add),
-        onPressed: () async {
-          final h = await showDialog<HolidayRecord>(
-            context: context,
-            builder: (_) => _HolidayDialog(schoolId: school.id),
-          );
-          if (h == null || !context.mounted) return;
-          await _write(
-            context,
-            ref,
-            (actor) => ref
-                .read(schoolRepositoryProvider)
-                .saveHoliday(actor: actor, holiday: h),
-          );
-        },
-      ),
-      children: [
-        OutlinedButton.icon(
-          onPressed: region == null
-              ? null
-              : () => _importHolidays(context, ref, school),
-          icon: const Icon(Icons.download_outlined),
-          label: Text(l10n.regionImportAction),
-        ),
-        if (region == null)
-          Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: Text(l10n.regionImportNeedsRegion),
-          ),
-        const SizedBox(height: 8),
-        for (final h in holidays)
-          Card(
-            margin: _cardMargin,
-            child: ListTile(
-              title: Text(h.name),
-              subtitle: Text(
-                [
-                  '${context.dayMonth(h.startsOn)} – ${context.dayMonth(h.endsOn)}',
-                  if (h.isImported) l10n.regionImported,
-                ].join(' · '),
-              ),
-              trailing: IconButton(
-                tooltip: l10n.delete,
-                icon: const Icon(Icons.delete_outline),
-                onPressed: () => unawaited(
-                  _write(
-                    context,
-                    ref,
-                    (actor) => ref
-                        .read(schoolRepositoryProvider)
-                        .deleteHoliday(actor: actor, id: h.id),
-                  ),
-                ),
-              ),
-            ),
-          ),
-      ],
-    );
-  }
-}
-
-/// Opens the import sheet for [school]'s region; a successful import refetches the data.
-Future<void> _importHolidays(
-  BuildContext context,
-  WidgetRef ref,
-  SchoolRecord school,
-) async {
-  final region = school.regionCode;
-  if (region == null) return;
-  final count = await showHolidayImportSheet(context, (
-    schoolId: school.id,
-    region: region,
-  ));
-  if (count == null || !context.mounted) return;
-  context.showMessage(context.l10n.regionImportDone(count));
-  ref.invalidate(schoolDataProvider);
-  ref.invalidate(schoolWeekProvider);
-}
-
-class _HolidayDialog extends StatefulWidget {
-  const _HolidayDialog({required this.schoolId});
-
-  final String schoolId;
-
-  @override
-  State<_HolidayDialog> createState() => _HolidayDialogState();
-}
-
-class _HolidayDialogState extends State<_HolidayDialog> {
-  final _name = TextEditingController();
-  DateTime _from = DateTime.now();
-  DateTime _to = DateTime.now();
-
-  @override
-  void dispose() {
-    _name.dispose();
-    super.dispose();
-  }
-
-  Future<void> _date({required bool from}) async {
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: from ? _from : _to,
-      firstDate: DateTime(2000),
-      lastDate: DateTime(2100),
-    );
-    if (picked == null) return;
-    setState(() {
-      if (from) {
-        _from = picked;
-      } else {
-        _to = picked;
-      }
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return AlertDialog(
-      title: Text(l10n.schoolHolidayEdit),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TextField(
-            controller: _name,
-            decoration: InputDecoration(labelText: l10n.schoolHolidayName),
-          ),
-          Row(
-            children: [
-              Expanded(
-                child: TextButton(
-                  onPressed: () => _date(from: true),
-                  child: Text('${l10n.schoolFrom} ${context.dayMonth(_from)}'),
-                ),
-              ),
-              Expanded(
-                child: TextButton(
-                  onPressed: () => _date(from: false),
-                  child: Text('${l10n.schoolTo} ${context.dayMonth(_to)}'),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.cancel),
-        ),
-        FilledButton(
-          onPressed: () {
-            final name = _name.text.trim();
-            if (name.isEmpty) return;
-            Navigator.of(context).pop(
-              HolidayRecord(
-                id: '',
-                schoolId: widget.schoolId,
-                name: name,
-                startsOn: _from,
-                endsOn: _to.isBefore(_from) ? _from : _to,
               ),
             );
           },
