@@ -188,7 +188,7 @@ select is((select jsonb_object_agg(key, jsonb_build_array(scope, type, default_v
   'the currency (EUR), advances and the wall (off), and two notifications each member sets (on)');
 select is((select jsonb_object_agg(country, value) from app.setting_country_default where key = 'pocket_money.currency'),
   '{"CH":"CHF","LI":"CHF","GB":"GBP","US":"USD"}'::jsonb, 'the currency follows the country: CHF, GBP, USD');
-select ok(api.server_info() -> 'features' ?& array['pocket-money', 'modules', 'birthday-list'],
+select ok(api.server_info() -> 'features' ?& array['pocket-money', 'household-holidays', 'modules', 'birthday-list'],
   'the server announces pocket-money and keeps what it announced before');
 select is((select count(*)::int from pg_class where oid in ('app.allowance_rule'::regclass, 'app.money_transaction'::regclass,
              'app.money_request'::regclass, 'app.savings_goal'::regclass) and relrowsecurity and relforcerowsecurity), 4,

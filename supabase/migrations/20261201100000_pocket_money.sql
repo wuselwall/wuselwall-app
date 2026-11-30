@@ -1275,7 +1275,8 @@ insert into app.export_table (name, position, omit, keep) values
 
 -- ================================================================== announce
 
--- As in 20261130100000_modules.sql, plus 'pocket-money'.
+-- As in 20261130130000_holidays_core.sql (the newest definition before this one), plus
+-- 'pocket-money'.
 create or replace function api.server_info()
 returns jsonb
 language sql
@@ -1292,7 +1293,7 @@ as $$
       'calendar', 'ics', 'calendar-import', 'school', 'tasks', 'meals', 'shopping', 'holidays',
       'lighter-day', 'event-templates', 'password-reset', 'claim', 'local-matching', 'event-import',
       'shopping-start', 'event-reminder', 'services', 'trips', 'pack-items', 'birthday-list',
-      'modules', 'pocket-money'
+      'modules', 'household-holidays', 'pocket-money'
     )
   );
 $$;
