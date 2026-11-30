@@ -198,9 +198,9 @@ jobs:
 
       - name: Verify the server
         # What a family would otherwise find out later: the discovery document answers, the
-        # four jobs are scheduled and reach their functions (a 401 here means a function is
-        # missing from config.toml's verify_jwt list), sign-up is on, and the sign-in the app
-        # will offer (email code or password only) matches the mail configured.
+        # five jobs are scheduled, the four that call a function reach it (a 401 here means a
+        # function is missing from config.toml's verify_jwt list), sign-up is on, and the
+        # sign-in the app will offer (email code or password only) matches the mail configured.
         run: |
           base=https://$PROJECT.supabase.co
           api() {
@@ -220,8 +220,8 @@ jobs:
           done
           jobs=$(jq -n '{query: "select count(*) as n from cron.job where jobname like '"'"'wuselwall-%'"'"'"}' \
             | api database/query -X POST -d @- | jq -r '.[0].n')
-          [ "$jobs" = 4 ] || { echo "::error::$jobs scheduled jobs instead of 4"; exit 1; }
-          echo "cron.job: 4 wuselwall-* jobs"
+          [ "$jobs" = 5 ] || { echo "::error::$jobs scheduled jobs instead of 5"; exit 1; }
+          echo "cron.job: 5 wuselwall-* jobs"
           auth=$(api config/auth)
           jq -e '.disable_signup == false' <<< "$auth" > /dev/null \
             || { echo "::error::sign-up is off; nobody could create the first account"; exit 1; }
