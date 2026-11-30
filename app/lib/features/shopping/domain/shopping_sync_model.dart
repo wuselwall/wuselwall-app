@@ -210,6 +210,14 @@ class ShoppingSnapshot {
     required this.catalog,
   });
 
+  /// Nothing: what a family with Einkaufen switched off reads.
+  static const empty = ShoppingSnapshot(
+    items: [],
+    lists: [],
+    categories: [],
+    catalog: [],
+  );
+
   factory ShoppingSnapshot.fromJson(Map<String, dynamic> json) =>
       ShoppingSnapshot(
         items: _parse(json['items'], ShoppingItem.fromJson),

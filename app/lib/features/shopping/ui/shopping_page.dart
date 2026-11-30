@@ -129,7 +129,8 @@ class _ShoppingBodyState extends ConsumerState<ShoppingBody>
           return EmptyView(
             message: l10n.shoppingEmpty,
             actions: [
-              if (!kiosk && !kid)
+              // Off (ADR-024), the server makes no list: nothing to offer.
+              if (!kiosk && !kid && ref.watch(shoppingOnProvider))
                 FilledButton.icon(
                   onPressed: _newList,
                   icon: const Icon(Icons.add),

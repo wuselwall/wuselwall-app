@@ -4,6 +4,8 @@ Ein Artikel soll in drei Sekunden auf der Liste stehen – auch einhändig, vor 
 
 Zuhause planst du die Liste: Suchfeld und Kacheln oben, darunter die Artikel nach Kategorien – ohne Kästchen zum Abhaken. Im Laden tippst du unten auf **Einkaufen gehen**; das öffnet den [Einkauf](/shopping/store) als eigene Seite. WuselWall merkt sich auf diesem Gerät, wo du zuletzt warst.
 
+Braucht eure Familie keine Einkaufsliste, schalten Eltern **Einkaufsliste** unter [Einstellungen → Familie → Funktionen](/settings/household#functions) aus. Dann verschwindet sie überall in der App, auch der Hinweis „… kauft gerade ein“; gelöscht wird nichts, und eingeschaltet ist die Liste mit allen Artikeln, Kacheln und gelernten Wörtern wieder da.
+
 <Shot name="shopping-phone" alt="Einkaufsliste im Modus Planen: Kacheln oben und Artikel nach Kategorien darunter" />
 
 ## Kacheln

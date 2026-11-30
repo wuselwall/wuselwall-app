@@ -4,6 +4,8 @@ Les **tuiles** permettent d’ajouter un produit en quelques secondes, même d�
 
 À la maison, vous préparez la liste : la recherche et les tuiles en haut, les articles par rayon en dessous, sans case à cocher. Au magasin, touchez **Aller faire les courses** en bas : cela ouvre les [courses](/fr/shopping/store) sur une page à part. WuselWall retient sur cet appareil où vous en étiez.
 
+Si votre famille n’a pas besoin de liste de courses, les parents désactivent **Liste de courses** dans [Paramètres → Famille → Fonctions](/fr/settings/household#functions). Elle disparaît alors de tous les écrans, y compris l’avis « … fait les courses » ; rien n’est supprimé, et une fois réactivée, la liste revient avec tous ses articles, ses tuiles et les mots appris.
+
 <Shot name="shopping-phone" alt="La liste en mode Préparer : les tuiles de produits et les articles classés par rayon" />
 
 ## Les tuiles {#tiles}
