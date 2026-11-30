@@ -204,6 +204,22 @@ const scrollDown = async (page, px = 600) => {
   await page.mouse.wheel(0, px);
   await settle(page);
 };
+// Scrolls until a control (a button, or any labelled node when `name` is a RegExp) is fully on screen.
+// The semantics tree keeps nodes that are scrolled away, so the test is the box, not the presence.
+const scrollToButton = async (page, name, { exact = true } = {}) => {
+  const vp = page.viewportSize();
+  const target = page.getByRole('button', { name, exact }).first();
+  const box = async () => target.boundingBox({ timeout: 2000 }).catch(() => null);
+  for (let i = 0; i < 60; i++) {
+    const b = await box();
+    if (b && b.y >= 80 && b.y + b.height < vp.height * 0.85) break;
+    await page.mouse.move(4, vp.height * 0.6);
+    await page.mouse.wheel(0, b && b.y < 80 ? -300 : 500);
+    await settle(page);
+  }
+};
+// The kid home's tile is named by its whole text (title, balance, goal): match the start of it.
+const scrollToTile = (page, title) => scrollToButton(page, new RegExp(`^${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`), { exact: false });
 // Scrolls until a heading is on screen, then brings it near the top. The semantics tree
 // keeps nodes that are scrolled away, so the test is the heading's box, not its presence.
 // The wheel turns at the left edge, where no control (a stepper, a time field) takes it,
@@ -467,6 +483,22 @@ const shots = [
   // The card sits below the first steps card: scroll until its "still to do" label is near the top.
   { name: 'today-trip', scenario: 'adult', viewport: PHONE, steps: async (p, t) => { await tapAny(p, t.today); await scrollToHeading(p, t.tripTodayTodos, 200); await p.mouse.move(0, 0); await settle(p); } },
   { name: 'settings-services', scenario: 'adult', viewport: PHONE, route: '/settings/services' },
+  // Pocket money (specs/31): the demo switches the module on with `pocketmoney=on`. The daughter (nine, so
+  // her simple view) has asked for 12 and saves for a Lego set; the son saves for a football.
+  { name: 'pocket-money-list', scenario: 'adult', viewport: PHONE, query: 'pocketmoney=on', route: '/pocket-money' },
+  { name: 'pocket-money-account', scenario: 'adult', viewport: PHONE, query: 'pocketmoney=on', route: '/pocket-money/child/p-daughter' },
+  // The regular amount's form opens from its button further down the account.
+  { name: 'pocket-money-rule', scenario: 'adult', viewport: PHONE, query: 'pocketmoney=on', route: '/pocket-money/child/p-daughter', steps: async (p, t) => { await tapAny(p, t.moneyRuleChange, { exact: true }); await p.mouse.move(0, 0); await settle(p); } },
+  { name: 'pocket-money-book', scenario: 'adult', viewport: PHONE, query: 'pocketmoney=on', route: '/pocket-money/child/p-daughter', steps: async (p, t) => { await tapAny(p, t.moneyBook, { exact: true }); await p.mouse.move(0, 0); await settle(p); } },
+  { name: 'pocket-money-goal', scenario: 'adult', viewport: PHONE, query: 'pocketmoney=on', route: '/pocket-money/child/p-daughter', steps: async (p, t) => { await tapAny(p, t.moneyGoalChange, { exact: true }); await p.mouse.move(0, 0); await settle(p); } },
+  // Today holds the card of the daughter's request; Decide opens the request with Pay out and Decline.
+  { name: 'pocket-money-request', scenario: 'adult', viewport: PHONE, query: 'pocketmoney=on', steps: async (p, t) => { await tapAny(p, t.today); await scrollToButton(p, t.moneyDecide); await p.mouse.move(0, 0); await settle(p); } },
+  { name: 'pocket-money-decide', scenario: 'adult', viewport: PHONE, query: 'pocketmoney=on', steps: async (p, t) => { await tapAny(p, t.today); await scrollToButton(p, t.moneyDecide); await tapAny(p, t.moneyDecide, { exact: true }); await p.mouse.move(0, 0); await settle(p); } },
+  // The children's shared tablet: the daughter taps her name; her tile sits at the end of the simple view.
+  { name: 'pocket-money-kid-simple', scenario: 'kid', viewport: TABLET, query: 'pocketmoney=on', steps: async (p, t) => { await press(p, t.daughter); await scrollToTile(p, t.moneyMine); await p.mouse.move(0, 0); await settle(p); } },
+  // Thirteen, she has the regular children's home ("Mein Tag") with the same tile.
+  { name: 'pocket-money-kid', scenario: 'kid', viewport: TABLET, query: 'pocketmoney=on&daughterturns=13', steps: async (p, t) => { await press(p, t.daughter); await scrollToTile(p, t.moneyMine); await p.mouse.move(0, 0); await settle(p); } },
+  { name: 'pocket-money-settings', scenario: 'adult', viewport: PHONE, query: 'pocketmoney=on', route: '/settings/pocket-money' },
 ];
 
 // Capture these additional phone views only when explicitly requested.
@@ -506,6 +538,15 @@ for (const lang of Object.keys(T)) {
   T[lang].allPictures = arb.eventIconMoreTooltip;
   T[lang].kidSimpleTomorrow = arb.kidSimpleTomorrow;
   T[lang].pictureTitle = { de: 'Kino mit Emma', en: 'Cinema with Olivia', fr: 'Cinéma avec Emma', es: 'Cine con Olivia' }[lang];
+}
+// The pocket money shots tap the app's own words.
+for (const lang of Object.keys(T)) {
+  const arb = JSON.parse(fs.readFileSync(`app/l10n/app_${lang}.arb`, 'utf8'));
+  T[lang].moneyBook = arb.pocketMoneyBook;
+  T[lang].moneyRuleChange = arb.pocketMoneyRuleChange;
+  T[lang].moneyGoalChange = arb.pocketMoneyGoalChange;
+  T[lang].moneyDecide = arb.pocketMoneyNoticeDecide;
+  T[lang].moneyMine = arb.pocketMoneyMine;
 }
 const RITUALS = {
   de: { tradition: 'Familientradition', newTradition: 'Neue Tradition', wishTitle: 'Dein Wunschessen', blankEvent: 'Ohne Vorlage' },
