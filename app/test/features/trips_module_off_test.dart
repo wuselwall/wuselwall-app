@@ -210,7 +210,7 @@ void main() {
       );
       await c.read(serviceSetupProvider.future);
 
-      expect(c.read(tripServicesOnProvider), isFalse);
+      expect(c.read(servicesOnProvider), isFalse);
       for (final capability in ServiceCapability.values) {
         expect(
           c.read(tripServiceOffersProvider(capability)),

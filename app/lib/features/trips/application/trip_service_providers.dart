@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/core/time/clock.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/services/application/service_providers.dart';
@@ -15,19 +14,14 @@ import 'package:wuselwall/features/trips/domain/trip_dates.dart';
 /// lost connection all end as "nothing to show", never as an error in the page. A last good
 /// answer is read from the cache when offline.
 
-/// Whether the trip pages use the opt-in services at all: the family has the module
-/// `services` (Wetter und Karten) on. While it is off the trip pages show no weather, place
-/// search, route or map, and no hint to set one up (ADR-024: trips `uses` services).
-final tripServicesOnProvider = Provider<bool>(
-  (ref) => ref.watch(moduleOnProvider('services')),
-);
-
-/// Whether the trip pages offer [capability]: the services module is on and some enabled
-/// provider of the household serves it.
+/// Whether the trip pages offer [capability]: the services module is on
+/// ([servicesOnProvider], ADR-024: trips `uses` services) and some enabled provider of the
+/// household serves it. While the module is off the trip pages show no weather, place
+/// search, route or map, and no hint to set one up.
 final tripServiceOffersProvider = Provider.autoDispose
     .family<bool, ServiceCapability>(
       (ref, capability) =>
-          ref.watch(tripServicesOnProvider) &&
+          ref.watch(servicesOnProvider) &&
           ref.watch(serviceOffersProvider(capability)),
     );
 

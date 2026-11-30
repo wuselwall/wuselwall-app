@@ -125,7 +125,7 @@ class _TripDiscoverPageState extends ConsumerState<TripDiscoverPage> {
     });
     final result = ref.watch(tripDiscoverProvider(args));
     // Without the services module the page names no service and points to none.
-    final servicesOn = ref.watch(tripServicesOnProvider);
+    final servicesOn = ref.watch(servicesOnProvider);
     final home = ref.watch(tripHomeProvider);
     final wishes = _wishCount(_filters);
     return ListView(
