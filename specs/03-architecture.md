@@ -168,7 +168,7 @@ project.
 | `meals` (Essen) | `meals` | – | `shopping` |
 | `school` (Stundenplan) | `school` | – | – |
 | `trips` (Reisen) | `trips` | – | `services`, `shopping` |
-| `rituals` (Rituale) | `rituals` | – | `meals`, `tasks` |
+| `rituals` (Rituale) | `rituals` | – | `meals`, `school`, `tasks`, `trips` |
 | `services` (Wetter und Karten) | `services` | – | – |
 | `assistants` (Siri und Assistenten) | `shortcuts` | – | – |
 

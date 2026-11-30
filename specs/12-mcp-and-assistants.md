@@ -265,7 +265,11 @@ stays revoked after the module is switched on again.
 **Not guarded:** `app.proposal` belongs to the timetable import (module `school`) although an
 assistant may write one through `api.mcp_propose`; that call is refused earlier, by
 `app.key_actor`. The module has no job. The per-topic answers (chores, meals, the timetable,
-the shopping list) follow their own modules' switches.
+the shopping list) follow their own modules' switches: `app.key_context` leaves a part empty
+while its module is off (combined in `20261130120000_modules_together.sql`, pgTAP
+`380_modules_together`), and a shortcut's write refused by another module's switch (Siri adding
+to a shopping list the family switched off) answers with status 403 that this function is
+switched off, naming it as the app does (`moduleOff` in `_shared/shortcuts_{de,en,fr,es}.ts`).
 
 In the app, `shortcutTokensProvider` reads nothing while the module is off and the key page
 says that the function is off (`moduleOffNote`) and offers no new key.

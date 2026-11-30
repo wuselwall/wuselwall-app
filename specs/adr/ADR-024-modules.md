@@ -137,3 +137,8 @@ itself.
   the shells keep the last word on layout.
 - Every write function of a module gains one check; the family guide says "if … is switched
   on" where it describes a module.
+- *2026-11-30.* The guard also stops data backfills: a later migration that updates or inserts
+  rows of a guarded table for every household fails with `WW-MOD-001` as soon as one family has
+  switched that module off. Such a migration disables the table's `module_guard` trigger around
+  its backfill (`alter table … disable trigger module_guard`, then `enable` again in the same
+  migration).

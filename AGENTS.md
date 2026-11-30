@@ -382,7 +382,14 @@ See [specs/03-architecture.md](specs/03-architecture.md),
   `moduleOfSettingKey`. On the server a module's migration calls
   `app.module_guard('app.<table>', '<id>')` for each of its tables (writes refuse with
   `WW-MOD-001`, devices read nothing, data stays) and its jobs skip households where
-  `app.module_on` is false.
+  `app.module_on` is false. All eight modules' tables are guarded (migrations
+  `20261130110000`–`20261130117000`; the functions several of them changed are combined in
+  `20261130120000_modules_together.sql`), and each module's own providers are idle while it is
+  off. Another module puts items on a shopping list only through the intake contract
+  `app.shopping_intake`; pausing Ämtli costs no joker and breaks no streak (`app.tasks_pause`).
+  A migration that updates a guarded table for every household (a backfill) must disable the
+  `module_guard` trigger around that update, or it fails for families that switched the module
+  off.
 - **No household is hard-coded.** Anything one household would answer differently from
   another is a setting with a curated default ([specs/20](specs/21-household-settings.md)):
   a `setting_definition` row written by a migration, read through `api.settings`. Never
