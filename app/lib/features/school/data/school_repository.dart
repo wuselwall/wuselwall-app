@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wuselwall/core/error/result.dart';
 import 'package:wuselwall/core/supabase/api_client.dart';
 import 'package:wuselwall/core/supabase/supabase_providers.dart';
+import 'package:wuselwall/features/region/data/holidays_repository.dart';
 import 'package:wuselwall/features/school/domain/school_models.dart';
 
 /// Reads the Stundenplan's `api` views and `school-week`; writes through the `api`
@@ -61,12 +62,9 @@ class SchoolRepository {
     build: (q) => q.order('on_date'),
   );
 
-  Future<Result<List<HolidayRecord>>> holidays() => _api.select(
-    'school_holidays',
-    cacheKey: 'school-holidays',
-    parse: HolidayRecord.fromJson,
-    build: (q) => q.order('starts_on'),
-  );
+  /// The holidays are core (ADR-024): read as the region reads them.
+  Future<Result<List<HolidayRecord>>> holidays() =>
+      HolidaysRepository(_api).holidays();
 
   /// All eight views, for the section, the editor and the setup page. A failure of any
   /// view fails the set (the views are read together).

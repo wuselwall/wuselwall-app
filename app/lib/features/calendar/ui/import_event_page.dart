@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:timezone/timezone.dart' as tz;
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/core/error/result.dart';
@@ -16,6 +17,7 @@ import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/board/ui/board_primitives.dart';
 import 'package:wuselwall/features/calendar/application/calendar_providers.dart';
+import 'package:wuselwall/features/calendar/application/calendar_slots.dart';
 import 'package:wuselwall/features/calendar/application/event_import_providers.dart';
 import 'package:wuselwall/features/calendar/application/event_share_providers.dart';
 import 'package:wuselwall/features/calendar/data/calendar_repository.dart';
@@ -25,8 +27,6 @@ import 'package:wuselwall/features/calendar/ui/event_edit_args.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
-import 'package:wuselwall/features/trips/application/trip_providers.dart';
-import 'package:wuselwall/features/trips/ui/trip_import_sheet.dart';
 
 /// "Termin übernehmen" (specs/05 "Sharing one event", the receiving side): shows the one
 /// event of a calendar file somebody sent, and adds it to the family calendar as the
@@ -180,10 +180,15 @@ class _ImportEventPageState extends ConsumerState<ImportEventPage> {
     final event = _event;
     final problem = _problem;
     final copy = _copy;
-    // Upcoming trips this file's events can be added to (specs/30).
-    final toTrip =
-        ref.watch(tripsOfferedProvider) &&
-        ref.watch(upcomingTripsProvider).isNotEmpty;
+    // Where else the file can go (an upcoming trip, specs/30), and which of those takes
+    // a file of several events.
+    final destinations = [
+      for (final d in ref.slot(eventFileDestinationSlot))
+        if (d.offered(ref)) d,
+    ];
+    final takesSeveral = destinations
+        .where((d) => d.takesSeveral != null)
+        .firstOrNull;
 
     Widget body;
     final known =
@@ -194,11 +199,12 @@ class _ImportEventPageState extends ConsumerState<ImportEventPage> {
       body = const Center(child: CircularProgressIndicator());
     } else if (!ref.watch(canImportEventProvider)) {
       body = _Note(text: l10n.eventImportParentsOnly);
-    } else if (problem == IcsImportProblem.severalEvents && toTrip) {
+    } else if (problem == IcsImportProblem.severalEvents &&
+        takesSeveral != null) {
       // A booking's file often holds several events: they can go into a trip (specs/30).
       body = _Note(
-        text: l10n.tripImportSeveral,
-        action: _TripImportButton(bytes: widget.bytes, filled: true),
+        text: takesSeveral.takesSeveral!(l10n),
+        action: takesSeveral.button(widget.bytes, filled: true),
       );
     } else if (problem != null) {
       body = _Note(text: _problemText(context, problem));
@@ -328,9 +334,9 @@ class _ImportEventPageState extends ConsumerState<ImportEventPage> {
                 copy == null ? l10n.eventImportAdd : l10n.eventImportUpdate,
               ),
             ),
-            if (toTrip) ...[
+            for (final d in destinations) ...[
               const SizedBox(height: Tokens.space2),
-              _TripImportButton(bytes: widget.bytes),
+              d.button(widget.bytes, filled: false),
             ],
           ],
         ],
@@ -375,29 +381,4 @@ class _Note extends StatelessWidget {
       ),
     ),
   );
-}
-
-/// "Zur Reise hinzufügen": the file's events become entries of an upcoming trip.
-class _TripImportButton extends StatelessWidget {
-  const _TripImportButton({required this.bytes, this.filled = false});
-
-  final Uint8List bytes;
-  final bool filled;
-
-  @override
-  Widget build(BuildContext context) {
-    void open() => unawaited(addCalendarFileToTrip(context, bytes));
-    final label = Text(context.l10n.tripImportAction);
-    return filled
-        ? FilledButton(
-            key: const ValueKey('import-event-to-trip'),
-            onPressed: open,
-            child: label,
-          )
-        : OutlinedButton(
-            key: const ValueKey('import-event-to-trip'),
-            onPressed: open,
-            child: label,
-          );
-  }
 }

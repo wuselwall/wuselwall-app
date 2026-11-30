@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
@@ -9,12 +8,12 @@ import 'package:wuselwall/core/ui/emoji_picture.dart';
 import 'package:wuselwall/core/ui/whole_words_text.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/board/ui/board_primitives.dart';
+import 'package:wuselwall/features/calendar/application/calendar_slots.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/calendar/domain/event_icons.dart';
 import 'package:wuselwall/features/calendar/ui/event_edit_args.dart';
 import 'package:wuselwall/features/calendar/ui/imported_occurrence_sheet.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
-import 'package:wuselwall/features/trips/application/trip_providers.dart';
 
 /// Below this column width an appointment shows no words: a timed block its picture
 /// or its first attendee's initial, an all-day chip its picture or mark, a presence
@@ -298,16 +297,16 @@ class OccurrenceTile extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(6),
           // Imported appointments are read-only: they open the source's details, never
-          // the editor. A trip's appointment opens the trip (specs/30).
+          // the editor. A module may open its own appointment itself (a trip's opens the
+          // trip, specs/30).
           onTap: imported
               ? () => showImportedOccurrenceSheet(context, occurrence)
               : () {
-                  final trip = occurrence.tripId;
-                  if (trip != null &&
-                      ProviderScope.containerOf(context)
-                          .read(tripsOfferedProvider)) {
-                    context.push(Routes.tripPath(trip));
-                    return;
+                  for (final open in readSlot(
+                    context,
+                    calendarOccurrenceOpenSlot,
+                  )) {
+                    if (open(context, occurrence)) return;
                   }
                   context.push(
                     Routes.eventEdit,
