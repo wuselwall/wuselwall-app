@@ -56,7 +56,7 @@ Not every family needs everything. Under **Settings → Family → Functions**, 
 
 Under each switch a note says: “Off: gone from every screen. Nothing is deleted.” When you switch a function off, its tab disappears from the home screen and its group disappears from the settings. Everything you entered stays saved; switch the function on again and it is all back.
 
-Only parents can change the functions. The calendar and Wusel are always there and have no switch.
+Only parents can change the functions. The calendar and Wusel are always there and have no switch. A new family chooses its functions when it is created, on a page of its own after **Who else is in your family?** ([Creating a new family](/en/guide/setup#_2-creating-a-new-family)).
 
 A switched-off function is gone everywhere: on **Today**, in the calendar, in the search, in the reminders, on the wall display and on the children’s home screen. A server older than this version does not have the **Functions** section yet.
 

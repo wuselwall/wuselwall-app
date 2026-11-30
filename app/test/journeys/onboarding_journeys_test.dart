@@ -20,7 +20,9 @@ import 'package:wuselwall/features/invitations/domain/invitation.dart';
 
 import '../support/fake_invitations.dart';
 import '../support/fake_pairing.dart';
+import '../support/fake_tasks.dart';
 import '../support/fakes.dart';
+import '../support/module_settings.dart';
 import 'screen_log.dart';
 
 // The budgets of NFR-17 (specs/02) for the three onboarding journeys of specs/20, driven
@@ -102,6 +104,27 @@ class _JourneyInvitations extends FakeInvitationRepository {
 
 const _codeTitle = 'Code aus der E-Mail';
 const _choiceTitle = 'Wie möchtest du dich künftig anmelden?';
+const _functionsTitle = 'Was soll WuselWall für euch tun?';
+
+/// A server with the switches of ADR-024: its catalogue has `module.<id>` for every module,
+/// all on by default, and it takes a setting.
+FakeTasksApi _serverWithSwitches() => FakeTasksApi(
+  tables: {'settings': moduleSettingRows()},
+  replies: {'set_setting': null},
+);
+
+/// The choice of functions after H2: everything is chosen as the server has it, and
+/// continuing without a change writes nothing.
+Future<void> _passFunctions(WidgetTester t, FakeTasksApi api) async {
+  expect(find.text(_functionsTitle), findsOneWidget);
+  for (final id in allModuleIds) {
+    expect(find.byKey(ValueKey('function-$id')), findsOneWidget);
+  }
+  await t.ensureVisible(find.text('Weiter'));
+  await t.tap(find.text('Weiter'));
+  await t.pumpAndSettle();
+  expect(api.named('set_setting'), isEmpty);
+}
 
 /// The overrides of a signed-out start whose sign-in works.
 List<Override> _journeyOverrides(
@@ -149,10 +172,14 @@ Future<void> _answerE3(WidgetTester t, ScreenLog log) async {
 }
 
 void main() {
+  // The budget was 3 until the family chose its functions in onboarding (issue #344): the
+  // choice is the one screen added, deliberately, after H2.
   group(
-    'J1 — start a family: at most 3 screens after sign-in, only names typed',
+    'J1 — start a family: at most 4 screens after sign-in, only names typed',
     () {
-      testWidgets('front door → E1 → E2 → E3 → H1 → H2 → Today', (t) async {
+      testWidgets('front door → E1 → E2 → E3 → H1 → H2 → functions → Today', (
+        t,
+      ) async {
         final identity = _JourneyIdentity();
         final household = FakeHouseholdOnboardingRepository(
           identity: identity,
@@ -166,9 +193,11 @@ void main() {
             givenName: 'Daniel',
           ),
         );
+        final api = _serverWithSwitches();
         late ProviderContainer container;
         container = await pumpApp(
           t,
+          tasks: api,
           overrides: _journeyOverrides(
             () => container,
             identity,
@@ -207,16 +236,26 @@ void main() {
         await t.tap(find.text('Fertig'));
         await t.pumpAndSettle();
 
+        // The functions: one tap when everything stays as it is.
+        await _passFunctions(t, api);
+
         expect(find.byType(RegisterHomePage), findsOneWidget);
         final screens = log.after('signed in');
-        expect(screens, [Routes.newFamily, Routes.welcomeMembers, Routes.home]);
-        expect(screens.length, lessThanOrEqualTo(3));
+        expect(screens, [
+          Routes.newFamily,
+          Routes.welcomeMembers,
+          Routes.welcomeFunctions,
+          Routes.home,
+        ]);
+        expect(screens.length, lessThanOrEqualTo(4));
       });
     },
   );
 
   group('J1 without mail — a password instead of E2 and E3 (Q48)', () {
-    testWidgets('front door → E1 (new account) → H1 → H2 → Today', (t) async {
+    testWidgets('front door → E1 (new account) → H1 → H2 → functions → Today', (
+      t,
+    ) async {
       final identity = _JourneyIdentity();
       final household = FakeHouseholdOnboardingRepository(
         identity: identity,
@@ -229,9 +268,11 @@ void main() {
           givenName: 'Daniel',
         ),
       );
+      final api = _serverWithSwitches();
       late ProviderContainer container;
       container = await pumpApp(
         t,
+        tasks: api,
         overrides: _journeyOverrides(
           () => container,
           identity,
@@ -248,6 +289,7 @@ void main() {
               apiVersion: 1,
               minAppVersion: '1.0.0',
               emailCode: false,
+              features: const ['modules'],
             ),
           ),
         ),
@@ -273,11 +315,13 @@ void main() {
       expect(find.text('Wer gehört noch zu euch?'), findsOneWidget);
       await t.tap(find.text('Fertig'));
       await t.pumpAndSettle();
+      await _passFunctions(t, api);
 
       expect(find.byType(RegisterHomePage), findsOneWidget);
       expect(log.after('signed in'), [
         Routes.newFamily,
         Routes.welcomeMembers,
+        Routes.welcomeFunctions,
         Routes.home,
       ]);
     });
@@ -297,9 +341,12 @@ void main() {
           LinkVerdict.proceed,
         ),
       );
+      // A server with the switches: an invited member still never chooses them.
+      final api = _serverWithSwitches();
       late ProviderContainer container;
       container = await pumpApp(
         t,
+        tasks: api,
         overrides: _journeyOverrides(
           () => container,
           identity,
@@ -341,6 +388,7 @@ void main() {
 
       expect(invitations.accepted, hasLength(1));
       expect(find.byType(RegisterHomePage), findsOneWidget);
+      expect(find.text(_functionsTitle), findsNothing);
       final screens = log.after('signed in');
       expect(screens, [Routes.joinInvite, Routes.home]);
       expect(screens.length, lessThanOrEqualTo(2));

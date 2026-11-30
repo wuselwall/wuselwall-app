@@ -71,7 +71,13 @@ Si cierras la aplicación aquí, el nombre de la familia, tu nombre, tu color y 
 
 Toca **Crear familia**. Si la confirmación tarda más de 15 segundos, aparece un aviso con opciones para indicar que recibiste una invitación o cerrar sesión. El botón de creación sigue bloqueado para evitar duplicados. Si llega la confirmación después, la app continúa sola.
 
-A continuación, añade por nombre a los niños y otros adultos; podrás invitar a estos después. También puedes saltar este paso. El móvil se convierte en tu dispositivo personal, con un nombre automático editable en los ajustes. Se abre **Hoy**.
+A continuación, añade por nombre a los niños y otros adultos; podrás invitar a estos después. También puedes saltar este paso. Después, WuselWall pregunta una vez: **¿Qué queréis que haga WuselWall?** Cada función de la app es un mosaico con su nombre y una frase. Lo que vuestro servidor activa para una familia nueva ya está elegido, normalmente todo. Toca un mosaico para quitarlo o volver a elegirlo y luego **Continuar**. Lo que quitas desaparece de la app; no se borra nada, ni siquiera los ejemplos ya creados. Si lo dejas todo como está, **Continuar** no cambia nada. Podéis cambiarlo cuando queráis en [Ajustes → Familia → Funciones](/es/settings/household#functions).
+
+<Shot name="functions-choice" alt="¿Qué queréis que haga WuselWall? Las funciones como mosaicos, todas elegidas" />
+
+Esta página aparece una sola vez y solo en el móvil que creó la familia. Quien se une por invitación, un dispositivo conectado y una familia que ya usa WuselWall no la ven nunca. Si cierras la app antes, vuelve a aparecer en el siguiente inicio. Si no se puede guardar, vuelve a intentarlo o sigue con **Continuar de todos modos**. Un servidor que aún no conoce las funciones se salta esta página.
+
+El móvil se convierte en tu dispositivo personal, con un nombre automático editable en los ajustes. Se abre **Hoy**.
 
 ## 3. Unirse a una familia {#_3-joining-a-family}
 

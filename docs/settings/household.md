@@ -56,7 +56,7 @@ Nicht jede Familie braucht alles. Unter **Einstellungen → Familie → Funktion
 
 Unter jedem Schalter steht der Hinweis: „Aus: verschwindet überall in der App. Gelöscht wird nichts.“ Schaltest du eine Funktion aus, verschwindet ihr Tab auf dem Startbildschirm und ihre Gruppe in den Einstellungen. Alles, was ihr eingetragen habt, bleibt gespeichert; schaltest du sie wieder ein, ist alles wieder da.
 
-Nur Eltern können die Funktionen ändern. Der Kalender und Wusel sind immer da und haben keinen Schalter.
+Nur Eltern können die Funktionen ändern. Der Kalender und Wusel sind immer da und haben keinen Schalter. Eine neue Familie wählt ihre Funktionen schon beim Anlegen, auf einer eigenen Seite nach **Wer gehört noch zu euch?** ([Neue Familie anlegen](/guide/setup#_2-neue-familie-anlegen)).
 
 Eine ausgeschaltete Funktion ist überall weg: auf **Heute**, im Kalender, in der Suche, in den Erinnerungen, auf der Wandanzeige und auf dem Startbildschirm der Kinder. Ein Server, der älter ist als diese Version, hat den Abschnitt **Funktionen** noch nicht.
 

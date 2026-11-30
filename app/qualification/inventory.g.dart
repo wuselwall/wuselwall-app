@@ -11,6 +11,7 @@ import 'package:wuselwall/features/calendar/ui/settings/external_calendar_form_p
 import 'package:wuselwall/features/calendar/ui/settings/external_calendars_page.dart';
 import 'package:wuselwall/features/calendar/ui/settings/feed_tokens_page.dart';
 import 'package:wuselwall/features/household/ui/deleted_family_page.dart';
+import 'package:wuselwall/features/household/ui/functions_page.dart';
 import 'package:wuselwall/features/household/ui/members_page.dart';
 import 'package:wuselwall/features/household/ui/new_family_page.dart';
 import 'package:wuselwall/features/identity/ui/device_pair_page.dart';
@@ -79,6 +80,7 @@ bool isQualificationDestination(Widget widget, String name) => switch (name) {
   'FamilyPage' => widget is FamilyPage,
   'FeedTokensPage' => widget is FeedTokensPage,
   'FirstRunPage' => widget is FirstRunPage,
+  'FunctionsPage' => widget is FunctionsPage,
   'ImportEventPage' => widget is ImportEventPage,
   'InviteCodePage' => widget is InviteCodePage,
   'InvitePendingPage' => widget is InvitePendingPage,
@@ -146,6 +148,7 @@ const qualificationFixtureRoutes = <String, String>{
   'join-invite': '/setup/join',
   'invite-code': '/setup/invite',
   'welcome-members': '/welcome/members',
+  'welcome-functions': '/welcome/functions',
   'family-members': '/settings/members',
   'member-edit': '/settings/member',
   'shopping-list-edit': '/shopping/list',

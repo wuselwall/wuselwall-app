@@ -97,6 +97,12 @@ Bestätigung später, geht die App von selbst weiter.
 
 Tippe auf **Familie anlegen**. Dann kommt die Seite **Wer gehört noch zu euch?**: Trage Kinder und weitere Erwachsene mit Namen ein, damit sie in den Listen auftauchen. Erwachsene kannst du auch später einladen; mit **Überspringen** geht es sofort weiter.
 
+Danach fragt WuselWall einmal: **Was soll WuselWall für euch tun?** Jede Funktion der App steht als Kachel da, mit ihrem Namen und einem Satz dazu. Ausgewählt ist, was euer Server für eine neue Familie einschaltet, normalerweise alles. Tippe auf eine Kachel, um sie ab- oder wieder anzuwählen, und dann auf **Weiter**. Was du abwählst, verschwindet aus der App; gelöscht wird nichts, auch nicht die Beispiele, die schon angelegt sind. Lässt du alles, wie es ist, ändert **Weiter** nichts. Ändern könnt ihr das jederzeit unter [Einstellungen → Familie → Funktionen](/settings/household#functions).
+
+<Shot name="functions-choice" alt="Was soll WuselWall für euch tun? Die Funktionen als Kacheln, alle ausgewählt" />
+
+Diese Seite kommt nur einmal und nur auf dem Handy, auf dem die Familie angelegt wurde. Wer per Einladung dazukommt, ein verbundenes Gerät und eine Familie, die WuselWall schon nutzt, sehen sie nie. Schließt du die App vorher, kommt sie beim nächsten Start noch einmal. Klappt das Speichern nicht, versuchst du es nochmal oder gehst mit **Trotzdem weiter** weiter. Ein Server, der die Funktionen noch nicht kennt, lässt die Seite aus.
+
 Dieses Handy wird dabei das **persönliche Handy** von dir. Es bekommt automatisch einen Namen wie „Thomas’ iPhone“, den du unter **Einstellungen → Geräte** ändern kannst. Danach öffnet sich der Tab **Heute**.
 
 ## 3. Einer Familie beitreten
