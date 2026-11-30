@@ -142,8 +142,11 @@ remains part of the release checklist.
 households' subscribed calendars) authenticate with `x-cron-secret`.
 [`infra/jobs/schedule.sql`](../infra/jobs/schedule.sql) schedules all three with pg_cron and
 pg_net, the secret in the jobs' text (not in Vault, whose key does not survive a restore on
-a new machine); `wuselwall install`, `update` and `restore` run it. A server
-may instead call them from the host's cron (`infra/cron/*.sh`) — never both.
+a new machine); `wuselwall install`, `update` and `restore` run it. The same file schedules
+`wuselwall-pocket-money` (daily at 00:30 UTC, [31](31-pocket-money.md#the-allowance)), which
+calls `app.pocket_money_book_due()` in the database as its owner: no function, no secret. A
+server may instead call them from the host's cron (`infra/cron/*.sh`; `pocket-money.sh` calls
+`api.pocket_money_nightly` with the service-role key) — never both.
 
 ### 3. First household
 
@@ -307,7 +310,8 @@ Order on a server, for the migrations and functions of the onboarding release:
    - `household-purge.sh`, daily at 04:00 (`0 4 * * *`): removes families deleted more than 14 days ago;
    - `calendar-import.sh`, hourly;
    - `holidays-sync.sh`, weekly;
-   - `tasks-nightly.sh`, daily at 03:00 (`0 3 * * *`).
+   - `tasks-nightly.sh`, daily at 03:00 (`0 3 * * *`);
+   - `pocket-money.sh`, daily at 00:30 (`30 0 * * *`), with the stack's `SERVICE_ROLE_KEY` instead of the secret (added 2026-11-30).
 4. On an existing server with mail, keep `ENABLE_EMAIL_AUTOCONFIRM=false`; without mail it is `true` (`wuselwall mail off`).
 5. Since 2026-10-17 (no Apple or Google sign-in): see [Retiring social sign-in on an existing server](#retiring-social-sign-in-on-an-existing-server); the update does it.
 
@@ -393,8 +397,8 @@ built 2026-10-14.* The project ships a **server release**, not a service.
   specs/20 needs since 2026-10-15; the access-token hook, TOTP, the compose overlay's
   limits, SMTP or the send-email hook, read back); the jobs and the setup token through the
   Management API's query endpoint; then a **verification**: the discovery document, each
-  of the four jobs called with the cron secret (200, so none is missing from the
-  `verify_jwt` list), four `cron.job` rows, sign-up on, and Auth's autoconfirm and the
+  of the four jobs that call a function called with the cron secret (200, so none is missing
+  from the `verify_jwt` list), five `cron.job` rows, sign-up on, and Auth's autoconfirm and the
   discovery document's `sign_in.email_code` matching the mail configured; optionally the web
   app on GitHub Pages.
 - **Compatibility:** a migration that changes the app–server contract raises `api_version`

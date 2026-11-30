@@ -107,6 +107,9 @@ abstract final class Routes {
   static const settingsServer = '/settings/server';
   static const settingsHelp = '/settings/help';
 
+  /// The group pocket money adds while it is on (specs/31).
+  static const settingsPocketMoney = '/settings/pocket-money';
+
   // Pages inside a group.
   static const familyProfile = '/settings/family/profile';
   static const settingsMembers = '/settings/members';
@@ -180,6 +183,16 @@ abstract final class Routes {
 
   /// The entry page of the trip [id]; pass a `TripEntryArgs` as the `extra`.
   static String tripEntryPath(String id) => '${tripPath(id)}/entry';
+
+  /// Pocket money (specs/31): every child's account for the adults, a guardian's page.
+  static const pocketMoney = '/pocket-money';
+
+  /// One child's account. [pocketMoneyChild] fills the id in.
+  static const pocketMoneyChildTemplate = '/pocket-money/child/:id';
+
+  /// The account of the child [id].
+  static String pocketMoneyChild(String id) =>
+      '$pocketMoney/child/${Uri.encodeComponent(id)}';
 
   /// The windows page, for the idea [tripId] when given.
   static String tripWindowsPath({String? tripId}) => tripId == null

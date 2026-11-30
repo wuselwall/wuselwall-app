@@ -102,6 +102,10 @@ itself.
 ## Compatibility
 
 - A server without the module catalogue counts as "everything on"; the app shows no switches.
+  A module newer than the switches that starts off (pocket money, specs/31) says so in its
+  manifest (`onWithoutSwitch: false`): once the settings have loaded without its switch it
+  is off. While the settings load every module counts as on, so a link opened at the start
+  reaches its page.
 - An older app against a server where a module is off still shows the tab; reads come back
   empty and writes fail with `WW-MOD-001`. The migration that brings the switch raises
   `api_version`.

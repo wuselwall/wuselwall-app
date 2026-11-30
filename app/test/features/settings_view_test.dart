@@ -219,8 +219,13 @@ void main() {
 
       expect(store.view, SettingsView.advanced);
       for (final group in SettingsGroup.values) {
-        // The server group only exists for a build that chose its server.
+        // The server group only exists for a build that chose its server; pocket
+        // money's only while the family has switched it on (it starts off, specs/31).
         if (group == SettingsGroup.server) continue;
+        if (group == SettingsGroup.pocketMoney) {
+          expect(groupTile(group), findsNothing, reason: group.name);
+          continue;
+        }
         expect(groupTile(group), findsOneWidget, reason: group.name);
       }
       expect(find.text(_de.settingsViewMoreHint), findsNothing);

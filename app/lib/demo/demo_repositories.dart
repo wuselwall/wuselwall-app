@@ -10,6 +10,7 @@ import 'package:wuselwall/demo/demo_data.dart';
 import 'package:wuselwall/demo/demo_english.dart';
 import 'package:wuselwall/demo/demo_external_calendars.dart';
 import 'package:wuselwall/demo/demo_holidays.dart';
+import 'package:wuselwall/demo/demo_pocket_money.dart';
 import 'package:wuselwall/demo/demo_trips.dart';
 import 'package:wuselwall/features/account/data/account_admin_repository.dart';
 import 'package:wuselwall/features/account/domain/member_security.dart';
@@ -762,7 +763,7 @@ const _catalogue = <_Definition>[
     constraints: {},
     selfService: false,
   ),
-  // The family's functions (ADR-024), all on.
+  // The family's functions (ADR-024), all on but pocket money, which starts off.
   (
     key: 'module.school',
     scope: SettingScope.household,
@@ -826,6 +827,57 @@ const _catalogue = <_Definition>[
     defaultValue: true,
     constraints: {},
     selfService: false,
+  ),
+  (
+    key: 'module.pocket_money',
+    scope: SettingScope.household,
+    type: SettingType.boolean,
+    defaultValue: false,
+    constraints: {},
+    selfService: false,
+  ),
+  // Pocket money's own settings (specs/31), shown while the module is on.
+  (
+    key: 'pocket_money.currency',
+    scope: SettingScope.household,
+    type: SettingType.enumeration,
+    defaultValue: 'EUR',
+    constraints: {
+      'values': ['CHF', 'EUR', 'GBP', 'USD'],
+    },
+    selfService: false,
+  ),
+  (
+    key: 'pocket_money.allow_advance',
+    scope: SettingScope.household,
+    type: SettingType.boolean,
+    defaultValue: false,
+    constraints: {},
+    selfService: false,
+  ),
+  (
+    key: 'pocket_money.on_wall',
+    scope: SettingScope.household,
+    type: SettingType.boolean,
+    defaultValue: false,
+    constraints: {},
+    selfService: false,
+  ),
+  (
+    key: 'notify.pocket_money_request',
+    scope: SettingScope.member,
+    type: SettingType.boolean,
+    defaultValue: true,
+    constraints: {},
+    selfService: true,
+  ),
+  (
+    key: 'notify.pocket_money_booked',
+    scope: SettingScope.member,
+    type: SettingType.boolean,
+    defaultValue: true,
+    constraints: {},
+    selfService: true,
   ),
   (
     key: 'board.member_label',
@@ -1321,12 +1373,15 @@ List<SettingEntry> demoSettingCatalogue() => [
 class DemoHouseholdSettingsRepository implements HouseholdSettingsRepository {
   /// [kidShopping]: the family has switched on the shopping list for children.
   /// [kidCalendar]: false when it has switched off their look ahead.
+  /// [pocketMoney]: the family has switched pocket money on (it starts off).
   DemoHouseholdSettingsRepository({
     bool kidShopping = false,
     bool kidCalendar = true,
+    bool pocketMoney = false,
   }) : _rows = [
          for (final e in demoSettingCatalogue())
-           if (_changed(e.key, kidShopping, kidCalendar) case final value?)
+           if (_changed(e.key, kidShopping, kidCalendar, pocketMoney)
+               case final value?)
              SettingEntry(
                key: e.key,
                scope: e.scope,
@@ -1342,12 +1397,20 @@ class DemoHouseholdSettingsRepository implements HouseholdSettingsRepository {
        ];
 
   /// The value a scenario sets for [key], null where it keeps the default.
-  static bool? _changed(String key, bool kidShopping, bool kidCalendar) =>
-      switch (key) {
-        'household.kid_shopping' when kidShopping => true,
-        'household.kid_calendar' when !kidCalendar => false,
-        _ => null,
-      };
+  static Object? _changed(
+    String key,
+    bool kidShopping,
+    bool kidCalendar,
+    bool pocketMoney,
+  ) => switch (key) {
+    'household.kid_shopping' when kidShopping => true,
+    'household.kid_calendar' when !kidCalendar => false,
+    'module.pocket_money' when pocketMoney => true,
+    // The first booking fixed the demo family's currency.
+    'pocket_money.currency' when pocketMoney =>
+      DemoPocketMoneyRepository.currency,
+    _ => null,
+  };
 
   final List<SettingEntry> _rows;
 

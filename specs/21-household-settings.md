@@ -122,7 +122,7 @@ while it is on.
 | Key | Scope | Default | Values | Why |
 |---|---|---|---|---|
 | `module.tasks`, `module.shopping`, `module.meals`, `module.school`, `module.trips`, `module.rituals`, `module.services`, `module.assistants` | household | on for existing families; chosen at household creation by new ones | on · off | Families differ in what they want from the app; a function nobody uses is clutter on every screen |
-| `module.<id>` of a module added by a later release | household | off | on · off | A new function is offered, not imposed |
+| `module.<id>` of a module added by a later release: `module.pocket_money` (migration `20261201100000_pocket_money.sql`) | household | off, for existing and new families | on · off | A new function is offered, not imposed |
 
 The calendar and Wusel are not functions: they are part of every installation.
 
@@ -256,6 +256,24 @@ The wall may add items by tile (Q33): a design rule, not a setting. Whether chil
 simple view and a shared device with nobody chosen
 ([09](09-clients-and-ux.md#screens-by-register)).
 
+### Pocket money
+
+*Added 2026-12-01 (issue #346, [31](31-pocket-money.md)).* These apply only while
+`module.pocket_money` is on. In the app they live in the group *Taschengeld* of their own
+(the two notifications under Personal → Notifications); see
+[Where the settings live](#where-the-settings-live). The currency row is the catalogue's
+ordinary choice; after the first booking the server refuses a change with
+`money_currency_locked`, which the app explains. No amount is preset: a child's allowance is not a setting but
+its rule, set per child, because families differ too much for a curated default.
+
+| Key | Scope | Default | Range | Context | Source |
+|---|---|---|---|---|---|
+| `pocket_money.currency` | household | the country's (CHF for CH and LI, GBP for GB, USD for US), else EUR | CHF · EUR · GBP · USD | The currency every account of the family is kept in. Fixed by the family's first booking: from then on it can be neither changed nor reset, so a move to another country does not turn francs into euros | [31](31-pocket-money.md#settings) |
+| `pocket_money.allow_advance` | household | off | on · off | Whether a payout, a purchase or a confirmed request may take a balance below zero. Off: a child cannot spend money it does not have yet, which is the lesson most families want | [31](31-pocket-money.md#settings) |
+| `pocket_money.on_wall` | household | off | on · off | Whether the wall shows each child's savings goal as a bar, without any amount. Off: amounts and goals on a kitchen wall are read by every visitor | [31](31-pocket-money.md#settings) |
+| `notify.pocket_money_request` | member, self | on | on · off | For a guardian: a notice on Heute (and the app's notification) when a child asks for a payout | [31](31-pocket-money.md#notices) |
+| `notify.pocket_money_booked` | member, self | on | on · off | For a child: the app's notification when something is booked on its account, the allowance included | [31](31-pocket-money.md#notices) |
+
 ### The kitchen display
 
 | Key | Scope | Default | Range | Context | Source |
@@ -322,11 +340,12 @@ a test checks that every key with a title is placed in exactly one group.
 
 | Group | Holds |
 |---|---|
-| Personal (someone must be acting) | Wusel: `member.wusel`, `member.wusel_outfit` · `member.completion_sound` · Notifications (personal phone only): Reminders on this phone, `notify.morning_summary`, `notify.event_reminder`, `notify.packing_reminder`, `notify.shopping_start`, `calendar.tentative_nudge` · Siri and assistants (Advanced, not on the wall, while `assistants` is on): Apps and automations, the keys of [12](12-mcp-and-assistants.md) |
+| Personal (someone must be acting) | Wusel: `member.wusel`, `member.wusel_outfit` · `member.completion_sound` · Notifications (personal phone only): Reminders on this phone, `notify.morning_summary`, `notify.event_reminder`, `notify.packing_reminder`, `notify.shopping_start`, `notify.pocket_money_request` and `notify.pocket_money_booked` (while `pocket_money` is on), `calendar.tentative_nudge` · Siri and assistants (Advanced, not on the wall, while `assistants` is on): Apps and automations, the keys of [12](12-mcp-and-assistants.md) |
 | Family | family profile (name, time zone, export, delete) · `household.region` · home for trips (while `trips` is on; the editor of [30](30-trips.md), also without Wetter und Karten) · Members (reorder, add, invite) · usual week · `household.kid_shopping` · `household.kid_calendar` |
 | Tasks and rewards | `tasks.*` |
 | Calendar and school | `calendar.members_edit_own_events`, `calendar.key_default`, `school.*` · Ferien and free days (Advanced, core: the family's holidays page `/settings/holidays`, whatever is switched off) · Connections (Advanced): calendar feeds, subscribed calendars, Wetter und Karten (while `services` is on) |
 | Meals | `meals.*`, including the wishes |
+| Pocket money (only while `pocket_money` is on, [31](31-pocket-money.md); "Sackgeld" in Swiss German) | Konten der Kinder (opens the children's accounts, `/pocket-money`) · `pocket_money.currency` · `pocket_money.allow_advance` · `pocket_money.on_wall` |
 | Rituals | table question (`rituals.table_question*`, "Our questions") · `rituals.week_review` · countdowns (`rituals.countdown_*`) |
 | Celebrations and seasons | through the year (`ambience.season`, `.ferien`, `.birthdays`) · holidays in the year's order (`ambience.easter_*`, `.national_day`, `.st_nicholas`, `.advent`, `.christmas`, `.new_year`) |
 | Kitchen wall | `board.*` |
@@ -344,6 +363,7 @@ Where the rows that the modules work brought live:
 | Ferien and free days | Calendar and school, Advanced | the family's holidays (`features/region/ui/holidays_page.dart`): list, add, change, delete, import by the family's region; a holiday is given to one school only where the school module offers schools (`holidaySchoolsSlot`), otherwise it is the whole family's. The Stundenplan's page shows the same block for one school. | always (holidays are core) |
 | Home for trips | Family, Basic | the trips' home editor (the same as on Wetter und Karten), by coordinates without a place search | `trips` is on and the server has trips |
 | Apps and automations (Siri keys) | Personal, under "Siri and assistants", Advanced, not on the wall | the keys of [12](12-mcp-and-assistants.md) | `assistants` is on |
+| Konten der Kinder (`SettingsTile.pocketMoney`) | Pocket money, Basic | the children's accounts of [31](31-pocket-money.md) (`features/pocket_money/ui/pocket_money_page.dart`) | `pocket_money` is on, the server has `pocket-money` and the catalogue has its keys |
 
 Importing Ferien for the whole family needs a server that announces `household-holidays` (migration `20261130130000_holidays_core.sql`: `api.household_holiday_import_preview`, `api.household_holiday_import`); on an older server the family's page offers no import and the Stundenplan's page imports for one school as before.
 

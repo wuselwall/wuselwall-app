@@ -7,6 +7,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wuselwall/app/modules.dart';
+import 'package:wuselwall/core/modules/family_module.dart';
+import 'package:wuselwall/demo/demo_repositories.dart';
 
 import '../support/module_matrix.dart';
 import '../support/module_screens.dart';
@@ -42,11 +44,7 @@ Set<String> _picturesOf(ModuleScreen screen) {
 
 /// Every picture a screen's suite makes, by name.
 Set<String> _expectedPictures(ModuleScreen screen, Set<String> shown) => {
-  for (final on in subsetsOf(shown)) '${screen.id}__${subsetName(on)}',
-  for (final on in [shown, <String>{}]) ...[
-    '${screen.id}__${subsetName(on)}__dark',
-    '${screen.id}__${subsetName(on)}__en',
-  ],
+  for (final p in modulePictures(shown)) p.name(screen.id),
 };
 
 void main() {
@@ -95,18 +93,99 @@ void main() {
     );
   });
 
+  group('a module marked default off: pictured against two backgrounds', () {
+    test('the marked modules are exactly those a new family has off', () {
+      final offByDefault = {
+        for (final e in demoSettingCatalogue())
+          if (moduleOfSwitch(e.key) case final id?)
+            if (e.defaultValue == false) id,
+      };
+      expect(
+        picturedAgainstTwoBackgrounds.keys.toSet(),
+        offByDefault,
+        reason:
+            'A module whose switch defaults to off is pictured against two '
+            'backgrounds, and only such a module (module_matrix.dart).',
+      );
+      expect(
+        offByDefault.difference({for (final m in familyModules) m.id}),
+        isEmpty,
+      );
+    });
+
+    // The rules on made-up sets, so that the checks below fail for the right reasons.
+    const marked = 'pocket_money';
+    Set<String> names(Set<String> shown) => {
+      for (final p in modulePictures(shown)) p.name('s'),
+    };
+
+    test('its pictures come in addition, the others keep their names', () {
+      final without = names({'a', 'b'});
+      final with_ = names({'a', 'b', marked});
+      expect(without, hasLength(4 + 4));
+      expect(with_, containsAll(without));
+      expect(with_.difference(without), {
+        's__a+b+$marked',
+        's__a+b+${marked}__dark',
+        's__a+b+${marked}__en',
+        's__$marked',
+        's__${marked}__dark',
+        's__${marked}__en',
+      });
+    });
+
+    test('a new ordinary module doubles the combinations', () {
+      expect(names({'a', 'b', 'c', marked}), hasLength(8 + 4 + 6));
+      expect(
+        names({'a', 'b', marked}).difference(names({'a', 'b', 'c', marked})),
+        isNotEmpty,
+        reason: 'the names of all on change with the new module',
+      );
+    });
+
+    test('a marked module that starts or stops showing changes the set', () {
+      expect(names({'a', 'b', marked}), isNot(names({'a', 'b'})));
+    });
+
+    test('alone on a screen it is pictured once per theme and language', () {
+      expect(names({marked}), {
+        's__none',
+        's__none__dark',
+        's__none__en',
+        's__$marked',
+        's__${marked}__dark',
+        's__${marked}__en',
+      });
+    });
+
+    test('off in every picture that does not name it', () {
+      final shown = {'a', marked};
+      for (final p in modulePictures(shown)) {
+        expect(
+          switchesFor(shown, p.on)[marked],
+          p.on.contains(marked),
+          reason: p.name('s'),
+        );
+      }
+      // Outside a screen's set it stays off, as for a new family.
+      expect(switchesFor({'a'}, {'a'})[marked], isFalse);
+    });
+  });
+
   for (final screen in moduleScreens) {
     group('${screen.id}: its pictures match its modules', () {
       final shown = _modulesOf(screen);
 
       test('the screen has modules, and few enough for a picture each', () {
         expect(shown, isNotEmpty, reason: '${screen.id} shows no module');
+        final combined = combinedModules(shown);
         expect(
-          1 << shown.length,
+          1 << combined.length,
           lessThanOrEqualTo(64),
           reason:
-              '${screen.id} shows ${shown.length} modules ($shown): '
-              '${1 << shown.length} pictures are too many; decide what to do.',
+              '${screen.id} shows ${combined.length} modules in every '
+              'combination ($combined): ${1 << combined.length} pictures are '
+              'too many; decide what to do.',
         );
       });
 

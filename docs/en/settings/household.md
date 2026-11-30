@@ -50,6 +50,7 @@ Not every family needs everything. Under **Settings → Family → Functions**, 
 - **Meals**: the meal plan with recipes and ideas
 - **Shopping list**: shopping lists and the shopping mode
 - **Trips**: planning, comparing and packing for trips
+- **Pocket money**: an account for each child, with a regular allowance, payouts and a savings goal (see [Pocket money](/en/pocket-money/))
 - **Rituals**: table question, weekly review, countdowns and meal wishes
 - **Weather and maps**: weather, place search, routes and map pictures from providers you switch on
 - **Siri and assistants**: Siri through Apple Shortcuts and the keys for it

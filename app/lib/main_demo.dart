@@ -7,6 +7,7 @@
 //   ?scenario=tablet    the tablet for everyone: the adult register, tap to switch
 //   &kidshopping=on&kidcalendar=off   the family's two switches for children
 //   &daughterturns=13   the daughter is no longer under twelve (no simple view)
+//   &pocketmoney=on    pocket money switched on, with the children's accounts (specs/31)
 //   ?scenario=server   the store app's first question: which server (ADR-018)
 //   &still=1           nothing moves and Wusel's words are fixed, for screenshots
 //   &light=sonnig&dark=kakao   the device's colour themes (specs/17 "Themes")
@@ -79,6 +80,7 @@ void main() {
           scenario: scenario,
           kidShopping: _switch('kidshopping'),
           kidCalendar: _switch('kidcalendar'),
+          pocketMoney: _switch('pocketmoney'),
           functionsOwed: Uri.base.queryParameters['functions'] == '1',
           appearance: _appearance(),
         ),

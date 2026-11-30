@@ -123,5 +123,17 @@
   "eventImportUnreadable": "Die Datei liess sich nicht öffnen.",
   "packItemWhatHint": "z. B. Turnsack, unterschriebener Zettel",
   "birthdayListSubtitle": "Geburtstage von Grosseltern, Paten und Freunden, mit dem Alter",
-  "birthdayListEmpty": "Noch keine Geburtstage. Hier stehen die Geburtstage von Menschen ausserhalb der Familie, zum Beispiel von Oma oder der besten Freundin. Mit dem Geburtsjahr zeigt der Kalender jedes Jahr das Alter."
+  "birthdayListEmpty": "Noch keine Geburtstage. Hier stehen die Geburtstage von Menschen ausserhalb der Familie, zum Beispiel von Oma oder der besten Freundin. Mit dem Geburtsjahr zeigt der Kalender jedes Jahr das Alter.",
+  "modulePocketMoneyName": "Sackgeld",
+  "pocketMoneyMine": "Mein Sackgeld",
+  "pocketMoneyNoChildren": "Sackgeld ist für die Kinder der Familie. Füge zuerst ein Kind zur Familie hinzu.",
+  "pocketMoneyWordAllowance": "Sackgeld",
+  "todayNoticeMoneyRequest": "{name} möchte {amount} vom Sackgeld.",
+  "todayNoticeMoneyRequestNote": "{name} möchte {amount} vom Sackgeld, für: {note}",
+  "pocketMoneyNotifyAllowanceTitle": "Sackgeld-Tag",
+  "settingNotifyPocketMoneyBookedTitle": "Wenn mein Sackgeld kommt",
+  "settingNotifyPocketMoneyBookedHelp": "Für Kinder: eine Nachricht auf deinem Handy am Morgen, wenn dein Sackgeld kommt, und wenn ein Elternteil auf deine Anfrage antwortet.",
+  "amountPadDecimal": "Punkt",
+  "errMoneyNotChild": "Sackgeld gibt es nur für die Kinder der Familie.",
+  "settingsGroupPocketMoneyShortTitle": "Sackgeld"
 }

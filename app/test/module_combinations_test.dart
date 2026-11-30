@@ -1,12 +1,13 @@
-// All 256 combinations of the eight modules, in every register, without pictures
+// All 512 combinations of the nine modules, in every register, without pictures
 // (issue #355, ADR-024): the app builds each register without an exception, a module
 // that is off leaves no part of it (found by the widgets and keys the shell tests use),
 // and a module that is on shows its part. The registers: the adult phone and the adult
-// rail (Heute and the navigation), the kid home ("Mein Tag" and its tabs), the simple
-// view, and the wall.
+// rail (Heute and the navigation), the top page of Einstellungen on the phone, the kid
+// home ("Mein Tag" and its tabs), the simple view, and the wall.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/features/board/ui/board_footer.dart';
 import 'package:wuselwall/features/board/ui/board_header.dart';
@@ -39,6 +40,13 @@ final _todayParts = <String, List<Finder>>{
   'trips': [find.byType(TripTodayCard)],
   'rituals': [find.byType(RitualCards)],
   'school': [find.text(_de.todayStartSchool)],
+  // Anna's request among a guardian's notices (specs/31).
+  'pocket_money': [find.text(_de.pocketMoneyNoticeDecide)],
+};
+
+/// The groups of the top page of Einstellungen that belong to a module.
+final _settingsParts = <String, List<Finder>>{
+  'pocket_money': [find.text(_de.modulePocketMoneyName)],
 };
 
 // Parts that show through the screen's own data, not a slot: the meal line in Wusel's
@@ -49,6 +57,7 @@ final _kidParts = <String, List<Finder>>{
   'tasks': [find.byType(KidTasksSection), find.byType(KidPointsBalance)],
   'school': [find.byType(KidSchoolSection)],
   'rituals': [find.byType(KidCountdowns), find.byType(KidWishCard)],
+  'pocket_money': [find.byKey(const ValueKey('kid-money-tile'))],
 };
 
 final _simpleParts = <String, List<Finder>>{
@@ -57,6 +66,11 @@ final _simpleParts = <String, List<Finder>>{
   'school': [find.byType(KidSimpleSchool)],
   'shopping': [find.byKey(const ValueKey('kid-simple-shopping'))],
   'rituals': [find.byType(KidWishCard)],
+  // The large tile and a parent's answer to Lena's request.
+  'pocket_money': [
+    find.byKey(const ValueKey('kid-money-tile')),
+    find.byKey(const ValueKey('kid-money-decision')),
+  ],
 };
 
 final _wallParts = <String, List<Finder>>{
@@ -136,6 +150,12 @@ void main() {
         },
       );
 
+      await register('Einstellungen', () async {
+        final c = await world(size: const Size(390, 2000));
+        await goTo(t, c, Routes.settings);
+        return c;
+      }, () => _expectParts(_settingsParts, on, 'Einstellungen'));
+
       await register(
         'adult rail',
         () => world(size: const Size(1280, 2400)),
@@ -187,6 +207,9 @@ void main() {
           expect(find.byType(BoardHeader), findsOneWidget);
           expect(find.byType(BoardFooter), findsOneWidget);
           _expectParts(_wallParts, on, 'the wall');
+          // Pocket money adds nothing to the wall as it stands.
+          expect(find.byKey(const ValueKey('kid-money-wall')), findsNothing);
+          expect(find.byKey(const ValueKey('kid-money-tile')), findsNothing);
         },
       );
     });

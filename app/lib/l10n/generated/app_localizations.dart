@@ -16223,6 +16223,966 @@ abstract class AppLocalizations {
   /// **'Siri through Apple Shortcuts and the keys for it.'**
   String get moduleAssistantsHelp;
 
+  /// No description provided for @modulePocketMoneyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Pocket money'**
+  String get modulePocketMoneyName;
+
+  /// No description provided for @modulePocketMoneyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'An account for each child, with a regular allowance, payouts and a savings goal.'**
+  String get modulePocketMoneyHelp;
+
+  /// The group title on a narrow bar beside the Advanced chip
+  ///
+  /// In en, this message translates to:
+  /// **'Pocket money'**
+  String get settingsGroupPocketMoneyShortTitle;
+
+  /// Title of the child's own account and its tile
+  ///
+  /// In en, this message translates to:
+  /// **'My pocket money'**
+  String get pocketMoneyMine;
+
+  /// Above the balance on the child's own account
+  ///
+  /// In en, this message translates to:
+  /// **'You have'**
+  String get pocketMoneyYouHave;
+
+  /// No description provided for @pocketMoneyBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get pocketMoneyBalance;
+
+  /// No description provided for @pocketMoneyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'You hold the money; the app keeps each child’s account.'**
+  String get pocketMoneyIntro;
+
+  /// No description provided for @pocketMoneyNoChildren.
+  ///
+  /// In en, this message translates to:
+  /// **'Pocket money is for the children of the family. Add a child to the family first.'**
+  String get pocketMoneyNoChildren;
+
+  /// No description provided for @pocketMoneyNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is not here.'**
+  String get pocketMoneyNoAccount;
+
+  /// The next allowance on the overview: amount and day
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} on {date}'**
+  String pocketMoneyNext(String amount, String date);
+
+  /// No description provided for @pocketMoneyHas.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has {amount}.'**
+  String pocketMoneyHas(String name, String amount);
+
+  /// No description provided for @pocketMoneyToAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Open account'**
+  String get pocketMoneyToAccount;
+
+  /// No description provided for @pocketMoneyAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get pocketMoneyAmount;
+
+  /// No description provided for @pocketMoneyAmountMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount.'**
+  String get pocketMoneyAmountMissing;
+
+  /// Heading of the allowance rule on a child account
+  ///
+  /// In en, this message translates to:
+  /// **'Regular amount'**
+  String get pocketMoneyAllowance;
+
+  /// No description provided for @pocketMoneyRuleNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No regular amount yet.'**
+  String get pocketMoneyRuleNone;
+
+  /// No description provided for @pocketMoneyRuleSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a regular amount'**
+  String get pocketMoneyRuleSet;
+
+  /// No description provided for @pocketMoneyRuleChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get pocketMoneyRuleChange;
+
+  /// No description provided for @pocketMoneyRulePause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pocketMoneyRulePause;
+
+  /// No description provided for @pocketMoneyRuleResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get pocketMoneyRuleResume;
+
+  /// No description provided for @pocketMoneyRulePaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get pocketMoneyRulePaused;
+
+  /// No description provided for @pocketMoneyRulePausedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{rule} · paused'**
+  String pocketMoneyRulePausedLine(String rule);
+
+  /// No description provided for @pocketMoneyRuleNextLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{rule} · next on {date}'**
+  String pocketMoneyRuleNextLine(String rule, String date);
+
+  /// A weekly allowance; weekday is the full weekday name
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} every {weekday}'**
+  String pocketMoneyRuleWeekly(String amount, String weekday);
+
+  /// No description provided for @pocketMoneyRuleMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} on day {day} of every month'**
+  String pocketMoneyRuleMonthly(String amount, int day);
+
+  /// No description provided for @pocketMoneyRuleMonthlyLast.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} on the last day of every month'**
+  String pocketMoneyRuleMonthlyLast(String amount);
+
+  /// No description provided for @pocketMoneyRuleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular amount for {name}'**
+  String pocketMoneyRuleTitle(String name);
+
+  /// No description provided for @pocketMoneyRuleWeeklyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get pocketMoneyRuleWeeklyLabel;
+
+  /// No description provided for @pocketMoneyRuleMonthlyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get pocketMoneyRuleMonthlyLabel;
+
+  /// No description provided for @pocketMoneyRuleMonthDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of the month'**
+  String get pocketMoneyRuleMonthDay;
+
+  /// No description provided for @pocketMoneyRuleDayOfMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String pocketMoneyRuleDayOfMonth(int day);
+
+  /// No description provided for @pocketMoneyRuleLastDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Last day of the month'**
+  String get pocketMoneyRuleLastDay;
+
+  /// No description provided for @pocketMoneyRuleStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts on'**
+  String get pocketMoneyRuleStarts;
+
+  /// No description provided for @pocketMoneyRuleStartsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Not before today. What {name} has until then is the starting balance.'**
+  String pocketMoneyRuleStartsHelp(String name);
+
+  /// No description provided for @pocketMoneyRuleStartedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The start stays as it is unless you choose a new one.'**
+  String get pocketMoneyRuleStartedHelp;
+
+  /// No description provided for @pocketMoneyRuleSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get pocketMoneyRuleSaved;
+
+  /// No description provided for @pocketMoneyRuleSavedNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Next on {date}.'**
+  String pocketMoneyRuleSavedNext(String date);
+
+  /// No description provided for @pocketMoneyRulePausedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused for {name}. Paused days are not made up later.'**
+  String pocketMoneyRulePausedDone(String name);
+
+  /// No description provided for @pocketMoneyRuleResumedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Running again for {name}.'**
+  String pocketMoneyRuleResumedDone(String name);
+
+  /// No description provided for @pocketMoneyBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get pocketMoneyBook;
+
+  /// No description provided for @pocketMoneyBookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Book for {name}'**
+  String pocketMoneyBookTitle(String name);
+
+  /// No description provided for @pocketMoneyBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked. New balance: {amount}.'**
+  String pocketMoneyBooked(String amount);
+
+  /// No description provided for @pocketMoneyReasonGift.
+  ///
+  /// In en, this message translates to:
+  /// **'Gift'**
+  String get pocketMoneyReasonGift;
+
+  /// No description provided for @pocketMoneyReasonPayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid out'**
+  String get pocketMoneyReasonPayout;
+
+  /// No description provided for @pocketMoneyReasonPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought for the child'**
+  String get pocketMoneyReasonPurchase;
+
+  /// No description provided for @pocketMoneyReasonAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Correction'**
+  String get pocketMoneyReasonAdjustment;
+
+  /// No description provided for @pocketMoneyReasonOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting balance'**
+  String get pocketMoneyReasonOpening;
+
+  /// No description provided for @pocketMoneyAdjustAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get pocketMoneyAdjustAdd;
+
+  /// No description provided for @pocketMoneyAdjustSubtract.
+  ///
+  /// In en, this message translates to:
+  /// **'Take away'**
+  String get pocketMoneyAdjustSubtract;
+
+  /// No description provided for @pocketMoneyOpeningHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'What {name} has today, booked once when the account starts.'**
+  String pocketMoneyOpeningHelp(String name);
+
+  /// No description provided for @pocketMoneyGiftFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From whom?'**
+  String get pocketMoneyGiftFrom;
+
+  /// No description provided for @pocketMoneyGiftFromHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Grandma'**
+  String get pocketMoneyGiftFromHint;
+
+  /// No description provided for @pocketMoneyNoteWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What for?'**
+  String get pocketMoneyNoteWhat;
+
+  /// No description provided for @pocketMoneyNoteWhatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. sweets'**
+  String get pocketMoneyNoteWhatHint;
+
+  /// No description provided for @pocketMoneyNoteWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Why the correction?'**
+  String get pocketMoneyNoteWhy;
+
+  /// No description provided for @pocketMoneyNoteOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get pocketMoneyNoteOptional;
+
+  /// No description provided for @pocketMoneyNoteRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'A correction needs a note.'**
+  String get pocketMoneyNoteRequired;
+
+  /// No description provided for @pocketMoneyBelowZero.
+  ///
+  /// In en, this message translates to:
+  /// **'That is more than {name} has ({amount}).'**
+  String pocketMoneyBelowZero(String name, String amount);
+
+  /// No description provided for @pocketMoneyHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings'**
+  String get pocketMoneyHistory;
+
+  /// No description provided for @pocketMoneyHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookings yet.'**
+  String get pocketMoneyHistoryEmpty;
+
+  /// No description provided for @pocketMoneyHistoryMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show older'**
+  String get pocketMoneyHistoryMore;
+
+  /// A booked allowance in the history
+  ///
+  /// In en, this message translates to:
+  /// **'Pocket money'**
+  String get pocketMoneyWordAllowance;
+
+  /// No description provided for @pocketMoneyWordOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting balance'**
+  String get pocketMoneyWordOpening;
+
+  /// No description provided for @pocketMoneyWordGift.
+  ///
+  /// In en, this message translates to:
+  /// **'Gift'**
+  String get pocketMoneyWordGift;
+
+  /// A gift in the history; name is who gave it, as the parent wrote it
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}'**
+  String pocketMoneyWordGiftFrom(String name);
+
+  /// No description provided for @pocketMoneyWordPayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid out'**
+  String get pocketMoneyWordPayout;
+
+  /// No description provided for @pocketMoneyWordPayoutFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid out: {note}'**
+  String pocketMoneyWordPayoutFor(String note);
+
+  /// No description provided for @pocketMoneyWordPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought'**
+  String get pocketMoneyWordPurchase;
+
+  /// No description provided for @pocketMoneyWordPurchaseFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought: {note}'**
+  String pocketMoneyWordPurchaseFor(String note);
+
+  /// No description provided for @pocketMoneyWordAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Correction'**
+  String get pocketMoneyWordAdjustment;
+
+  /// No description provided for @pocketMoneyWordAdjustmentFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Correction: {note}'**
+  String pocketMoneyWordAdjustmentFor(String note);
+
+  /// No description provided for @pocketMoneyAskPayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a payout'**
+  String get pocketMoneyAskPayout;
+
+  /// No description provided for @pocketMoneyAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How much would you like?'**
+  String get pocketMoneyAskTitle;
+
+  /// No description provided for @pocketMoneyAskTooMuch.
+  ///
+  /// In en, this message translates to:
+  /// **'You have {amount}. Ask for that much or less.'**
+  String pocketMoneyAskTooMuch(String amount);
+
+  /// No description provided for @pocketMoneyAskConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for {amount}?'**
+  String pocketMoneyAskConfirm(String amount);
+
+  /// No description provided for @pocketMoneyAskNote.
+  ///
+  /// In en, this message translates to:
+  /// **'What is it for? (optional)'**
+  String get pocketMoneyAskNote;
+
+  /// No description provided for @pocketMoneyAskSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask'**
+  String get pocketMoneyAskSend;
+
+  /// No description provided for @pocketMoneyAskSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked. A parent decides.'**
+  String get pocketMoneyAskSent;
+
+  /// No description provided for @pocketMoneyAskWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'You asked for {amount}. A parent decides.'**
+  String pocketMoneyAskWaiting(String amount);
+
+  /// No description provided for @pocketMoneyAskWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it back'**
+  String get pocketMoneyAskWithdraw;
+
+  /// No description provided for @pocketMoneyAskWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken back.'**
+  String get pocketMoneyAskWithdrawn;
+
+  /// No description provided for @pocketMoneyRequestLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} would like {amount}'**
+  String pocketMoneyRequestLine(String name, String amount);
+
+  /// No description provided for @pocketMoneyRequestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'For: {note}'**
+  String pocketMoneyRequestNote(String note);
+
+  /// No description provided for @pocketMoneyNoticeDecide.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide'**
+  String get pocketMoneyNoticeDecide;
+
+  /// No description provided for @pocketMoneyApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay out'**
+  String get pocketMoneyApprove;
+
+  /// No description provided for @pocketMoneyApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} paid out to {name}.'**
+  String pocketMoneyApproved(String amount, String name);
+
+  /// No description provided for @pocketMoneyDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get pocketMoneyDecline;
+
+  /// No description provided for @pocketMoneyDeclineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline the request'**
+  String get pocketMoneyDeclineTitle;
+
+  /// No description provided for @pocketMoneyDeclineLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Why not? {name} reads it.'**
+  String pocketMoneyDeclineLabel(String name);
+
+  /// No description provided for @pocketMoneyDeclineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A short sentence'**
+  String get pocketMoneyDeclineHint;
+
+  /// No description provided for @pocketMoneyDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined. {name} reads why.'**
+  String pocketMoneyDeclined(String name);
+
+  /// The child's notice; name is the parent who decided
+  ///
+  /// In en, this message translates to:
+  /// **'{name} paid you {amount}.'**
+  String pocketMoneyDecidedYes(String name, String amount);
+
+  /// No description provided for @pocketMoneyDecidedNo.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} said no to {amount}: {reason}'**
+  String pocketMoneyDecidedNo(String name, String amount, String reason);
+
+  /// Notice on Today for parents; name is the child
+  ///
+  /// In en, this message translates to:
+  /// **'{name} would like {amount} from their pocket money.'**
+  String todayNoticeMoneyRequest(String name, String amount);
+
+  /// No description provided for @todayNoticeMoneyRequestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} would like {amount} from their pocket money, for: {note}'**
+  String todayNoticeMoneyRequestNote(String name, String amount, String note);
+
+  /// No description provided for @pocketMoneyGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goal'**
+  String get pocketMoneyGoal;
+
+  /// No description provided for @pocketMoneyGoalNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No savings goal yet.'**
+  String get pocketMoneyGoalNone;
+
+  /// No description provided for @pocketMoneyGoalSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a goal'**
+  String get pocketMoneyGoalSet;
+
+  /// No description provided for @pocketMoneyGoalChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change goal'**
+  String get pocketMoneyGoalChange;
+
+  /// No description provided for @pocketMoneyGoalClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close goal'**
+  String get pocketMoneyGoalClose;
+
+  /// No description provided for @pocketMoneyGoalCloseConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the goal “{title}”? Nothing is booked.'**
+  String pocketMoneyGoalCloseConfirm(String title);
+
+  /// No description provided for @pocketMoneyGoalClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal closed.'**
+  String get pocketMoneyGoalClosed;
+
+  /// No description provided for @pocketMoneyGoalSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal saved.'**
+  String get pocketMoneyGoalSaved;
+
+  /// No description provided for @pocketMoneyGoalTitleOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you saving for?'**
+  String get pocketMoneyGoalTitleOwn;
+
+  /// No description provided for @pocketMoneyGoalTitleFor.
+  ///
+  /// In en, this message translates to:
+  /// **'What is {name} saving for?'**
+  String pocketMoneyGoalTitleFor(String name);
+
+  /// No description provided for @pocketMoneyGoalTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. a Lego set'**
+  String get pocketMoneyGoalTitleHint;
+
+  /// No description provided for @pocketMoneyGoalTitleMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what the goal is.'**
+  String get pocketMoneyGoalTitleMissing;
+
+  /// No description provided for @pocketMoneyGoalPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get pocketMoneyGoalPrice;
+
+  /// No description provided for @pocketMoneyGoalPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture'**
+  String get pocketMoneyGoalPicture;
+
+  /// Under the goal bar: what is still missing
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to go'**
+  String pocketMoneyGoalLeft(String amount);
+
+  /// No description provided for @pocketMoneyGoalEnough.
+  ///
+  /// In en, this message translates to:
+  /// **'Enough saved!'**
+  String get pocketMoneyGoalEnough;
+
+  /// No description provided for @pocketMoneyGoalOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} of {price}'**
+  String pocketMoneyGoalOf(String saved, String price);
+
+  /// Spoken by screen readers for the goal bar
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} percent saved'**
+  String pocketMoneyGoalPercent(int percent);
+
+  /// No description provided for @pocketMoneyGoalCheer.
+  ///
+  /// In en, this message translates to:
+  /// **'You did it! You have enough for: {title}'**
+  String pocketMoneyGoalCheer(String title);
+
+  /// No description provided for @pocketMoneyLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get pocketMoneyLater;
+
+  /// No description provided for @pocketMoneyNotifyRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} would like {amount}'**
+  String pocketMoneyNotifyRequestTitle(String name, String amount);
+
+  /// No description provided for @pocketMoneyNotifyRequestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open WuselWall to decide.'**
+  String get pocketMoneyNotifyRequestBody;
+
+  /// No description provided for @pocketMoneyNotifyDecidedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open WuselWall to see your account.'**
+  String get pocketMoneyNotifyDecidedBody;
+
+  /// No description provided for @pocketMoneyNotifyAllowanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pocket money day'**
+  String get pocketMoneyNotifyAllowanceTitle;
+
+  /// No description provided for @pocketMoneyNotifyAllowanceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} comes to your account today.'**
+  String pocketMoneyNotifyAllowanceBody(String amount);
+
+  /// No description provided for @settingsGroupPocketMoneySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Children’s accounts, currency, advances'**
+  String get settingsGroupPocketMoneySubtitle;
+
+  /// No description provided for @pocketMoneySettingsTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Children’s accounts'**
+  String get pocketMoneySettingsTile;
+
+  /// No description provided for @pocketMoneySettingsTileHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance, regular amount, bookings and savings goal of each child'**
+  String get pocketMoneySettingsTileHelp;
+
+  /// No description provided for @settingPocketMoneyCurrencyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get settingPocketMoneyCurrencyTitle;
+
+  /// No description provided for @settingPocketMoneyCurrencyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The currency of every account. The first booking fixes it; after that it cannot change.'**
+  String get settingPocketMoneyCurrencyHelp;
+
+  /// No description provided for @settingPocketMoneyAdvanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow advances'**
+  String get settingPocketMoneyAdvanceTitle;
+
+  /// No description provided for @settingPocketMoneyAdvanceHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A payout or a purchase may take a balance below zero. Off: never more than the child has.'**
+  String get settingPocketMoneyAdvanceHelp;
+
+  /// No description provided for @settingPocketMoneyOnWallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goals on the kitchen wall'**
+  String get settingPocketMoneyOnWallTitle;
+
+  /// No description provided for @settingPocketMoneyOnWallHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Each child’s goal as a bar when the child taps its name on the wall, without any amount. Every visitor reads what a kitchen wall shows.'**
+  String get settingPocketMoneyOnWallHelp;
+
+  /// No description provided for @settingNotifyPocketMoneyRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When a child asks for a payout'**
+  String get settingNotifyPocketMoneyRequestTitle;
+
+  /// No description provided for @settingNotifyPocketMoneyRequestHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'For parents: a card on Today and, while the app runs, a message on your phone.'**
+  String get settingNotifyPocketMoneyRequestHelp;
+
+  /// No description provided for @settingNotifyPocketMoneyBookedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When my pocket money comes'**
+  String get settingNotifyPocketMoneyBookedTitle;
+
+  /// No description provided for @settingNotifyPocketMoneyBookedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'For children: a message on your phone on the morning your pocket money comes, and when a parent answers your request.'**
+  String get settingNotifyPocketMoneyBookedHelp;
+
+  /// No description provided for @moneyCurrencyChf.
+  ///
+  /// In en, this message translates to:
+  /// **'Swiss franc (CHF)'**
+  String get moneyCurrencyChf;
+
+  /// No description provided for @moneyCurrencyEur.
+  ///
+  /// In en, this message translates to:
+  /// **'Euro (EUR)'**
+  String get moneyCurrencyEur;
+
+  /// No description provided for @moneyCurrencyGbp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pound sterling (GBP)'**
+  String get moneyCurrencyGbp;
+
+  /// No description provided for @moneyCurrencyUsd.
+  ///
+  /// In en, this message translates to:
+  /// **'US dollar (USD)'**
+  String get moneyCurrencyUsd;
+
+  /// An amount as a screen reader says it, whole units; the cents follow as a number
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 franc} other{{count} francs}}'**
+  String moneySpokenChf(int count);
+
+  /// No description provided for @moneySpokenEur.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 euro} other{{count} euros}}'**
+  String moneySpokenEur(int count);
+
+  /// No description provided for @moneySpokenGbp.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 pound} other{{count} pounds}}'**
+  String moneySpokenGbp(int count);
+
+  /// No description provided for @moneySpokenUsd.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 dollar} other{{count} dollars}}'**
+  String moneySpokenUsd(int count);
+
+  /// No description provided for @moneySpokenMinus.
+  ///
+  /// In en, this message translates to:
+  /// **'minus {amount}'**
+  String moneySpokenMinus(String amount);
+
+  /// No description provided for @amountPadDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get amountPadDone;
+
+  /// No description provided for @amountPadBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the last digit'**
+  String get amountPadBack;
+
+  /// No description provided for @amountPadDecimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Decimal point'**
+  String get amountPadDecimal;
+
+  /// No description provided for @amountPadEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No amount yet'**
+  String get amountPadEmpty;
+
+  /// No description provided for @amountPadMax.
+  ///
+  /// In en, this message translates to:
+  /// **'At most {amount}'**
+  String amountPadMax(String amount);
+
+  /// No description provided for @errMoneyInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This amount or entry is not valid.'**
+  String get errMoneyInvalid;
+
+  /// No description provided for @errMoneyNotChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Pocket money is only for the children of the family.'**
+  String get errMoneyNotChild;
+
+  /// No description provided for @errMoneyBalanceInsufficient.
+  ///
+  /// In en, this message translates to:
+  /// **'That is more than there is on the account.'**
+  String get errMoneyBalanceInsufficient;
+
+  /// No description provided for @errMoneyOpeningExists.
+  ///
+  /// In en, this message translates to:
+  /// **'There is already a different starting balance.'**
+  String get errMoneyOpeningExists;
+
+  /// No description provided for @errMoneyKeyReused.
+  ///
+  /// In en, this message translates to:
+  /// **'This booking was already made with other values. Look at the bookings.'**
+  String get errMoneyKeyReused;
+
+  /// No description provided for @errMoneyRequestOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'There is already an open request.'**
+  String get errMoneyRequestOpen;
+
+  /// No description provided for @errMoneyRequestNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This request is no longer there.'**
+  String get errMoneyRequestNotFound;
+
+  /// No description provided for @errMoneyRequestNotOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'This request has already been decided.'**
+  String get errMoneyRequestNotOpen;
+
+  /// No description provided for @errMoneyReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Say why in a short sentence.'**
+  String get errMoneyReasonRequired;
+
+  /// No description provided for @errMoneyGoalNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no open goal.'**
+  String get errMoneyGoalNotFound;
+
+  /// No description provided for @errMoneyCurrencyLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The currency is fixed since the first booking and cannot change any more.'**
+  String get errMoneyCurrencyLocked;
+
+  /// No description provided for @errMoneyNotYours.
+  ///
+  /// In en, this message translates to:
+  /// **'This is someone else’s account.'**
+  String get errMoneyNotYours;
+
+  /// No description provided for @errMoneyRuleNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no regular amount to pause.'**
+  String get errMoneyRuleNotFound;
+
   /// No description provided for @moduleOffNote.
   ///
   /// In en, this message translates to:

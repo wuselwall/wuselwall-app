@@ -155,6 +155,78 @@ const slotsWithoutPicture = {
   'today.refresh': 'what a pull-down refreshes, draws nothing',
 };
 
+/// Modules a new family has off (their switch `module.<id>` defaults to false), marked
+/// "default off: pictured against two backgrounds", with the reason. Such a module is
+/// not in the combinations of a screen: every picture of the combinations shows it off
+/// (a file name lists the modules that are on, so its absence means off), and each
+/// screen it shows on gets [backgroundPictures] in addition, with it on against the
+/// screen's other modules all on and all off. A screen's pictures do not double for it.
+/// module_matrix_test.dart checks that the marked modules are exactly those whose switch
+/// defaults to off.
+const picturedAgainstTwoBackgrounds = {
+  'pocket_money':
+      'off by default for every family, new ones too (specs/31); a family that '
+      'switches it on keeps its other choices',
+};
+
+/// One picture of a screen: the modules that are on, the theme and the language.
+class ModulePicture {
+  const ModulePicture(this.on, {this.dark = false, this.english = false});
+
+  final Set<String> on;
+  final bool dark;
+  final bool english;
+
+  /// `__dark`, `__en` or nothing: the end of the file name.
+  String get variant => dark
+      ? '__dark'
+      : english
+      ? '__en'
+      : '';
+
+  /// The file name without `.png`.
+  String name(String screenId) => '${screenId}__${subsetName(on)}$variant';
+}
+
+/// The modules of [shown] that are pictured in every combination: all but the marked.
+Set<String> combinedModules(Set<String> shown) =>
+    shown.difference(picturedAgainstTwoBackgrounds.keys.toSet());
+
+/// The pictures that show a marked module [module] of a screen whose other modules are
+/// [combined]: on with all of them on, and on alone; both also dark and in English.
+List<ModulePicture> backgroundPictures(String module, Set<String> combined) => [
+  for (final on in [
+    {...combined, module},
+    {module},
+  ]) ...[
+    ModulePicture(on),
+    ModulePicture(on, dark: true),
+    ModulePicture(on, english: true),
+  ],
+];
+
+/// Every picture of a screen that shows the modules [shown]: every combination of its
+/// ordinary modules (German, light; all on and none also dark and English), with the
+/// marked modules off, then for each marked module [backgroundPictures]. Unique by name.
+List<ModulePicture> modulePictures(Set<String> shown) {
+  final combined = combinedModules(shown);
+  final pictures = <String, ModulePicture>{};
+  void add(ModulePicture p) => pictures.putIfAbsent(p.name(''), () => p);
+  for (final on in subsetsOf(combined)) {
+    add(ModulePicture(on));
+  }
+  for (final on in [combined, <String>{}]) {
+    add(ModulePicture(on, dark: true));
+    add(ModulePicture(on, english: true));
+  }
+  for (final module
+      in shown.intersection(picturedAgainstTwoBackgrounds.keys.toSet()).toList()
+        ..sort()) {
+    backgroundPictures(module, combined).forEach(add);
+  }
+  return pictures.values.toList();
+}
+
 /// The ids of the modules of [modules] that contribute to any of [slots].
 Set<String> modulesInSlots(
   Iterable<FamilyModule> modules,
@@ -192,9 +264,11 @@ String subsetName(Set<String> on) =>
     on.isEmpty ? 'none' : (on.toList()..sort()).join('+');
 
 /// The family's switches for a picture: the modules of [shown] are on or off as in
-/// [on]; every other module stays on (it does not show on the screen, so it must not
-/// matter).
+/// [on]; every other module stays as a new family has it (it does not show on the
+/// screen, so it must not matter): on, and a module marked in
+/// [picturedAgainstTwoBackgrounds] off.
 Map<String, bool> switchesFor(Set<String> shown, Set<String> on) => {
+  for (final id in picturedAgainstTwoBackgrounds.keys) id: false,
   for (final id in shown) id: on.contains(id),
 };
 

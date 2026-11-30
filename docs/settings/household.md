@@ -50,6 +50,7 @@ Nicht jede Familie braucht alles. Unter **Einstellungen → Familie → Funktion
 - **Essen**: der Essensplan mit Rezepten und Ideen
 - **Einkaufsliste**: Einkaufslisten und der Einkaufsmodus
 - **Reisen**: Reisen planen, vergleichen und packen
+- **Taschengeld**: ein Konto für jedes Kind, mit festem Betrag, Auszahlungen und einem Sparziel (siehe [Taschengeld](/pocket-money/))
 - **Rituale**: Tischfrage, Wochenrückblick, Vorfreude und Wunschessen
 - **Wetter und Karten**: Wetter, Ortssuche, Routen und Kartenbilder von Anbietern, die ihr einschaltet
 - **Siri und Assistenten**: Siri über Apple Kurzbefehle und die Schlüssel dafür

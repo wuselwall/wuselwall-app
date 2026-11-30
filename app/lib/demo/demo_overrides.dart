@@ -26,6 +26,7 @@ import 'package:wuselwall/demo/demo_kid.dart';
 import 'package:wuselwall/demo/demo_meals.dart';
 import 'package:wuselwall/demo/demo_notices.dart';
 import 'package:wuselwall/demo/demo_pairing.dart';
+import 'package:wuselwall/demo/demo_pocket_money.dart';
 import 'package:wuselwall/demo/demo_region.dart';
 import 'package:wuselwall/demo/demo_repositories.dart';
 import 'package:wuselwall/demo/demo_rituals.dart';
@@ -53,6 +54,8 @@ import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/invitations/application/invitation_providers.dart';
 import 'package:wuselwall/features/invitations/data/invitation_repository.dart';
 import 'package:wuselwall/features/meals/data/meals_repository.dart';
+import 'package:wuselwall/features/pocket_money/data/goal_celebration_store.dart';
+import 'package:wuselwall/features/pocket_money/data/pocket_money_repository.dart';
 import 'package:wuselwall/features/region/data/holidays_repository.dart';
 import 'package:wuselwall/features/region/data/region_repository.dart';
 import 'package:wuselwall/features/rituals/data/rituals_repository.dart';
@@ -127,13 +130,15 @@ DeviceInfo? _device(String scenario) => switch (scenario) {
 /// with the shopping list for children switched on) | tablet (the tablet for everyone) |
 /// kiosk. Adult variants for the docs: noschool (no school yet), soloparent (TOTP
 /// warning). [kidShopping] and [kidCalendar] set the family's two switches for children
-/// in any scenario; null keeps the scenario's own. [functionsOwed]: the family was just
-/// created on this device, so the choice of its functions comes first (specs/20). The
-/// family's names follow the device's language, as the app's own text does.
+/// in any scenario; null keeps the scenario's own. [pocketMoney] switches pocket money on
+/// (off by default, as for every family). [functionsOwed]: the family was just created
+/// on this device, so the choice of its functions comes first (specs/20). The family's
+/// names follow the device's language, as the app's own text does.
 List<Override> demoOverrides({
   String scenario = 'adult',
   bool? kidShopping,
   bool? kidCalendar,
+  bool? pocketMoney,
   bool functionsOwed = false,
   List<Locale>? locales,
   AppConfig? config,
@@ -147,6 +152,7 @@ List<Override> demoOverrides({
     scenario,
     kidShopping: kidShopping ?? scenario == 'kidshopping',
     kidCalendar: kidCalendar ?? true,
+    pocketMoney: pocketMoney ?? false,
     functionsOwed: functionsOwed,
     config: config,
     appearance: appearance,
@@ -160,6 +166,7 @@ List<Override> _overrides(
   String scenario, {
   required bool kidShopping,
   required bool kidCalendar,
+  required bool pocketMoney,
   required bool functionsOwed,
   AppConfig? config,
   AppearanceStore? appearance,
@@ -217,6 +224,7 @@ List<Override> _overrides(
     DemoHouseholdSettingsRepository(
       kidShopping: kidShopping,
       kidCalendar: kidCalendar,
+      pocketMoney: pocketMoney,
     ),
   ),
   householdExportRepositoryProvider.overrideWithValue(
@@ -251,7 +259,11 @@ List<Override> _overrides(
   gettingStartedRepositoryProvider.overrideWithValue(
     DemoGettingStartedRepository(),
   ),
-  noticesRepositoryProvider.overrideWithValue(DemoNoticesRepository()),
+  noticesRepositoryProvider.overrideWithValue(
+    DemoNoticesRepository(pocketMoney: pocketMoney),
+  ),
+  pocketMoneyRepositoryProvider.overrideWithValue(DemoPocketMoneyRepository()),
+  goalCelebrationStoreProvider.overrideWithValue(MemoryGoalCelebrationStore()),
   kidBadgesRepositoryProvider.overrideWithValue(DemoKidBadgesRepository()),
   ritualsRepositoryProvider.overrideWithValue(DemoRitualsRepository()),
   tripsRepositoryProvider.overrideWithValue(DemoTripsRepository()),

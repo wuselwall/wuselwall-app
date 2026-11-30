@@ -50,6 +50,7 @@ Toutes les familles n’ont pas besoin de tout. Sous **Paramètres → Famille �
 - **Repas** : le plan des repas avec recettes et idées
 - **Liste de courses** : listes de courses et le mode courses
 - **Voyages** : préparer, comparer et faire les valises pour les voyages
+- **Argent de poche** : un compte pour chaque enfant, avec un montant régulier, des versements et un objectif d’épargne (voir [Argent de poche](/fr/pocket-money/))
 - **Rituels** : question à table, bilan de la semaine, comptes à rebours et souhaits de repas
 - **Météo et cartes** : météo, recherche de lieux, itinéraires et cartes de fournisseurs que vous activez
 - **Siri et assistants** : Siri via Raccourcis Apple et les clés associées

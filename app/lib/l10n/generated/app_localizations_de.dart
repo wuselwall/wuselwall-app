@@ -9682,6 +9682,626 @@ class AppLocalizationsDe extends AppLocalizations {
       'Siri über Apple Kurzbefehle und die Schlüssel dafür.';
 
   @override
+  String get modulePocketMoneyName => 'Taschengeld';
+
+  @override
+  String get modulePocketMoneyHelp =>
+      'Ein Konto für jedes Kind, mit festem Betrag, Auszahlungen und einem Sparziel.';
+
+  @override
+  String get settingsGroupPocketMoneyShortTitle => 'Taschengeld';
+
+  @override
+  String get pocketMoneyMine => 'Mein Taschengeld';
+
+  @override
+  String get pocketMoneyYouHave => 'Du hast';
+
+  @override
+  String get pocketMoneyBalance => 'Kontostand';
+
+  @override
+  String get pocketMoneyIntro =>
+      'Ihr haltet das Geld, die App führt das Konto jedes Kindes.';
+
+  @override
+  String get pocketMoneyNoChildren =>
+      'Taschengeld ist für die Kinder der Familie. Füge zuerst ein Kind zur Familie hinzu.';
+
+  @override
+  String get pocketMoneyNoAccount => 'Dieses Konto gibt es hier nicht.';
+
+  @override
+  String pocketMoneyNext(String amount, String date) {
+    return '$amount am $date';
+  }
+
+  @override
+  String pocketMoneyHas(String name, String amount) {
+    return '$name hat $amount.';
+  }
+
+  @override
+  String get pocketMoneyToAccount => 'Zum Konto';
+
+  @override
+  String get pocketMoneyAmount => 'Betrag';
+
+  @override
+  String get pocketMoneyAmountMissing => 'Gib einen Betrag ein.';
+
+  @override
+  String get pocketMoneyAllowance => 'Fester Betrag';
+
+  @override
+  String get pocketMoneyRuleNone => 'Noch kein fester Betrag.';
+
+  @override
+  String get pocketMoneyRuleSet => 'Festen Betrag einrichten';
+
+  @override
+  String get pocketMoneyRuleChange => 'Ändern';
+
+  @override
+  String get pocketMoneyRulePause => 'Pausieren';
+
+  @override
+  String get pocketMoneyRuleResume => 'Fortsetzen';
+
+  @override
+  String get pocketMoneyRulePaused => 'Pausiert';
+
+  @override
+  String pocketMoneyRulePausedLine(String rule) {
+    return '$rule · pausiert';
+  }
+
+  @override
+  String pocketMoneyRuleNextLine(String rule, String date) {
+    return '$rule · nächstes Mal am $date';
+  }
+
+  @override
+  String pocketMoneyRuleWeekly(String amount, String weekday) {
+    return '$amount jeden $weekday';
+  }
+
+  @override
+  String pocketMoneyRuleMonthly(String amount, int day) {
+    return '$amount am $day. jedes Monats';
+  }
+
+  @override
+  String pocketMoneyRuleMonthlyLast(String amount) {
+    return '$amount am letzten Tag jedes Monats';
+  }
+
+  @override
+  String pocketMoneyRuleTitle(String name) {
+    return 'Fester Betrag für $name';
+  }
+
+  @override
+  String get pocketMoneyRuleWeeklyLabel => 'Wöchentlich';
+
+  @override
+  String get pocketMoneyRuleMonthlyLabel => 'Monatlich';
+
+  @override
+  String get pocketMoneyRuleMonthDay => 'Tag im Monat';
+
+  @override
+  String pocketMoneyRuleDayOfMonth(int day) {
+    return 'Am $day.';
+  }
+
+  @override
+  String get pocketMoneyRuleLastDay => 'Letzter Tag des Monats';
+
+  @override
+  String get pocketMoneyRuleStarts => 'Beginnt am';
+
+  @override
+  String pocketMoneyRuleStartsHelp(String name) {
+    return 'Nicht vor heute. Was $name bis dahin hat, ist das Startguthaben.';
+  }
+
+  @override
+  String get pocketMoneyRuleStartedHelp =>
+      'Der Beginn bleibt, wenn du keinen neuen wählst.';
+
+  @override
+  String get pocketMoneyRuleSaved => 'Gespeichert.';
+
+  @override
+  String pocketMoneyRuleSavedNext(String date) {
+    return 'Gespeichert. Nächstes Mal am $date.';
+  }
+
+  @override
+  String pocketMoneyRulePausedDone(String name) {
+    return 'Für $name pausiert. Pausierte Tage werden nicht nachgebucht.';
+  }
+
+  @override
+  String pocketMoneyRuleResumedDone(String name) {
+    return 'Für $name läuft es wieder.';
+  }
+
+  @override
+  String get pocketMoneyBook => 'Buchen';
+
+  @override
+  String pocketMoneyBookTitle(String name) {
+    return 'Buchen für $name';
+  }
+
+  @override
+  String pocketMoneyBooked(String amount) {
+    return 'Gebucht. Neuer Kontostand: $amount.';
+  }
+
+  @override
+  String get pocketMoneyReasonGift => 'Geschenk';
+
+  @override
+  String get pocketMoneyReasonPayout => 'Ausgezahlt';
+
+  @override
+  String get pocketMoneyReasonPurchase => 'Für das Kind gekauft';
+
+  @override
+  String get pocketMoneyReasonAdjustment => 'Korrektur';
+
+  @override
+  String get pocketMoneyReasonOpening => 'Startguthaben';
+
+  @override
+  String get pocketMoneyAdjustAdd => 'Dazu';
+
+  @override
+  String get pocketMoneyAdjustSubtract => 'Weg';
+
+  @override
+  String pocketMoneyOpeningHelp(String name) {
+    return 'Was $name heute hat, einmal gebucht, wenn das Konto beginnt.';
+  }
+
+  @override
+  String get pocketMoneyGiftFrom => 'Von wem?';
+
+  @override
+  String get pocketMoneyGiftFromHint => 'z. B. Oma';
+
+  @override
+  String get pocketMoneyNoteWhat => 'Wofür?';
+
+  @override
+  String get pocketMoneyNoteWhatHint => 'z. B. Kiosk';
+
+  @override
+  String get pocketMoneyNoteWhy => 'Warum die Korrektur?';
+
+  @override
+  String get pocketMoneyNoteOptional => 'Notiz (freiwillig)';
+
+  @override
+  String get pocketMoneyNoteRequired => 'Eine Korrektur braucht eine Notiz.';
+
+  @override
+  String pocketMoneyBelowZero(String name, String amount) {
+    return 'Das ist mehr, als $name hat ($amount).';
+  }
+
+  @override
+  String get pocketMoneyHistory => 'Buchungen';
+
+  @override
+  String get pocketMoneyHistoryEmpty => 'Noch keine Buchungen.';
+
+  @override
+  String get pocketMoneyHistoryMore => 'Ältere zeigen';
+
+  @override
+  String get pocketMoneyWordAllowance => 'Taschengeld';
+
+  @override
+  String get pocketMoneyWordOpening => 'Startguthaben';
+
+  @override
+  String get pocketMoneyWordGift => 'Geschenk';
+
+  @override
+  String pocketMoneyWordGiftFrom(String name) {
+    return 'Von $name';
+  }
+
+  @override
+  String get pocketMoneyWordPayout => 'Ausgezahlt';
+
+  @override
+  String pocketMoneyWordPayoutFor(String note) {
+    return 'Ausgezahlt: $note';
+  }
+
+  @override
+  String get pocketMoneyWordPurchase => 'Gekauft';
+
+  @override
+  String pocketMoneyWordPurchaseFor(String note) {
+    return 'Gekauft: $note';
+  }
+
+  @override
+  String get pocketMoneyWordAdjustment => 'Korrektur';
+
+  @override
+  String pocketMoneyWordAdjustmentFor(String note) {
+    return 'Korrektur: $note';
+  }
+
+  @override
+  String get pocketMoneyAskPayout => 'Auszahlen lassen';
+
+  @override
+  String get pocketMoneyAskTitle => 'Wie viel möchtest du?';
+
+  @override
+  String pocketMoneyAskTooMuch(String amount) {
+    return 'Du hast $amount. Frag nach so viel oder weniger.';
+  }
+
+  @override
+  String pocketMoneyAskConfirm(String amount) {
+    return '$amount auszahlen lassen?';
+  }
+
+  @override
+  String get pocketMoneyAskNote => 'Wofür? (freiwillig)';
+
+  @override
+  String get pocketMoneyAskSend => 'Fragen';
+
+  @override
+  String get pocketMoneyAskSent => 'Gefragt. Ein Elternteil entscheidet.';
+
+  @override
+  String pocketMoneyAskWaiting(String amount) {
+    return 'Du hast $amount angefragt. Ein Elternteil entscheidet.';
+  }
+
+  @override
+  String get pocketMoneyAskWithdraw => 'Zurücknehmen';
+
+  @override
+  String get pocketMoneyAskWithdrawn => 'Zurückgenommen.';
+
+  @override
+  String pocketMoneyRequestLine(String name, String amount) {
+    return '$name möchte $amount';
+  }
+
+  @override
+  String pocketMoneyRequestNote(String note) {
+    return 'Für: $note';
+  }
+
+  @override
+  String get pocketMoneyNoticeDecide => 'Entscheiden';
+
+  @override
+  String get pocketMoneyApprove => 'Auszahlen';
+
+  @override
+  String pocketMoneyApproved(String amount, String name) {
+    return '$amount an $name ausgezahlt.';
+  }
+
+  @override
+  String get pocketMoneyDecline => 'Ablehnen';
+
+  @override
+  String get pocketMoneyDeclineTitle => 'Anfrage ablehnen';
+
+  @override
+  String pocketMoneyDeclineLabel(String name) {
+    return 'Warum nicht? $name liest es.';
+  }
+
+  @override
+  String get pocketMoneyDeclineHint => 'Ein kurzer Satz';
+
+  @override
+  String pocketMoneyDeclined(String name) {
+    return 'Abgelehnt. $name liest den Grund.';
+  }
+
+  @override
+  String pocketMoneyDecidedYes(String name, String amount) {
+    return '$name hat dir $amount ausgezahlt.';
+  }
+
+  @override
+  String pocketMoneyDecidedNo(String name, String amount, String reason) {
+    return '$name sagt Nein zu $amount: $reason';
+  }
+
+  @override
+  String todayNoticeMoneyRequest(String name, String amount) {
+    return '$name möchte $amount vom Taschengeld.';
+  }
+
+  @override
+  String todayNoticeMoneyRequestNote(String name, String amount, String note) {
+    return '$name möchte $amount vom Taschengeld, für: $note';
+  }
+
+  @override
+  String get pocketMoneyGoal => 'Sparziel';
+
+  @override
+  String get pocketMoneyGoalNone => 'Noch kein Sparziel.';
+
+  @override
+  String get pocketMoneyGoalSet => 'Ziel setzen';
+
+  @override
+  String get pocketMoneyGoalChange => 'Ziel ändern';
+
+  @override
+  String get pocketMoneyGoalClose => 'Ziel beenden';
+
+  @override
+  String pocketMoneyGoalCloseConfirm(String title) {
+    return 'Das Ziel „$title“ beenden? Es wird nichts gebucht.';
+  }
+
+  @override
+  String get pocketMoneyGoalClosed => 'Ziel beendet.';
+
+  @override
+  String get pocketMoneyGoalSaved => 'Ziel gespeichert.';
+
+  @override
+  String get pocketMoneyGoalTitleOwn => 'Wofür sparst du?';
+
+  @override
+  String pocketMoneyGoalTitleFor(String name) {
+    return 'Wofür spart $name?';
+  }
+
+  @override
+  String get pocketMoneyGoalTitleHint => 'z. B. Lego-Set';
+
+  @override
+  String get pocketMoneyGoalTitleMissing => 'Schreib, wofür gespart wird.';
+
+  @override
+  String get pocketMoneyGoalPrice => 'Preis';
+
+  @override
+  String get pocketMoneyGoalPicture => 'Bild';
+
+  @override
+  String pocketMoneyGoalLeft(String amount) {
+    return 'Noch $amount bis zum Ziel';
+  }
+
+  @override
+  String get pocketMoneyGoalEnough => 'Genug gespart!';
+
+  @override
+  String pocketMoneyGoalOf(String saved, String price) {
+    return '$saved von $price';
+  }
+
+  @override
+  String pocketMoneyGoalPercent(int percent) {
+    return '$percent Prozent gespart';
+  }
+
+  @override
+  String pocketMoneyGoalCheer(String title) {
+    return 'Geschafft! Du hast genug für: $title';
+  }
+
+  @override
+  String get pocketMoneyLater => 'Später';
+
+  @override
+  String pocketMoneyNotifyRequestTitle(String name, String amount) {
+    return '$name möchte $amount';
+  }
+
+  @override
+  String get pocketMoneyNotifyRequestBody =>
+      'Öffne WuselWall, um zu entscheiden.';
+
+  @override
+  String get pocketMoneyNotifyDecidedBody =>
+      'Öffne WuselWall, um dein Konto zu sehen.';
+
+  @override
+  String get pocketMoneyNotifyAllowanceTitle => 'Taschengeld-Tag';
+
+  @override
+  String pocketMoneyNotifyAllowanceBody(String amount) {
+    return 'Heute kommen $amount auf dein Konto.';
+  }
+
+  @override
+  String get settingsGroupPocketMoneySubtitle =>
+      'Konten der Kinder, Währung, Vorschuss';
+
+  @override
+  String get pocketMoneySettingsTile => 'Konten der Kinder';
+
+  @override
+  String get pocketMoneySettingsTileHelp =>
+      'Kontostand, fester Betrag, Buchungen und Sparziel jedes Kindes';
+
+  @override
+  String get settingPocketMoneyCurrencyTitle => 'Währung';
+
+  @override
+  String get settingPocketMoneyCurrencyHelp =>
+      'Die Währung aller Konten. Die erste Buchung legt sie fest; danach lässt sie sich nicht mehr ändern.';
+
+  @override
+  String get settingPocketMoneyAdvanceTitle => 'Vorschuss erlauben';
+
+  @override
+  String get settingPocketMoneyAdvanceHelp =>
+      'Eine Auszahlung oder ein Kauf darf den Kontostand unter null bringen. Aus: nie mehr, als das Kind hat.';
+
+  @override
+  String get settingPocketMoneyOnWallTitle => 'Sparziele an der Küchenwand';
+
+  @override
+  String get settingPocketMoneyOnWallHelp =>
+      'Das Sparziel jedes Kindes als Balken, wenn das Kind an der Küchenwand auf seinen Namen tippt, ohne Beträge. Was die Küchenwand zeigt, liest jeder Besuch.';
+
+  @override
+  String get settingNotifyPocketMoneyRequestTitle =>
+      'Wenn ein Kind um eine Auszahlung bittet';
+
+  @override
+  String get settingNotifyPocketMoneyRequestHelp =>
+      'Für Eltern: eine Karte auf Heute und, solange die App läuft, eine Nachricht auf deinem Handy.';
+
+  @override
+  String get settingNotifyPocketMoneyBookedTitle =>
+      'Wenn mein Taschengeld kommt';
+
+  @override
+  String get settingNotifyPocketMoneyBookedHelp =>
+      'Für Kinder: eine Nachricht auf deinem Handy am Morgen, wenn dein Taschengeld kommt, und wenn ein Elternteil auf deine Anfrage antwortet.';
+
+  @override
+  String get moneyCurrencyChf => 'Schweizer Franken (CHF)';
+
+  @override
+  String get moneyCurrencyEur => 'Euro (EUR)';
+
+  @override
+  String get moneyCurrencyGbp => 'Britisches Pfund (GBP)';
+
+  @override
+  String get moneyCurrencyUsd => 'US-Dollar (USD)';
+
+  @override
+  String moneySpokenChf(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Franken',
+      one: '1 Franken',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moneySpokenEur(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Euro',
+      one: '1 Euro',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moneySpokenGbp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Pfund',
+      one: '1 Pfund',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moneySpokenUsd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Dollar',
+      one: '1 Dollar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moneySpokenMinus(String amount) {
+    return 'minus $amount';
+  }
+
+  @override
+  String get amountPadDone => 'Fertig';
+
+  @override
+  String get amountPadBack => 'Letzte Ziffer löschen';
+
+  @override
+  String get amountPadDecimal => 'Komma';
+
+  @override
+  String get amountPadEmpty => 'Noch kein Betrag';
+
+  @override
+  String amountPadMax(String amount) {
+    return 'Höchstens $amount';
+  }
+
+  @override
+  String get errMoneyInvalid => 'Dieser Betrag oder Eintrag ist nicht gültig.';
+
+  @override
+  String get errMoneyNotChild =>
+      'Taschengeld gibt es nur für die Kinder der Familie.';
+
+  @override
+  String get errMoneyBalanceInsufficient =>
+      'Das ist mehr, als auf dem Konto ist.';
+
+  @override
+  String get errMoneyOpeningExists =>
+      'Es gibt schon ein anderes Startguthaben.';
+
+  @override
+  String get errMoneyKeyReused =>
+      'Diese Buchung wurde schon mit anderen Werten gemacht. Schau in den Buchungen nach.';
+
+  @override
+  String get errMoneyRequestOpen => 'Es gibt schon eine offene Anfrage.';
+
+  @override
+  String get errMoneyRequestNotFound => 'Diese Anfrage gibt es nicht mehr.';
+
+  @override
+  String get errMoneyRequestNotOpen =>
+      'Über diese Anfrage wurde schon entschieden.';
+
+  @override
+  String get errMoneyReasonRequired => 'Schreib in einem kurzen Satz, warum.';
+
+  @override
+  String get errMoneyGoalNotFound => 'Es gibt kein offenes Ziel.';
+
+  @override
+  String get errMoneyCurrencyLocked =>
+      'Die Währung steht seit der ersten Buchung fest und lässt sich nicht mehr ändern.';
+
+  @override
+  String get errMoneyNotYours => 'Das ist das Konto von jemand anderem.';
+
+  @override
+  String get errMoneyRuleNotFound =>
+      'Es gibt keinen festen Betrag zum Pausieren.';
+
+  @override
   String get moduleOffNote =>
       'Aus: verschwindet überall in der App. Gelöscht wird nichts.';
 
@@ -10257,4 +10877,47 @@ class AppLocalizationsDeCh extends AppLocalizationsDe {
   @override
   String get birthdayListEmpty =>
       'Noch keine Geburtstage. Hier stehen die Geburtstage von Menschen ausserhalb der Familie, zum Beispiel von Oma oder der besten Freundin. Mit dem Geburtsjahr zeigt der Kalender jedes Jahr das Alter.';
+
+  @override
+  String get modulePocketMoneyName => 'Sackgeld';
+
+  @override
+  String get settingsGroupPocketMoneyShortTitle => 'Sackgeld';
+
+  @override
+  String get pocketMoneyMine => 'Mein Sackgeld';
+
+  @override
+  String get pocketMoneyNoChildren =>
+      'Sackgeld ist für die Kinder der Familie. Füge zuerst ein Kind zur Familie hinzu.';
+
+  @override
+  String get pocketMoneyWordAllowance => 'Sackgeld';
+
+  @override
+  String todayNoticeMoneyRequest(String name, String amount) {
+    return '$name möchte $amount vom Sackgeld.';
+  }
+
+  @override
+  String todayNoticeMoneyRequestNote(String name, String amount, String note) {
+    return '$name möchte $amount vom Sackgeld, für: $note';
+  }
+
+  @override
+  String get pocketMoneyNotifyAllowanceTitle => 'Sackgeld-Tag';
+
+  @override
+  String get settingNotifyPocketMoneyBookedTitle => 'Wenn mein Sackgeld kommt';
+
+  @override
+  String get settingNotifyPocketMoneyBookedHelp =>
+      'Für Kinder: eine Nachricht auf deinem Handy am Morgen, wenn dein Sackgeld kommt, und wenn ein Elternteil auf deine Anfrage antwortet.';
+
+  @override
+  String get amountPadDecimal => 'Punkt';
+
+  @override
+  String get errMoneyNotChild =>
+      'Sackgeld gibt es nur für die Kinder der Familie.';
 }

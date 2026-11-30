@@ -50,6 +50,7 @@ No todas las familias necesitan todo. En **Ajustes → Familia → Funciones**, 
 - **Comidas**: el plan de comidas con recetas e ideas
 - **Lista de la compra**: listas de la compra y el modo de compra
 - **Viajes**: planificar, comparar y hacer la maleta para los viajes
+- **Paga**: una cuenta para cada niño, con una cantidad fija, pagos y una meta de ahorro (véase [Paga](/es/pocket-money/))
 - **Rituales**: pregunta en la mesa, repaso de la semana, cuentas atrás y deseos de comida
 - **Tiempo y mapas**: tiempo, búsqueda de lugares, rutas y mapas de proveedores que activáis
 - **Siri y asistentes**: Siri mediante Atajos de Apple y sus claves
