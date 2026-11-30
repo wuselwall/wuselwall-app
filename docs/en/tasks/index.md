@@ -2,6 +2,8 @@
 
 Chores make everyday life predictable without anyone having to keep reminding. The **Tasks** area has five tabs: **Today**, **Approvals**, **Chores**, **Rewards** and **Points**.
 
+If your family has no use for chores, a parent switches them off under **Settings → Family → Functions**. They are then gone from every screen. Nothing is deleted: switch them on again and the chores, points, streaks and rewards are all back. The days in between do not count: a chore left undone during the pause costs no joker and breaks no streak.
+
 <Shot name="tasks-today" alt="Today tab with the family's open chores" wide />
 
 ## Today

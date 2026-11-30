@@ -2,6 +2,8 @@
 
 Aufgaben machen den Alltag planbar, ohne dass jemand ständig erinnern muss. Der Bereich **Aufgaben** hat fünf Tabs: **Heute**, **Freigaben**, **Aufgaben**, **Belohnungen** und **Punkte**.
 
+Braucht deine Familie keine Aufgaben, schalten Eltern sie unter **Einstellungen → Familie → Funktionen** aus. Dann verschwinden sie überall in der App. Gelöscht wird nichts: Schaltet ihr sie wieder ein, sind Aufgaben, Punkte, Serien und Belohnungen wieder da. Die Tage dazwischen zählen nicht: Was in der Pause liegen blieb, kostet keinen Serien-Joker und unterbricht keine Serie.
+
 <Shot name="tasks-today" alt="Tab Heute mit den offenen Aufgaben der Familie" wide />
 
 ## Heute

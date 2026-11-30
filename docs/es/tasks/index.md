@@ -2,6 +2,8 @@
 
 La sección **Tareas** reúne **Hoy**, aprobaciones, tareas, recompensas y puntos.
 
+Si tu familia no necesita las tareas, un padre o una madre las desactiva en **Ajustes → Familia → Funciones**. Entonces desaparecen de todas las pantallas. No se borra nada: al volver a activarlas, las tareas, los puntos, las rachas y las recompensas vuelven a estar ahí. Los días intermedios no cuentan: una tarea que quedó sin hacer durante la pausa no gasta ningún comodín ni rompe ninguna racha.
+
 <Shot name="tasks-today" alt="Las tareas pendientes del día para la familia" wide />
 
 ## Hoy {#today}
