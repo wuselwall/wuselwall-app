@@ -217,6 +217,7 @@ const settingsGroupSections = <SettingsGroup, List<SettingsSection>>{
       SettingKey('module.rituals'),
       SettingKey('module.services'),
       SettingKey('module.assistants'),
+      SettingKey('module.pocket_money'),
     ]),
   ],
   SettingsGroup.tasks: [
@@ -363,6 +364,7 @@ const basicSettingKeys = {
   'module.rituals',
   'module.services',
   'module.assistants',
+  'module.pocket_money',
   'household.region',
   'household.kid_shopping',
   'household.kid_calendar',
@@ -421,6 +423,8 @@ SettingsGroup? groupForUnknownKey(String key) {
 /// module's settings show only while it is on. The switch `module.<id>` itself is core.
 String? moduleOfSettingKey(String key) => switch (key) {
   'household.kid_shopping' || 'notify.shopping_start' => 'shopping',
+  'notify.pocket_money_request' ||
+  'notify.pocket_money_booked' => 'pocket_money',
   'notify.packing_reminder' => 'school',
   'meals.wishes' || 'meals.wishes_per_week' => 'rituals',
   _ => switch (key.split('.').first) {
@@ -431,6 +435,7 @@ String? moduleOfSettingKey(String key) => switch (key) {
     'trips' => 'trips',
     'rituals' => 'rituals',
     'services' => 'services',
+    'pocket_money' => 'pocket_money',
     _ => null,
   },
 };

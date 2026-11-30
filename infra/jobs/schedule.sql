@@ -1,4 +1,4 @@
--- Schedules WuselWall's four jobs inside the database, with pg_cron and pg_net, so a
+-- Schedules WuselWall's five jobs inside the database, with pg_cron and pg_net, so a
 -- server needs no cron on its host (docs/server). The same file serves the compose stack
 -- and a hosted Supabase project; only the two variables differ:
 --
@@ -7,8 +7,9 @@
 --   functions_url=https://<project-id>.supabase.co/functions/v1   (hosted Supabase)
 --
 -- cron_secret is the CRON_SECRET the functions know. It sits in the jobs' text, which only
--- the database's administrators can read (cron.job), and it opens nothing but these two
--- jobs. Not in Vault: Vault's key lives outside the database and outside the server's .env,
+-- the database's administrators can read (cron.job), and it opens nothing but the jobs that
+-- call a function. The fifth job (pocket money) calls the database directly and needs no
+-- secret. Not in Vault: Vault's key lives outside the database and outside the server's .env,
 -- so after a restore on a new machine Vault's secrets cannot be decrypted (found in the
 -- restore test of 2026-10-14). Running the file again replaces the jobs in place
 -- (cron.schedule replaces a job of the same name).
@@ -60,5 +61,11 @@ select cron.schedule('wuselwall-household-purge', '0 2 * * *', format($job$
     body := '{}'::jsonb,
     timeout_milliseconds := 120000)
 $job$, :'functions_url' || '/household-purge', :'cron_secret'));
+
+-- Daily at 00:30, before the others: the children's allowances (specs/31). No function and
+-- no secret: pg_cron runs it as the user who ran this file (the database's owner), and
+-- app.pocket_money_book_due books in each household's own time zone, only where the family
+-- switched pocket money on, catching up any day a stopped server missed.
+select cron.schedule('wuselwall-pocket-money', '30 0 * * *', $job$select app.pocket_money_book_due()$job$);
 
 select jobname, schedule from cron.job where jobname like 'wuselwall-%' order by jobname;

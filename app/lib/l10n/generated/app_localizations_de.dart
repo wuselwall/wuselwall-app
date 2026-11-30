@@ -9636,6 +9636,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Siri über Apple Kurzbefehle und die Schlüssel dafür.';
 
   @override
+  String get modulePocketMoneyName => 'Taschengeld';
+
+  @override
+  String get modulePocketMoneyHelp =>
+      'Ein Konto für jedes Kind, mit festem Betrag, Auszahlungen und einem Sparziel.';
+
+  @override
   String get moduleOffNote =>
       'Aus: verschwindet überall in der App. Gelöscht wird nichts.';
 
@@ -10211,4 +10218,7 @@ class AppLocalizationsDeCh extends AppLocalizationsDe {
   @override
   String get birthdayListEmpty =>
       'Noch keine Geburtstage. Hier stehen die Geburtstage von Menschen ausserhalb der Familie, zum Beispiel von Oma oder der besten Freundin. Mit dem Geburtsjahr zeigt der Kalender jedes Jahr das Alter.';
+
+  @override
+  String get modulePocketMoneyName => 'Sackgeld';
 }

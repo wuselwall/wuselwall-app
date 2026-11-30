@@ -5962,6 +5962,8 @@
   "moduleRitualsHelp": "Table question, weekly review, countdowns and meal wishes.",
   "moduleServicesHelp": "Weather, place search, routes and map pictures from providers you switch on.",
   "moduleAssistantsHelp": "Siri through Apple Shortcuts and the keys for it.",
+  "modulePocketMoneyName": "Pocket money",
+  "modulePocketMoneyHelp": "An account for each child, with a regular allowance, payouts and a savings goal.",
   "moduleOffNote": "Off: gone from every screen. Nothing is deleted.",
   "errModuleOff": "This function is switched off for your family."
 }

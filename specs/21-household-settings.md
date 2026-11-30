@@ -122,7 +122,7 @@ while it is on.
 | Key | Scope | Default | Values | Why |
 |---|---|---|---|---|
 | `module.tasks`, `module.shopping`, `module.meals`, `module.school`, `module.trips`, `module.rituals`, `module.services`, `module.assistants` | household | on for existing families; chosen at household creation by new ones | on · off | Families differ in what they want from the app; a function nobody uses is clutter on every screen |
-| `module.<id>` of a module added by a later release | household | off | on · off | A new function is offered, not imposed |
+| `module.<id>` of a module added by a later release: `module.pocket_money` (migration `20261201100000_pocket_money.sql`) | household | off, for existing and new families | on · off | A new function is offered, not imposed |
 
 The calendar and Wusel are not functions: they are part of every installation.
 
@@ -250,6 +250,20 @@ The wall may add items by tile (Q33): a design rule, not a setting. Whether chil
 (Q30) is `household.kid_shopping`, which since 2026-11-28 covers the kid register, the
 simple view and a shared device with nobody chosen
 ([09](09-clients-and-ux.md#screens-by-register)).
+
+### Pocket money
+
+*Added 2026-12-01 (issue #346, [31](31-pocket-money.md)).* These apply only while
+`module.pocket_money` is on. No amount is preset: a child's allowance is not a setting but
+its rule, set per child, because families differ too much for a curated default.
+
+| Key | Scope | Default | Range | Context | Source |
+|---|---|---|---|---|---|
+| `pocket_money.currency` | household | the country's (CHF for CH and LI, GBP for GB, USD for US), else EUR | CHF · EUR · GBP · USD | The currency every account of the family is kept in. Fixed by the family's first booking: from then on it can be neither changed nor reset, so a move to another country does not turn francs into euros | [31](31-pocket-money.md#settings) |
+| `pocket_money.allow_advance` | household | off | on · off | Whether a payout, a purchase or a confirmed request may take a balance below zero. Off: a child cannot spend money it does not have yet, which is the lesson most families want | [31](31-pocket-money.md#settings) |
+| `pocket_money.on_wall` | household | off | on · off | Whether the wall shows each child's savings goal as a bar, without any amount. Off: amounts and goals on a kitchen wall are read by every visitor | [31](31-pocket-money.md#settings) |
+| `notify.pocket_money_request` | member, self | on | on · off | For a guardian: a notice on Heute (and the app's notification) when a child asks for a payout | [31](31-pocket-money.md#notices) |
+| `notify.pocket_money_booked` | member, self | on | on · off | For a child: the app's notification when something is booked on its account, the allowance included | [31](31-pocket-money.md#notices) |
 
 ### The kitchen display
 
