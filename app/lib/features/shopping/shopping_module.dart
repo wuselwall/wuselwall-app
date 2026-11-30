@@ -2,6 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:wuselwall/core/modules/family_module.dart';
 import 'package:wuselwall/features/home/application/home_slots.dart';
 import 'package:wuselwall/features/home/application/home_tab.dart';
+import 'package:wuselwall/features/shopping/contributions/board.dart';
+import 'package:wuselwall/features/shopping/contributions/kid.dart';
+import 'package:wuselwall/features/shopping/contributions/search.dart';
+import 'package:wuselwall/features/shopping/contributions/settings.dart';
+import 'package:wuselwall/features/shopping/contributions/today.dart';
 import 'package:wuselwall/features/shopping/ui/shopping_section.dart';
 
 /// The id the server knows Einkaufen by: the setting `module.shopping` switches it.
@@ -19,5 +24,10 @@ final shoppingModule = FamilyModule(
       tab: HomeTab.shopping,
       section: shoppingSection,
     ), order: 50),
+    ...shoppingBoardContributions,
+    ...shoppingKidContributions,
+    ...shoppingSearchContributions,
+    ...shoppingSettingsContributions,
+    ...shoppingTodayContributions,
   ],
 );

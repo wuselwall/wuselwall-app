@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:wuselwall/core/modules/family_module.dart';
+import 'package:wuselwall/features/trips/contributions/calendar.dart';
+import 'package:wuselwall/features/trips/contributions/settings.dart';
+import 'package:wuselwall/features/trips/contributions/today.dart';
 import 'package:wuselwall/features/trips/ui/services_contributions.dart';
 
 /// The manifest of this module (ADR-024): what the rest of the app knows about it. What
@@ -10,5 +13,10 @@ final tripsModule = FamilyModule(
   description: (l10n) => l10n.moduleTripsHelp,
   icon: Icons.luggage_outlined,
   uses: const {'services', 'shopping'},
-  contributions: [...tripsServicesContributions],
+  contributions: [
+    ...tripsServicesContributions,
+    ...tripsCalendarContributions,
+    ...tripsSettingsContributions,
+    ...tripsTodayContributions,
+  ],
 );

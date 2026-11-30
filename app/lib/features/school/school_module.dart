@@ -2,6 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:wuselwall/core/modules/family_module.dart';
 import 'package:wuselwall/features/home/application/home_slots.dart';
 import 'package:wuselwall/features/home/application/home_tab.dart';
+import 'package:wuselwall/features/school/contributions/board.dart';
+import 'package:wuselwall/features/school/contributions/calendar.dart';
+import 'package:wuselwall/features/school/contributions/kid.dart';
+import 'package:wuselwall/features/school/contributions/reminders.dart';
+import 'package:wuselwall/features/school/contributions/wusel.dart';
 import 'package:wuselwall/features/school/ui/schedule_section.dart';
 
 /// The manifest of this module (ADR-024): what the rest of the app knows about it. What
@@ -16,5 +21,10 @@ final schoolModule = FamilyModule(
       tab: HomeTab.schedule,
       section: scheduleSection,
     ), order: 20),
+    ...schoolBoardContributions,
+    ...schoolCalendarContributions,
+    ...schoolKidContributions,
+    ...schoolRemindersContributions,
+    ...schoolWuselContributions,
   ],
 );
