@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
+import 'package:wuselwall/core/links/open_links.dart';
 import 'package:wuselwall/core/ui/emoji_picture.dart';
 import 'package:wuselwall/core/ui/snackbars.dart';
 import 'package:wuselwall/features/calendar/domain/event_icons.dart';
@@ -14,7 +15,6 @@ import 'package:wuselwall/features/trips/domain/trip_models.dart';
 import 'package:wuselwall/features/trips/domain/trip_plan.dart';
 import 'package:wuselwall/features/trips/domain/trip_today.dart';
 import 'package:wuselwall/features/trips/ui/trip_labels.dart';
-import 'package:wuselwall/features/trips/ui/trip_links.dart';
 
 /// How many open to-dos the card lists before it says "+N more".
 const tripTodayTodoLimit = 3;

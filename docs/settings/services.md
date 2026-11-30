@@ -12,6 +12,8 @@ Das können die Dienste ergänzen:
 
 Wo ihr es einschaltet: **Einstellungen → Kalender & Schule → Teilen und Verbindungen → Wetter und Karten**. Das können nur Eltern. Alle anderen Erwachsenen sehen die Seite und den Hinweis **Das kann ein Elternteil ändern**.
 
+Wetter und Karten als Ganzes lässt sich unter **Einstellungen → Familie → [Funktionen](/settings/household#functions)** ausschalten. Dann fragt euer Server keinen Anbieter mehr und die Seite verschwindet; gelöscht wird nichts: die Anbieter, ihre Reihenfolge und die Schlüssel sind wieder da, sobald ihr die Funktion einschaltet.
+
 <Shot name="settings-services" alt="Die Seite Wetter und Karten mit dem Ort für Zuhause und dem Anbieter Open-Meteo, eingeschaltet, mit Knopf Testen" />
 
 ## Drei Versprechen {#promises}

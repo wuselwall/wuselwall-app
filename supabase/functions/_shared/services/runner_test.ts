@@ -1,5 +1,13 @@
 import { assert, assertEquals } from "jsr:@std/assert@1.0.19";
-import { makeServices, normaliseQuery, type CacheRow, type ChainEntry, type ServiceDb } from "./runner.ts";
+import {
+  isModuleOff,
+  makeServices,
+  normaliseQuery,
+  servicesOff,
+  type CacheRow,
+  type ChainEntry,
+  type ServiceDb,
+} from "./runner.ts";
 import {
   CACHE_TTL_SECONDS,
   cacheKey,
@@ -263,6 +271,25 @@ Deno.test("ask: service_off when no enabled provider offers the capability", asy
   assertEquals(await codeOf(runnerOf([a], [], fakeDb()).ask("forecast", AT)), "service_off");
   // A provider in the chain that this server does not know is ignored.
   assertEquals(await codeOf(runnerOf([a], [entry("zzz")], fakeDb()).ask("forecast", AT)), "service_off");
+});
+
+Deno.test("module off: the door's refusal is recognised by its hint only", () => {
+  assert(isModuleOff({ hint: "module_off" }));
+  assert(!isModuleOff({ hint: "guardian_required" }));
+  assert(!isModuleOff({}));
+  assert(!isModuleOff(null));
+});
+
+Deno.test("module off: the runner answers service_off and reaches nothing", async () => {
+  const s = servicesOff();
+  for (const capability of ["climate", "forecast"] as const) {
+    assertEquals(await codeOf(s.ask(capability, AT)), "service_off");
+  }
+  assertEquals(await codeOf(s.ask("geocode", { q: "Lisbon", lang: "en" })), "service_off");
+  assertEquals(s.offers("forecast"), []);
+  assertEquals(await s.cached("climate", [AT, AT]), [null, null]);
+  assertEquals(await s.climateBudget(), 0);
+  assertEquals(await s.test("open-meteo"), { ok: false, error: "service_off" });
 });
 
 Deno.test("offers: the enabled providers that have the capability, in the household's order", () => {

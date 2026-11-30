@@ -12,6 +12,8 @@ Les services peuvent ajouter :
 
 Vous l’activez sous **Paramètres → Calendrier et école → Partage et connexions → Météo et cartes**. Seuls les parents peuvent le faire. Les autres adultes voient la page et la remarque **Un parent peut modifier cela**.
 
+Météo et cartes peut être désactivé en entier sous **Paramètres → Famille → [Fonctions](/fr/settings/household#functions)**. Votre serveur n’interroge alors plus aucun fournisseur et la page disparaît ; rien n’est supprimé : les fournisseurs, leur ordre et les clés reviennent dès que vous réactivez la fonction.
+
 <Shot name="settings-services" alt="La page Météo et cartes avec le domicile et le fournisseur Open-Meteo, activé, avec le bouton Tester" />
 
 ## Trois promesses {#promises}

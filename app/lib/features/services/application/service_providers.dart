@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/theme/ui_register.dart';
 import 'package:wuselwall/core/realtime/household_channel.dart';
 import 'package:wuselwall/core/server/server_providers.dart';
@@ -17,21 +18,32 @@ final actingGuardianProvider = Provider.autoDispose<bool>((ref) {
   return members.any((m) => m.id == acting && m.isGuardian);
 });
 
+/// Whether the family uses Wetter und Karten: the server offers it and the module is on
+/// (ADR-024). While it is off nothing of the module asks the server, and everything that
+/// reads these providers (a trip's forecast, route, map or place search) gets nothing.
+final servicesOnProvider = Provider.autoDispose<bool>(
+  (ref) =>
+      ref.watch(servicesSupportedProvider) &&
+      ref.watch(moduleOnProvider('services')),
+);
+
 /// The providers the server knows (action `catalogue`); empty on a server without
-/// services. A failure is an error value, for the settings page to show.
+/// services and while the module is off. A failure is an error value, for the settings
+/// page to show.
 final serviceCatalogueProvider =
     FutureProvider.autoDispose<List<ServiceProviderInfo>>((ref) async {
       ref.watch(deviceKeyProvider);
-      if (!ref.watch(servicesSupportedProvider)) return const [];
+      if (!ref.watch(servicesOnProvider)) return const [];
       return (await ref.watch(servicesRepositoryProvider).catalogue()).unwrap();
     });
 
 /// What the household did with each provider (`api.service_providers`); empty on a
-/// server without services. Refreshed when the settings change (topic `settings`).
+/// server without services and while the module is off. Refreshed when the settings
+/// change (topic `settings`).
 final serviceStatesProvider =
     FutureProvider.autoDispose<List<ServiceProviderState>>((ref) async {
       ref.watch(deviceKeyProvider);
-      if (!ref.watch(servicesSupportedProvider)) return const [];
+      if (!ref.watch(servicesOnProvider)) return const [];
       final householdId = ref.watch(deviceProvider).value?.householdId;
       if (householdId != null) {
         refreshOnInvalidation(ref, householdId: householdId, topic: 'settings');
@@ -63,10 +75,10 @@ final serviceSetupProvider =
 /// Whether some enabled provider of the household will be asked for [capability]: the
 /// signal to show a forecast, a route, a map or a place search at all. False for a
 /// child's device and the wall (the server refuses them), on a server without services,
-/// while loading and when the catalogue cannot be read.
+/// while the module is off, while loading and when the catalogue cannot be read.
 final serviceOffersProvider = Provider.autoDispose
     .family<bool, ServiceCapability>((ref, capability) {
-      if (!ref.watch(servicesSupportedProvider) ||
+      if (!ref.watch(servicesOnProvider) ||
           ref.watch(uiRegisterProvider) != UiRegister.adult) {
         return false;
       }

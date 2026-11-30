@@ -5,6 +5,7 @@ import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/core/error/result.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
+import 'package:wuselwall/core/links/open_links.dart';
 import 'package:wuselwall/core/time/clock.dart';
 import 'package:wuselwall/core/ui/async_value_view.dart';
 import 'package:wuselwall/core/ui/content_width.dart';
@@ -22,7 +23,6 @@ import 'package:wuselwall/features/trips/ui/trip_combination_bar.dart';
 import 'package:wuselwall/features/trips/ui/trip_combo_card.dart';
 import 'package:wuselwall/features/trips/ui/trip_entry_dialogs.dart';
 import 'package:wuselwall/features/trips/ui/trip_labels.dart';
-import 'package:wuselwall/features/trips/ui/trip_links.dart';
 import 'package:wuselwall/features/trips/ui/trip_option_card.dart';
 
 /// The kinds that are compared and combined, in the order the page shows them.

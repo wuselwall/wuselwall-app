@@ -12,6 +12,8 @@ Los servicios pueden añadir:
 
 Se activa en **Ajustes → Calendario y colegio → Compartir y conexiones → Tiempo y mapas**. Solo pueden hacerlo las madres y los padres. Los demás adultos ven la página y el aviso **Una madre o un padre puede cambiar esto**.
 
+Tiempo y mapas se puede desactivar por completo en **Ajustes → Familia → [Funciones](/es/settings/household#functions)**. Entonces vuestro servidor no consulta a ningún proveedor y la página desaparece; no se borra nada: los proveedores, su orden y las claves vuelven en cuanto activéis la función de nuevo.
+
 <Shot name="settings-services" alt="La página Tiempo y mapas con el lugar de casa y el proveedor Open-Meteo, activado, con el botón Probar" />
 
 ## Tres promesas {#promises}

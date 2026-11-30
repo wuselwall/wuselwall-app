@@ -14,6 +14,7 @@ class ServiceActions {
 
   ServicesRepository get _repo => _ref.read(servicesRepositoryProvider);
   String? get _actor => _ref.read(actingProfileProvider);
+  bool get _on => _ref.read(servicesOnProvider);
 
   /// Changes how the household uses [provider]; only the given parts change. Enabling
   /// should list the [capabilities] the provider is used for (a provider with none serves
@@ -38,17 +39,24 @@ class ServiceActions {
   }
 
   /// One small real call with the stored key; reads the provider's state again so
-  /// `lastOkAt` / `lastError` are current. A guardian.
+  /// `lastOkAt` / `lastError` are current. A guardian. With the module off nothing is
+  /// asked: the answer is `service_off`, as the server would say.
   Future<Result<ServiceTestResult>> test(String provider) async {
+    if (!_on) {
+      return const Ok(ServiceTestResult(ok: false, error: 'service_off'));
+    }
     final result = await _repo.test(provider: provider, actor: _actor);
     _ref.invalidate(serviceStatesProvider);
     return result;
   }
 
   /// Finds places by name for a destination or the home place; [lang] is the language of
-  /// the names. Fails with `service_off` when no geocoding provider is on.
-  Future<Result<GeocodeResult>> geocode(String query, {String? lang}) =>
-      _repo.geocode(q: query, lang: lang, actor: _actor);
+  /// the names. Fails with `service_off` when no geocoding provider is on. With the module
+  /// off nothing is asked and no place is found.
+  Future<Result<GeocodeResult>> geocode(String query, {String? lang}) async {
+    if (!_on) return const Ok(GeocodeResult(places: []));
+    return _repo.geocode(q: query, lang: lang, actor: _actor);
+  }
 }
 
 final serviceActionsProvider = Provider<ServiceActions>(ServiceActions.new);
