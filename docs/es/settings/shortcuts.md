@@ -14,7 +14,7 @@ Pertenece a **una persona**. Lee día, comidas, colegio, presencia y puntos. Pue
 
 ## Crear una clave {#creating-a-key}
 
-En **Ajustes → Avanzados → Apps y automatizaciones**, crea una clave y ponle nombre. Una madre o un padre puede elegir a la persona; los demás crean la propia en su móvil. Copia **clave y dirección del servidor**, que se muestran una vez.
+En **Ajustes → Personal**, con la vista **Avanzados**, toca **Apps y automatizaciones** bajo **Siri y asistentes** (la búsqueda de los ajustes también la encuentra con «Siri») y crea una clave y ponle nombre. Una madre o un padre puede elegir a la persona; los demás crean la propia en su móvil. Copia **clave y dirección del servidor**, que se muestran una vez.
 
 Trátala como una contraseña. Atajos la sincroniza entre tus dispositivos Apple por iCloud.
 

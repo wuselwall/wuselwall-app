@@ -59,6 +59,8 @@ En haut de la page figure **Domicile**. Ce lieu sert aux distances dans **Où al
 
 Le lieu est enregistré arrondi à environ un kilomètre. **Modifier** en définit un nouveau ; **Oublier** fait disparaître les distances jusqu’à ce qu’un nouveau soit défini.
 
+Le même lieu se définit aussi dans **Paramètres → Famille → Domicile pour les voyages**, tant que les voyages sont activés. Cela marche aussi sans **Météo et cartes** ; vous saisissez alors la latitude et la longitude à la main.
+
 ## Saisir une clé {#keys}
 
 Un fournisseur avec clé affiche d’abord **Demande d’abord une clé**. Obtenez la clé chez le fournisseur, saisissez-la dans le champ **Clé** et choisissez **Enregistrer la clé et activer**.

@@ -59,6 +59,8 @@ At the top of the page is **Home**. The place is there for the distances in **Wh
 
 The place is stored rounded to about a kilometre. **Change** sets a new one; **Forget** makes the distances disappear until a new one is set.
 
+You set the same place under **Settings → Family → Home for trips** as well, as long as trips are switched on. That works without **Weather and maps** too; then you type the latitude and longitude yourself.
+
 ## Adding a key {#keys}
 
 A provider with a key first shows **Needs a key first**. Get the key from the provider, type it into the **Key** field and choose **Save key and switch on**.

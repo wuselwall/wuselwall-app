@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/server_session.dart';
 import 'package:wuselwall/core/cache/read_cache.dart';
 import 'package:wuselwall/core/config/config_providers.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
+import 'package:wuselwall/core/modules/family_module.dart';
 import 'package:wuselwall/core/server/server_address.dart';
 import 'package:wuselwall/core/ui/qr_code_view.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/data/identity_repository.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/identity/ui/guardian_gate.dart';
-import 'package:wuselwall/features/shopping/data/shopping_store.dart';
+import 'package:wuselwall/features/settings/application/settings_slots.dart';
 
 /// The server this app talks to (ADR-018): its address and QR code, so another device
 /// joins it with one scan, and the way to another server. Only for a store build, which
@@ -83,7 +85,13 @@ class ServerSection extends ConsumerWidget {
     final identity = ref.read(identityRepositoryProvider);
     final personal =
         ref.read(deviceProvider).value?.deviceClass == DeviceClass.personal;
-    await ref.read(shoppingStoreProvider).clear();
+    // Every module empties what it keeps, switched on or not ([serverLeaveSlot]).
+    for (final step in slotValues(
+      ref.read(familyModulesProvider),
+      serverLeaveSlot,
+    )) {
+      await step(ref);
+    }
     await ref.read(readCacheProvider).clear();
     // Like "Sign out": a personal phone also gives up its device record.
     await (personal ? identity.signOutDevice() : identity.signOut());

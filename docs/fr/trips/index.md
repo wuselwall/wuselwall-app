@@ -22,7 +22,7 @@ Les parents peuvent désactiver les voyages dans **Paramètres → Famille → F
 | Qui | Quoi |
 |---|---|
 | Les adultes | Créer des voyages, rassembler des options, comparer, planifier, faire les valises. Tous les adultes de la famille voient un voyage |
-| Les parents | En plus : activer [Météo et cartes](/fr/settings/services) et définir le lieu du domicile |
+| Les parents | En plus : activer [Météo et cartes](/fr/settings/services) et définir le lieu du domicile (aussi dans **Paramètres → Famille → Domicile pour les voyages**) |
 | Les enfants | Voient le rendez-vous du voyage dans le calendrier et son compte à rebours, par exemple « encore 9 dodos ». Ils n’ont pas de page Voyages |
 | L’écran mural | Montre le rendez-vous et le compte à rebours. Il ne modifie rien |
 

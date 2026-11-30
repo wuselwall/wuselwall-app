@@ -22,7 +22,7 @@ Parents can switch trips off under **Settings → Family → Functions**. They a
 | Who | What |
 |---|---|
 | Adults | Create trips, collect options, compare, plan, pack. Every adult in the family sees a trip |
-| Parents | Also: switch on [Weather and maps](/en/settings/services) and set the home place |
+| Parents | Also: switch on [Weather and maps](/en/settings/services) and set the home place (also under **Settings → Family → Home for trips**) |
 | Children | See the trip's appointment in the calendar and its countdown, such as "9 more sleeps". They have no Trips page |
 | The wall display | Shows the appointment and the countdown. It changes nothing |
 

@@ -22,7 +22,7 @@ Los padres pueden desactivar los viajes en **Ajustes → Familia → Funciones**
 | Quién | Qué |
 |---|---|
 | Los adultos | Crear viajes, reunir opciones, comparar, planificar, hacer el equipaje. Todos los adultos de la familia ven un viaje |
-| Las madres y los padres | Además: activar [Tiempo y mapas](/es/settings/services) y fijar el lugar de casa |
+| Las madres y los padres | Además: activar [Tiempo y mapas](/es/settings/services) y fijar el lugar de casa (también en **Ajustes → Familia → Casa para los viajes**) |
 | Los niños | Ven el evento del viaje en el calendario y su cuenta atrás, por ejemplo «9 noches más». No tienen página de Viajes |
 | La pantalla de pared | Muestra el evento y la cuenta atrás. No cambia nada |
 

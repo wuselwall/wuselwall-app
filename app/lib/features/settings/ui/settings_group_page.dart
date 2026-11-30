@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/core/error/result.dart';
@@ -16,9 +17,9 @@ import 'package:wuselwall/features/account/ui/delete_account_tile.dart';
 import 'package:wuselwall/features/household/ui/leave_family_tiles.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/ui/guardian_gate.dart';
-import 'package:wuselwall/features/rituals/ui/table_question_widgets.dart';
 import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
 import 'package:wuselwall/features/settings/application/settings_groups.dart';
+import 'package:wuselwall/features/settings/application/settings_slots.dart';
 import 'package:wuselwall/features/settings/data/household_settings_repository.dart';
 import 'package:wuselwall/features/settings/domain/household_setting.dart';
 import 'package:wuselwall/features/settings/ui/account_sections.dart';
@@ -26,7 +27,6 @@ import 'package:wuselwall/features/settings/ui/appearance_tile.dart';
 import 'package:wuselwall/features/settings/ui/devices_section.dart';
 import 'package:wuselwall/features/settings/ui/help_tiles.dart';
 import 'package:wuselwall/features/settings/ui/language_tile.dart';
-import 'package:wuselwall/features/settings/ui/learned_words_section.dart';
 import 'package:wuselwall/features/settings/ui/server_section.dart';
 import 'package:wuselwall/features/settings/ui/setting_controls.dart';
 import 'package:wuselwall/features/settings/ui/setting_labels.dart';
@@ -314,7 +314,18 @@ Widget _tileWidget(SettingsTile tile) => switch (tile) {
     icon: Icons.cloud_queue_outlined,
     route: Routes.servicesSettings,
   ),
-  SettingsTile.familyQuestions => const FamilyQuestionsTile(),
+  SettingsTile.schoolHolidays => const _NavTile(
+    tile: SettingsTile.schoolHolidays,
+    tileKey: 'settings-school-holidays',
+    icon: Icons.beach_access_outlined,
+    route: Routes.schoolSetup,
+    // The Stundenplan's page has no way back of its own: it goes on top.
+    push: true,
+  ),
+  SettingsTile.familyQuestions ||
+  SettingsTile.learnedWords ||
+  SettingsTile.shortcutKeys ||
+  SettingsTile.tripHome => _ModuleTile(tile),
   SettingsTile.language => const LanguageTile(),
   SettingsTile.appearance => const AppearanceTile(),
   SettingsTile.devices => const DevicesSection(),
@@ -323,7 +334,6 @@ Widget _tileWidget(SettingsTile tile) => switch (tile) {
   SettingsTile.leaveFamily => const LeaveFamilyTile(),
   SettingsTile.deleteAccount => const DeleteAccountTile(),
   SettingsTile.server => const ServerSection(),
-  SettingsTile.learnedWords => const LearnedWordsSection(),
   SettingsTile.gettingStarted => const GettingStartedTile(),
   SettingsTile.versions => const VersionsTile(),
   SettingsTile.licences => const LicencesTile(),
@@ -341,12 +351,16 @@ class _NavTile extends ConsumerWidget {
     required this.icon,
     required this.route,
     this.basicSubtitle,
+    this.push = false,
   });
 
   final SettingsTile tile;
   final String tileKey;
   final IconData icon;
   final String route;
+
+  /// Opens [route] on top of this page instead of in its place.
+  final bool push;
   final String Function(AppLocalizations l10n)? basicSubtitle;
 
   @override
@@ -364,8 +378,24 @@ class _NavTile extends ConsumerWidget {
       title: Text(text.title),
       subtitle: Text(basic == null || advanced ? text.help : basic(l10n)),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => context.go(route),
+      onTap: () => push ? unawaited(context.push(route)) : context.go(route),
     );
+  }
+}
+
+/// A row that a module draws ([settingsTileSlot]); nothing while no module draws it.
+class _ModuleTile extends ConsumerWidget {
+  const _ModuleTile(this.tile);
+
+  final SettingsTile tile;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final row = ref
+        .slot(settingsTileSlot)
+        .where((row) => row.tile == tile)
+        .firstOrNull;
+    return row?.build(context) ?? const SizedBox.shrink();
   }
 }
 

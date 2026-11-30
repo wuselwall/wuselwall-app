@@ -59,6 +59,8 @@ Oben auf der Seite steht **Zuhause**. Der Ort ist für die Entfernungen in **Woh
 
 Gespeichert wird der Ort auf etwa einen Kilometer gerundet. Mit **Ändern** setzt du einen neuen, mit **Vergessen** verschwinden die Entfernungen, bis ein neuer festgelegt ist.
 
+Denselben Ort legt ihr auch unter **Einstellungen → Familie → Zuhause für die Reisen** fest, solange die Reisen eingeschaltet sind. Das geht auch ohne **Wetter und Karten**; dann tragt ihr Breiten- und Längengrad von Hand ein.
+
 ## Einen Schlüssel eintragen {#keys}
 
 Ein Anbieter mit Schlüssel zeigt zuerst **Braucht zuerst einen Schlüssel**. Hol den Schlüssel beim Anbieter, tippe ihn in das Feld **Schlüssel** und wähle **Schlüssel speichern und einschalten**.
