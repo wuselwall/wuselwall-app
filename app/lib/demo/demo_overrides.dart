@@ -53,6 +53,7 @@ import 'package:wuselwall/features/invitations/application/invitation_providers.
 import 'package:wuselwall/features/invitations/data/invitation_repository.dart';
 import 'package:wuselwall/features/kid/data/kid_badges_repository.dart';
 import 'package:wuselwall/features/meals/data/meals_repository.dart';
+import 'package:wuselwall/features/region/data/holidays_repository.dart';
 import 'package:wuselwall/features/region/data/region_repository.dart';
 import 'package:wuselwall/features/rituals/data/rituals_repository.dart';
 import 'package:wuselwall/features/school/data/scan_repository.dart';
@@ -216,6 +217,9 @@ List<Override> _overrides(
   boardRepositoryProvider.overrideWithValue(DemoBoardRepository()),
   schoolRepositoryProvider.overrideWithValue(
     DemoSchoolRepository(empty: scenario == 'noschool'),
+  ),
+  holidaysRepositoryProvider.overrideWithValue(
+    DemoHolidaysRepository(DemoSchoolRepository(empty: scenario == 'noschool')),
   ),
   scanRepositoryProvider.overrideWithValue(const DemoScanRepository()),
   // No camera and no files in the demo: picking gives none.

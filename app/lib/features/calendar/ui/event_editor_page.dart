@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:wuselwall/app/router.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/error/result.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
@@ -23,6 +23,7 @@ import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/board/ui/board_primitives.dart';
 import 'package:wuselwall/features/calendar/application/calendar_providers.dart';
+import 'package:wuselwall/features/calendar/application/calendar_slots.dart';
 import 'package:wuselwall/features/calendar/application/event_share_providers.dart';
 import 'package:wuselwall/features/calendar/application/event_template_providers.dart';
 import 'package:wuselwall/features/calendar/data/calendar_repository.dart';
@@ -30,6 +31,7 @@ import 'package:wuselwall/features/calendar/data/event_templates_repository.dart
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/calendar/domain/event_icons.dart';
 import 'package:wuselwall/features/calendar/ui/editor/event_draft.dart';
+import 'package:wuselwall/features/calendar/ui/editor/event_picture_field.dart';
 import 'package:wuselwall/features/calendar/ui/editor/presence_state_picker.dart';
 import 'package:wuselwall/features/calendar/ui/editor/reminder_section.dart';
 import 'package:wuselwall/features/calendar/ui/editor/repeat_section.dart';
@@ -38,10 +40,8 @@ import 'package:wuselwall/features/calendar/ui/share_event_sheet.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
-import 'package:wuselwall/features/rituals/ui/event_ritual_fields.dart';
 import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
 import 'package:wuselwall/features/settings/domain/household_setting.dart';
-import 'package:wuselwall/features/trips/application/trip_providers.dart';
 import 'package:wuselwall/features/wusel/application/wusel_settings.dart';
 
 /// How wide the event form gets on a laptop or a wall display.
@@ -64,7 +64,7 @@ class EventEditorPage extends ConsumerWidget {
       // A trip's appointment is changed on the trip, not here (specs/30).
       data: (event) => event.tripId == null
           ? _EventEditorForm(args: args, initial: event)
-          : _TripEventNotice(tripId: event.tripId!),
+          : _OwnedEventNotice(event: event),
       loading: () => _Frame(
         title: context.l10n.eventEditTitle,
         child: const Center(child: CircularProgressIndicator()),
@@ -81,11 +81,12 @@ class EventEditorPage extends ConsumerWidget {
 }
 
 /// What the editor shows for the appointment of a trip: the trip owns it, so it is read
-/// and changed there.
-class _TripEventNotice extends ConsumerWidget {
-  const _TripEventNotice({required this.tripId});
+/// and changed there. The way there is the owning module's ([eventOwnerActionSlot]); with
+/// that module off the appointment stays read-only.
+class _OwnedEventNotice extends ConsumerWidget {
+  const _OwnedEventNotice({required this.event});
 
-  final String tripId;
+  final CalendarEvent event;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -103,15 +104,8 @@ class _TripEventNotice extends ConsumerWidget {
                 key: const ValueKey('trip-event-notice'),
                 textAlign: TextAlign.center,
               ),
-              if (ref.watch(tripsOfferedProvider)) ...[
-                const SizedBox(height: 16),
-                FilledButton(
-                  key: const ValueKey('trip-event-open'),
-                  onPressed: () =>
-                      context.pushReplacement(Routes.tripPath(tripId)),
-                  child: Text(l10n.tripCalendarOpen),
-                ),
-              ],
+              for (final action in ref.slot(eventOwnerActionSlot))
+                action(event),
             ],
           ),
         ),
@@ -787,10 +781,10 @@ class _EventEditorFormState extends ConsumerState<_EventEditorForm> {
               onChanged: (recurrence) =>
                   setState(() => _draft.recurrence = recurrence),
             ),
-            // A picture, Vorfreude and traditions (specs/27), after the repeat.
+            // A picture (specs/27), after the repeat.
             if (_draft.kind != EventKind.presence &&
                 ref.watch(lighterDaySupportedProvider))
-              EventRitualFields(
+              EventPictureField(
                 draft: _draft,
                 iconProposed: _iconProposed,
                 onChanged: () => setState(() {}),
@@ -799,6 +793,9 @@ class _EventEditorFormState extends ConsumerState<_EventEditorForm> {
                   _iconChosen = true;
                 }),
               ),
+            // What the modules add after it (Vorfreude and traditions, specs/27).
+            for (final field in ref.slot(eventEditorFieldsSlot))
+              field((draft: _draft, onChanged: () => setState(() {}))),
             const SizedBox(height: 24),
             FilledButton(
               onPressed: _saving ? null : _save,

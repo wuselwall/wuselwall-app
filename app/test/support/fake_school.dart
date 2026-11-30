@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:wuselwall/core/error/failure.dart';
 import 'package:wuselwall/core/error/result.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
+import 'package:wuselwall/features/region/data/holidays_repository.dart';
 import 'package:wuselwall/features/school/data/proposals_repository.dart';
 import 'package:wuselwall/features/school/data/scan_repository.dart';
 import 'package:wuselwall/features/school/data/school_repository.dart';
@@ -578,6 +579,18 @@ class FakeSchoolRepository implements SchoolRepository {
 }
 
 /// In-memory proposals: serves [open] and records every verdict.
+/// The core holiday read (ADR-024) of the same in-memory backend: whatever holidays
+/// [school] holds, so a test that gives the school fake holidays sees them everywhere.
+class FakeHolidaysRepository implements HolidaysRepository {
+  FakeHolidaysRepository(this.school);
+
+  final FakeSchoolRepository school;
+
+  @override
+  Future<Result<List<HolidayRecord>>> holidays() async =>
+      Ok(school.data.holidays);
+}
+
 class FakeProposalsRepository implements ProposalsRepository {
   FakeProposalsRepository({List<ProposalRecord>? open}) : open_ = open ?? [];
 

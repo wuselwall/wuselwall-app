@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:wuselwall/features/board/domain/week_board.dart';
+import 'package:wuselwall/features/region/domain/holiday_models.dart';
+
+// The holidays are the region's (core, ADR-024); the Stundenplan edits its own.
+export 'package:wuselwall/features/region/domain/holiday_models.dart'
+    show HolidayRecord;
 
 /// The Stundenplan's rows as the `api` views return them (specs/15, the tables in
 /// `school.sql`), plus the `school-week` reply. Times are `HH:MM` strings on the wire.
@@ -375,54 +380,6 @@ class ExceptionRecord {
     'starts_at': _hm(startsAt),
     'ends_at': _hm(endsAt),
     'note': note,
-  };
-}
-
-class HolidayRecord {
-  const HolidayRecord({
-    required this.id,
-    required this.name,
-    required this.startsOn,
-    required this.endsOn,
-    this.schoolId,
-    this.kind = 'holiday',
-    this.source = 'manual',
-  });
-
-  factory HolidayRecord.fromJson(Map<String, dynamic> json) => HolidayRecord(
-    id: json['id'] as String,
-    schoolId: json['school_id'] as String?,
-    name: json['name'] as String,
-    startsOn: parseDate(json['starts_on'] as String),
-    endsOn: parseDate(json['ends_on'] as String),
-    kind: json['kind'] as String? ?? 'holiday',
-    source: json['source'] as String? ?? 'manual',
-  );
-
-  final String id;
-  final String? schoolId;
-  final String name;
-  final DateTime startsOn;
-
-  /// Inclusive.
-  final DateTime endsOn;
-  final String kind;
-
-  /// 'manual', or 'imported' for a row taken from the region's holiday feed.
-  final String source;
-
-  bool get isImported => source == 'imported';
-
-  bool overlaps(DateTime from, DateTime to) =>
-      !endsOn.isBefore(from) && !startsOn.isAfter(to);
-
-  Map<String, dynamic> toJson({String? id}) => {
-    'id': ?id,
-    'school_id': schoolId,
-    'name': name,
-    'starts_on': ymd(startsOn),
-    'ends_on': ymd(endsOn),
-    'kind': kind,
   };
 }
 

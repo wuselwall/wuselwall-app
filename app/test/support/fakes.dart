@@ -39,6 +39,7 @@ import 'package:wuselwall/features/identity/data/pairing_repository.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/invitations/data/invitation_repository.dart';
 import 'package:wuselwall/features/meals/data/meals_repository.dart';
+import 'package:wuselwall/features/region/data/holidays_repository.dart';
 import 'package:wuselwall/features/region/data/region_repository.dart';
 import 'package:wuselwall/features/reminders/application/reminder_providers.dart';
 import 'package:wuselwall/features/reminders/data/reminder_dismissal_store.dart';
@@ -1280,6 +1281,7 @@ Future<ProviderContainer> pumpApp(
     tester.platformDispatcher.clearAccessibilityFeaturesTestValue();
   });
 
+  final schoolBackend = school ?? FakeSchoolRepository();
   final container = ProviderContainer(
     overrides: [
       ...overrides,
@@ -1297,8 +1299,9 @@ Future<ProviderContainer> pumpApp(
         gettingStarted ?? FakeGettingStartedRepository(),
       ),
       mealsRepositoryProvider.overrideWithValue(meals ?? FakeMealsRepository()),
-      schoolRepositoryProvider.overrideWithValue(
-        school ?? FakeSchoolRepository(),
+      schoolRepositoryProvider.overrideWithValue(schoolBackend),
+      holidaysRepositoryProvider.overrideWithValue(
+        FakeHolidaysRepository(schoolBackend),
       ),
       proposalsRepositoryProvider.overrideWithValue(
         proposals ?? FakeProposalsRepository(),

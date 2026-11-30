@@ -3,16 +3,17 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/calendar/application/calendar_providers.dart';
+import 'package:wuselwall/features/calendar/application/calendar_slots.dart';
 import 'package:wuselwall/features/calendar/ui/calendar_page.dart';
 import 'package:wuselwall/features/calendar/ui/event_edit_args.dart';
 import 'package:wuselwall/features/calendar/ui/new_tradition_sheet.dart';
 import 'package:wuselwall/features/home/application/home_section.dart';
 import 'package:wuselwall/features/kid/application/child_view.dart';
-import 'package:wuselwall/features/trips/application/trip_providers.dart';
 import 'package:wuselwall/features/wusel/application/wusel_settings.dart';
 
 /// The adult home's calendar destination.
@@ -41,10 +42,10 @@ final calendarSection = HomeSection(
 );
 
 /// The calendar's buttons: a new event, and above it a new family tradition (specs/27
-/// "Familientraditionen"), only where the server knows traditions, and the way to Reisen
-/// (specs/30), only where an adult can plan trips. A phone keeps the one button, so less
-/// of the grid is covered; the tradition and the trips start from tiles on the *Neuer
-/// Termin* page there. (The app bar has no room: a 48 px action there pushes "Heute" and
+/// "Familientraditionen"), only where the server knows traditions, and above that what the
+/// modules add ([calendarFabSlot]: the way to Reisen, specs/30). A phone keeps the one
+/// button, so less of the grid is covered; the tradition and the trips start from tiles on
+/// the *Neuer Termin* page there. (The app bar has no room: a 48 px action there pushes "Heute" and
 /// the date out of a narrow bar.) A child's calendar, their own four days, has the one
 /// button as well.
 class CalendarFab extends ConsumerWidget {
@@ -59,11 +60,20 @@ class CalendarFab extends ConsumerWidget {
       ref.watch(lighterDaySupportedProvider) &&
       MediaQuery.sizeOf(context).width >= phoneWidth;
 
-  /// Whether the small trips button floats in this [context].
-  static bool showsTrips(BuildContext context, WidgetRef ref) =>
-      ref.watch(childCalendarProvider) == null &&
-      ref.watch(tripsOfferedProvider) &&
-      MediaQuery.sizeOf(context).width >= phoneWidth;
+  /// The modules' small buttons that float in this [context].
+  static List<CalendarFabAction> moduleActions(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
+    if (ref.watch(childCalendarProvider) != null) return const [];
+    final actions = [
+      for (final action in ref.slot(calendarFabSlot))
+        if (action.offered(ref)) action,
+    ];
+    return actions.isEmpty || MediaQuery.sizeOf(context).width < phoneWidth
+        ? const []
+        : actions;
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -80,19 +90,19 @@ class CalendarFab extends ConsumerWidget {
       label: Text(l10n.calendarNewEvent),
     );
     final tradition = showsTradition(context, ref);
-    final trips = showsTrips(context, ref);
-    if (!tradition && !trips) return newEvent;
+    final actions = moduleActions(context, ref);
+    if (!tradition && actions.isEmpty) return newEvent;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        if (trips) ...[
+        for (final action in actions) ...[
           FloatingActionButton.small(
-            key: const ValueKey('calendar-trips'),
-            heroTag: 'calendar-trips',
-            tooltip: l10n.tripsTitle,
-            onPressed: () => unawaited(context.push(Routes.trips)),
-            child: const Icon(Icons.luggage_outlined),
+            key: ValueKey('calendar-${action.id}'),
+            heroTag: 'calendar-${action.id}',
+            tooltip: action.tooltip(l10n),
+            onPressed: () => action.onPressed(context),
+            child: Icon(action.icon),
           ),
           const SizedBox(height: 12),
         ],
