@@ -22,6 +22,8 @@ import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/kid/application/child_view.dart';
 import 'package:wuselwall/features/meals/application/meals_providers.dart';
 import 'package:wuselwall/features/meals/domain/meal_models.dart';
+import 'package:wuselwall/features/pocket_money/data/pocket_money_repository.dart';
+import 'package:wuselwall/features/pocket_money/domain/pocket_money_models.dart';
 import 'package:wuselwall/features/rituals/application/ritual_providers.dart';
 import 'package:wuselwall/features/rituals/domain/table_question.dart';
 import 'package:wuselwall/features/school/domain/school_models.dart';
@@ -37,6 +39,7 @@ import 'package:wuselwall/features/trips/domain/trip_models.dart';
 import 'fake_getting_started.dart';
 import 'fake_meals.dart';
 import 'fake_notices.dart';
+import 'fake_pocket_money.dart';
 import 'fake_school.dart';
 import 'fake_tasks.dart';
 import 'fake_trips.dart';
@@ -376,6 +379,120 @@ final notices = [
   ),
 ];
 
+/// Pocket money's notices (specs/31): Anna's open request for the adults, and Papa's
+/// answer to an earlier one of Lena's for Lena.
+final moneyNotices = [
+  AppNotice(
+    key: 'money_request:q-anna',
+    kind: NoticeKind.moneyRequest,
+    name: 'Anna',
+    profileId: anna,
+    at: DateTime(2026, 10, 20, 17, 40),
+    data: const {
+      'request_id': 'q-anna',
+      'amount_minor': 1200,
+      'currency': 'EUR',
+      'note': 'Kino',
+    },
+  ),
+  AppNotice(
+    key: 'money_decided:q-lena',
+    kind: NoticeKind.moneyDecided,
+    name: 'Papa',
+    profileId: guardianId,
+    at: DateTime(2026, 10, 20, 16),
+    data: const {
+      'request_id': 'q-lena',
+      'status': 'approved',
+      'amount_minor': 500,
+      'currency': 'EUR',
+      'reason': null,
+    },
+  ),
+];
+
+/// The notices as the server answers them per person: a request reaches the adults, an
+/// answer only the child it is for (Lena's here).
+class WorldNoticesRepository extends FakeNoticesRepository {
+  WorldNoticesRepository(super.notices);
+
+  @override
+  Future<Result<List<AppNotice>>> notices({required String actor}) async {
+    final all = (await super.notices(actor: actor)).valueOrNull ?? const [];
+    final child = actor == anna || actor == lena;
+    return Ok([
+      for (final n in all)
+        if (switch (n.kind) {
+          NoticeKind.moneyRequest => !child,
+          NoticeKind.moneyDecided => actor == lena,
+          _ => true,
+        })
+          n,
+    ]);
+  }
+}
+
+/// The children's accounts (specs/31), in euros: Anna has 35.50 with 5 every Saturday,
+/// saves for inline skates and has asked for 12 for the cinema; Lena has 12.50 with 2
+/// every Saturday and saves for a paint box. The server keeps none of it for a family
+/// that has pocket money off (ADR-024), so [on] false answers no account.
+FakePocketMoneyRepository pocketMoney({bool on = true}) =>
+    FakePocketMoneyRepository(
+      children: const {anna, lena},
+      accounts: {
+        if (on) ...{
+          anna: MoneyAccount(
+            profileId: anna,
+            balanceMinor: 3550,
+            currency: 'EUR',
+            rule: AllowanceRule(
+              id: 'r-anna',
+              amountMinor: 500,
+              cadence: MoneyCadence.weekly,
+              weekday: DateTime.saturday,
+              startsOn: DateTime(2026, 9, 5),
+              nextOn: DateTime(2026, 10, 24),
+            ),
+            goal: const SavingsGoal(
+              id: 'g-anna',
+              title: 'Inlineskates',
+              iconKey: 'skating',
+              priceMinor: 6000,
+              progressPermille: 591,
+              remainingMinor: 2450,
+            ),
+            request: MoneyRequest(
+              id: 'q-anna',
+              amountMinor: 1200,
+              note: 'Kino',
+              requestedAt: DateTime(2026, 10, 20, 17, 40),
+            ),
+          ),
+          lena: MoneyAccount(
+            profileId: lena,
+            balanceMinor: 1250,
+            currency: 'EUR',
+            rule: AllowanceRule(
+              id: 'r-lena',
+              amountMinor: 200,
+              cadence: MoneyCadence.weekly,
+              weekday: DateTime.saturday,
+              startsOn: DateTime(2026, 9, 5),
+              nextOn: DateTime(2026, 10, 24),
+            ),
+            goal: const SavingsGoal(
+              id: 'g-lena',
+              title: 'Malkasten',
+              iconKey: 'art',
+              priceMinor: 1800,
+              progressPermille: 694,
+              remainingMinor: 550,
+            ),
+          ),
+        },
+      },
+    );
+
 /// The getting-started card: a core step and the Stundenplan's.
 const gettingStarted = [
   GettingStartedItem(item: StartItem.wallDisplay, done: false),
@@ -627,6 +744,13 @@ Future<ProviderContainer> pumpWorld(
           File('assets/table_questions/$lang.json').readAsStringSync(),
         ),
       ),
+      // The fake answers what the server keeps; whether a reader asks at all is the
+      // app's own decision (`pocketMoneyOnProvider`), as without the fake.
+      pocketMoneyRepositoryProvider.overrideWith(
+        (ref) => ref.watch(pocketMoneyOnProvider)
+            ? pocketMoney(on: on(pocketMoneyModuleId))
+            : SwitchedOffPocketMoneyRepository(FakeTasksApi()),
+      ),
       ...extra,
     ],
     calendar: FakeCalendarRepository(calendarOccurrences(), {
@@ -645,7 +769,10 @@ Future<ProviderContainer> pumpWorld(
     school: WorldSchoolRepository(
       data: on('school') ? schoolData() : SchoolData.none(holidays: [ferien]),
     ),
-    notices: FakeNoticesRepository(notices),
+    notices: WorldNoticesRepository([
+      ...notices,
+      if (on(pocketMoneyModuleId)) ...moneyNotices,
+    ]),
     gettingStarted: FakeGettingStartedRepository(gettingStarted),
     board: FakeBoardRepository(board(switches)),
   );

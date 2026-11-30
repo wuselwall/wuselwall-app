@@ -186,25 +186,27 @@ Future<Uint8List> captureRgba(WidgetTester t, Rect? crop) async {
 }
 
 /// The suite of one screen: a picture for every subset of its modules (German, light),
-/// and for all on and none on additionally in the dark theme and in English.
+/// and for all on and none on additionally in the dark theme and in English; a module
+/// marked default off is off in those and pictured against two backgrounds
+/// ([modulePictures]).
 void moduleGoldenSuite(ModuleScreen screen) {
   final shown = shownModules(screen);
   final setup = screenSetups[screen.id]!;
+  final combined = combinedModules(shown);
 
   setUpAll(prepareGoldens);
   tearDownAll(restoreGoldens);
 
-  Future<void> picture(
-    WidgetTester t,
-    Set<String> on, {
-    Locale locale = const Locale('de'),
-    bool dark = false,
-    String variant = '',
-  }) async {
-    final container = await setup.pump(t, switchesFor(shown, on), locale, dark);
+  Future<void> picture(WidgetTester t, ModulePicture p) async {
+    final container = await setup.pump(
+      t,
+      switchesFor(shown, p.on),
+      p.english ? const Locale('en') : const Locale('de'),
+      p.dark,
+    );
     expect(t.takeException(), isNull);
     await settleImages(t);
-    final file = goldenFile(screen, on, variant: variant);
+    final file = goldenFile(screen, p.on, variant: p.variant);
     if (setup.crop != null) {
       await expectCroppedGolden(t, setup.crop!(t), file);
     } else {
@@ -213,22 +215,39 @@ void moduleGoldenSuite(ModuleScreen screen) {
     await unmountApp(t, container);
   }
 
-  group('${screen.id}: every combination of ${subsetName(shown)}', () {
-    for (final on in subsetsOf(shown)) {
-      testWidgets('on: ${subsetName(on)}', (t) => picture(t, on));
+  final pictures = modulePictures(shown);
+  final everyCombination = [
+    for (final p in pictures)
+      if (p.on.every(combined.contains)) p,
+  ];
+
+  group('${screen.id}: every combination of ${subsetName(combined)}', () {
+    for (final p in everyCombination.where((p) => p.variant.isEmpty)) {
+      testWidgets('on: ${subsetName(p.on)}', (t) => picture(t, p));
     }
   });
 
   group('${screen.id}: all on and none, dark and English', () {
-    for (final on in [shown, <String>{}]) {
+    for (final p in everyCombination.where((p) => p.variant.isNotEmpty)) {
       testWidgets(
-        'dark, on: ${subsetName(on)}',
-        (t) => picture(t, on, dark: true, variant: '__dark'),
-      );
-      testWidgets(
-        'English, on: ${subsetName(on)}',
-        (t) => picture(t, on, locale: const Locale('en'), variant: '__en'),
+        '${p.dark ? 'dark' : 'English'}, on: ${subsetName(p.on)}',
+        (t) => picture(t, p),
       );
     }
   });
+
+  for (final module in shown.difference(combined)) {
+    group('${screen.id}: $module against two backgrounds', () {
+      for (final p in pictures.where((p) => p.on.contains(module))) {
+        testWidgets(
+          '${p.dark
+              ? 'dark, '
+              : p.english
+              ? 'English, '
+              : ''}on: ${subsetName(p.on)}',
+          (t) => picture(t, p),
+        );
+      }
+    });
+  }
 }

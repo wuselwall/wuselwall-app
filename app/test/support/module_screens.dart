@@ -73,28 +73,53 @@ class ScreenSetup {
   final Rect Function(WidgetTester t)? crop;
 }
 
-ScreenPump _plain(Size size, {DeviceInfo? Function()? device, String? route}) =>
-    (t, switches, locale, dark) async {
-      final container = await pumpWorld(
-        t,
-        switches: switches,
-        locale: locale,
-        dark: dark,
-        current: device?.call(),
-        size: size,
-      );
-      if (route != null) await goTo(t, container, route);
-      return container;
-    };
+/// [size] grown by the height a default-off module's part takes while it is on
+/// ([tallerWith], module id → logical pixels; module_matrix.dart's
+/// `picturedAgainstTwoBackgrounds`): the pictures with it on show what the others show
+/// below it, and the pictures without it keep their size.
+Size _sized(
+  Size size,
+  Map<String, bool> switches,
+  Map<String, double> taller,
+) => Size(
+  size.width,
+  size.height +
+      [
+        for (final MapEntry(:key, :value) in taller.entries)
+          if (switches[key] ?? false) value,
+      ].fold(0.0, (a, b) => a + b),
+);
 
-ScreenPump _kid(String who, Size size) => (t, switches, locale, dark) async {
+ScreenPump _plain(
+  Size size, {
+  DeviceInfo? Function()? device,
+  String? route,
+  Map<String, double> tallerWith = const {},
+}) => (t, switches, locale, dark) async {
+  final container = await pumpWorld(
+    t,
+    switches: switches,
+    locale: locale,
+    dark: dark,
+    current: device?.call(),
+    size: _sized(size, switches, tallerWith),
+  );
+  if (route != null) await goTo(t, container, route);
+  return container;
+};
+
+ScreenPump _kid(
+  String who,
+  Size size, {
+  Map<String, double> tallerWith = const {},
+}) => (t, switches, locale, dark) async {
   final container = await pumpWorld(
     t,
     switches: switches,
     locale: locale,
     dark: dark,
     current: kidTablet(),
-    size: size,
+    size: _sized(size, switches, tallerWith),
   );
   await chooseChild(t, who);
   return container;
@@ -114,9 +139,17 @@ final screenSetups = <String, ScreenSetup>{
     await openWallChild(t, 'Anna');
     return container;
   }),
-  'today': ScreenSetup(_plain(const Size(390, 2000))),
-  'kid_today': ScreenSetup(_kid(anna, const Size(390, 2150))),
-  'kid_simple': ScreenSetup(_kid(lena, const Size(390, 1900))),
+  // Pocket money's notice on Heute, its tile on "Mein Tag", and in the simple view the
+  // parent's answer and the large tile.
+  'today': ScreenSetup(
+    _plain(const Size(390, 2000), tallerWith: const {'pocket_money': 130}),
+  ),
+  'kid_today': ScreenSetup(
+    _kid(anna, const Size(390, 2150), tallerWith: const {'pocket_money': 270}),
+  ),
+  'kid_simple': ScreenSetup(
+    _kid(lena, const Size(390, 1900), tallerWith: const {'pocket_money': 340}),
+  ),
   'nav_bar': ScreenSetup(
     _plain(const Size(390, 844)),
     crop: (t) => t.getRect(find.byType(NavigationBar)),
