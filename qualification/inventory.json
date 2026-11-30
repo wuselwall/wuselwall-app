@@ -733,6 +733,23 @@
       "fixture": true
     },
     {
+      "id": "welcome-functions",
+      "widget": "FunctionsPage",
+      "scenario": "adult",
+      "route": "/welcome/functions",
+      "titleKey": "householdFunctionsTitle",
+      "widths": [
+        360,
+        390,
+        599,
+        600,
+        601,
+        820,
+        1280
+      ],
+      "fixture": true
+    },
+    {
       "id": "family-members",
       "widget": "FamilyMembersPage",
       "scenario": "adult",
