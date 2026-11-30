@@ -106,7 +106,8 @@ select is((select array_agg(table_name order by table_name) from app.module_tabl
   array['catalog_item', 'match_correction', 'shopping_category', 'shopping_item', 'shopping_item_alias',
         'shopping_list', 'shopping_op', 'shopping_run', 'shopping_trip']::text[],
   'the nine tables of Einkaufen are under its switch');
-select ok(not exists (select 1 from app.module_table where table_name in ('match_word', 'recipe_ingredient', 'meal_plan_entry')),
+select ok(not exists (select 1 from app.module_table
+                       where module = 'shopping' and table_name in ('match_word', 'recipe_ingredient', 'meal_plan_entry')),
   'the dictionary and the meal plan''s tables are not');
 select ok(not exists (
     select 1 from pg_catalog.pg_proc p join pg_catalog.pg_namespace n on n.oid = p.pronamespace
