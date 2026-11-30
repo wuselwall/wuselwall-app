@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/core/error/result.dart';
@@ -15,6 +16,7 @@ import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/reminders/application/reminder_providers.dart';
 import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
+import 'package:wuselwall/features/settings/application/settings_groups.dart';
 import 'package:wuselwall/features/settings/data/household_settings_repository.dart';
 import 'package:wuselwall/features/settings/domain/household_setting.dart';
 import 'package:wuselwall/features/settings/ui/setting_controls.dart';
@@ -127,10 +129,14 @@ class _Rows extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final actor = ref.watch(actingProfileProvider);
     if (actor == null) return const SizedBox.shrink();
+    // A module's reminder shows only while every module it needs is on (ADR-024), as
+    // on the settings pages: the key's modules come from the settings' own tags.
+    final on = {for (final m in ref.watch(enabledModulesProvider)) m.id};
     return Column(
       children: [
         for (final key in RemindersPage._keys)
-          ..._row(context, ref, key, actor),
+          if (modulesOfSettingKey(key).every(on.contains))
+            ..._row(context, ref, key, actor),
       ],
     );
   }

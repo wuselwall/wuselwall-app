@@ -16,6 +16,10 @@
 // No user is signed in: a shortcut has its token only, so this function uses the service-role
 // client. That is safe because every api.shortcut_* function starts from the token, acts as its
 // holder only, and returns only the token's household (migrations/20261016110000_shortcuts.sql).
+//
+// A family can switch Siri und Assistenten off (ADR-024): then every action answers that, in the
+// family's language, before anything else runs (_shared/assistants_switch.ts).
+import { assistantsOff, isAssistantsOffError, moduleOffOf } from "../_shared/assistants_switch.ts";
 import { serviceClient } from "../_shared/client.ts";
 import {
   type Answer,
@@ -105,6 +109,12 @@ function reply(answer: Answer, status: number, json: boolean): Response {
 /** The database's refusals, by hint; anything else is a failure. Never logs the token. */
 function refusalOf(err: unknown, params: Params): Refusal {
   if (err instanceof Refusal) return err;
+  // Switched off between the entry check and this call.
+  if (isAssistantsOffError(err)) return new Refusal(403, (m) => m.switchedOff);
+  // Another function the key's call needs is switched off (Siri adding to a shopping list the
+  // family switched off): say which one, not a general failure.
+  const module = moduleOffOf(err);
+  if (module !== null) return new Refusal(403, (m) => m.moduleOff(module));
   const hint = (err as { hint?: unknown } | null)?.hint;
   switch (hint) {
     case "shortcut_token_invalid":
@@ -280,6 +290,12 @@ Deno.serve(async (req: Request): Promise<Response> => {
   }
   const token = tokenOf(req);
   if (token === null) return reply({ text: m.tokenInvalid, data: {} }, 401, json);
+
+  // The family's switch comes first: while it is off, nothing of the key's runs.
+  const off = await assistantsOff((fn, args) => serviceClient().rpc(fn, args), token, "shortcut");
+  if (off !== null) {
+    return reply({ text: messagesFor(lang(off.locale)).switchedOff, data: { error: 403 } }, 403, json);
+  }
 
   try {
     return reply(await handler.run({ token, params, now: new Date(), lang }), 200, json);

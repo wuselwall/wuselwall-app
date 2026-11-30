@@ -12,6 +12,8 @@ Das können die Dienste ergänzen:
 
 Wo ihr es einschaltet: **Einstellungen → Kalender & Schule → Teilen und Verbindungen → Wetter und Karten**. Das können nur Eltern. Alle anderen Erwachsenen sehen die Seite und den Hinweis **Das kann ein Elternteil ändern**.
 
+Wetter und Karten als Ganzes lässt sich unter **Einstellungen → Familie → [Funktionen](/settings/household#functions)** ausschalten. Dann fragt euer Server keinen Anbieter mehr und die Seite verschwindet; gelöscht wird nichts: die Anbieter, ihre Reihenfolge und die Schlüssel sind wieder da, sobald ihr die Funktion einschaltet.
+
 <Shot name="settings-services" alt="Die Seite Wetter und Karten mit dem Ort für Zuhause und dem Anbieter Open-Meteo, eingeschaltet, mit Knopf Testen" />
 
 ## Drei Versprechen {#promises}
@@ -56,6 +58,8 @@ Die Anbieter mit Schlüssel sind nach ihrer Dokumentation gebaut, nicht mit eure
 Oben auf der Seite steht **Zuhause**. Der Ort ist für die Entfernungen in **Wohin?** und für die Fahrzeit da. Tippe auf **Festlegen**, gib den **Namen des Ortes** ein und tippe auf **Suchen**; ein Treffer legt den Ort fest. Dafür muss ein Anbieter mit **Ortssuche** eingeschaltet sein. Ohne ihn trägst du **Breitengrad** und **Längengrad** von Hand ein, mit zwei Nachkommastellen.
 
 Gespeichert wird der Ort auf etwa einen Kilometer gerundet. Mit **Ändern** setzt du einen neuen, mit **Vergessen** verschwinden die Entfernungen, bis ein neuer festgelegt ist.
+
+Denselben Ort legt ihr auch unter **Einstellungen → Familie → Zuhause für die Reisen** fest, solange die Reisen eingeschaltet sind. Das geht auch ohne **Wetter und Karten**; dann tragt ihr Breiten- und Längengrad von Hand ein.
 
 ## Einen Schlüssel eintragen {#keys}
 

@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/core/realtime/household_channel.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
@@ -8,8 +9,17 @@ import 'package:wuselwall/features/school/data/school_repository.dart';
 import 'package:wuselwall/features/school/domain/proposal_models.dart';
 import 'package:wuselwall/features/school/domain/school_models.dart';
 
+/// Whether the family has the Stundenplan on (ADR-024). While it is off, the providers
+/// below answer their empty value without asking the server, so the calendar, the wall
+/// and the kid pages that still read them show no school.
+final schoolOnProvider = Provider<bool>(
+  (ref) => ref.watch(moduleOnProvider('school')),
+);
+
 /// Everything the Stundenplan reads through the views. Refetched when another device
-/// changes the school (the `school` topic).
+/// changes the school (the `school` topic). With the module off only the holidays are
+/// read: they are the family's (regions and holidays are core), and the calendar's month
+/// view takes them from here.
 final schoolDataProvider = FutureProvider.autoDispose<SchoolData>((ref) async {
   ref.watch(deviceKeyProvider);
   final householdId = ref.watch(deviceProvider).value?.householdId;
@@ -21,7 +31,11 @@ final schoolDataProvider = FutureProvider.autoDispose<SchoolData>((ref) async {
       also: {'settings', 'board'},
     );
   }
-  return (await ref.watch(schoolRepositoryProvider).all()).unwrap();
+  final repository = ref.watch(schoolRepositoryProvider);
+  if (!ref.watch(schoolOnProvider)) {
+    return SchoolData.none(holidays: (await repository.holidays()).unwrap());
+  }
+  return (await repository.all()).unwrap();
 });
 
 /// The projected days from `school-week` for an inclusive date range. A record key, so
@@ -29,6 +43,7 @@ final schoolDataProvider = FutureProvider.autoDispose<SchoolData>((ref) async {
 final schoolWeekProvider = FutureProvider.autoDispose
     .family<SchoolWeek, (DateTime, DateTime)>((ref, range) async {
       ref.watch(deviceKeyProvider);
+      if (!ref.watch(schoolOnProvider)) return SchoolWeek.none;
       final householdId = ref.watch(deviceProvider).value?.householdId;
       if (householdId != null) {
         refreshOnInvalidation(
@@ -105,6 +120,7 @@ final openProposalsProvider = FutureProvider.autoDispose<List<ProposalRecord>>((
   ref,
 ) async {
   ref.watch(deviceKeyProvider);
+  if (!ref.watch(schoolOnProvider)) return const [];
   final householdId = ref.watch(deviceProvider).value?.householdId;
   if (householdId != null) {
     refreshOnInvalidation(

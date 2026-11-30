@@ -9,6 +9,8 @@ import 'package:wuselwall/core/error/failure.dart';
 import 'package:wuselwall/core/error/result.dart';
 import 'package:wuselwall/core/realtime/household_channel.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
+import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
+import 'package:wuselwall/features/shopping/application/shopping_on.dart';
 import 'package:wuselwall/features/shopping/data/shopping_repository.dart';
 import 'package:wuselwall/features/shopping/data/shopping_store.dart';
 import 'package:wuselwall/features/shopping/domain/shopping_item.dart';
@@ -21,6 +23,13 @@ import 'package:wuselwall/features/shopping/domain/shopping_sync_model.dart';
 /// outbox drains in order to `api.shopping_apply` whenever there is a change, the
 /// network returns, the app resumes or another device changes the list; a lost response
 /// is harmless because every op carries its idempotency key.
+///
+/// While the family has Einkaufen switched off (ADR-024) nothing is fetched or sent and
+/// the list reads empty. Changes still in the outbox stay on the device, untouched: they
+/// are sent when Einkaufen is on again, and the server skips what no longer applies (an
+/// item removed or bought meanwhile). A drain the server refuses with `module_off` (the
+/// switch went off before this device learned it) stops there, keeps the outbox and is
+/// not retried by a timer.
 class ShoppingSyncState {
   const ShoppingSyncState({
     this.snapshot,
@@ -91,14 +100,17 @@ class ShoppingSync extends Notifier<ShoppingSyncState> {
     final household = ref.watch(
       deviceProvider.select((d) => d.value?.householdId),
     );
+    final on = ref.watch(shoppingOnProvider);
     _generation++;
     _refreshFuture = null;
     _refreshAgain = false;
     _refreshSkipped = false;
-    _household = household;
+    // Off, every method finds no household and does nothing.
+    _household = on ? household : null;
     _draining = false;
     _retries = 0;
     if (household == null) return const ShoppingSyncState();
+    if (!on) return const ShoppingSyncState(snapshot: ShoppingSnapshot.empty);
 
     ref
       ..listen(connectivityProvider, (previous, next) {
@@ -212,6 +224,12 @@ class ShoppingSync extends Notifier<ShoppingSyncState> {
           case Ok(:final value):
             _retries = 0;
             await _settle(household, value.results, value.items);
+          case Err(:final failure) when _isModuleOff(failure):
+            // Einkaufen was switched off: the changes wait for it to be on again. The
+            // settings are fetched again, so this device learns the switch and stops.
+            state = state.copyWith(failure: failure);
+            ref.invalidate(householdSettingsProvider);
+            return;
           case Err(:final failure) when _isTransient(failure):
             state = state.copyWith(failure: failure);
             _scheduleRetry();
@@ -284,6 +302,9 @@ class ShoppingSync extends Notifier<ShoppingSyncState> {
       failure is AuthFailure ||
       (failure is NotFoundFailure && failure.code == 'PGRST202') ||
       (failure is UnknownFailure && failure.code == null);
+
+  /// The server refused because the family switched Einkaufen off (WW-MOD-001).
+  bool _isModuleOff(Failure failure) => failure.code == 'module_off';
 
   void _scheduleRetry() {
     final delay = _retryDelays[_retries.clamp(0, _retryDelays.length - 1)];

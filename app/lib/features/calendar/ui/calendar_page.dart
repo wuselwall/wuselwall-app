@@ -8,6 +8,7 @@ import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/ui/async_value_view.dart';
 import 'package:wuselwall/core/ui/swipe_stepper.dart';
 import 'package:wuselwall/features/birthdays/application/birthday_list_providers.dart';
+import 'package:wuselwall/features/birthdays/application/birthday_providers.dart';
 import 'package:wuselwall/features/birthdays/domain/birthday_entry.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
@@ -20,7 +21,6 @@ import 'package:wuselwall/features/calendar/ui/event_edit_args.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/kid/application/child_view.dart';
-import 'package:wuselwall/features/rituals/application/birthday_providers.dart';
 
 /// The calendar tab's body: the grid for the chosen mode. The home page owns the app
 /// bar (its toolbar is [CalendarToolbar]), so this has no Scaffold of its own.
@@ -52,7 +52,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
     // The buttons' height stays free at the grids' end (the FAB stack of
     // calendar_section.dart).
     final clearance = calendarFabClearance(
-      traditions: CalendarFab.showsTradition(context, ref),
+      smallButtons: CalendarFab.moduleActions(context, ref).isNotEmpty,
     );
     // A child has one calendar: their own appointments, today and the next three
     // days, with no way to another day or to anyone else's (specs/09).

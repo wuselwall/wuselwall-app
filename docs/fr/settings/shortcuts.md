@@ -6,13 +6,15 @@ Avec Siri : « Liste de courses » → « De quoi avez-vous besoin ? » → « D
 
 <Shot name="shortcuts" alt="Les clés d’automatisation dans les paramètres" />
 
+Un parent peut désactiver **Siri et assistants** pour toute la famille sous **Paramètres → Famille → Fonctions**. Chaque raccourci répond alors seulement que la fonction est désactivée, et les clés disparaissent de l’app. Rien n’est supprimé : une fois la fonction réactivée, les clés fonctionnent à nouveau.
+
 ## Droits d’une clé {#what-a-key-may-do}
 
 La clé appartient à **une personne** : elle lit la journée, les repas, l’école, les présences et les points ; elle ajoute des courses et coche les tâches de cette personne. Elle ne supprime ni n’administre rien, même si elle appartient à un parent. La limite est de **100 ajouts par jour**, pour arrêter une automatisation qui boucle.
 
 ## Créer une clé {#creating-a-key}
 
-Dans **Paramètres → Avancés → Apps et automatisations**, créez une clé et donnez-lui un nom. Un parent peut choisir la personne ; les autres créent leur propre clé sur leur téléphone. Copiez **la clé et l’adresse du serveur**, affichées une seule fois.
+Dans **Paramètres → Personnel**, en vue **Avancés**, touchez **Apps et automatisations** sous **Siri et assistants** (la recherche des paramètres la trouve aussi avec « Siri »), puis créez une clé et donnez-lui un nom. Un parent peut choisir la personne ; les autres créent leur propre clé sur leur téléphone. Copiez **la clé et l’adresse du serveur**, affichées une seule fois.
 
 Gardez la clé comme un mot de passe. Raccourcis la synchronise entre vos appareils Apple par iCloud.
 

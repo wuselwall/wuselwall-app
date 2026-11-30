@@ -13,11 +13,11 @@ import 'package:wuselwall/core/ui/async_value_view.dart';
 import 'package:wuselwall/core/ui/content_width.dart';
 import 'package:wuselwall/core/ui/empty_view.dart';
 import 'package:wuselwall/core/ui/snackbars.dart';
-import 'package:wuselwall/features/services/application/service_providers.dart';
-import 'package:wuselwall/features/services/domain/service_models.dart';
+import 'package:wuselwall/features/services/services.dart';
 import 'package:wuselwall/features/settings/application/app_locale_provider.dart';
 import 'package:wuselwall/features/trips/application/trip_actions.dart';
 import 'package:wuselwall/features/trips/application/trip_providers.dart';
+import 'package:wuselwall/features/trips/application/trip_service_providers.dart';
 import 'package:wuselwall/features/trips/domain/trip_dates.dart';
 import 'package:wuselwall/features/trips/domain/trip_functions.dart';
 import 'package:wuselwall/features/trips/domain/trip_models.dart';
@@ -123,7 +123,8 @@ class _TripDiscoverPageState extends ConsumerState<TripDiscoverPage> {
       if (next.hasValue && !next.isLoading) _onResult(next.requireValue);
     });
     final result = ref.watch(tripDiscoverProvider(args));
-    final setup = ref.watch(serviceSetupProvider);
+    // Without the services module the page names no service and points to none.
+    final servicesOn = ref.watch(servicesOnProvider);
     final home = ref.watch(tripHomeProvider);
     final wishes = _wishCount(_filters);
     return ListView(
@@ -162,11 +163,15 @@ class _TripDiscoverPageState extends ConsumerState<TripDiscoverPage> {
               TripDiscoverFilters(
                 filters: _filters,
                 climateAvailable: ref.watch(
-                  serviceOffersProvider(ServiceCapability.climate),
+                  tripServiceOffersProvider(ServiceCapability.climate),
                 ),
-                climateKnown: setup.hasValue,
+                climateKnown:
+                    servicesOn && ref.watch(serviceSetupProvider).hasValue,
                 homeAvailable: home.value != null,
+                // The home place is the trips' own (set under Einstellungen → Familie):
+                // its hint shows with Wetter und Karten off too.
                 homeKnown: home.hasValue,
+                servicesOn: servicesOn,
                 onTempMin: (v) => _setFilters(tempMin: v, keepTempMin: false),
                 onTempMax: (v) => _setFilters(tempMax: v, keepTempMax: false),
                 onDry: (on) => _setFilters(dry: on),

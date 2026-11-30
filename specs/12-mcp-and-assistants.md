@@ -22,7 +22,7 @@ Two separate things, on different timelines:
 ## Part 1 — Siri today, via Shortcuts
 
 > **Built 2026-10-16 on `feature/shortcuts`, not yet on the server:** the `shortcuts` Edge
-> Function, `app.shortcut_token` with Settings → Erweitert → Apps und Automationen (renamed 2026-10-24), and every shortcut below
+> Function, `app.shortcut_token` with Settings → Erweitert → Apps und Automationen (renamed 2026-10-24; since 2026-11-30 under Persönlich → Siri und Assistenten, Advanced, while the module is on), and every shortcut below
 > except "Wann ist …" for a member's baseline (only presence entries are read). The contract is
 > under [The endpoint as built](#the-endpoint-as-built); the family's guide is
 > `docs/settings/shortcuts.md`.
@@ -230,6 +230,49 @@ and an answer.
   before it fills the shopping list with three hundred entries.
 - `create_event` refuses to create more than a handful of events in one call.
 - A guardian-visible feed of assistant actions in settings, filterable from the audit log.
+
+---
+
+## Switching the module off (ADR-024)
+
+*2026-11-30, issue #353.* Siri, the Shortcuts keys and the (on hold) MCP keys are one module,
+`assistants`, with the household switch `module.assistants` (Einstellungen → Familie →
+Funktionen, a guardian). Migration `20261130117000_module_assistants.sql`, pgTAP
+`375_module_assistants`.
+
+**Guarded:** `app.shortcut_token`, the module's one table, both kinds of key
+(`app.module_guard`). While the module is off the household's devices read no key
+(`api.shortcut_tokens` is empty, so the key page shows nothing), and creating or revoking a key
+fails with `WW-MOD-001`. The keys stay stored and work again once the module is on; the export
+still carries them.
+
+**The keys' calls:** both Edge Functions act with the service role, so RLS does not stop them.
+Each asks `api.assistants_off(token, kind)` first (`_shared/assistants_switch.ts`) and, for a
+working key of a family that switched the module off, answers in the family's language that the
+function is switched off — the `shortcuts` function as plain text or JSON with status 403, the
+`mcp` function as a JSON-RPC error (code -32003, status 403) — before anything else runs. An
+unknown key gets the same answer as before, so keys still cannot be probed. Behind that,
+`app.key_actor`, the first step of every key's call (`api.shortcut_context`,
+`api.shortcut_shopping_add`, `api.shortcut_task_complete`, `api.mcp_context`,
+`api.mcp_propose`), refuses such a key with `WW-MOD-001` before it counts the use.
+
+**A key stops with its holder or family also while off.** Deactivating a member, an adult
+leaving or deleting the account, and deleting the family revoke that person's or family's keys
+exactly as with the module on: the revoking triggers on `app.profile` and `app.household` are
+unchanged, and the guard lets an update that arrives from inside a trigger through. A revoked key
+stays revoked after the module is switched on again.
+
+**Not guarded:** `app.proposal` belongs to the timetable import (module `school`) although an
+assistant may write one through `api.mcp_propose`; that call is refused earlier, by
+`app.key_actor`. The module has no job. The per-topic answers (chores, meals, the timetable,
+the shopping list) follow their own modules' switches: `app.key_context` leaves a part empty
+while its module is off (combined in `20261130120000_modules_together.sql`, pgTAP
+`380_modules_together`), and a shortcut's write refused by another module's switch (Siri adding
+to a shopping list the family switched off) answers with status 403 that this function is
+switched off, naming it as the app does (`moduleOff` in `_shared/shortcuts_{de,en,fr,es}.ts`).
+
+In the app, `shortcutTokensProvider` reads nothing while the module is off and the key page
+says that the function is off (`moduleOffNote`) and offers no new key.
 
 ---
 

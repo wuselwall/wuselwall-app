@@ -43,7 +43,7 @@ class DemoRegionRepository implements RegionRepository {
   @override
   Future<Result<List<HolidayCandidate>>> importPreview({
     required String? actor,
-    required String schoolId,
+    required String? schoolId,
     required String region,
     required DateTime from,
     required DateTime to,
@@ -63,7 +63,7 @@ class DemoRegionRepository implements RegionRepository {
   @override
   Future<Result<int>> importHolidays({
     required String? actor,
-    required String schoolId,
+    required String? schoolId,
     required List<String> feedIds,
     required String language,
   }) async {

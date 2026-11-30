@@ -9,6 +9,8 @@ import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/board/ui/board_primitives.dart';
 import 'package:wuselwall/features/board/ui/details/board_details.dart';
+import 'package:wuselwall/features/meals/ui/meal_week_detail.dart';
+import 'package:wuselwall/features/school/ui/child_week_detail.dart';
 
 /// Week of Monday 12 October 2026; today is Wednesday 14 October, 10:30.
 final _now = DateTime(2026, 10, 14, 10, 30);

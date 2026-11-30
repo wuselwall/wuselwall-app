@@ -2,22 +2,20 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart' show Locale, WidgetsBinding;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/core/l10n/app_locale.dart';
 import 'package:wuselwall/core/logging/log.dart';
 import 'package:wuselwall/core/notifications/notification_scheduler.dart';
 import 'package:wuselwall/core/notifications/notification_scheduler_provider.dart';
-import 'package:wuselwall/core/realtime/household_channel.dart';
 import 'package:wuselwall/features/calendar/application/calendar_providers.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
+import 'package:wuselwall/features/reminders/application/reminder_slots.dart';
 import 'package:wuselwall/features/reminders/data/reminder_dismissal_store.dart';
 import 'package:wuselwall/features/reminders/domain/reminder_plan.dart';
-import 'package:wuselwall/features/school/application/school_providers.dart';
 import 'package:wuselwall/features/settings/application/app_locale_provider.dart';
 import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
-import 'package:wuselwall/features/tasks/data/tasks_repository.dart';
-import 'package:wuselwall/features/tasks/domain/tasks_models.dart';
 import 'package:wuselwall/l10n/generated/app_localizations.dart';
 
 /// The strings of the reminders: the language chosen on this device, else the device
@@ -38,7 +36,9 @@ final reminderDebounceProvider = Provider<Duration>(
 );
 
 /// What the phone should show for the acting person. Nothing unless this is a personal
-/// device with someone at it and the platform can show notifications.
+/// device with someone at it and the platform can show notifications. The appointments
+/// are the plan's own; the modules that are on add to the morning summary
+/// ([reminderMorningSlot]) and their own reminders ([reminderPlannerSlot]).
 final reminderPlanProvider = FutureProvider.autoDispose<ReminderPlan>((
   ref,
 ) async {
@@ -52,7 +52,8 @@ final reminderPlanProvider = FutureProvider.autoDispose<ReminderPlan>((
       device.deviceClass != DeviceClass.personal) {
     return ReminderPlan.none;
   }
-  refreshOnInvalidation(ref, householdId: device.householdId, topic: 'tasks');
+  final mornings = ref.slot(reminderMorningSlot);
+  final planners = ref.slot(reminderPlannerSlot);
 
   // Member settings are per person: no device in the lookup (see the settings page).
   final settings = await ref.watch(householdSettingsProvider.future);
@@ -66,11 +67,6 @@ final reminderPlanProvider = FutureProvider.autoDispose<ReminderPlan>((
     'notify.event_reminder',
     profileId: actor,
   );
-  final packing = resolveSetting(
-    settings,
-    'notify.packing_reminder',
-    profileId: actor,
-  );
 
   final now = DateTime.now();
   final from = DateTime(now.year, now.month, now.day);
@@ -81,92 +77,30 @@ final reminderPlanProvider = FutureProvider.autoDispose<ReminderPlan>((
     occurrencesProvider((from: from, to: to)).future,
   );
 
-  final repository = ref.watch(tasksRepositoryProvider);
-  final tasks = <TaskInstance>[];
-  for (var i = 0; i < planDays; i++) {
-    final day = DateTime(from.year, from.month, from.day + i);
-    tasks.addAll((await repository.instancesOn(day)).unwrap());
-  }
-
   final morningAt = morningTimeOf(morning?.value);
-  final packingAt = morningTimeOf(packing?.value);
-  final packs = packingAt == null
-      ? const <PackList>[]
-      : await _packLists(ref, actor, from);
-  final approvals = morningAt == null ? 0 : await _approvals(ref, actor);
+  final l10n = reminderL10n(ref.watch(appLocaleProvider));
+  final request = ReminderRequest(
+    householdId: device.householdId,
+    actor: actor,
+    now: now,
+    l10n: l10n,
+    settings: settings,
+    morning: morningAt != null,
+  );
+  final additions = [for (final plan in mornings) await plan(ref, request)];
+  final planned = [for (final plan in planners) ...await plan(ref, request)];
 
   return planReminders(
     now: now,
-    l10n: reminderL10n(ref.watch(appLocaleProvider)),
+    l10n: l10n,
     actor: actor,
     morningAt: morningAt,
     eventMinutes: (event?.value as num?)?.toInt(),
     occurrences: window.occurrences,
-    tasks: tasks,
-    packingAt: packingAt,
-    packs: packs,
-    pendingApprovals: approvals,
+    morning: additions,
+    planned: planned,
   );
 });
-
-/// What waits for [actor] as a guardian, for the next morning summary: chores to check
-/// and reward requests as the app sees them now (no push, specs/16 step 10.5). Zero for
-/// anyone else, and zero rather than no reminders when the lists cannot be loaded.
-Future<int> _approvals(Ref ref, String actor) async {
-  final members = await ref.watch(membersProvider.future);
-  if (!members.any((m) => m.id == actor && m.isGuardian)) return 0;
-  final repository = ref.watch(tasksRepositoryProvider);
-  try {
-    return PendingApprovals.of(
-      checks: (await repository.pendingVerifications()).unwrap(),
-      redemptions: (await repository.redemptions()).unwrap(),
-    ).total;
-  } on Object catch (error, stack) {
-    logError(
-      'Approvals left out of the morning summary',
-      error: error,
-      stackTrace: stack,
-    );
-    return 0;
-  }
-}
-
-/// What the children pack for each day from tomorrow through the plan's last evening:
-/// the lessons' equipment and the things noted for the day (specs/15), also for a child
-/// without a timetable. A child's own phone covers that child, an adult's every child. A
-/// server or household without the school module simply gives none.
-Future<List<PackList>> _packLists(Ref ref, String actor, DateTime today) async {
-  final members = await ref.watch(membersProvider.future);
-  final me = members.where((m) => m.id == actor).firstOrNull;
-  final children = me != null && me.isChild
-      ? [me]
-      : members.where((m) => m.isChild && m.active).toList();
-  if (children.isEmpty) return const [];
-  final first = DateTime(today.year, today.month, today.day + 1);
-  final last = DateTime(today.year, today.month, today.day + planDays);
-  try {
-    final week = await ref.watch(schoolWeekProvider((first, last)).future);
-    return [
-      for (
-        var d = first;
-        !d.isAfter(last);
-        d = DateTime(d.year, d.month, d.day + 1)
-      )
-        for (final child in children)
-          if (week.toBringOf(child.id, d) case final items
-              when items.isNotEmpty)
-            PackList(
-              day: d,
-              profileId: child.id,
-              name: child.displayName,
-              items: items,
-            ),
-    ];
-  } on Object catch (error, stack) {
-    logError('Packing reminders skipped', error: error, stackTrace: stack);
-    return const [];
-  }
-}
 
 /// Whether the OS currently lets the app show notifications.
 final notificationPermissionProvider = FutureProvider.autoDispose<bool>((

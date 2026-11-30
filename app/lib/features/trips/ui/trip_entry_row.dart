@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
+import 'package:wuselwall/core/links/open_links.dart';
 import 'package:wuselwall/core/ui/snackbars.dart';
 import 'package:wuselwall/features/trips/domain/trip_models.dart';
 import 'package:wuselwall/features/trips/domain/trip_plan.dart';
 import 'package:wuselwall/features/trips/ui/trip_labels.dart';
-import 'package:wuselwall/features/trips/ui/trip_links.dart';
 
 /// The word for how an entry shows on a day of the plan: check-in, pick-up, departure and
 /// so on; null for an entry that is only there that day or runs through it.

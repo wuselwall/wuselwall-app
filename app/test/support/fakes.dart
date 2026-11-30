@@ -30,6 +30,7 @@ import 'package:wuselwall/features/calendar/data/calendar_repository.dart';
 import 'package:wuselwall/features/calendar/data/event_templates_repository.dart';
 import 'package:wuselwall/features/calendar/data/external_calendars_repository.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
+import 'package:wuselwall/features/household/data/functions_choice_store.dart';
 import 'package:wuselwall/features/household/data/household_leave_repository.dart';
 import 'package:wuselwall/features/household/data/household_onboarding_repository.dart';
 import 'package:wuselwall/features/household/data/new_family_draft_store.dart';
@@ -39,6 +40,7 @@ import 'package:wuselwall/features/identity/data/pairing_repository.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/invitations/data/invitation_repository.dart';
 import 'package:wuselwall/features/meals/data/meals_repository.dart';
+import 'package:wuselwall/features/region/data/holidays_repository.dart';
 import 'package:wuselwall/features/region/data/region_repository.dart';
 import 'package:wuselwall/features/reminders/application/reminder_providers.dart';
 import 'package:wuselwall/features/reminders/data/reminder_dismissal_store.dart';
@@ -1145,6 +1147,10 @@ List<Override> baseOverrides({
   MemoryInvitationStore? invitationStore,
   SetupStore? setupStore,
   NewFamilyDraftStore? draftStore,
+
+  /// Whether this device still owes the choice of functions (specs/20); not owed unless a
+  /// test passes a store that says so.
+  FunctionsChoiceStore? functionsChoiceStore,
   AppearanceStore? appearance,
   AppLanguageStore? language,
 
@@ -1170,6 +1176,9 @@ List<Override> baseOverrides({
   setupStoreProvider.overrideWithValue(setupStore ?? EmptySetupStore()),
   newFamilyDraftStoreProvider.overrideWithValue(
     draftStore ?? EmptyNewFamilyDraftStore(),
+  ),
+  functionsChoiceStoreProvider.overrideWithValue(
+    functionsChoiceStore ?? MemoryFunctionsChoiceStore(),
   ),
   householdLeaveRepositoryProvider.overrideWithValue(
     leave ?? FakeHouseholdLeaveRepository(),
@@ -1280,6 +1289,7 @@ Future<ProviderContainer> pumpApp(
     tester.platformDispatcher.clearAccessibilityFeaturesTestValue();
   });
 
+  final schoolBackend = school ?? FakeSchoolRepository();
   final container = ProviderContainer(
     overrides: [
       ...overrides,
@@ -1297,8 +1307,9 @@ Future<ProviderContainer> pumpApp(
         gettingStarted ?? FakeGettingStartedRepository(),
       ),
       mealsRepositoryProvider.overrideWithValue(meals ?? FakeMealsRepository()),
-      schoolRepositoryProvider.overrideWithValue(
-        school ?? FakeSchoolRepository(),
+      schoolRepositoryProvider.overrideWithValue(schoolBackend),
+      holidaysRepositoryProvider.overrideWithValue(
+        FakeHolidaysRepository(schoolBackend),
       ),
       proposalsRepositoryProvider.overrideWithValue(
         proposals ?? FakeProposalsRepository(),

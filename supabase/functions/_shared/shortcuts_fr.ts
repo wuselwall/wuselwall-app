@@ -8,6 +8,17 @@ function join(items: string[], word = "et"): string {
 }
 const points = (n: number) => `${n} point${n > 1 ? "s" : ""}`;
 
+// The functions as the app names them (the modules' names in app_fr.arb).
+const MODULE_NAMES_FR: Record<string, string> = {
+  tasks: "Tâches",
+  shopping: "Liste de courses",
+  meals: "Repas",
+  school: "Emploi du temps",
+  trips: "Voyages",
+  rituals: "Rituels",
+  services: "Météo et cartes",
+};
+
 export const SHORTCUTS_FR: ShortcutMessages = {
   locale: "fr-FR",
   today: "aujourd’hui",
@@ -19,6 +30,16 @@ export const SHORTCUTS_FR: ShortcutMessages = {
     "Ce raccourci n’est plus valide. Crée une nouvelle clé dans WuselWall, sous Réglages → Siri et raccourcis.",
   rateLimited:
     "Ce raccourci a ajouté assez d’éléments pour aujourd’hui. Il fonctionnera à nouveau demain.",
+  switchedOff:
+    "Siri et assistants sont désactivés pour cette famille. Un parent peut les réactiver dans WuselWall sous Paramètres → Famille → Fonctions.",
+  moduleOff: (module) => {
+    const name = Object.hasOwn(MODULE_NAMES_FR, module)
+      ? MODULE_NAMES_FR[module]
+      : null;
+    return name
+      ? `La fonction « ${name} » est désactivée pour cette famille. Un parent peut la réactiver dans WuselWall sous Paramètres → Famille → Fonctions.`
+      : "Cette fonction est désactivée pour cette famille. Un parent peut la réactiver dans WuselWall sous Paramètres → Famille → Fonctions.";
+  },
   unknownAction: "WuselWall ne connaît pas ce raccourci.",
   failed: "Ça n’a pas fonctionné. Réessaie plus tard.",
   textRequired: "Le raccourci n’a envoyé aucun texte.",

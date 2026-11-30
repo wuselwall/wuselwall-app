@@ -7,6 +7,7 @@ import 'package:wuselwall/app/theme/palette.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/ui/emoji_picture.dart';
+import 'package:wuselwall/features/birthdays/application/birthday_providers.dart';
 import 'package:wuselwall/features/birthdays/domain/birthday_entry.dart';
 import 'package:wuselwall/features/birthdays/ui/birthday_text.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
@@ -17,8 +18,7 @@ import 'package:wuselwall/features/board/ui/board_geometry.dart';
 import 'package:wuselwall/features/board/ui/board_grid.dart';
 import 'package:wuselwall/features/board/ui/board_primitives.dart';
 import 'package:wuselwall/features/board/ui/details/board_details.dart';
-import 'package:wuselwall/features/rituals/application/birthday_providers.dart';
-import 'package:wuselwall/features/rituals/domain/event_icons.dart';
+import 'package:wuselwall/features/calendar/domain/event_icons.dart';
 
 /// The day names row: each column's weekday and date,
 /// today's column marked with a bar and "Heute" in place of its weekday. A public holiday

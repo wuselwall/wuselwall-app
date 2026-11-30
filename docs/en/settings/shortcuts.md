@@ -6,6 +6,8 @@ With the **Shortcuts** app on the iPhone you talk to WuselWall through Siri: "He
 
 <Shot name="shortcuts" alt="Settings → Apps and automations with two keys" />
 
+A parent can switch **Siri and assistants** off for the whole family under **Settings → Family → Functions**. Every shortcut then only answers that the function is switched off, and the keys disappear from the app. Nothing is deleted: once it is switched on again, the keys work again.
+
 ## What a key may do
 
 A key belongs to **one person**. A shortcut with that key acts as that person: it ticks their tasks and tells their points.
@@ -17,7 +19,7 @@ A key belongs to **one person**. A shortcut with that key acts as that person: i
 
 ## Creating a key
 
-1. Open **Settings → Advanced → Apps and automations** and tap **New key**.
+1. Open **Settings → Personal** in the **Advanced** view. Under **Siri and assistants**, tap **Apps and automations**, then **New key**. The settings search also finds the row with “Siri”.
 2. Give it a **name**, for example "iPhone".
 3. As a parent, choose the person under **For whom?**. Everyone else creates their own key on their own phone.
 4. Tap **Create key**.

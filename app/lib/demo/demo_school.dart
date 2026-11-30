@@ -4,6 +4,7 @@ import 'package:wuselwall/demo/demo_data.dart';
 import 'package:wuselwall/demo/demo_english.dart';
 import 'package:wuselwall/demo/demo_holidays.dart';
 import 'package:wuselwall/demo/demo_pack.dart';
+import 'package:wuselwall/features/region/data/holidays_repository.dart';
 import 'package:wuselwall/features/school/data/school_repository.dart';
 import 'package:wuselwall/features/school/domain/school_models.dart';
 
@@ -13,6 +14,28 @@ import 'package:wuselwall/features/school/domain/school_models.dart';
 /// app uses. Writes change in-memory lists, so the editor and the sheets work in the demo.
 /// With [empty] (the `noschool` scenario of the docs' screenshots) the family has no
 /// school yet, so the first-school page shows.
+/// The core holiday read (ADR-024) of the demo: the same Ferien as [school].
+class DemoHolidaysRepository implements HolidaysRepository {
+  const DemoHolidaysRepository(this.school);
+
+  final DemoSchoolRepository school;
+
+  @override
+  Future<Result<List<HolidayRecord>>> holidays() => school.holidays();
+
+  @override
+  Future<Result<String>> saveHoliday({
+    required String? actor,
+    required HolidayRecord holiday,
+  }) async => Ok(holiday.id.isEmpty ? 'holiday-new' : holiday.id);
+
+  @override
+  Future<Result<void>> deleteHoliday({
+    required String? actor,
+    required String id,
+  }) async => const Ok(null);
+}
+
 class DemoSchoolRepository implements SchoolRepository {
   DemoSchoolRepository({DateTime Function()? clock, this.empty = false})
     : _clock = clock ?? DemoClock.now {
@@ -409,18 +432,6 @@ class DemoSchoolRepository implements SchoolRepository {
     _exceptions.removeWhere((e) => e['id'] == id);
     return const Ok(null);
   }
-
-  @override
-  Future<Result<String>> saveHoliday({
-    required String? actor,
-    required HolidayRecord holiday,
-  }) async => Ok(holiday.id.isEmpty ? 'holiday-new' : holiday.id);
-
-  @override
-  Future<Result<void>> deleteHoliday({
-    required String? actor,
-    required String id,
-  }) async => const Ok(null);
 }
 
 String _subjectId(String code) => 'sub-${code.replaceAll('/', '-')}';

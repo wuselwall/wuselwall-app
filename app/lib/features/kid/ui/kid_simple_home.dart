@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/theme/palette.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
+import 'package:wuselwall/core/modules/family_module.dart';
 import 'package:wuselwall/core/ui/header_icon_button.dart';
 import 'package:wuselwall/core/ui/swipe_stepper.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
@@ -18,32 +20,22 @@ import 'package:wuselwall/features/identity/ui/guardian_gate.dart';
 import 'package:wuselwall/features/kid/application/child_view.dart';
 import 'package:wuselwall/features/kid/application/kid_logic.dart';
 import 'package:wuselwall/features/kid/application/kid_providers.dart';
+import 'package:wuselwall/features/kid/application/kid_slots.dart';
 import 'package:wuselwall/features/kid/ui/kid_home.dart';
-import 'package:wuselwall/features/kid/ui/kid_new_badge.dart';
-import 'package:wuselwall/features/kid/ui/kid_points_page.dart';
 import 'package:wuselwall/features/kid/ui/kid_today_page.dart';
 import 'package:wuselwall/features/kid/ui/kid_widgets.dart';
-import 'package:wuselwall/features/rituals/ui/meal_wish_widgets.dart';
-import 'package:wuselwall/features/rituals/ui/table_question_widgets.dart';
-import 'package:wuselwall/features/rituals/ui/week_review_widgets.dart';
-import 'package:wuselwall/features/school/application/school_providers.dart';
-import 'package:wuselwall/features/school/domain/school_models.dart';
-import 'package:wuselwall/features/school/ui/school_icons.dart';
 import 'package:wuselwall/features/settings/application/settings_access.dart';
 import 'package:wuselwall/features/settings/ui/open_settings.dart';
-import 'package:wuselwall/features/shopping/ui/shopping_page.dart';
-import 'package:wuselwall/features/tasks/application/tasks_providers.dart';
-import 'package:wuselwall/features/wusel/application/wusel_settings.dart';
-
-/// What the simple view has open: the child's days, or one of the three things a card
-/// leads to. They open inside the home, not as routes, so the wall's idle timer and the
-/// avatar bar stay with them.
-enum _Open { days, lessons, points, shopping }
 
 /// The simple view (specs/09 "The simple view"): what a child under twelve gets on every
 /// device. One page without tabs, and nothing about anyone else: the child's chores,
 /// school, appointments and the meal, for today and, where the family leaves the
-/// calendar on for children, the next three days. No other day can be reached.
+/// calendar on for children, the next three days. No other day can be reached. What is
+/// not the calendar's or the meal's comes from the modules that are on, through the
+/// slots of [KidDay] in a fixed order (ADR-024).
+///
+/// A card opens a module's page ([kidSimplePageSlot]) inside the home, not as a route,
+/// so the wall's idle timer and the avatar bar stay with it.
 class KidSimpleHome extends ConsumerStatefulWidget {
   const KidSimpleHome({required this.member, this.onWall = false, super.key});
 
@@ -62,7 +54,8 @@ class _KidSimpleHomeState extends ConsumerState<KidSimpleHome> {
   final _cheers = ValueNotifier<int>(0);
   final _heldBalance = ValueNotifier<int?>(null);
 
-  _Open _open = _Open.days;
+  /// The page a card opened, or null for the child's days.
+  KidTab? _open;
 
   /// The day in view, counted from today.
   int _day = 0;
@@ -74,7 +67,7 @@ class _KidSimpleHomeState extends ConsumerState<KidSimpleHome> {
     super.dispose();
   }
 
-  void _show(_Open open) => setState(() => _open = open);
+  void _show(KidTab? open) => setState(() => _open = open);
 
   @override
   Widget build(BuildContext context) {
@@ -82,21 +75,23 @@ class _KidSimpleHomeState extends ConsumerState<KidSimpleHome> {
     final member = widget.member;
     final today = ref.watch(kidTodayProvider);
     final days = ref.watch(childDaysProvider) ?? [today];
-    final shopping = ref.watch(shoppingOfferedProvider);
     // The day chosen yesterday is gone, and so is a page a guardian has switched off.
     final index = _day < days.length ? _day : 0;
-    final open = _open == _Open.shopping && !shopping ? _Open.days : _open;
-    kidListenForApprovals(ref, member.id);
-
-    final (module, decor) = switch (open) {
-      _Open.days => (AppModule.today, Decor.sun),
-      _Open.lessons => (AppModule.schedule, Decor.lilac),
-      _Open.points => (AppModule.tasks, Decor.coral),
-      _Open.shopping => (AppModule.shopping, Decor.mint),
+    final pages = {
+      for (final page in ref.slot(kidSimplePageSlot))
+        if (page.offered?.call(ref) ?? true) page.tab: page,
     };
-    final band = context.ww.band(module);
+    final open = pages[_open];
+    for (final listen in ref.slot(kidListenSlot)) {
+      listen(ref, member.id);
+    }
+
+    final band = context.ww.band(
+      open == null ? AppModule.today : open.tab.band,
+    );
+    final decor = open == null ? Decor.sun : open.tab.decor;
     final body = switch (open) {
-      _Open.days => _Days(
+      null => _Days(
         member: member,
         days: days,
         selected: index,
@@ -104,39 +99,23 @@ class _KidSimpleHomeState extends ConsumerState<KidSimpleHome> {
         balanceKey: _balanceKey,
         cheers: _cheers,
         heldBalance: _heldBalance,
-        onPoints: () => _show(_Open.points),
-        onLessons: () => _show(_Open.lessons),
-        onShopping: shopping ? () => _show(_Open.shopping) : null,
+        onOpen: _show,
       ),
-      // A swipe steps through the days here too; back from the first day, and from
-      // the points, is a swipe back to the day page (specs/09 "Gestures").
-      _Open.lessons => SwipeStepper(
-        key: const ValueKey('kid-simple-lessons-swipe'),
-        onPrevious: index > 0
-            ? () => setState(() => _day = index - 1)
-            : () => _show(_Open.days),
-        onNext: index < days.length - 1
-            ? () => setState(() => _day = index + 1)
-            : null,
-        child: _Lessons(actor: member.id, day: days[index]),
-      ),
-      _Open.points => SwipeStepper(
-        key: const ValueKey('kid-simple-points-swipe'),
-        onPrevious: () => _show(_Open.days),
-        child: KidPointsPage(
-          key: ValueKey('points-${member.id}'),
-          actor: member.id,
-        ),
-      ),
-      _Open.shopping => const ShoppingBody(),
+      final page => page.build((
+        member: member,
+        days: days,
+        day: index,
+        onDay: (i) => setState(() => _day = i),
+        onBack: () => _show(null),
+      )),
     };
 
     return KidChrome(
       // The device's back button closes what a card opened, before it leaves the app.
       child: PopScope(
-        canPop: open == _Open.days,
+        canPop: open == null,
         onPopInvokedWithResult: (didPop, _) {
-          if (!didPop) _show(_Open.days);
+          if (!didPop) _show(null);
         },
         child: Scaffold(
           body: Column(
@@ -155,12 +134,12 @@ class _KidSimpleHomeState extends ConsumerState<KidSimpleHome> {
                     ),
                     child: Row(
                       children: [
-                        if (open != _Open.days)
+                        if (open != null)
                           _BandButton(
                             key: const ValueKey('kid-simple-back'),
                             icon: Icons.arrow_back_rounded,
                             label: l10n.kidSimpleBack,
-                            onTap: () => _show(_Open.days),
+                            onTap: () => _show(null),
                           )
                         else if (widget.onWall)
                           _BandButton(
@@ -256,9 +235,7 @@ class _Days extends ConsumerWidget {
     required this.balanceKey,
     required this.cheers,
     required this.heldBalance,
-    required this.onPoints,
-    required this.onLessons,
-    required this.onShopping,
+    required this.onOpen,
   });
 
   final Member member;
@@ -268,9 +245,7 @@ class _Days extends ConsumerWidget {
   final GlobalKey balanceKey;
   final ValueNotifier<int> cheers;
   final ValueNotifier<int?> heldBalance;
-  final VoidCallback onPoints;
-  final VoidCallback onLessons;
-  final VoidCallback? onShopping;
+  final ValueChanged<KidTab> onOpen;
 
   /// Narrower than this, the four day buttons take two rows.
   static const _twoRowsBelow = 480.0;
@@ -278,12 +253,22 @@ class _Days extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final colors = context.ww.member(member.color);
-    final balance = ref.watch(pointBalancesProvider).value;
-    final points = kidBalanceOf(balance ?? const {}, member.id);
     final day = days[selected];
     final isToday = selected == 0;
+    final kidDay = KidDay(
+      member: member,
+      day: day,
+      isToday: isToday,
+      simple: true,
+      range: (days.first, kidTomorrowOf(days.last)),
+      balanceKey: balanceKey,
+      cheers: cheers,
+      heldBalance: heldBalance,
+      open: onOpen,
+    );
+    List<Widget> parts(ModuleSlot<KidDayPart> slot) =>
+        kidParts(context, ref, slot, kidDay);
 
     final list = ListView(
       key: const ValueKey('kid-simple-days'),
@@ -299,35 +284,11 @@ class _Days extends ConsumerWidget {
           tint: colors.tint,
           ink: colors.ink,
           onInk: colors.onInk,
-          // The stars lead to what they buy: the simple view has no tab for them.
-          balance: Semantics(
-            button: true,
-            label: l10n.kidYourPoints,
-            child: InkWell(
-              key: const ValueKey('kid-simple-points'),
-              customBorder: const StadiumBorder(),
-              onTap: onPoints,
-              child: ValueListenableBuilder<int?>(
-                valueListenable: heldBalance,
-                builder: (context, held, _) => KidBalancePill(
-                  key: balanceKey,
-                  balance: held ?? points,
-                  loaded: balance != null,
-                ),
-              ),
-            ),
-          ),
+          balance: ref.slot(kidBalanceSlot).firstOrNull?.call(kidDay),
           cheers: cheers,
         ),
-        // A new badge is Wusel's line in the greeting; without a lively Wusel it takes
-        // a slim line of its own.
-        if (ref.watch(lighterDayProvider).wusel != WuselPresence.lively)
-          KidNewBadge(actor: member.id, withWusel: false),
-        // The two moments of the family's rituals, each only at its time (specs/27).
-        if (isToday) ...[
-          const WeekReviewCard(kid: true),
-          const TableQuestionCard(kid: true),
-        ],
+        // A new badge, the family's moments (specs/27).
+        ...parts(kidUnderGreetingSlot),
         if (days.length > 1) ...[
           const SizedBox(height: Tokens.space4),
           // One row on a tablet; on a phone two rows of two, so every word keeps
@@ -365,24 +326,11 @@ class _Days extends ConsumerWidget {
             },
           ),
         ],
-        if (isToday) ...[
-          KidSectionTitle(l10n.kidTasksTitle),
-          KidTasksSection(
-            actor: member.id,
-            balanceKey: balanceKey,
-            cheers: cheers,
-            heldBalance: heldBalance,
-            balance: points,
-          ),
-        ],
+        // Today's chores.
+        ...parts(kidSimpleLeadSlot),
         const SizedBox(height: Tokens.space4),
-        _School(
-          actor: member.id,
-          day: day,
-          isToday: isToday,
-          range: (days.first, kidTomorrowOf(days.last)),
-          onLessons: onLessons,
-        ),
+        // School and what to pack.
+        ...parts(kidSimpleBeforeEventsSlot),
         KidEventsSection(
           actor: member.id,
           day: day,
@@ -390,40 +338,11 @@ class _Days extends ConsumerWidget {
         ),
         const SizedBox(height: Tokens.space4),
         KidMealCard(day: day),
-        if (isToday) KidWishCard(member: member),
-        if (!isToday)
-          _NothingPlanned(
-            actor: member.id,
-            day: day,
-            range: (days.first, kidTomorrowOf(days.last)),
-          ),
-        if (onShopping != null) ...[
-          const SizedBox(height: Tokens.space6),
-          Semantics(
-            button: true,
-            label: l10n.kidTabShopping,
-            excludeSemantics: true,
-            child: KidCard(
-              key: const ValueKey('kid-simple-shopping'),
-              onTap: onShopping,
-              child: Row(
-                children: [
-                  const Icon(Icons.shopping_basket_rounded, size: 40),
-                  const SizedBox(width: Tokens.space3),
-                  Expanded(
-                    child: Text(
-                      l10n.kidTabShopping,
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                  const Icon(Icons.chevron_right_rounded, size: 32),
-                ],
-              ),
-            ),
-          ),
-        ],
+        // The child's meal wish.
+        ...parts(kidAfterMealSlot),
+        if (!isToday) _NothingPlanned(day: kidDay),
+        // The shopping list.
+        ...parts(kidSimpleEndSlot),
       ],
     );
     // Children swipe before they read: left and right step through the days, as
@@ -506,139 +425,32 @@ class _DayChip extends StatelessWidget {
   }
 }
 
-/// School on [day] as one card: the hours, on today the lesson running now, and the
-/// changes. A tap shows the day's lessons. Under it what to pack: on today what
-/// tomorrow needs, on another day what that day needs. A child without a timetable
-/// has only that, when something is noted.
-class _School extends ConsumerWidget {
-  const _School({
-    required this.actor,
-    required this.day,
-    required this.isToday,
-    required this.range,
-    required this.onLessons,
-  });
-
-  final String actor;
-  final DateTime day;
-  final bool isToday;
-
-  /// The days asked for in one call: the child's days and the one after.
-  final (DateTime, DateTime) range;
-  final VoidCallback onLessons;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final w = ref.watch(schoolWeekProvider(range)).value;
-    // While it loads there is no card; a failure shows on the chores above already.
-    if (w == null) return const SizedBox.shrink();
-    // The lessons' equipment and the things noted for the day (specs/15): on today
-    // tomorrow's, to pack tonight; on another day that day's own.
-    final needs = w.toBringOf(actor, isToday ? kidTomorrowOf(day) : day);
-    if (w.timetableOf(actor) == null) {
-      return needs.isEmpty
-          ? const SizedBox.shrink()
-          : KidPackCard(needs, forTomorrow: isToday);
-    }
-    final school = w.dayOf(actor, day);
-    final summary = kidSchoolSummary(
-      school,
-      isToday ? ref.watch(kidMinutesProvider) : -1,
-    );
-    final lines = summary == null
-        ? [
-            school?.holidayName != null
-                ? l10n.kidHoliday(school!.holidayName!)
-                : isToday
-                ? l10n.kidNoSchoolToday
-                : l10n.kidSimpleNoSchool,
-          ]
-        : [
-            '${context.time(summary.starts)} – '
-                '${context.time(summary.ends)}',
-            if (summary.now case final subject?)
-              l10n.kidSchoolNowSubject(subject),
-            if (summary.changes > 0) l10n.kidSchoolChanges(summary.changes),
-          ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Semantics(
-          button: summary != null,
-          label: [l10n.scheduleNavLabel, ...lines].join(', '),
-          excludeSemantics: true,
-          child: KidCard(
-            key: const ValueKey('kid-simple-school'),
-            onTap: summary == null ? null : onLessons,
-            child: Row(
-              children: [
-                const Icon(Icons.school_rounded, size: 40),
-                const SizedBox(width: Tokens.space3),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (summary != null)
-                        Text(
-                          l10n.scheduleNavLabel,
-                          style: theme.textTheme.bodyLarge,
-                        ),
-                      Text(
-                        lines.first,
-                        style: theme.textTheme.titleLarge?.copyWith(
-                          fontFamily: summary == null
-                              ? null
-                              : Tokens.fontNumeric,
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                      for (final line in lines.skip(1))
-                        Text(line, style: theme.textTheme.bodyLarge),
-                    ],
-                  ),
-                ),
-                if (summary != null)
-                  const Icon(Icons.chevron_right_rounded, size: 32),
-              ],
-            ),
-          ),
-        ),
-        if (needs.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.only(top: Tokens.space3),
-            child: KidPackCard(needs, forTomorrow: isToday),
-          ),
-      ],
-    );
-  }
-}
-
 /// A day ahead with nothing on it says so, instead of an empty page under the chips:
-/// no school card, nothing to pack, no appointment and no meal. Nothing while any of them still loads.
+/// nothing a module has for the day (no school card, nothing to pack), no appointment
+/// and no meal. Nothing while any of them still loads.
 class _NothingPlanned extends ConsumerWidget {
-  const _NothingPlanned({
-    required this.actor,
-    required this.day,
-    required this.range,
-  });
+  const _NothingPlanned({required this.day});
 
-  final String actor;
-  final DateTime day;
-  final (DateTime, DateTime) range;
+  final KidDay day;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final school = ref.watch(schoolWeekProvider(range));
-    final window = ref.watch(occurrencesProvider((from: day, to: day)));
-    if (!school.hasValue || !window.hasValue) return const SizedBox.shrink();
+    final busy = [
+      for (final check in ref.slot(kidDayBusySlot)) check(ref, day),
+    ];
+    final date = day.day;
+    final window = ref.watch(occurrencesProvider((from: date, to: date)));
+    if (busy.contains(null) || !window.hasValue) {
+      return const SizedBox.shrink();
+    }
     final nothing =
-        school.requireValue.timetableOf(actor) == null &&
-        school.requireValue.toBringOf(actor, day).isEmpty &&
-        kidEventsFor(window.requireValue.occurrences, actor, day).isEmpty &&
-        ref.watch(kidMealsProvider(day)).isEmpty;
+        !busy.contains(true) &&
+        kidEventsFor(
+          window.requireValue.occurrences,
+          day.actor,
+          date,
+        ).isEmpty &&
+        ref.watch(kidMealsProvider(date)).isEmpty;
     if (!nothing) return const SizedBox.shrink();
     return KidCard(
       key: const ValueKey('kid-simple-nothing'),
@@ -646,44 +458,6 @@ class _NothingPlanned extends ConsumerWidget {
         context.l10n.kidSimpleNothing,
         style: Theme.of(context).textTheme.titleMedium,
       ),
-    );
-  }
-}
-
-/// The lessons of [day], one card each, as on the older children's timetable tab.
-class _Lessons extends ConsumerWidget {
-  const _Lessons({required this.actor, required this.day});
-
-  final String actor;
-  final DateTime day;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final today = ref.watch(kidTodayProvider);
-    final week = ref.watch(schoolWeekProvider((day, day)));
-    final data = ref.watch(schoolDataProvider).value;
-    return ListView(
-      key: const ValueKey('kid-simple-lessons'),
-      padding: const EdgeInsets.all(Tokens.space4),
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: Tokens.space3),
-          child: Text(
-            context.weekdayLong(day),
-            style: Theme.of(context).textTheme.headlineSmall
-                ?.copyWith(fontWeight: FontWeight.w800),
-          ),
-        ),
-        switch (week) {
-          AsyncData<SchoolWeek>(:final value) => KidDayLessons(
-            day: value.dayOf(actor, day),
-            iconOf: (subject) => schoolIcon(data?.iconKeyFor(subject)),
-            minutesNow: day == today ? ref.watch(kidMinutesProvider) : null,
-          ),
-          AsyncError() => const SizedBox.shrink(),
-          _ => const Center(child: CircularProgressIndicator()),
-        },
-      ],
     );
   }
 }

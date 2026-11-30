@@ -2,6 +2,8 @@
 
 Los padres mantienen el horario. Cada niño consulta su semana y los cambios, también en la pantalla de cocina.
 
+Si vuestra familia no necesita horario, una madre o un padre lo desactiva en [Ajustes → Familia → Funciones](/es/settings/household). Desaparece entonces de todas las pantallas, también la lista de cosas para llevar y el recordatorio de la víspera. No se borra nada: al activarlo de nuevo, todo vuelve.
+
 <Shot name="school-week" alt="El horario de un niño con una clase cancelada y una suplencia" wide />
 
 ## Configurar el colegio {#setting-up}
@@ -48,7 +50,7 @@ Puedes continuar sin región: no habrá festivos automáticos y tendrás que añ
 
 Los **festivos** se aplican automáticamente. El día queda sin clases, su nombre aparece en la cabecera y las comidas lo tratan como día libre.
 
-Para **vacaciones escolares**, usa **Importar vacaciones escolares** en vacaciones y días libres. La vista previa cubre los **próximos 18 meses**.
+Para **vacaciones escolares**, usa **Importar vacaciones escolares** en vacaciones y días libres. La vista previa cubre los **próximos 18 meses**. La misma lista está en **Ajustes → Calendario y colegio → Vacaciones y días libres** (con la vista **Avanzados**), con las vacaciones de todos los colegios. Las vacaciones pertenecen al calendario: aunque el horario esté desactivado en las [funciones](/es/settings/household#functions), allí las anotáis, cambiáis y borráis, y las importáis con la región de la familia.
 
 <Shot name="holiday-import" alt="Las vacaciones para importar y las ya importadas" />
 

@@ -110,6 +110,27 @@ belongs to; *self* means a member may change it for themselves.
 | `board.member_label` | household | full name | name · initial | The kitchen is private, and a name is easier to read than an initial at two metres. A household with frequent visitors may prefer initials | Q27 |
 | `member.completion_sound` | member, self | on | on · off | Ticking a chore off makes a short sound. The sound is part of the motivation for a young child; a child may switch it off | [06](06-module-tasks.md#screens) |
 
+### Functions
+
+*Decided 2026-11-29 ([ADR-024](adr/ADR-024-modules.md)); the switches are in the catalogue
+(migration `20261130100000_modules.sql`) and each module comes under its switch in its own change.* One
+household setting per module, changed by a guardian under Einstellungen → Familie →
+*Funktionen*. Off hides the module everywhere (tab, Today, wall, kid home, its settings group,
+its notifications, search) and keeps its data. A module's other settings below apply only
+while it is on.
+
+| Key | Scope | Default | Values | Why |
+|---|---|---|---|---|
+| `module.tasks`, `module.shopping`, `module.meals`, `module.school`, `module.trips`, `module.rituals`, `module.services`, `module.assistants` | household | on for existing families; chosen at household creation by new ones | on · off | Families differ in what they want from the app; a function nobody uses is clutter on every screen |
+| `module.<id>` of a module added by a later release | household | off | on · off | A new function is offered, not imposed |
+
+The calendar and Wusel are not functions: they are part of every installation.
+
+*Built 2026-11-30 (issue #344):* a new family chooses its functions at creation, on one screen
+after H2 on the device that created it ([20, Choosing the functions](20-onboarding.md#choosing-the-functions)).
+The screen starts from these defaults and writes only the switches the founder changed, with
+`api.set_setting`; everything else is this section's switches as described above.
+
 ### Tasks and gamification (M1.2)
 
 | Key | Scope | Default | Range | Context | Source |
@@ -301,10 +322,10 @@ a test checks that every key with a title is placed in exactly one group.
 
 | Group | Holds |
 |---|---|
-| Personal (someone must be acting) | Wusel: `member.wusel`, `member.wusel_outfit` · `member.completion_sound` · Notifications (personal phone only): Reminders on this phone, `notify.morning_summary`, `notify.event_reminder`, `notify.packing_reminder`, `notify.shopping_start`, `calendar.tentative_nudge` |
-| Family | family profile (name, time zone, export, delete) · `household.region` · Members (reorder, add, invite) · usual week · `household.kid_shopping` · `household.kid_calendar` |
+| Personal (someone must be acting) | Wusel: `member.wusel`, `member.wusel_outfit` · `member.completion_sound` · Notifications (personal phone only): Reminders on this phone, `notify.morning_summary`, `notify.event_reminder`, `notify.packing_reminder`, `notify.shopping_start`, `calendar.tentative_nudge` · Siri and assistants (Advanced, not on the wall, while `assistants` is on): Apps and automations, the keys of [12](12-mcp-and-assistants.md) |
+| Family | family profile (name, time zone, export, delete) · `household.region` · home for trips (while `trips` is on; the editor of [30](30-trips.md), also without Wetter und Karten) · Members (reorder, add, invite) · usual week · `household.kid_shopping` · `household.kid_calendar` |
 | Tasks and rewards | `tasks.*` |
-| Calendar and school | `calendar.members_edit_own_events`, `calendar.key_default`, `school.*` · Connections (Advanced): calendar feeds, subscribed calendars |
+| Calendar and school | `calendar.members_edit_own_events`, `calendar.key_default`, `school.*` · Ferien and free days (Advanced, core: the family's holidays page `/settings/holidays`, whatever is switched off) · Connections (Advanced): calendar feeds, subscribed calendars, Wetter und Karten (while `services` is on) |
 | Meals | `meals.*`, including the wishes |
 | Rituals | table question (`rituals.table_question*`, "Our questions") · `rituals.week_review` · countdowns (`rituals.countdown_*`) |
 | Celebrations and seasons | through the year (`ambience.season`, `.ferien`, `.birthdays`) · holidays in the year's order (`ambience.easter_*`, `.national_day`, `.st_nicholas`, `.advent`, `.christmas`, `.new_year`) |
@@ -313,6 +334,18 @@ a test checks that every key with a title is placed in exactly one group.
 | Account and security (personal phone only) | sign-in methods, password, two-factor, PIN, passkeys, leaving the family, deleting the account |
 | Server (Advanced, builds that chose a server) | address and QR code, switching server |
 | Help and about | getting started, versions, licences |
+
+*Modules (ADR-024, 2026-11-30).* A row whose widget belongs to a module (the learned words, "Our questions", Apps and automations, home for trips, Wetter und Karten) is placed by the map and drawn by its module through `settingsTileSlot` (`features/settings/application/settings_slots.dart`); while the module is off nothing draws it, so neither the page nor the search shows it, and a group left empty has no tile (the Meals group goes with the meal plan, its wishes included). Leaving a server empties what every module keeps on the device (`serverLeaveSlot`), switched on or not.
+
+Where the rows that the modules work brought live:
+
+| Row | Group, view | Page | Shown while |
+|---|---|---|---|
+| Ferien and free days | Calendar and school, Advanced | the family's holidays (`features/region/ui/holidays_page.dart`): list, add, change, delete, import by the family's region; a holiday is given to one school only where the school module offers schools (`holidaySchoolsSlot`), otherwise it is the whole family's. The Stundenplan's page shows the same block for one school. | always (holidays are core) |
+| Home for trips | Family, Basic | the trips' home editor (the same as on Wetter und Karten), by coordinates without a place search | `trips` is on and the server has trips |
+| Apps and automations (Siri keys) | Personal, under "Siri and assistants", Advanced, not on the wall | the keys of [12](12-mcp-and-assistants.md) | `assistants` is on |
+
+Importing Ferien for the whole family needs a server that announces `household-holidays` (migration `20261130130000_holidays_core.sql`: `api.household_holiday_import_preview`, `api.household_holiday_import`); on an older server the family's page offers no import and the Stundenplan's page imports for one school as before.
 
 *Basic* shows the keys of `basicSettingKeys` (unchanged by the regrouping; `ambience.season`
 added 2026-11-01, so Basic never shows holidays without the seasons) and the rows a family

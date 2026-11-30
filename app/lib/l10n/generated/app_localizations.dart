@@ -3620,6 +3620,12 @@ abstract class AppLocalizations {
   /// **'Holidays and free days'**
   String get schoolHolidays;
 
+  /// No description provided for @settingsHolidaysSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import them or enter them by hand'**
+  String get settingsHolidaysSubtitle;
+
   /// No description provided for @schoolAddHoliday.
   ///
   /// In en, this message translates to:
@@ -5900,6 +5906,12 @@ abstract class AppLocalizations {
   /// **'Choose a region for the school first.'**
   String get regionImportNeedsRegion;
 
+  /// Under the family's Ferien (Einstellungen), the import by region needs the family's region first.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the family\'s region first (Settings → Family).'**
+  String get holidaysImportNeedsHouseholdRegion;
+
   /// No description provided for @regionImportTitle.
   ///
   /// In en, this message translates to:
@@ -7076,6 +7088,60 @@ abstract class AppLocalizations {
   /// **'You can invite adults later.'**
   String get householdMembersHelp;
 
+  /// No description provided for @householdFunctionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What should WuselWall do for you?'**
+  String get householdFunctionsTitle;
+
+  /// No description provided for @householdFunctionsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The calendar and Today are always there. Choose what else you need.'**
+  String get householdFunctionsIntro;
+
+  /// No description provided for @householdFunctionsLater.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this any time under Settings → Family → Functions.'**
+  String get householdFunctionsLater;
+
+  /// No description provided for @householdFunctionsContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get householdFunctionsContinue;
+
+  /// No description provided for @householdFunctionsSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving …'**
+  String get householdFunctionsSaving;
+
+  /// No description provided for @householdFunctionsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn’t work. Try again, or go on and change it later under Settings → Family → Functions.'**
+  String get householdFunctionsFailed;
+
+  /// No description provided for @householdFunctionsContinueAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue anyway'**
+  String get householdFunctionsContinueAnyway;
+
+  /// No description provided for @householdFunctionsAlsoOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{modules} needs {required} and is now off too.} other{{modules} need {required} and are now off too.}}'**
+  String householdFunctionsAlsoOff(int count, String modules, String required);
+
+  /// No description provided for @householdFunctionsAlsoOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{module} needs {required}, so that is on now too.} other{{module} needs {required}, so those are on now too.}}'**
+  String householdFunctionsAlsoOn(int count, String module, String required);
+
   /// No description provided for @householdDeviceLabel.
   ///
   /// In en, this message translates to:
@@ -8184,6 +8250,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Apps and automations'**
   String get shortcutTitle;
+
+  /// No description provided for @shortcutSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Siri and other automations, each with a key'**
+  String get shortcutSettingsSubtitle;
 
   /// No description provided for @shortcutIntro.
   ///
@@ -14819,6 +14891,12 @@ abstract class AppLocalizations {
   /// **'Distances need a home place. A parent can set one.'**
   String get tripDiscoverNeedsHome;
 
+  /// No description provided for @tripDiscoverNeedsHomeInFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Distances need a home place. A parent can set one under Settings → Family.'**
+  String get tripDiscoverNeedsHomeInFamily;
+
   /// No description provided for @tripDiscoverOpenServices.
   ///
   /// In en, this message translates to:
@@ -14920,6 +14998,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Home'**
   String get tripHomeTitle;
+
+  /// No description provided for @tripHomeSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Home for trips'**
+  String get tripHomeSettingsTitle;
+
+  /// No description provided for @tripHomeSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where distances are counted from'**
+  String get tripHomeSettingsSubtitle;
 
   /// No description provided for @tripHomeNotSet.
   ///
@@ -16060,6 +16150,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That can’t be saved: a name of up to 80 characters, a day that exists, and a year of birth from 1900.'**
   String get errBirthdayEntryInvalid;
+
+  /// No description provided for @settingsSectionFunctions.
+  ///
+  /// In en, this message translates to:
+  /// **'Functions'**
+  String get settingsSectionFunctions;
+
+  /// No description provided for @moduleRitualsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Rituals'**
+  String get moduleRitualsName;
+
+  /// No description provided for @moduleServicesName.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather and maps'**
+  String get moduleServicesName;
+
+  /// No description provided for @moduleAssistantsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Siri and assistants'**
+  String get moduleAssistantsName;
+
+  /// No description provided for @moduleTasksHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Chores, points and rewards.'**
+  String get moduleTasksHelp;
+
+  /// No description provided for @moduleShoppingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping lists and the shopping mode.'**
+  String get moduleShoppingHelp;
+
+  /// No description provided for @moduleMealsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The meal plan with recipes and ideas.'**
+  String get moduleMealsHelp;
+
+  /// No description provided for @moduleSchoolHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Timetable, schools and what to bring.'**
+  String get moduleSchoolHelp;
+
+  /// No description provided for @moduleTripsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning, comparing and packing for trips.'**
+  String get moduleTripsHelp;
+
+  /// No description provided for @moduleRitualsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Table question, weekly review, countdowns and meal wishes.'**
+  String get moduleRitualsHelp;
+
+  /// No description provided for @moduleServicesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather, place search, routes and map pictures from providers you switch on.'**
+  String get moduleServicesHelp;
+
+  /// No description provided for @moduleAssistantsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Siri through Apple Shortcuts and the keys for it.'**
+  String get moduleAssistantsHelp;
+
+  /// No description provided for @moduleOffNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: gone from every screen. Nothing is deleted.'**
+  String get moduleOffNote;
+
+  /// No description provided for @errModuleOff.
+  ///
+  /// In en, this message translates to:
+  /// **'This function is switched off for your family.'**
+  String get errModuleOff;
 }
 
 class _AppLocalizationsDelegate

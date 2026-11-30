@@ -1,0 +1,16 @@
+{
+  "comment": "ADR-024: which folder of app/lib/features is core and which belongs to a module. A module may import core, itself and the modules it names in requires or uses; nothing else may import a module.",
+  "core": [
+    "account", "birthdays", "board", "calendar", "home", "household", "identity", "invitations", "kid", "region", "reminders", "search", "settings", "setup", "system", "today", "wusel"
+  ],
+  "modules": {
+    "tasks": { "folders": ["tasks"], "requires": [], "uses": [] },
+    "shopping": { "folders": ["shopping"], "requires": [], "uses": [] },
+    "meals": { "folders": ["meals"], "requires": [], "uses": ["shopping"] },
+    "school": { "folders": ["school"], "requires": [], "uses": [] },
+    "trips": { "folders": ["trips"], "requires": [], "uses": ["services", "shopping"] },
+    "rituals": { "folders": ["rituals"], "requires": [], "uses": ["meals", "tasks", "trips"] },
+    "services": { "folders": ["services"], "requires": [], "uses": [] },
+    "assistants": { "folders": ["shortcuts"], "requires": [], "uses": [] }
+  }
+}

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/core/error/result.dart';
@@ -16,9 +17,9 @@ import 'package:wuselwall/features/account/ui/delete_account_tile.dart';
 import 'package:wuselwall/features/household/ui/leave_family_tiles.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/ui/guardian_gate.dart';
-import 'package:wuselwall/features/rituals/ui/table_question_widgets.dart';
 import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
 import 'package:wuselwall/features/settings/application/settings_groups.dart';
+import 'package:wuselwall/features/settings/application/settings_slots.dart';
 import 'package:wuselwall/features/settings/data/household_settings_repository.dart';
 import 'package:wuselwall/features/settings/domain/household_setting.dart';
 import 'package:wuselwall/features/settings/ui/account_sections.dart';
@@ -26,7 +27,6 @@ import 'package:wuselwall/features/settings/ui/appearance_tile.dart';
 import 'package:wuselwall/features/settings/ui/devices_section.dart';
 import 'package:wuselwall/features/settings/ui/help_tiles.dart';
 import 'package:wuselwall/features/settings/ui/language_tile.dart';
-import 'package:wuselwall/features/settings/ui/learned_words_section.dart';
 import 'package:wuselwall/features/settings/ui/server_section.dart';
 import 'package:wuselwall/features/settings/ui/setting_controls.dart';
 import 'package:wuselwall/features/settings/ui/setting_labels.dart';
@@ -265,56 +265,60 @@ class _SectionHeader extends StatelessWidget {
 
 /// The widget of a row that is not a catalogue setting.
 Widget _tileWidget(SettingsTile tile) => switch (tile) {
-  SettingsTile.familyProfile => const _NavTile(
+  SettingsTile.familyProfile => const SettingsNavTile(
     tile: SettingsTile.familyProfile,
     tileKey: 'settings-family',
     icon: Icons.family_restroom_outlined,
     route: Routes.familyProfile,
     basicSubtitle: _familyProfileSubtitleBasic,
   ),
-  SettingsTile.members => const _NavTile(
+  SettingsTile.members => const SettingsNavTile(
     tile: SettingsTile.members,
     tileKey: 'settings-members',
     icon: Icons.groups_outlined,
     route: Routes.settingsMembers,
   ),
-  SettingsTile.baselines => const _NavTile(
+  SettingsTile.baselines => const SettingsNavTile(
     tile: SettingsTile.baselines,
     tileKey: 'settings-baselines',
     icon: Icons.home_outlined,
     route: Routes.baselines,
   ),
-  SettingsTile.birthdayList => const _NavTile(
+  SettingsTile.birthdayList => const SettingsNavTile(
     tile: SettingsTile.birthdayList,
     tileKey: 'settings-birthday-list',
     icon: Icons.cake_outlined,
     route: Routes.birthdayList,
   ),
-  SettingsTile.reminders => const _NavTile(
+  SettingsTile.reminders => const SettingsNavTile(
     tile: SettingsTile.reminders,
     tileKey: 'settings-reminders',
     icon: Icons.notifications_outlined,
     route: Routes.reminders,
   ),
-  SettingsTile.feedTokens => const _NavTile(
+  SettingsTile.feedTokens => const SettingsNavTile(
     tile: SettingsTile.feedTokens,
     tileKey: 'settings-feeds',
     icon: Icons.rss_feed,
     route: Routes.feedTokens,
   ),
-  SettingsTile.externalCalendars => const _NavTile(
+  SettingsTile.externalCalendars => const SettingsNavTile(
     tile: SettingsTile.externalCalendars,
     tileKey: 'settings-external-calendars',
     icon: Icons.cloud_download_outlined,
     route: Routes.externalCalendars,
   ),
-  SettingsTile.services => const _NavTile(
-    tile: SettingsTile.services,
-    tileKey: 'settings-services',
-    icon: Icons.cloud_queue_outlined,
-    route: Routes.servicesSettings,
+  SettingsTile.schoolHolidays => const SettingsNavTile(
+    tile: SettingsTile.schoolHolidays,
+    tileKey: 'settings-school-holidays',
+    icon: Icons.beach_access_outlined,
+    route: Routes.holidays,
   ),
-  SettingsTile.familyQuestions => const FamilyQuestionsTile(),
+  SettingsTile.familyQuestions ||
+  SettingsTile.services ||
+  SettingsTile.learnedWords ||
+  SettingsTile.shortcutKeys ||
+  SettingsTile.tripHome => _ModuleTile(tile),
   SettingsTile.language => const LanguageTile(),
   SettingsTile.appearance => const AppearanceTile(),
   SettingsTile.devices => const DevicesSection(),
@@ -323,7 +327,6 @@ Widget _tileWidget(SettingsTile tile) => switch (tile) {
   SettingsTile.leaveFamily => const LeaveFamilyTile(),
   SettingsTile.deleteAccount => const DeleteAccountTile(),
   SettingsTile.server => const ServerSection(),
-  SettingsTile.learnedWords => const LearnedWordsSection(),
   SettingsTile.gettingStarted => const GettingStartedTile(),
   SettingsTile.versions => const VersionsTile(),
   SettingsTile.licences => const LicencesTile(),
@@ -333,14 +336,16 @@ String _familyProfileSubtitleBasic(AppLocalizations l10n) =>
     l10n.familySettingsSubtitleBasic;
 
 /// A row that opens another settings page, titled as [settingsTileText] says.
-/// [basicSubtitle] names what that page shows in Basic, where it shows less.
-class _NavTile extends ConsumerWidget {
-  const _NavTile({
+/// [basicSubtitle] names what that page shows in Basic, where it shows less. A module
+/// draws its own row with it ([settingsTileSlot]), so the row looks like the others.
+class SettingsNavTile extends ConsumerWidget {
+  const SettingsNavTile({
     required this.tile,
     required this.tileKey,
     required this.icon,
     required this.route,
     this.basicSubtitle,
+    super.key,
   });
 
   final SettingsTile tile;
@@ -366,6 +371,22 @@ class _NavTile extends ConsumerWidget {
       trailing: const Icon(Icons.chevron_right),
       onTap: () => context.go(route),
     );
+  }
+}
+
+/// A row that a module draws ([settingsTileSlot]); nothing while no module draws it.
+class _ModuleTile extends ConsumerWidget {
+  const _ModuleTile(this.tile);
+
+  final SettingsTile tile;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final row = ref
+        .slot(settingsTileSlot)
+        .where((row) => row.tile == tile)
+        .firstOrNull;
+    return row?.build(context) ?? const SizedBox.shrink();
   }
 }
 

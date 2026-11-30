@@ -6,6 +6,8 @@ import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/reminders/application/reminder_providers.dart';
 import 'package:wuselwall/features/reminders/domain/reminder_plan.dart';
+import 'package:wuselwall/features/school/domain/packing_reminders.dart';
+import 'package:wuselwall/features/tasks/domain/task_reminders.dart';
 import 'package:wuselwall/features/tasks/domain/tasks_models.dart';
 import 'package:wuselwall/features/today/domain/getting_started.dart';
 import 'package:wuselwall/l10n/generated/app_localizations_de.dart';
@@ -147,8 +149,13 @@ void main() {
       morningAt: morningAt,
       eventMinutes: eventMinutes,
       occurrences: occurrences,
-      tasks: tasks,
-      pendingApprovals: pendingApprovals,
+      morning: [
+        morningChores(
+          tasks: tasks,
+          actor: guardianId,
+          waiting: pendingApprovals,
+        ),
+      ],
     );
 
     test(
@@ -600,9 +607,13 @@ void main() {
       morningAt: null,
       eventMinutes: null,
       occurrences: const [],
-      tasks: const [],
-      packingAt: packingAt,
-      packs: packs,
+      planned: planPackingReminders(
+        now: at ?? now,
+        l10n: _de,
+        actor: actor,
+        packingAt: packingAt,
+        packs: packs,
+      ),
     );
 
     test('a parent hears every child, the evening before', () {

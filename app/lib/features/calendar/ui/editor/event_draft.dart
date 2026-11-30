@@ -2,7 +2,7 @@ import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/calendar/domain/event_reminder.dart';
 import 'package:wuselwall/features/calendar/domain/event_templates.dart';
-import 'package:wuselwall/features/calendar/domain/tradition_starters.dart';
+import 'package:wuselwall/features/calendar/domain/tradition_template.dart';
 import 'package:wuselwall/features/calendar/ui/editor/recurrence.dart';
 
 /// What the editor shows while the user types or picks: an event being made or

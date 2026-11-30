@@ -1,18 +1,27 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wuselwall/core/time/clock.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
-import 'package:wuselwall/features/services/application/service_providers.dart';
-import 'package:wuselwall/features/services/data/services_repository.dart';
-import 'package:wuselwall/features/services/domain/service_models.dart';
+import 'package:wuselwall/features/services/services.dart';
 import 'package:wuselwall/features/trips/application/trip_providers.dart';
 import 'package:wuselwall/features/trips/domain/trip_dates.dart';
 
 /// What the opt-in services add to a trip's page (specs/30 "During the trip"). Each is
-/// null when the capability is off for this household, when the trip has no coordinates
-/// (or no dates, where dates matter) and when the server could not answer: `service_off`,
-/// `service_key_missing`, `service_limit`, `service_failed` and a lost connection all end
-/// as "nothing to show", never as an error in the page. A last good answer is read from
-/// the cache when offline.
+/// null when the services module or the capability is off for this household, when the
+/// trip has no coordinates (or no dates, where dates matter) and when the server could not
+/// answer: `service_off`, `service_key_missing`, `service_limit`, `service_failed` and a
+/// lost connection all end as "nothing to show", never as an error in the page. A last good
+/// answer is read from the cache when offline.
+
+/// Whether the trip pages offer [capability]: the services module is on
+/// ([servicesOnProvider], ADR-024: trips `uses` services) and some enabled provider of the
+/// household serves it. While the module is off the trip pages show no weather, place
+/// search, route or map, and no hint to set one up.
+final tripServiceOffersProvider = Provider.autoDispose
+    .family<bool, ServiceCapability>(
+      (ref, capability) =>
+          ref.watch(servicesOnProvider) &&
+          ref.watch(serviceOffersProvider(capability)),
+    );
 
 /// How many days before a trip its forecast shows.
 const forecastLeadDays = 7;
@@ -21,7 +30,7 @@ const forecastLeadDays = 7;
 /// until its last; null outside that time (before it the climate stands in).
 final tripForecastProvider = FutureProvider.autoDispose
     .family<Forecast?, String>((ref, tripId) async {
-      if (!ref.watch(serviceOffersProvider(ServiceCapability.forecast))) {
+      if (!ref.watch(tripServiceOffersProvider(ServiceCapability.forecast))) {
         return null;
       }
       final trip = await ref.watch(tripProvider(tripId).future);
@@ -54,7 +63,7 @@ final tripForecastProvider = FutureProvider.autoDispose
 /// trip's months); null without a climate service or coordinates.
 final tripClimateProvider = FutureProvider.autoDispose.family<Climate?, String>(
   (ref, tripId) async {
-    if (!ref.watch(serviceOffersProvider(ServiceCapability.climate))) {
+    if (!ref.watch(tripServiceOffersProvider(ServiceCapability.climate))) {
       return null;
     }
     final trip = await ref.watch(tripProvider(tripId).future);
@@ -74,7 +83,7 @@ final tripClimateProvider = FutureProvider.autoDispose.family<Climate?, String>(
 /// route service, a home place or coordinates.
 final tripRouteProvider = FutureProvider.autoDispose.family<RouteInfo?, String>(
   (ref, tripId) async {
-    if (!ref.watch(serviceOffersProvider(ServiceCapability.route))) {
+    if (!ref.watch(tripServiceOffersProvider(ServiceCapability.route))) {
       return null;
     }
     final trip = await ref.watch(tripProvider(tripId).future);
@@ -104,7 +113,7 @@ final tripMapProvider = FutureProvider.autoDispose.family<MapPicture?, String>((
   ref,
   tripId,
 ) async {
-  if (!ref.watch(serviceOffersProvider(ServiceCapability.map))) return null;
+  if (!ref.watch(tripServiceOffersProvider(ServiceCapability.map))) return null;
   final trip = await ref.watch(tripProvider(tripId).future);
   if (trip == null || !trip.hasCoordinates) return null;
   return (await ref

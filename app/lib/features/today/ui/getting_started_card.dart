@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
@@ -17,6 +18,7 @@ import 'package:wuselwall/features/invitations/ui/invite_flow.dart';
 import 'package:wuselwall/features/reminders/application/reminder_providers.dart';
 import 'package:wuselwall/features/reminders/ui/reminder_start_row.dart';
 import 'package:wuselwall/features/today/application/today_providers.dart';
+import 'package:wuselwall/features/today/application/today_slots.dart';
 import 'package:wuselwall/features/today/data/getting_started_repository.dart';
 import 'package:wuselwall/features/today/domain/getting_started.dart';
 import 'package:wuselwall/features/wusel/ui/family_wusel.dart';
@@ -207,7 +209,7 @@ class _ItemRow extends ConsumerWidget {
 }
 
 /// Where an item leads: the settings for the household's people and devices, the feed
-/// and school screens for their own.
+/// screen for its own, and a module's page where the module leads ([todayStartStepSlot]).
 Future<void> _open(BuildContext context, WidgetRef ref, StartItem item) async {
   final container = ProviderScope.containerOf(context);
   if (item == StartItem.invitePartner) {
@@ -215,9 +217,14 @@ Future<void> _open(BuildContext context, WidgetRef ref, StartItem item) async {
     container.invalidate(gettingStartedProvider);
     return;
   }
+  final step = container
+      .read(slotProvider(todayStartStepSlot))
+      .cast<TodayStartStep>()
+      .where((s) => s.item == item)
+      .firstOrNull;
   final route = switch (item) {
+    _ when step != null => step.route,
     StartItem.subscribeFeed => Routes.feedTokens,
-    StartItem.school => Routes.schoolSetup,
     StartItem.connectTablet =>
       '${Routes.devicePair}?kind=${PairingKind.kidTablet.wire}',
     StartItem.wallDisplay =>

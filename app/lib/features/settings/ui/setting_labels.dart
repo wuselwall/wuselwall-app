@@ -183,6 +183,39 @@ SettingText settingText(AppLocalizations l10n, String key) => switch (key) {
     title: l10n.settingAmbienceNationalDayTitle,
     help: l10n.settingAmbienceNationalDayHelp,
   ),
+  // The family's functions (ADR-024): the row is called like the module.
+  'module.school' => (
+    title: l10n.scheduleTitle,
+    help: '${l10n.moduleSchoolHelp} ${l10n.moduleOffNote}',
+  ),
+  'module.tasks' => (
+    title: l10n.tasksTitle,
+    help: '${l10n.moduleTasksHelp} ${l10n.moduleOffNote}',
+  ),
+  'module.meals' => (
+    title: l10n.mealsTitle,
+    help: '${l10n.moduleMealsHelp} ${l10n.moduleOffNote}',
+  ),
+  'module.shopping' => (
+    title: l10n.shoppingTitle,
+    help: '${l10n.moduleShoppingHelp} ${l10n.moduleOffNote}',
+  ),
+  'module.trips' => (
+    title: l10n.tripsTitle,
+    help: '${l10n.moduleTripsHelp} ${l10n.moduleOffNote}',
+  ),
+  'module.rituals' => (
+    title: l10n.moduleRitualsName,
+    help: '${l10n.moduleRitualsHelp} ${l10n.moduleOffNote}',
+  ),
+  'module.services' => (
+    title: l10n.moduleServicesName,
+    help: '${l10n.moduleServicesHelp} ${l10n.moduleOffNote}',
+  ),
+  'module.assistants' => (
+    title: l10n.moduleAssistantsName,
+    help: '${l10n.moduleAssistantsHelp} ${l10n.moduleOffNote}',
+  ),
   'household.kid_shopping' => (
     title: l10n.settingHouseholdKidShoppingTitle,
     help: l10n.settingHouseholdKidShoppingHelp,
@@ -325,6 +358,18 @@ SettingText settingsTileText(AppLocalizations l10n, SettingsTile tile) =>
       SettingsTile.services => (
         title: l10n.settingsServicesTitle,
         help: l10n.settingsServicesSubtitle,
+      ),
+      SettingsTile.schoolHolidays => (
+        title: l10n.schoolHolidays,
+        help: l10n.settingsHolidaysSubtitle,
+      ),
+      SettingsTile.shortcutKeys => (
+        title: l10n.shortcutTitle,
+        help: l10n.shortcutSettingsSubtitle,
+      ),
+      SettingsTile.tripHome => (
+        title: l10n.tripHomeSettingsTitle,
+        help: l10n.tripHomeSettingsSubtitle,
       ),
       SettingsTile.learnedWords => (
         title: l10n.settingsSectionLearnedWords,

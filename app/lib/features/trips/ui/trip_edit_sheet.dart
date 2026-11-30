@@ -9,13 +9,12 @@ import 'package:wuselwall/core/ui/ringed_avatar.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart'
     show BoardMember, MemberKind;
 import 'package:wuselwall/features/board/ui/board_primitives.dart';
+import 'package:wuselwall/features/calendar/ui/event_icon_picker.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
-import 'package:wuselwall/features/rituals/ui/event_icon_picker.dart';
-import 'package:wuselwall/features/services/application/service_actions.dart';
-import 'package:wuselwall/features/services/application/service_providers.dart';
-import 'package:wuselwall/features/services/domain/service_models.dart';
+import 'package:wuselwall/features/services/services.dart';
 import 'package:wuselwall/features/trips/application/trip_actions.dart';
+import 'package:wuselwall/features/trips/application/trip_service_providers.dart';
 import 'package:wuselwall/features/trips/domain/trip_models.dart';
 
 /// "Neue Idee" and "Reise bearbeiten" as a sheet. Without [trip] it makes a new idea with a
@@ -179,7 +178,9 @@ class _TripEditSheetState extends ConsumerState<TripEditSheet> {
       for (final m in ref.watch(membersProvider).value ?? const <Member>[])
         if (m.active) m,
     ];
-    final canFind = ref.watch(serviceOffersProvider(ServiceCapability.geocode));
+    final canFind = ref.watch(
+      tripServiceOffersProvider(ServiceCapability.geocode),
+    );
     final found = _lat != null && _lon != null;
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),

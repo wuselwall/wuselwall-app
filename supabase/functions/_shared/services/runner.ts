@@ -15,7 +15,8 @@
 // `service_failed` (some provider was really asked and failed, or had no data), then
 // `service_limit` (a ceiling stopped it; trying later helps), then `service_key_missing` (a
 // setup problem the guardian can fix). `service_off` only when no enabled provider offers the
-// capability at all.
+// capability at all, or the family switched Wetter und Karten off (ADR-024: the door refuses
+// with `module_off` and `servicesOff` stands in, without a provider, the keys or the cache).
 import { RequestError, serviceClient, userClient } from "../client.ts";
 import { CALL_TIMEOUT_MS, guardedFetch, MAX_BODY_BYTES, MAX_IMAGE_BYTES } from "./http.ts";
 import { findProvider, PROVIDERS } from "./registry.ts";
@@ -384,6 +385,40 @@ function refusalOf(error: { message?: unknown; hint?: unknown }): unknown {
   return error;
 }
 
+/**
+ * Whether `api.service_request` refused because the family switched Wetter und Karten off
+ * (ADR-024: WW-MOD-001, hint `module_off`).
+ */
+export function isModuleOff(error: { hint?: unknown } | null | undefined): boolean {
+  return error?.hint === "module_off";
+}
+
+/** A database for a runner that must never reach it. */
+const NO_DB: ServiceDb = {
+  secrets: () => Promise.reject(new Error("services are off")),
+  report: () => Promise.reject(new Error("services are off")),
+  cacheGet: () => Promise.reject(new Error("services are off")),
+  cachePut: () => Promise.reject(new Error("services are off")),
+  cacheRecent: () => Promise.reject(new Error("services are off")),
+};
+
+/**
+ * The runner of a family that switched the module off: no provider, so `ask` answers
+ * `service_off` (what an app already shows for "no provider is on"), `cached` nothing, the
+ * climate budget 0 and the test `service_off`. It reads neither the keys nor the cache and
+ * contacts nobody. A trip's discovery still ranks its catalogue, without weather.
+ */
+export function servicesOff(): ServicesRunner {
+  return makeServices({
+    household: "",
+    chain: [],
+    registry: PROVIDERS,
+    db: NO_DB,
+    fetch: () => Promise.reject(new Error("services are off")),
+    now: () => new Date(),
+  });
+}
+
 /** `api.service_request` answered; the shape the runner relies on. */
 function chainOf(data: unknown): { household: string; chain: ChainEntry[] } {
   const d = data as { household_id?: unknown; providers?: unknown } | null;
@@ -458,6 +493,7 @@ function realDb(household: string): ServiceDb {
  * Verifies the caller with the database (`api.service_request`, as the caller: adult, no kiosk,
  * the household's device, and a guardian for a null capability) and returns the runner for that
  * household. Throws the refusal (a RequestError 403/400 with the hint, or the database error).
+ * A family that switched the module off gets the runner of `servicesOff`, which contacts nobody.
  */
 export async function openServices(
   req: Request,
@@ -469,6 +505,7 @@ export async function openServices(
     p_actor: actorProfileId,
     p_capability: capability,
   });
+  if (error && isModuleOff(error)) return servicesOff();
   if (error) throw refusalOf(error);
   const { household, chain } = chainOf(data);
   return makeServices({

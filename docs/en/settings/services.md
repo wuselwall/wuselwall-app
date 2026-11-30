@@ -12,6 +12,8 @@ The services can add:
 
 You switch it on under **Settings → Calendar & school → Sharing and connections → Weather and maps**. Only parents can do that. Other adults see the page and the note **A parent can change this**.
 
+Weather and maps as a whole can be switched off under **Settings → Family → [Functions](/en/settings/household#functions)**. Your server then asks no provider and the page disappears; nothing is deleted: the providers, their order and the keys are back as soon as you switch the function on again.
+
 <Shot name="settings-services" alt="The Weather and maps page with the home place and the provider Open-Meteo, switched on, with a Test button" />
 
 ## Three promises {#promises}
@@ -56,6 +58,8 @@ The providers with a key were built from their documentation, not tried with you
 At the top of the page is **Home**. The place is there for the distances in **Where to?** and for the driving time. Tap **Set**, type the **Name of the place** and tap **Search**; a match sets the place. For that, a provider with **Place search** must be switched on. Without one you type the **Latitude** and **Longitude** by hand, with two decimals.
 
 The place is stored rounded to about a kilometre. **Change** sets a new one; **Forget** makes the distances disappear until a new one is set.
+
+You set the same place under **Settings → Family → Home for trips** as well, as long as trips are switched on. That works without **Weather and maps** too; then you type the latitude and longitude yourself.
 
 ## Adding a key {#keys}
 

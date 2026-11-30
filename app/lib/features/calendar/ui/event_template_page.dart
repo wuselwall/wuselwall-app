@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/core/error/result.dart';
@@ -14,20 +15,17 @@ import 'package:wuselwall/core/ui/snackbars.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/calendar/application/calendar_providers.dart';
+import 'package:wuselwall/features/calendar/application/calendar_slots.dart';
 import 'package:wuselwall/features/calendar/application/event_import_providers.dart';
 import 'package:wuselwall/features/calendar/application/event_template_providers.dart';
 import 'package:wuselwall/features/calendar/data/event_templates_repository.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
+import 'package:wuselwall/features/calendar/domain/event_icons.dart';
 import 'package:wuselwall/features/calendar/domain/event_templates.dart';
 import 'package:wuselwall/features/calendar/ui/event_edit_args.dart';
-import 'package:wuselwall/features/calendar/ui/new_tradition_sheet.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
-import 'package:wuselwall/features/rituals/domain/event_icons.dart';
-import 'package:wuselwall/features/school/ui/pack_item_sheet.dart';
-import 'package:wuselwall/features/trips/application/trip_providers.dart';
-import 'package:wuselwall/features/wusel/application/wusel_settings.dart';
 
 /// A built-in template's name in the household's language.
 String eventStarterName(AppLocalizations l10n, EventStarter s) => switch (s) {
@@ -77,6 +75,16 @@ class EventTemplatePage extends ConsumerWidget {
     final active = [
       for (final m in members)
         if (m.active) (id: m.id, isChild: m.isChild),
+    ];
+    final NewEventPlace place = (date: args?.date, now: now, members: active);
+    // The modules' tiles among the built-in ones, and their sections under them.
+    final moduleTiles = [
+      for (final tile in ref.slot(newEventTileSlot))
+        if (tile.offered(ref)) tile,
+    ];
+    final moduleSections = [
+      for (final section in ref.slot(newEventSectionSlot))
+        if (section.shown(place)) section,
     ];
     // Optional extras: when they fail or the server lacks them, the built-in tiles
     // still start every event.
@@ -142,6 +150,14 @@ class EventTemplatePage extends ConsumerWidget {
           onTap: () => unawaited(_open(context, t)),
         );
       },
+    );
+
+    Widget moduleTile(NewEventTile tile) => _TemplateTile(
+      key: tile.key,
+      title: tile.title(l10n),
+      line: tile.line(l10n),
+      icon: tile.icon,
+      onTap: () => unawaited(_run(context, tile, place)),
     );
 
     return Scaffold(
@@ -222,50 +238,27 @@ class EventTemplatePage extends ConsumerWidget {
                       icon: Icons.upload_file_outlined,
                       onTap: () => unawaited(_fromFile(context, ref)),
                     ),
-                  // A weekly family tradition starts here too (specs/27), so a phone
-                  // needs no second floating button over the calendar.
-                  if (ref.watch(lighterDaySupportedProvider))
-                    _TemplateTile(
-                      key: const ValueKey('event-template-tradition'),
-                      title: l10n.calendarNewTradition,
-                      // One example: a second one no longer fits a phone's tile.
-                      line: '${l10n.traditionStarterGameNight}, …',
-                      icon: Icons.celebration_outlined,
-                      onTap: () => unawaited(
-                        openNewTradition(context, inView: day, now: now),
-                      ),
-                    ),
+                  // The modules' tiles that lead the built-in ones (a weekly family
+                  // tradition, specs/27, so a phone needs no second floating button).
+                  for (final tile in moduleTiles)
+                    if (tile.lead) moduleTile(tile),
                   for (final s in byHabit(EventStarter.general)) ...[
                     starterTile(s),
-                    // Beside the holiday tile, which keeps working as before: planning
-                    // the whole trip (specs/30).
-                    if (s == EventStarter.holiday &&
-                        ref.watch(tripsOfferedProvider))
-                      _TemplateTile(
-                        key: const ValueKey('event-template-trip'),
-                        title: l10n.tripCalendarPlanTitle,
-                        line: l10n.tripCalendarPlanLine,
-                        icon: Icons.luggage_outlined,
-                        onTap: () => unawaited(context.push(Routes.trips)),
-                      ),
+                    // A module's tile beside its built-in one (planning the whole trip
+                    // beside the holiday tile, specs/30).
+                    for (final tile in moduleTiles)
+                      if (tile.after == s) moduleTile(tile),
                   ],
+                  for (final tile in moduleTiles)
+                    if (tile.after == null && !tile.lead) moduleTile(tile),
                 ],
               ),
-              // School events: only a family with a child has any use for them.
-              if (active.any((m) => m.isChild))
-                section(l10n.eventTemplatesSchool, [
-                  // Not an event: a thing a child brings on a day, which joins that
-                  // day's packing list (specs/15 "One-off things to bring").
-                  if (ref.watch(canNotePackItemProvider))
-                    _TemplateTile(
-                      key: const ValueKey('event-template-pack-item'),
-                      title: l10n.packItemTile,
-                      line: l10n.packItemTileHelp,
-                      icon: Icons.backpack_outlined,
-                      onTap: () => unawaited(_packItem(context, now)),
-                    ),
-                  for (final s in byHabit(EventStarter.schoolOnes))
-                    starterTile(s),
+              // The modules' sections (school events, for a family with a child).
+              for (final extra in moduleSections)
+                section(extra.title(l10n), [
+                  for (final tile in extra.tiles)
+                    if (tile.offered(ref)) moduleTile(tile),
+                  for (final s in byHabit(extra.starters)) starterTile(s),
                 ]),
               const SliverToBoxAdapter(child: SizedBox(height: Tokens.space6)),
             ],
@@ -275,16 +268,14 @@ class EventTemplatePage extends ConsumerWidget {
     );
   }
 
-  /// Notes a thing to bring, for the day in view when it is ahead, else for tomorrow;
-  /// when one was noted, this page closes as well.
-  Future<void> _packItem(BuildContext context, DateTime now) async {
-    final today = dateOnly(now);
-    final inView = args?.date == null ? null : dateOnly(args!.date!);
-    final noted = await showPackItemSheet(
-      context,
-      date: inView != null && inView.isAfter(today) ? inView : null,
-    );
-    if (noted && context.mounted) context.pop();
+  /// Runs a module's tile; when it says so, this page closes as well.
+  Future<void> _run(
+    BuildContext context,
+    NewEventTile tile,
+    NewEventPlace place,
+  ) async {
+    final close = await tile.onTap(context, place);
+    if (close && context.mounted) context.pop();
   }
 
   /// Opens the editor; when it saved, this page closes as well.

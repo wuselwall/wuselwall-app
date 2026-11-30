@@ -19,6 +19,7 @@ import 'package:wuselwall/core/server/server_address.dart';
 import 'package:wuselwall/core/server/server_providers.dart';
 import 'package:wuselwall/core/server/setup_store.dart';
 import 'package:wuselwall/core/ui/snackbars.dart';
+import 'package:wuselwall/features/household/application/functions_choice.dart';
 import 'package:wuselwall/features/household/application/household_providers.dart';
 import 'package:wuselwall/features/household/data/household_onboarding_repository.dart';
 import 'package:wuselwall/features/household/data/new_family_draft_store.dart';
@@ -204,6 +205,8 @@ class _NewFamilyPageState extends ConsumerState<NewFamilyPage> {
     final locale = Localizations.localeOf(context);
     final repo = ref.read(householdOnboardingRepositoryProvider);
     final plan = ref.read(onboardingPlanProvider.notifier);
+    final functions = ref.read(functionsChoiceProvider.notifier);
+    final asksFunctions = ref.read(serverSupportsProvider(featureModules));
 
     setState(() => _busy = true);
     // Set before the call: the session refresh inside it may re-route before the reply.
@@ -228,6 +231,8 @@ class _NewFamilyPageState extends ConsumerState<NewFamilyPage> {
     );
     if (mounted) setState(() => _creating = false);
     if (result is Ok) {
+      // After H2 the founder chooses the family's functions, once, on this device.
+      if (asksFunctions) await functions.owe();
       await _clearDraft();
       await setupStore.clear();
       setupSignal.value = false;

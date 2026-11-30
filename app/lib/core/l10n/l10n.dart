@@ -120,6 +120,8 @@ extension FailureL10n on Failure {
       'adults_only' => l10n.errAdultsOnly,
       'pack_item_invalid' => l10n.errPackItemInvalid,
       'birthday_entry_invalid' => l10n.errBirthdayEntryInvalid,
+      // A module the family switched off (ADR-024): the server refused the write.
+      'module_off' => l10n.errModuleOff,
       'pack_item_not_found' => l10n.errPackItemNotFound,
       'pack_item_not_yours' => l10n.errPackItemNotYours,
       'service_invalid' => l10n.errServiceInvalid,

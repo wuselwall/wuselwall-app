@@ -42,6 +42,7 @@ import 'package:wuselwall/features/calendar/application/event_import_providers.d
 import 'package:wuselwall/features/calendar/data/calendar_repository.dart';
 import 'package:wuselwall/features/calendar/data/event_templates_repository.dart';
 import 'package:wuselwall/features/calendar/data/external_calendars_repository.dart';
+import 'package:wuselwall/features/household/data/functions_choice_store.dart';
 import 'package:wuselwall/features/household/data/household_leave_repository.dart';
 import 'package:wuselwall/features/household/data/household_onboarding_repository.dart';
 import 'package:wuselwall/features/household/data/new_family_draft_store.dart';
@@ -51,8 +52,8 @@ import 'package:wuselwall/features/identity/data/pairing_repository.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/invitations/application/invitation_providers.dart';
 import 'package:wuselwall/features/invitations/data/invitation_repository.dart';
-import 'package:wuselwall/features/kid/data/kid_badges_repository.dart';
 import 'package:wuselwall/features/meals/data/meals_repository.dart';
+import 'package:wuselwall/features/region/data/holidays_repository.dart';
 import 'package:wuselwall/features/region/data/region_repository.dart';
 import 'package:wuselwall/features/rituals/data/rituals_repository.dart';
 import 'package:wuselwall/features/school/data/scan_repository.dart';
@@ -65,6 +66,7 @@ import 'package:wuselwall/features/settings/data/household_settings_repository.d
 import 'package:wuselwall/features/shopping/data/shopping_mode_store.dart';
 import 'package:wuselwall/features/shopping/data/shopping_repository.dart';
 import 'package:wuselwall/features/shortcuts/data/shortcut_repository.dart';
+import 'package:wuselwall/features/tasks/data/kid_badges_repository.dart';
 import 'package:wuselwall/features/tasks/data/tasks_repository.dart';
 import 'package:wuselwall/features/today/data/getting_started_repository.dart';
 import 'package:wuselwall/features/today/data/notices_repository.dart';
@@ -125,12 +127,14 @@ DeviceInfo? _device(String scenario) => switch (scenario) {
 /// with the shopping list for children switched on) | tablet (the tablet for everyone) |
 /// kiosk. Adult variants for the docs: noschool (no school yet), soloparent (TOTP
 /// warning). [kidShopping] and [kidCalendar] set the family's two switches for children
-/// in any scenario; null keeps the scenario's own. The family's names follow the
-/// device's language, as the app's own text does.
+/// in any scenario; null keeps the scenario's own. [functionsOwed]: the family was just
+/// created on this device, so the choice of its functions comes first (specs/20). The
+/// family's names follow the device's language, as the app's own text does.
 List<Override> demoOverrides({
   String scenario = 'adult',
   bool? kidShopping,
   bool? kidCalendar,
+  bool functionsOwed = false,
   List<Locale>? locales,
   AppConfig? config,
   AppearanceStore? appearance,
@@ -143,6 +147,7 @@ List<Override> demoOverrides({
     scenario,
     kidShopping: kidShopping ?? scenario == 'kidshopping',
     kidCalendar: kidCalendar ?? true,
+    functionsOwed: functionsOwed,
     config: config,
     appearance: appearance,
     language: language,
@@ -155,6 +160,7 @@ List<Override> _overrides(
   String scenario, {
   required bool kidShopping,
   required bool kidCalendar,
+  required bool functionsOwed,
   AppConfig? config,
   AppearanceStore? appearance,
   AppLanguageStore? language,
@@ -175,6 +181,9 @@ List<Override> _overrides(
     scenario == 'setup' ? null : 'demo-user',
   ),
   newFamilyDraftStoreProvider.overrideWithValue(_DemoDraftStore()),
+  functionsChoiceStoreProvider.overrideWithValue(
+    MemoryFunctionsChoiceStore(owed: functionsOwed),
+  ),
   identityRepositoryProvider.overrideWithValue(
     DemoIdentityRepository(
       device: _device(scenario),
@@ -216,6 +225,9 @@ List<Override> _overrides(
   boardRepositoryProvider.overrideWithValue(DemoBoardRepository()),
   schoolRepositoryProvider.overrideWithValue(
     DemoSchoolRepository(empty: scenario == 'noschool'),
+  ),
+  holidaysRepositoryProvider.overrideWithValue(
+    DemoHolidaysRepository(DemoSchoolRepository(empty: scenario == 'noschool')),
   ),
   scanRepositoryProvider.overrideWithValue(const DemoScanRepository()),
   // No camera and no files in the demo: picking gives none.

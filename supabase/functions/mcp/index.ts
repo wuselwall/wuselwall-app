@@ -11,6 +11,13 @@
 // signed in, so this function uses the service-role client; that is safe because
 // api.mcp_context starts from the key, reads as its holder only and returns only the key's
 // household (migrations/20261016120000_assistant_keys.sql). The key is never logged.
+//
+// A family can switch Siri und Assistenten off (ADR-024): then every message is refused with a
+// JSON-RPC error in the family's language before anything else runs (_shared/assistants_switch.ts).
+import {
+  assistantsOff,
+  isAssistantsOffError,
+} from "../_shared/assistants_switch.ts";
 import { serviceClient } from "../_shared/client.ts";
 import {
   handle,
@@ -18,8 +25,12 @@ import {
   PARSE_ERROR,
   UNAUTHORIZED,
 } from "../_shared/mcp.ts";
-import { familyServer, type McpContext } from "../_shared/mcp_family.ts";
-import { pickLang } from "../_shared/shortcuts.ts";
+import {
+  familyServer,
+  type McpContext,
+  mcpMessagesFor,
+} from "../_shared/mcp_family.ts";
+import { type Lang, pickLang } from "../_shared/shortcuts.ts";
 
 const VERSION = "1.0.0";
 const KEY = /^wwa_[A-Za-z0-9_-]{20,200}$/;
@@ -59,6 +70,18 @@ function unauthorized(): Response {
 
 class KeyRefused extends Error {}
 
+/** JSON-RPC's implementation-defined range, beside UNAUTHORIZED (-32001). */
+const SWITCHED_OFF = -32003;
+
+/** A 403 the assistant can read and pass on: the family switched the module off. */
+function switchedOff(id: unknown, lang: Lang): Response {
+  return reply(403, {
+    jsonrpc: "2.0",
+    id,
+    error: { code: SWITCHED_OFF, message: mcpMessagesFor(lang).switchedOff },
+  });
+}
+
 Deno.serve(async (req: Request): Promise<Response> => {
   if (req.method !== "POST") return reply(405, null, { Allow: "POST" });
   if (req.headers.get("Origin") !== null) {
@@ -78,6 +101,18 @@ Deno.serve(async (req: Request): Promise<Response> => {
   }
 
   const acceptLanguage = req.headers.get("Accept-Language");
+  const id = (body as { id?: unknown } | null)?.id ?? null;
+
+  // The family's switch comes first: while it is off, nothing of the key's runs.
+  const off = await assistantsOff(
+    (fn, args) => serviceClient().rpc(fn, args),
+    key,
+    "assistant",
+  );
+  if (off !== null) {
+    return switchedOff(id, pickLang(undefined, acceptLanguage, off.locale));
+  }
+
   const read = async (
     parts: string[],
     from: string | null,
@@ -137,11 +172,14 @@ Deno.serve(async (req: Request): Promise<Response> => {
     return reply(out.status, out.body, out.headers);
   } catch (err) {
     if (err instanceof KeyRefused) return unauthorized();
+    // Switched off between the entry check and this call.
+    if (isAssistantsOffError(err)) {
+      return switchedOff(id, pickLang(undefined, acceptLanguage, null));
+    }
     console.error(
       "mcp failed with",
       (err as { code?: unknown } | null)?.code ?? "no code",
     );
-    const id = (body as { id?: unknown } | null)?.id ?? null;
     return reply(500, {
       jsonrpc: "2.0",
       id,

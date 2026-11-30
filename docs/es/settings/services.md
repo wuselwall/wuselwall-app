@@ -12,6 +12,8 @@ Los servicios pueden añadir:
 
 Se activa en **Ajustes → Calendario y colegio → Compartir y conexiones → Tiempo y mapas**. Solo pueden hacerlo las madres y los padres. Los demás adultos ven la página y el aviso **Una madre o un padre puede cambiar esto**.
 
+Tiempo y mapas se puede desactivar por completo en **Ajustes → Familia → [Funciones](/es/settings/household#functions)**. Entonces vuestro servidor no consulta a ningún proveedor y la página desaparece; no se borra nada: los proveedores, su orden y las claves vuelven en cuanto activéis la función de nuevo.
+
 <Shot name="settings-services" alt="La página Tiempo y mapas con el lugar de casa y el proveedor Open-Meteo, activado, con el botón Probar" />
 
 ## Tres promesas {#promises}
@@ -56,6 +58,8 @@ Los proveedores con clave se han hecho según su documentación, no se han proba
 Arriba en la página está **Casa**. Ese lugar sirve para las distancias en **¿Adónde?** y para el tiempo de viaje. Toca **Indicar**, escribe el **Nombre del lugar** y toca **Buscar**; un resultado fija el lugar. Para ello tiene que estar activado un proveedor con **Búsqueda de lugares**. Sin él escribes a mano la **Latitud** y la **Longitud**, con dos decimales.
 
 El lugar se guarda redondeado a aproximadamente un kilómetro. **Cambiar** fija uno nuevo; **Olvidar** hace desaparecer las distancias hasta que se fije uno nuevo.
+
+El mismo lugar también se fija en **Ajustes → Familia → Casa para los viajes**, mientras los viajes estén activados. Funciona también sin **Tiempo y mapas**; entonces escribís la latitud y la longitud a mano.
 
 ## Escribir una clave {#keys}
 

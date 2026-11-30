@@ -20,7 +20,9 @@ only `app.proven_email`, a guardian's one-time code or `wuselwall password` rese
 any SMTP server, Gmail included), and the setup key claims the server (2026-10-30, specs/20 "Claiming the
 server": S1 `ClaimPage` checks the key and announces the founder's address with `api.setup_claim`; the Before
 User Created hook `app.before_user_created_hook` refuses every other sign-up while no household exists; H1
-asks for no key after a claim; the key stays on the device). The onboarding journeys J1–J3 are
+asks for no key after a claim; the key stays on the device), and after H2 the founder chooses the family's
+functions once, on the device that created it (issue #344, specs/20 "Choosing the functions": `FunctionsPage` at
+`/welcome/functions`, writing only the `module.<id>` switches that changed). The onboarding journeys J1–J3 are
 integration tests (CI's backend job) and screen-count tests (`app/test/journeys`). Built besides: household settings
 (specs/21), the kiosk week board (specs/09) with "Alle Termine", M1.3a calendar (events,
 presence, recurrence expanded in Edge Functions, the ICS feed with tokens, and since 2026-10-24 a read-only month view), M1.3b Stundenplan
@@ -163,7 +165,7 @@ Event pictures (2026-11-29, issue #318, specs/27 "Choosing the picture"): 158 pi
 groups (`eventIconsByGroup`, holidays, appointments and instruments among them); the editor and
 the trip sheet show a short row of the family's own (most recent, then most used) and common
 pictures, and *Mehr* opens a full-screen chooser with a search over names and dictionary words
-(`features/rituals/ui/event_icon_picker.dart`), its groups as tabs at the bottom, swiped through sideways.
+(`features/calendar/ui/event_icon_picker.dart`), its groups as tabs at the bottom, swiped through sideways.
 Proposals while typing (2026-11-14, issue #239, specs/05 "Proposals while typing"): an event's
 title and place and a chore's title propose what the family entered before (`SuggestField` in
 `core/ui`, ranked by `core/text/suggest.dart` from `api.events` and `api.task_definitions`; no
@@ -365,6 +367,47 @@ See [specs/03-architecture.md](specs/03-architecture.md),
   public holiday cache; `calendar-import` verifies the guardian's JWT and stores only that
   one calendar.
 - Migrations are forward-only and must stay compatible with the previous app release.
+- **Features are core or modules** ([ADR-024](specs/adr/ADR-024-modules.md), 2026-11-29;
+  the map is `scripts/module-boundaries.json`). Modules: `tasks`, `shopping`, `meals`,
+  `school`, `trips`, `rituals`, `services`, `assistants`; the calendar, the birthday list,
+  birthdays, Wusel with celebrations, holidays and Ferien (core data in `features/region`,
+  with the family's holidays page) and the shells (home, Today, calendar, wall, kid home,
+  search, reminders, Settings) are core. A module imports core, itself and the modules it
+  names under `requires`/`uses`, the latter only through their **public file**
+  `features/<folder>/<id>.dart` (one per module, exporting by name exactly what the modules
+  that use it need; since 2026-12-01); core never imports a module; `app/lib/core` imports no
+  feature. Two modules meet through a contract (needs an answer) or an event (announces a
+  fact), never through each other's tables, providers or widgets.
+  `scripts/module-boundaries.test.mjs` checks the imports; its allow-list
+  (`scripts/module-boundaries.allow.json`) is empty since 2026-11-30 and stays empty (the test
+  fails on any entry): a shell that needs a module's part declares a slot, two modules use a
+  contract. A new feature folder goes into the map. A module's manifest is
+  `features/<folder>/<id>_module.dart` (`FamilyModule`), listed in `app/lib/app/modules.dart`.
+  Every shell reads slots: it declares `ModuleSlot<T>`s in
+  `features/<shell>/application/<shell>_slots.dart` and reads them with `ref.slot(...)`; a
+  module's part of a shell lives in `features/<module>/contributions/<shell>.dart`
+  (`final List<Contribution<Object?>> <module><Shell>Contributions = [...]`, spread into the
+  manifest), its pages in `features/<module>/<id>_routes.dart` (`FamilyModule.routes`, which
+  the router takes only while the module is on; a link to an off module's page, or to no
+  page at all, goes home). A core screen opens a module's page only through something the
+  module contributed. The family's switch is the setting
+  `module.<id>` (Einstellungen → Familie → Funktionen); a module's settings are tagged in
+  `moduleOfSettingKey`/`modulesOfSettingKey`. On the server a module's migration calls
+  `app.module_guard('app.<table>', '<id>')` for each of its tables (writes refuse with
+  `WW-MOD-001`, devices read nothing, data stays) and its jobs skip households where
+  `app.module_on` is false. All eight modules' tables are guarded (migrations
+  `20261130110000`–`20261130117000`; the functions several of them changed are combined in
+  `20261130120000_modules_together.sql`), and each module's own providers are idle while it is
+  off. Holidays are not guarded; `20261130130000_holidays_core.sql` imports Ferien by the
+  family's region for the whole household (feature `household-holidays`), and the import for
+  one school skips what the household already has for every school
+  (`20261201090000_holiday_import_once.sql`). The wall draws no footer bar while no footer
+  entry has anything to show (except at night, for the night sign), and the week takes its
+  room (specs/09 "An empty footer is left out"). Another module puts items on a shopping list only through the intake contract
+  `app.shopping_intake`; pausing Ämtli costs no joker and breaks no streak (`app.tasks_pause`).
+  A migration that updates a guarded table for every household (a backfill) must disable the
+  `module_guard` trigger around that update, or it fails for families that switched the module
+  off.
 - **No household is hard-coded.** Anything one household would answer differently from
   another is a setting with a curated default ([specs/20](specs/21-household-settings.md)):
   a `setting_definition` row written by a migration, read through `api.settings`. Never

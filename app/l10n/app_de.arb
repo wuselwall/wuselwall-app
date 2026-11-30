@@ -715,6 +715,7 @@
   "schoolSubjectInUse": "Dieses Fach steht noch in einem Stundenplan. Entferne es dort zuerst.",
   "schoolInvalid": "Diese Angaben passen nicht zusammen.",
   "schoolHolidays": "Ferien und freie Tage",
+  "settingsHolidaysSubtitle": "Importieren oder von Hand eintragen",
   "schoolAddHoliday": "Ferien hinzufügen",
   "schoolHolidayEdit": "Ferien",
   "schoolHolidayName": "Name",
@@ -1216,6 +1217,7 @@
   },
   "regionImportAction": "Ferien übernehmen",
   "regionImportNeedsRegion": "Wähle zuerst eine Region für die Schule.",
+  "holidaysImportNeedsHouseholdRegion": "Wähle zuerst die Region der Familie (Einstellungen → Familie).",
   "regionImportTitle": "Schulferien",
   "regionImportIntro": "Feiertage der Region gelten automatisch. Hier übernimmst du die Schulferien.",
   "regionImportSwissHint": "In der Schweiz können die Schulferien je Gemeinde abweichen. Bitte die Daten prüfen.",
@@ -1609,6 +1611,41 @@
   "householdMembersDone": "Fertig",
   "householdMembersSkip": "Überspringen",
   "householdMembersHelp": "Einladen kannst du Erwachsene später.",
+  "householdFunctionsTitle": "Was soll WuselWall für euch tun?",
+  "householdFunctionsIntro": "Kalender und Heute sind immer dabei. Wählt dazu, was ihr braucht.",
+  "householdFunctionsLater": "Ändern könnt ihr das jederzeit unter Einstellungen → Familie → Funktionen.",
+  "householdFunctionsContinue": "Weiter",
+  "householdFunctionsSaving": "Wird gespeichert …",
+  "householdFunctionsFailed": "Das hat nicht geklappt. Versuch es nochmal oder geh weiter: Unter Einstellungen → Familie → Funktionen geht es auch später.",
+  "householdFunctionsContinueAnyway": "Trotzdem weiter",
+  "householdFunctionsAlsoOff": "{count, plural, =1{{modules} braucht {required} und ist jetzt auch aus.} other{{modules} brauchen {required} und sind jetzt auch aus.}}",
+  "@householdFunctionsAlsoOff": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "modules": {
+        "type": "String"
+      },
+      "required": {
+        "type": "String"
+      }
+    }
+  },
+  "householdFunctionsAlsoOn": "{count, plural, =1{{module} braucht {required}, das ist jetzt auch an.} other{{module} braucht {required}, die sind jetzt auch an.}}",
+  "@householdFunctionsAlsoOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "module": {
+        "type": "String"
+      },
+      "required": {
+        "type": "String"
+      }
+    }
+  },
   "householdDeviceLabel": "{owner} {device}",
   "@householdDeviceLabel": {
     "placeholders": {
@@ -1991,6 +2028,7 @@
   "setupPhoneTitle": "Auf dem Handy weitermachen",
   "setupPhoneBody": "Öffne die WuselWall-App auf deinem Handy, wähle diesen Server, indem du den Code scannst, und melde dich dort an.",
   "shortcutTitle": "Apps und Automationen",
+  "shortcutSettingsSubtitle": "Siri und andere Automationen, jeweils mit Schlüssel",
   "shortcutIntro": "Ein Schlüssel lässt eine andere App als eine bestimmte Person mit WuselWall arbeiten. Ein Schlüssel für Automationen, zum Beispiel für einen Kurzbefehl mit Siri auf dem iPhone oder jede andere App, die eine Webadresse aufrufen kann, liest und fügt hinzu: Er setzt Dinge auf die Einkaufsliste und sagt, was heute ansteht, was es zu essen gibt oder wer morgen Sport hat. Löschen oder verwalten kann er nichts.",
   "shortcutEmpty": "Noch keine Schlüssel.",
   "shortcutKioskNote": "Schlüssel werden auf einem eigenen Handy erstellt, nicht an der Wand.",
@@ -3119,6 +3157,7 @@
   "tripDiscoverEffortLong": "weit weg",
   "tripDiscoverNeedsClimate": "Mit einem Wetterdienst zeigt WuselWall, wie warm es ist. Ein Elternteil kann einen einschalten.",
   "tripDiscoverNeedsHome": "Für Entfernungen braucht es einen Ort für Zuhause. Ein Elternteil kann ihn eintragen.",
+  "tripDiscoverNeedsHomeInFamily": "Für Entfernungen braucht es einen Ort für Zuhause. Ein Elternteil kann ihn unter Einstellungen → Familie eintragen.",
   "tripDiscoverOpenServices": "Einstellungen für Wetter und Karten",
   "tripDiscoverIdea": "Eure Idee",
   "tripDiscoverKeep": "Als Idee merken",
@@ -3136,6 +3175,8 @@
   "tripDiscoverEmpty": "Kein Ort passt zu diesen Wünschen. Lockert einen oder zwei.",
   "tripDiscoverNote": "Das sind typische Werte für die Jahreszeit, keine Vorhersage. WuselWall nennt kein Hotel, keinen Preis und keine Verbindung, und die Entfernungen sind Schätzungen.",
   "tripHomeTitle": "Zuhause",
+  "tripHomeSettingsTitle": "Zuhause für die Reisen",
+  "tripHomeSettingsSubtitle": "Von hier aus werden die Entfernungen gezählt",
   "tripHomeNotSet": "Nicht festgelegt",
   "tripHomeExplain": "Wird auf etwa einen Kilometer gerundet gespeichert. Es dient für Entfernungen und wird mit einem Routendienst an diesen Dienst gesendet.",
   "tripHomeSet": "Festlegen",
@@ -3325,5 +3366,19 @@
   "eventMakeBirthdayHelp": "Kommt auf die Geburtstagsliste statt in den Kalender und steht dann jedes Jahr mit dem Alter da.",
   "settingRitualsCountdownBirthdayListTitle": "Countdown für die Geburtstagsliste",
   "settingRitualsCountdownBirthdayListHelp": "Zählt auch auf die Geburtstage der Geburtstagsliste herunter. Bei jedem Eintrag lässt es sich anders einstellen.",
-  "errBirthdayEntryInvalid": "Das lässt sich so nicht eintragen: ein Name mit höchstens 80 Zeichen, ein Tag, den es gibt, und ein Geburtsjahr ab 1900."
+  "errBirthdayEntryInvalid": "Das lässt sich so nicht eintragen: ein Name mit höchstens 80 Zeichen, ein Tag, den es gibt, und ein Geburtsjahr ab 1900.",
+  "settingsSectionFunctions": "Funktionen",
+  "moduleRitualsName": "Rituale",
+  "moduleServicesName": "Wetter und Karten",
+  "moduleAssistantsName": "Siri und Assistenten",
+  "moduleTasksHelp": "Aufgaben, Punkte und Belohnungen.",
+  "moduleShoppingHelp": "Einkaufslisten und der Einkaufsmodus.",
+  "moduleMealsHelp": "Der Essensplan mit Rezepten und Ideen.",
+  "moduleSchoolHelp": "Stundenplan, Schulen und was mitzubringen ist.",
+  "moduleTripsHelp": "Reisen planen, vergleichen und packen.",
+  "moduleRitualsHelp": "Tischfrage, Wochenrückblick, Vorfreude und Wunschessen.",
+  "moduleServicesHelp": "Wetter, Ortssuche, Routen und Kartenbilder von Anbietern, die ihr einschaltet.",
+  "moduleAssistantsHelp": "Siri über Apple Kurzbefehle und die Schlüssel dafür.",
+  "moduleOffNote": "Aus: verschwindet überall in der App. Gelöscht wird nichts.",
+  "errModuleOff": "Diese Funktion ist für eure Familie ausgeschaltet."
 }

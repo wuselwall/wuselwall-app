@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/features/birthdays/application/birthday_list_providers.dart';
+import 'package:wuselwall/features/birthdays/application/birthday_providers.dart';
 import 'package:wuselwall/features/birthdays/domain/birthday_entry.dart';
 import 'package:wuselwall/features/birthdays/ui/birthday_list_page.dart';
 import 'package:wuselwall/features/calendar/ui/calendar_month_layout.dart';
 import 'package:wuselwall/features/calendar/ui/event_editor_page.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
-import 'package:wuselwall/features/rituals/application/birthday_providers.dart';
 import 'package:wuselwall/features/rituals/domain/countdown.dart';
 
 import '../support/fake_birthday_list.dart';

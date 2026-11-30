@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
+import 'package:wuselwall/features/home/application/home_slots.dart';
 import 'package:wuselwall/features/home/application/home_tab.dart';
-import 'package:wuselwall/features/home/ui/register_home_page.dart';
 
 import '../support/fakes.dart';
 
@@ -33,7 +33,8 @@ void main() {
         for (final tab in HomeTab.values) {
           await openTab(
             t,
-            (homeSections[tab]!.navLabel ?? homeSections[tab]!.label)(l10n),
+            (container.read(homeSectionsProvider)[tab]!.navLabel ??
+                container.read(homeSectionsProvider)[tab]!.label)(l10n),
           );
           expect(container.read(homeTabProvider), tab);
         }

@@ -4,6 +4,8 @@ An item should be on the list within three seconds — even one-handed, in front
 
 At home you plan the list: the search field and tiles on top, the items by category below, with no tick boxes. In the shop you tap **Go shopping** at the bottom, which opens the [shopping trip](/en/shopping/store) as a page of its own. WuselWall remembers on this device where you left off.
 
+If your family has no use for a shopping list, parents switch **Shopping list** off under [Settings → Family → Functions](/en/settings/household#functions). It is then gone from every screen, the “… is shopping now” notice included; nothing is deleted, and switched on again the list is back with all its items, tiles and learned words.
+
 <Shot name="shopping-phone" alt="Shopping list in Plan mode: tiles on top and items by category below" />
 
 ## Tiles

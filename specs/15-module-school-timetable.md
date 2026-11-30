@@ -297,6 +297,41 @@ always hand-entered: it is four or five dates a year, announced in a letter.
 Starter subjects follow the country (German, Lehrplan 21 for Switzerland, Austrian), see
 [21](21-household-settings.md#household-and-members).
 
+### Switching the module off (ADR-024)
+
+*2026-11-30, issue #349, migration `20261130113000_module_school.sql`, pgTAP
+`355_module_school.test.sql`.* The Stundenplan is the module `school`; a guardian switches it
+with `module.school` (Einstellungen → Familie → Funktionen). Off hides, it deletes nothing:
+switched on again, every school, timetable and thing to bring is back, and the export carries
+them all the time.
+
+**Guarded** (`app.module_guard`): `school`, `school_period`, `school_term`, `subject`,
+`timetable`, `timetable_lesson`, `timetable_exception`, `proposal` (the import's proposals) and
+`pack_item`. While off, every write to them answers `WW-MOD-001` (hint `module_off`): every
+school function, `api.pack_item_save`/`_delete`, `api.proposal_resolve` and the assistants'
+`api.mcp_propose`; the photo scan's `api.timetable_scan_claim` requires the module. The
+household's devices read none of their rows, so the views, `school-week`, `board-week`,
+`occurrences` and the trips' windows project no lessons and no things to bring: the calendar
+simply gets no school from its source (see [03](03-architecture.md#module-boundaries)).
+
+**Not guarded**: `school_holiday` (the household's holidays, Ferien and public holidays) and the
+holiday cache, because regions and holidays are core: the calendar, the wall and trips read them
+whatever the switch says, and the app still reads `api.school_holidays` with the module off.
+`timetable_scan_attempt` is a rate limit per account without a household; the claim function
+carries the check instead.
+
+**Read as the owner, past the guard**, and therefore changed to skip the school: the ICS feed
+(`api.ics_feed` emits no school days), Siri's and the assistant's context (`api.shortcut_context`
+and `api.mcp_context`, through `app.school_context`: the school part keeps its shape with empty
+lists and its holidays, `pack` is empty, so the answer is "no timetable" rather than an error),
+and getting started (`api.getting_started` drops the Stundenplan step).
+
+**No server job** belongs to the module: the evening packing reminder (`notify.packing_reminder`)
+is planned on the phone from `school-week`, which answers nothing while the module is off. In the
+app the module's providers (`schoolDataProvider`, `schoolWeekProvider`, `openProposalsProvider`,
+`canNotePackItemProvider`) answer their empty value without asking the server; the school data
+then carries only the holidays.
+
 ## Part 2 — presence: regular and flexible
 
 The requirement, in the user's words (the names are the reference household's): *"Appointments

@@ -13,6 +13,8 @@ Trips are one place for everything you collect for a holiday: places you would l
 
 If the entry is missing, your family's server is still older. It appears as soon as the server is updated.
 
+Parents can switch trips off under **Settings → Family → Functions**. They are then gone from every screen; nothing is deleted. The appointment of a planned or decided trip stays in the calendar and can be changed again once trips are switched on.
+
 ## Who can do what {#who}
 
 **Adults plan, children look forward.**
@@ -20,7 +22,7 @@ If the entry is missing, your family's server is still older. It appears as soon
 | Who | What |
 |---|---|
 | Adults | Create trips, collect options, compare, plan, pack. Every adult in the family sees a trip |
-| Parents | Also: switch on [Weather and maps](/en/settings/services) and set the home place |
+| Parents | Also: switch on [Weather and maps](/en/settings/services) and set the home place (also under **Settings → Family → Home for trips**) |
 | Children | See the trip's appointment in the calendar and its countdown, such as "9 more sleeps". They have no Trips page |
 | The wall display | Shows the appointment and the countdown. It changes nothing |
 
@@ -169,7 +171,7 @@ WuselWall does not read PDF tickets and does not access your mailbox. A PDF stay
 
 - **The places**: a list of about 150 well-known destinations that comes with the server, mostly Europe and the Mediterranean, plus your own ideas that have a place. They are regions and islands such as Mallorca or Ticino, not single hotels.
 - **Wishes**: day temperature at least or at most, **Little rain**, **Sea at least**, the **Kind of place** (Sea, Island, Mountains, Lake, City, Countryside, The North, Far away) and **Getting there, at most**.
-- **Distance and effort** are estimates from the straight line from your **home**: **close by** up to 300 km, **a long drive** up to 800 km, then **a short flight** (up to 1,500 km), **a medium flight** (up to 4,000 km) and **far away**. WuselWall names no connection. For this a parent sets the home place (see [Weather and maps](/en/settings/services#home)).
+- **Distance and effort** are estimates from the straight line from your **home**: **close by** up to 300 km, **a long drive** up to 800 km, then **a short flight** (up to 1,500 km), **a medium flight** (up to 4,000 km) and **far away**. WuselWall names no connection. For this a parent sets the home place (see [Weather and maps](/en/settings/services#home)); without Weather and maps under **Settings → Family → Home for trips**, where the hint in the list points too.
 - **The climate** (day and night temperature, rain days, sun, and by the sea the water temperature) is only there if a parent has switched on a weather service. These are **typical values** for the time of year, **not a forecast**. Without a service the list only shows the kind of place and the distance, and says what a service would add. The first time the list fills slowly (see [Why the first time takes a while](/en/settings/services#slow)).
 - **Keep as idea** puts a place on your list as an idea. For your own ideas there is **Open**.
 

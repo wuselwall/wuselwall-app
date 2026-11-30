@@ -19,14 +19,14 @@ import 'package:wuselwall/features/meals/application/meal_undo.dart';
 import 'package:wuselwall/features/meals/application/meals_providers.dart';
 import 'package:wuselwall/features/meals/data/meals_repository.dart';
 import 'package:wuselwall/features/meals/data/starter_meals.dart';
+import 'package:wuselwall/features/meals/domain/meal_icons.dart';
 import 'package:wuselwall/features/meals/domain/meal_ideas.dart';
 import 'package:wuselwall/features/meals/domain/meal_models.dart';
 import 'package:wuselwall/features/meals/domain/meal_suggestions.dart';
 import 'package:wuselwall/features/meals/ui/count_stepper.dart';
 import 'package:wuselwall/features/meals/ui/meals_format.dart';
-import 'package:wuselwall/features/rituals/domain/meal_icons.dart';
 import 'package:wuselwall/features/settings/application/app_locale_provider.dart';
-import 'package:wuselwall/features/shopping/application/starter_providers.dart';
+import 'package:wuselwall/features/shopping/shopping.dart';
 
 /// Opens the editor for one slot of one day. Everything except the dish saves on its
 /// own, as it changes; the dish and the rest of the fields save with the button.

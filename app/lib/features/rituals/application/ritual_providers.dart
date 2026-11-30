@@ -1,25 +1,39 @@
 import 'package:flutter/material.dart' show DateUtils;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/core/logging/log.dart';
 import 'package:wuselwall/core/realtime/household_channel.dart';
 import 'package:wuselwall/features/birthdays/application/birthday_list_providers.dart';
+import 'package:wuselwall/features/birthdays/domain/birthday_dates.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/calendar/application/calendar_providers.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
-import 'package:wuselwall/features/meals/application/meals_providers.dart';
-import 'package:wuselwall/features/meals/domain/meal_models.dart';
+import 'package:wuselwall/features/meals/meals.dart';
+import 'package:wuselwall/features/region/application/holiday_providers.dart';
+import 'package:wuselwall/features/region/domain/holiday_models.dart';
 import 'package:wuselwall/features/rituals/data/rituals_repository.dart';
 import 'package:wuselwall/features/rituals/domain/countdown.dart';
 import 'package:wuselwall/features/rituals/domain/ritual_models.dart';
 import 'package:wuselwall/features/rituals/domain/table_question.dart';
-import 'package:wuselwall/features/school/application/school_providers.dart';
-import 'package:wuselwall/features/school/domain/school_models.dart';
 import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
-import 'package:wuselwall/features/wusel/application/ambience.dart';
 import 'package:wuselwall/features/wusel/application/wusel_settings.dart';
+
+/// Whether the family has the rituals on (ADR-024). Off, the module's providers answer
+/// their empty value without asking the server: no countdown, no wish, no question, no
+/// look-back.
+final ritualsOnProvider = Provider<bool>(
+  (ref) => ref.watch(moduleOnProvider('rituals')),
+);
+
+/// The family's holidays, for the countdown to the next Ferien. Holidays are core
+/// (ADR-024): they count down with the Stundenplan off too.
+final _holidaysProvider = Provider.autoDispose<List<HolidayRecord>>(
+  (ref) =>
+      ref.watch(householdHolidaysProvider).value ?? const <HolidayRecord>[],
+);
 
 /// Today's date, changing once a day rather than with every tick of the clock.
 final ritualTodayProvider = Provider<DateTime>(
@@ -56,6 +70,7 @@ const maxOccurrenceWindowDays = 62;
 final _horizonOccurrencesProvider = Provider.autoDispose<List<Occurrence>>((
   ref,
 ) {
+  if (!ref.watch(ritualsOnProvider)) return const <Occurrence>[];
   final window = countdownWindow(
     ref.watch(ritualTodayProvider),
     ref.watch(countdownHorizonProvider),
@@ -74,10 +89,10 @@ final _horizonOccurrencesProvider = Provider.autoDispose<List<Occurrence>>((
 /// Everything the family looks forward to, nearest first (specs/27 "Vorfreude"). While
 /// the sources load it is what has loaded so far, never an error on the wall.
 final countdownsProvider = Provider.autoDispose<List<Countdown>>((ref) {
+  if (!ref.watch(ritualsOnProvider)) return const <Countdown>[];
   final day = ref.watch(lighterDayProvider);
   final members = ref.watch(membersProvider).value ?? const <Member>[];
-  final holidays =
-      ref.watch(schoolDataProvider).value?.holidays ?? const <HolidayRecord>[];
+  final holidays = ref.watch(_holidaysProvider);
   return countdowns(
     today: ref.watch(ritualTodayProvider),
     horizonDays: ref.watch(countdownHorizonProvider),
@@ -91,32 +106,12 @@ final countdownsProvider = Provider.autoDispose<List<Countdown>>((ref) {
   );
 });
 
-/// The active members whose birthday is today, in board order.
-final birthdaysTodayMembersProvider = Provider.autoDispose<List<Member>>((ref) {
-  final today = ref.watch(ritualTodayProvider);
-  final members = [
-    for (final m in ref.watch(membersProvider).value ?? const <Member>[])
-      if (m.active &&
-          m.birthday != null &&
-          nextBirthday(m.birthday!, today) == today)
-        m,
-  ]..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
-  return members;
-});
-
-/// Today's first or last day of the school holidays, for the sky's ribbon.
-final ferienEdgeTodayProvider = Provider.autoDispose<FerienEdge?>(
-  (ref) => ferienEdgeOn(
-    ref.watch(schoolDataProvider).value?.holidays ?? const <HolidayRecord>[],
-    ref.watch(ritualTodayProvider),
-  ),
-);
-
 /// The household's open and recently planned meal wishes; empty on a server without
 /// them, so the wish cards stay away rather than showing an error.
 final mealWishesProvider = FutureProvider.autoDispose<List<MealWish>>((
   ref,
 ) async {
+  if (!ref.watch(ritualsOnProvider)) return const <MealWish>[];
   ref.watch(deviceKeyProvider);
   final householdId = ref.watch(deviceProvider).value?.householdId;
   if (householdId != null) {
@@ -129,6 +124,7 @@ final mealWishesProvider = FutureProvider.autoDispose<List<MealWish>>((
 /// The family's own table questions and the bundled ones it hid.
 final familyQuestionsProvider =
     FutureProvider.autoDispose<List<FamilyQuestion>>((ref) async {
+      if (!ref.watch(ritualsOnProvider)) return const <FamilyQuestion>[];
       ref.watch(deviceKeyProvider);
       final householdId = ref.watch(deviceProvider).value?.householdId;
       if (householdId != null) {
@@ -142,6 +138,7 @@ final familyQuestionsProvider =
 /// without it.
 final weekReviewProvider = FutureProvider.autoDispose
     .family<WeekReview?, DateTime>((ref, weekStart) async {
+      if (!ref.watch(ritualsOnProvider)) return null;
       ref.watch(deviceKeyProvider);
       final result = await ref
           .watch(ritualsRepositoryProvider)
@@ -206,6 +203,7 @@ final tableMomentProvider = Provider.autoDispose.family<TableMoment?, String>((
   ref,
   lang,
 ) {
+  if (!ref.watch(ritualsOnProvider)) return null;
   final day = ref.watch(lighterDayProvider);
   final mode = day.value('rituals.table_question');
   if (mode == 'off' || !tableQuestionLanguages.contains(lang)) return null;
@@ -259,6 +257,7 @@ final tableDismissProvider = NotifierProvider<TableDismissNotifier, Set<int>>(
 /// (default Sunday 16:00); it stays until 10:00 the next morning. Never rotates onto
 /// the wall by itself.
 final weekReviewDueProvider = Provider.autoDispose<DateTime?>((ref) {
+  if (!ref.watch(ritualsOnProvider)) return null;
   final value = ref.watch(lighterDayProvider).value('rituals.week_review');
   if (value == null) {
     // Switched off (JSON null) or not yet loaded: the default only once loaded.

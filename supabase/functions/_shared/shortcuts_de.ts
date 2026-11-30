@@ -12,6 +12,17 @@ function join(items: string[], word = "und"): string {
 
 const points = (n: number) => (n === 1 ? "1 Punkt" : `${n} Punkte`);
 
+// The functions as the app names them (the modules' names in app_de.arb).
+const MODULE_NAMES_DE: Record<string, string> = {
+  tasks: "Aufgaben",
+  shopping: "Einkaufsliste",
+  meals: "Essen",
+  school: "Stundenplan",
+  trips: "Reisen",
+  rituals: "Rituale",
+  services: "Wetter und Karten",
+};
+
 export const SHORTCUTS_DE: ShortcutMessages = {
   locale: "de-DE",
   today: "heute",
@@ -24,6 +35,16 @@ export const SHORTCUTS_DE: ShortcutMessages = {
     "Dieser Kurzbefehl gilt nicht mehr. In WuselWall unter Einstellungen → Siri und Kurzbefehle lässt sich ein neuer Schlüssel erstellen.",
   rateLimited:
     "Für heute hat dieser Kurzbefehl genug eingetragen. Morgen geht es wieder.",
+  switchedOff:
+    "Siri und Assistenten sind für diese Familie ausgeschaltet. Ein Elternteil kann sie in WuselWall unter Einstellungen → Familie → Funktionen wieder einschalten.",
+  moduleOff: (module) => {
+    const name = Object.hasOwn(MODULE_NAMES_DE, module)
+      ? MODULE_NAMES_DE[module]
+      : null;
+    return name
+      ? `Die Funktion „${name}“ ist für diese Familie ausgeschaltet. Ein Elternteil kann sie in WuselWall unter Einstellungen → Familie → Funktionen wieder einschalten.`
+      : "Diese Funktion ist für diese Familie ausgeschaltet. Ein Elternteil kann sie in WuselWall unter Einstellungen → Familie → Funktionen wieder einschalten.";
+  },
   unknownAction: "Diesen Kurzbefehl kennt WuselWall nicht.",
   failed: "Das hat nicht geklappt. Bitte später noch einmal versuchen.",
   textRequired: "Der Kurzbefehl hat keinen Text geschickt.",

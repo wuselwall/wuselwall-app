@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:wuselwall/features/board/domain/week_board.dart';
+import 'package:wuselwall/features/region/domain/holiday_models.dart';
+
+// The holidays are the region's (core, ADR-024); the Stundenplan edits its own.
+export 'package:wuselwall/features/region/domain/holiday_models.dart'
+    show HolidayRecord;
 
 /// The Stundenplan's rows as the `api` views return them (specs/15, the tables in
 /// `school.sql`), plus the `school-week` reply. Times are `HH:MM` strings on the wire.
@@ -378,54 +383,6 @@ class ExceptionRecord {
   };
 }
 
-class HolidayRecord {
-  const HolidayRecord({
-    required this.id,
-    required this.name,
-    required this.startsOn,
-    required this.endsOn,
-    this.schoolId,
-    this.kind = 'holiday',
-    this.source = 'manual',
-  });
-
-  factory HolidayRecord.fromJson(Map<String, dynamic> json) => HolidayRecord(
-    id: json['id'] as String,
-    schoolId: json['school_id'] as String?,
-    name: json['name'] as String,
-    startsOn: parseDate(json['starts_on'] as String),
-    endsOn: parseDate(json['ends_on'] as String),
-    kind: json['kind'] as String? ?? 'holiday',
-    source: json['source'] as String? ?? 'manual',
-  );
-
-  final String id;
-  final String? schoolId;
-  final String name;
-  final DateTime startsOn;
-
-  /// Inclusive.
-  final DateTime endsOn;
-  final String kind;
-
-  /// 'manual', or 'imported' for a row taken from the region's holiday feed.
-  final String source;
-
-  bool get isImported => source == 'imported';
-
-  bool overlaps(DateTime from, DateTime to) =>
-      !endsOn.isBefore(from) && !startsOn.isAfter(to);
-
-  Map<String, dynamic> toJson({String? id}) => {
-    'id': ?id,
-    'school_id': schoolId,
-    'name': name,
-    'starts_on': ymd(startsOn),
-    'ends_on': ymd(endsOn),
-    'kind': kind,
-  };
-}
-
 /// Everything the Stundenplan reads in one go (the eight views).
 class SchoolData {
   const SchoolData({
@@ -438,6 +395,17 @@ class SchoolData {
     required this.exceptions,
     required this.holidays,
   });
+
+  /// No school: what a family that switched the Stundenplan off reads (ADR-024). Its
+  /// [holidays] stay, since they belong to the region and the calendar.
+  const SchoolData.none({this.holidays = const []})
+    : schools = const [],
+      periods = const [],
+      terms = const [],
+      subjects = const [],
+      timetables = const [],
+      lessons = const [],
+      exceptions = const [];
 
   final List<SchoolRecord> schools;
   final List<PeriodRecord> periods;
@@ -504,6 +472,9 @@ class SchoolWeek {
         PackItem.fromJson(p as Map<String, dynamic>),
     ],
   );
+
+  /// No school days and nothing to bring: the answer while the Stundenplan is off.
+  static const none = SchoolWeek(timetables: [], days: []);
 
   final List<BoardTimetable> timetables;
   final List<SchoolWeekDay> days;

@@ -13,6 +13,8 @@ Los viajes son un solo lugar para todo lo que reunís para unas vacaciones: los 
 
 Si falta la entrada, el servidor de vuestra familia aún es más antiguo. Aparece en cuanto se actualiza.
 
+Los padres pueden desactivar los viajes en **Ajustes → Familia → Funciones**. Entonces desaparecen de todas las pantallas; no se borra nada. El evento de un viaje planeado o decidido sigue en el calendario y se puede cambiar de nuevo cuando los viajes vuelven a estar activados.
+
 ## Quién puede hacer qué {#who}
 
 **Los adultos planifican, los niños se ilusionan.**
@@ -20,7 +22,7 @@ Si falta la entrada, el servidor de vuestra familia aún es más antiguo. Aparec
 | Quién | Qué |
 |---|---|
 | Los adultos | Crear viajes, reunir opciones, comparar, planificar, hacer el equipaje. Todos los adultos de la familia ven un viaje |
-| Las madres y los padres | Además: activar [Tiempo y mapas](/es/settings/services) y fijar el lugar de casa |
+| Las madres y los padres | Además: activar [Tiempo y mapas](/es/settings/services) y fijar el lugar de casa (también en **Ajustes → Familia → Casa para los viajes**) |
 | Los niños | Ven el evento del viaje en el calendario y su cuenta atrás, por ejemplo «9 noches más». No tienen página de Viajes |
 | La pantalla de pared | Muestra el evento y la cuenta atrás. No cambia nada |
 
@@ -169,7 +171,7 @@ WuselWall no lee billetes en PDF y no accede a vuestro correo. Un PDF se queda d
 
 - **Los sitios**: una lista de unos 150 destinos conocidos que viene con el servidor, sobre todo Europa y el Mediterráneo, más vuestras propias ideas que tienen un lugar. Son regiones e islas como Mallorca o el Tesino, no hoteles sueltos.
 - **Deseos**: temperatura de día como mínimo o como máximo, **Poca lluvia**, **Mar al menos**, el **Tipo de lugar** (Mar, Isla, Montañas, Lago, Ciudad, Campo, El Norte, Lejos) y **Viaje como mucho**.
-- **Distancia y esfuerzo** son estimaciones en línea recta desde vuestra **casa**: **cerca** hasta 300 km, **un viaje largo en coche** hasta 800 km, después **un vuelo corto** (hasta 1.500 km), **un vuelo medio** (hasta 4.000 km) y **muy lejos**. WuselWall no nombra ninguna conexión. Para esto, una madre o un padre fija el lugar de casa (ver [Tiempo y mapas](/es/settings/services#home)).
+- **Distancia y esfuerzo** son estimaciones en línea recta desde vuestra **casa**: **cerca** hasta 300 km, **un viaje largo en coche** hasta 800 km, después **un vuelo corto** (hasta 1.500 km), **un vuelo medio** (hasta 4.000 km) y **muy lejos**. WuselWall no nombra ninguna conexión. Para esto, una madre o un padre fija el lugar de casa (ver [Tiempo y mapas](/es/settings/services#home)); sin Tiempo y mapas, en **Ajustes → Familia → Casa para los viajes**, adonde también apunta la indicación de la lista.
 - **El clima** (temperatura de día y de noche, días de lluvia, sol y, junto al mar, la temperatura del agua) solo existe si una madre o un padre ha activado un servicio del tiempo. Son **valores típicos** de la época del año, **no un pronóstico**. Sin servicio la lista solo muestra el tipo de lugar y la distancia, y dice lo que añadiría un servicio. La primera vez la lista se llena despacio (ver [Por qué tarda la primera vez](/es/settings/services#slow)).
 - **Guardar como idea** pone un sitio en vuestra lista como idea. En vuestras propias ideas aparece **Abrir**.
 

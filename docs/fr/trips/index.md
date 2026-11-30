@@ -13,6 +13,8 @@ Les voyages sont un seul endroit pour tout ce que vous rassemblez pour des vacan
 
 Si l’entrée manque, le serveur de votre famille est encore plus ancien. Elle apparaît dès qu’il est mis à jour.
 
+Les parents peuvent désactiver les voyages dans **Paramètres → Famille → Fonctions**. Ils disparaissent alors de tous les écrans ; rien n’est supprimé. Le rendez-vous d’un voyage prévu ou décidé reste dans le calendrier et redevient modifiable quand les voyages sont réactivés.
+
 ## Qui peut faire quoi {#who}
 
 **Les adultes planifient, les enfants se réjouissent.**
@@ -20,7 +22,7 @@ Si l’entrée manque, le serveur de votre famille est encore plus ancien. Elle 
 | Qui | Quoi |
 |---|---|
 | Les adultes | Créer des voyages, rassembler des options, comparer, planifier, faire les valises. Tous les adultes de la famille voient un voyage |
-| Les parents | En plus : activer [Météo et cartes](/fr/settings/services) et définir le lieu du domicile |
+| Les parents | En plus : activer [Météo et cartes](/fr/settings/services) et définir le lieu du domicile (aussi dans **Paramètres → Famille → Domicile pour les voyages**) |
 | Les enfants | Voient le rendez-vous du voyage dans le calendrier et son compte à rebours, par exemple « encore 9 dodos ». Ils n’ont pas de page Voyages |
 | L’écran mural | Montre le rendez-vous et le compte à rebours. Il ne modifie rien |
 
@@ -169,7 +171,7 @@ WuselWall ne lit pas les billets PDF et n’accède pas à votre messagerie. Un 
 
 - **Les lieux** : une liste d’environ 150 destinations connues fournie avec le serveur, surtout l’Europe et la Méditerranée, plus vos propres idées qui ont un lieu. Ce sont des régions et des îles comme Majorque ou le Tessin, pas des hôtels isolés.
 - **Souhaits** : température du jour au moins ou au plus, **Peu de pluie**, **Mer au moins**, le **Type de lieu** (Mer, Île, Montagne, Lac, Ville, Campagne, Le Nord, Loin) et **Trajet au plus**.
-- **Distance et effort** sont des estimations à vol d’oiseau depuis votre **domicile** : **tout près** jusqu’à 300 km, **un long trajet en voiture** jusqu’à 800 km, puis **un vol court** (jusqu’à 1 500 km), **un vol moyen** (jusqu’à 4 000 km) et **très loin**. WuselWall ne nomme aucune liaison. Pour cela, un parent définit le lieu du domicile (voir [Météo et cartes](/fr/settings/services#home)).
+- **Distance et effort** sont des estimations à vol d’oiseau depuis votre **domicile** : **tout près** jusqu’à 300 km, **un long trajet en voiture** jusqu’à 800 km, puis **un vol court** (jusqu’à 1 500 km), **un vol moyen** (jusqu’à 4 000 km) et **très loin**. WuselWall ne nomme aucune liaison. Pour cela, un parent définit le lieu du domicile (voir [Météo et cartes](/fr/settings/services#home)) ; sans Météo et cartes dans **Paramètres → Famille → Domicile pour les voyages**, où renvoie aussi l’indication de la liste.
 - **Le climat** (température le jour et la nuit, jours de pluie, soleil et, au bord de la mer, température de l’eau) n’existe que si un parent a activé un service météo. Ce sont des **valeurs typiques** pour la période, **pas une prévision**. Sans service, la liste ne montre que le type de lieu et la distance, et dit ce qu’un service ajouterait. La première fois, la liste se remplit lentement (voir [Pourquoi c’est lent la première fois](/fr/settings/services#slow)).
 - **Garder comme idée** met un lieu dans votre liste comme idée. Pour vos propres idées, il y a **Ouvrir**.
 

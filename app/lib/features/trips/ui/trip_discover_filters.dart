@@ -26,6 +26,7 @@ class TripDiscoverFilters extends StatelessWidget {
     required this.onOpenServices,
     this.climateKnown = true,
     this.homeKnown = true,
+    this.servicesOn = true,
     super.key,
   });
 
@@ -40,6 +41,11 @@ class TripDiscoverFilters extends StatelessWidget {
   /// A home place is set: the effort filter works.
   final bool homeAvailable;
   final bool homeKnown;
+
+  /// Whether the family has Wetter und Karten on. Off, the hint for the home place points
+  /// to Einstellungen → Familie, where it is set without the services, and names no
+  /// service.
+  final bool servicesOn;
   final ValueChanged<double?> onTempMin;
   final ValueChanged<double?> onTempMax;
   final ValueChanged<bool> onDry;
@@ -113,10 +119,12 @@ class TripDiscoverFilters extends StatelessWidget {
           ),
         ),
         if (homeKnown && !homeAvailable)
-          _Hint(
-            text: l10n.tripDiscoverNeedsHome,
-            onOpenServices: onOpenServices,
-          ),
+          servicesOn
+              ? _Hint(
+                  text: l10n.tripDiscoverNeedsHome,
+                  onOpenServices: onOpenServices,
+                )
+              : _Hint(text: l10n.tripDiscoverNeedsHomeInFamily),
         _ChoiceRow<TravelEffort>(
           label: l10n.tripDiscoverEffortLabel,
           choices: TravelEffort.values,
@@ -194,10 +202,12 @@ class _ChoiceRow<T> extends StatelessWidget {
 
 /// One line on why a filter is off, with the way to switch it on.
 class _Hint extends StatelessWidget {
-  const _Hint({required this.text, required this.onOpenServices});
+  const _Hint({required this.text, this.onOpenServices});
 
   final String text;
-  final VoidCallback onOpenServices;
+
+  /// The way to Wetter und Karten; null for a hint that says where to go itself.
+  final VoidCallback? onOpenServices;
 
   @override
   Widget build(BuildContext context) {
@@ -208,10 +218,11 @@ class _Hint extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(text, style: Theme.of(context).textTheme.bodySmall),
-          TextButton(
-            onPressed: onOpenServices,
-            child: Text(l10n.tripDiscoverOpenServices),
-          ),
+          if (onOpenServices case final open?)
+            TextButton(
+              onPressed: open,
+              child: Text(l10n.tripDiscoverOpenServices),
+            ),
         ],
       ),
     );

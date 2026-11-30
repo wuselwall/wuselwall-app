@@ -8,6 +8,7 @@ For all of them:
 - **Nobody is compared.** Nothing counts one person against another.
 - **No notifications.** Rituals show up where you look anyway: on the wall, on **Today** and in the children's view (on **My day** for children aged 12 and older).
 - **Everything can be switched off**, each one on its own, under **Settings → Rituals** (see [All settings](/en/settings/household#rituals)). At the start everything is on.
+- **The rituals as a whole** are switched off under **Settings → Family → Functions** (see [Switching functions on and off](/en/settings/household#functions)): then there are no countdowns, family traditions, meal wishes, question at the table or weekly review any more. Nothing is deleted; switch them on again and everything is back. Birthdays are not part of them and stay.
 
 <Shot name="wall-board" alt="Wall display with Wusel in the header, a family tradition on Friday, a wished-for meal with a star and the birthday countdown in the footer" wide />
 

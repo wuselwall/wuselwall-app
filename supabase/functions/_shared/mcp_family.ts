@@ -139,6 +139,8 @@ export interface McpMessages {
   baseline: string;
   nobodyAway: string;
   week(from: string): string;
+  /** The family switched Siri und Assistenten off (ADR-024). */
+  switchedOff: string;
   windowInvalid: string;
   memberRequired: string;
   dateInvalid(key: string, value: string): string;

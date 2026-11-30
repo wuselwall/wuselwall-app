@@ -7,7 +7,9 @@ import 'package:wuselwall/features/region/domain/region_models.dart';
 /// How far ahead the import looks: the next 540 days (about 18 months).
 const holidayImportWindow = Duration(days: 540);
 
-typedef HolidayImportTarget = ({String schoolId, String region});
+/// Where an import goes: one school ([schoolId]) with its region, or the whole household
+/// ([schoolId] null) with the family's region.
+typedef HolidayImportTarget = ({String? schoolId, String region});
 
 /// The school-holiday rows the import offers for [target], from today on. The cache of the
 /// region's country is refreshed first when it is missing or stale.

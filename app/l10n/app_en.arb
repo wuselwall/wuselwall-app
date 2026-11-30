@@ -1187,6 +1187,7 @@
   "schoolSubjectInUse": "This subject is still in a timetable. Remove it there first.",
   "schoolInvalid": "These details do not fit together.",
   "schoolHolidays": "Holidays and free days",
+  "settingsHolidaysSubtitle": "Import them or enter them by hand",
   "schoolAddHoliday": "Add holiday",
   "schoolHolidayEdit": "Holiday",
   "schoolHolidayName": "Name",
@@ -1992,6 +1993,10 @@
   },
   "regionImportAction": "Import school holidays",
   "regionImportNeedsRegion": "Choose a region for the school first.",
+  "holidaysImportNeedsHouseholdRegion": "Choose the family's region first (Settings → Family).",
+  "@holidaysImportNeedsHouseholdRegion": {
+    "description": "Under the family's Ferien (Einstellungen), the import by region needs the family's region first."
+  },
   "regionImportTitle": "School holidays",
   "regionImportIntro": "Public holidays of the region apply automatically. Here you bring in the school holidays.",
   "regionImportSwissHint": "School holidays in Switzerland can differ by municipality. Check the dates.",
@@ -2391,6 +2396,41 @@
   "householdMembersDone": "Done",
   "householdMembersSkip": "Skip",
   "householdMembersHelp": "You can invite adults later.",
+  "householdFunctionsTitle": "What should WuselWall do for you?",
+  "householdFunctionsIntro": "The calendar and Today are always there. Choose what else you need.",
+  "householdFunctionsLater": "You can change this any time under Settings → Family → Functions.",
+  "householdFunctionsContinue": "Continue",
+  "householdFunctionsSaving": "Saving …",
+  "householdFunctionsFailed": "That didn’t work. Try again, or go on and change it later under Settings → Family → Functions.",
+  "householdFunctionsContinueAnyway": "Continue anyway",
+  "householdFunctionsAlsoOff": "{count, plural, =1{{modules} needs {required} and is now off too.} other{{modules} need {required} and are now off too.}}",
+  "@householdFunctionsAlsoOff": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "modules": {
+        "type": "String"
+      },
+      "required": {
+        "type": "String"
+      }
+    }
+  },
+  "householdFunctionsAlsoOn": "{count, plural, =1{{module} needs {required}, so that is on now too.} other{{module} needs {required}, so those are on now too.}}",
+  "@householdFunctionsAlsoOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "module": {
+        "type": "String"
+      },
+      "required": {
+        "type": "String"
+      }
+    }
+  },
   "householdDeviceLabel": "{owner} {device}",
   "@householdDeviceLabel": {
     "placeholders": {
@@ -2776,6 +2816,7 @@
   "setupPhoneTitle": "Continue on your phone",
   "setupPhoneBody": "Open the WuselWall app on your phone, choose this server by scanning the code, then sign in there.",
   "shortcutTitle": "Apps and automations",
+  "shortcutSettingsSubtitle": "Siri and other automations, each with a key",
   "shortcutIntro": "A key lets another app use WuselWall as one person. An automation key, for example for a shortcut with Siri on the iPhone or any other app that can call a web address, reads and adds: it puts things on the shopping list and tells you what is on today, what there is to eat or who has PE tomorrow. It cannot delete or manage anything.",
   "shortcutEmpty": "No keys yet.",
   "shortcutKioskNote": "Keys are created on a personal phone, not on the wall display.",
@@ -5393,6 +5434,7 @@
   "tripDiscoverEffortLong": "far away",
   "tripDiscoverNeedsClimate": "With a weather service, WuselWall shows how warm it is. A parent can switch one on.",
   "tripDiscoverNeedsHome": "Distances need a home place. A parent can set one.",
+  "tripDiscoverNeedsHomeInFamily": "Distances need a home place. A parent can set one under Settings → Family.",
   "tripDiscoverOpenServices": "Weather and maps settings",
   "tripDiscoverIdea": "Your idea",
   "tripDiscoverKeep": "Keep as idea",
@@ -5465,6 +5507,8 @@
   "tripDiscoverEmpty": "No place fits these wishes. Loosen one or two.",
   "tripDiscoverNote": "These are typical values for the time of year, not a forecast. WuselWall names no hotel, price or connection, and distances are estimates.",
   "tripHomeTitle": "Home",
+  "tripHomeSettingsTitle": "Home for trips",
+  "tripHomeSettingsSubtitle": "Where distances are counted from",
   "tripHomeNotSet": "Not set",
   "tripHomeExplain": "Stored rounded to about a kilometre. It is used for distances and, with a route service, sent to that service.",
   "tripHomeSet": "Set",
@@ -5940,5 +5984,19 @@
   "eventMakeBirthdayHelp": "Goes on the birthday list instead of the calendar, and then shows every year with the age.",
   "settingRitualsCountdownBirthdayListTitle": "Countdown for the birthday list",
   "settingRitualsCountdownBirthdayListHelp": "Also counts down to the birthdays of the birthday list. Each entry can be set differently.",
-  "errBirthdayEntryInvalid": "That can’t be saved: a name of up to 80 characters, a day that exists, and a year of birth from 1900."
+  "errBirthdayEntryInvalid": "That can’t be saved: a name of up to 80 characters, a day that exists, and a year of birth from 1900.",
+  "settingsSectionFunctions": "Functions",
+  "moduleRitualsName": "Rituals",
+  "moduleServicesName": "Weather and maps",
+  "moduleAssistantsName": "Siri and assistants",
+  "moduleTasksHelp": "Chores, points and rewards.",
+  "moduleShoppingHelp": "Shopping lists and the shopping mode.",
+  "moduleMealsHelp": "The meal plan with recipes and ideas.",
+  "moduleSchoolHelp": "Timetable, schools and what to bring.",
+  "moduleTripsHelp": "Planning, comparing and packing for trips.",
+  "moduleRitualsHelp": "Table question, weekly review, countdowns and meal wishes.",
+  "moduleServicesHelp": "Weather, place search, routes and map pictures from providers you switch on.",
+  "moduleAssistantsHelp": "Siri through Apple Shortcuts and the keys for it.",
+  "moduleOffNote": "Off: gone from every screen. Nothing is deleted.",
+  "errModuleOff": "This function is switched off for your family."
 }

@@ -3,9 +3,10 @@ import 'package:flutter/material.dart' show Color, DateUtils;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wuselwall/app/theme/night.dart';
 import 'package:wuselwall/app/theme/palette.dart';
+import 'package:wuselwall/features/birthdays/application/birthday_providers.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
-import 'package:wuselwall/features/rituals/application/ritual_providers.dart';
-import 'package:wuselwall/features/school/domain/school_models.dart';
+import 'package:wuselwall/features/region/application/holiday_providers.dart';
+import 'package:wuselwall/features/region/domain/holiday_models.dart';
 import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
 import 'package:wuselwall/features/wusel/application/wusel_settings.dart';
 
@@ -85,14 +86,19 @@ double sunsetAt(DateTime now, {NightHours hours = NightHours.standard}) {
   return ((60 - untilNight) ~/ 5) / 12;
 }
 
+/// One stretch of the region's or a school's days off, as the sky reads it: its first and
+/// last day, and its `kind` as the server names it (`holiday` for school holidays,
+/// `public_holiday`, `closure`, …).
+typedef HolidaySpan = ({DateTime startsOn, DateTime endsOn, String kind});
+
 /// Whether [date] is the first or the last free day of the school holidays in
 /// [holidays], or neither. The stretch is every free day in a row around the Ferien
 /// (`kind` `holiday`): the weekends before and after them, public holidays and closure
 /// days count too, and back-to-back holidays are one stretch. So the ribbon says
 /// "Ferien!" on the Saturday school ended for, and "Morgen ist wieder Schule" on the
 /// Sunday before it starts again. A long weekend without Ferien is no stretch.
-FerienEdge? ferienEdgeOn(Iterable<HolidayRecord> holidays, DateTime date) {
-  bool on(DateTime d, HolidayRecord h) =>
+FerienEdge? ferienEdgeOn(Iterable<HolidaySpan> holidays, DateTime date) {
+  bool on(DateTime d, HolidaySpan h) =>
       !d.isBefore(DateUtils.dateOnly(h.startsOn)) &&
       !d.isAfter(DateUtils.dateOnly(h.endsOn));
   bool ferien(DateTime d) =>
@@ -491,6 +497,18 @@ Ambience ambienceFor(
     sunset: sunset ?? sunsetAt(now, hours: hours),
   );
 }
+
+/// Today's first or last day of the school holidays, for the sky's ribbon, from the
+/// family's holidays. Holidays are core (ADR-024): the ribbon shows whatever modules are
+/// switched off, the Stundenplan included.
+final ferienEdgeTodayProvider = Provider.autoDispose<FerienEdge?>(
+  (ref) => ferienEdgeOn([
+    for (final h
+        in ref.watch(householdHolidaysProvider).value ??
+            const <HolidayRecord>[])
+      (startsOn: h.startsOn, endsOn: h.endsOn, kind: h.kind),
+  ], ref.watch(nowProvider.select(DateUtils.dateOnly))),
+);
 
 /// When this household's evening sky begins: the second time of `board.day_parts`, or
 /// 17:00 while the settings load and against a server without them.

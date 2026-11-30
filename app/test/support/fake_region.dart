@@ -56,9 +56,9 @@ class FakeRegionRepository implements RegionRepository {
   final regionReads = <String>[];
   final statusReads = <String>[];
   final previews =
-      <({String schoolId, String region, DateTime from, DateTime to})>[];
+      <({String? schoolId, String region, DateTime from, DateTime to})>[];
   final imports =
-      <({String schoolId, List<String> feedIds, String language})>[];
+      <({String? schoolId, List<String> feedIds, String language})>[];
 
   @override
   Future<Result<List<Region>>> regions(String country) async {
@@ -87,7 +87,7 @@ class FakeRegionRepository implements RegionRepository {
   @override
   Future<Result<List<HolidayCandidate>>> importPreview({
     required String? actor,
-    required String schoolId,
+    required String? schoolId,
     required String region,
     required DateTime from,
     required DateTime to,
@@ -99,7 +99,7 @@ class FakeRegionRepository implements RegionRepository {
   @override
   Future<Result<int>> importHolidays({
     required String? actor,
-    required String schoolId,
+    required String? schoolId,
     required List<String> feedIds,
     required String language,
   }) async {

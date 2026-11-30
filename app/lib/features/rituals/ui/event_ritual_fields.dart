@@ -1,29 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/features/calendar/ui/editor/event_draft.dart';
-import 'package:wuselwall/features/rituals/ui/event_icon_picker.dart';
 
-/// The event editor's part of a lighter day (specs/27): a picture, "Darauf freuen wir
-/// uns", and whether it is one of the family's traditions, with its meal.
+/// The event editor's part of the rituals (specs/27): "Darauf freuen wir uns", and
+/// whether it is one of the family's traditions, with its meal. (The picture above it is
+/// the calendar's.)
 class EventRitualFields extends StatefulWidget {
   const EventRitualFields({
     required this.draft,
     required this.onChanged,
-    this.iconProposed = false,
-    this.onIconChosen,
     super.key,
   });
 
   final EventDraft draft;
   final VoidCallback onChanged;
-
-  /// The draft's picture was proposed from the title (specs/29 feature 3): it is
-  /// outlined, not filled, and a line says so until a picture is tapped.
-  final bool iconProposed;
-
-  /// A picture (or none) was tapped: the choice is the family's own from now on.
-  final VoidCallback? onIconChosen;
 
   @override
   State<EventRitualFields> createState() => _EventRitualFieldsState();
@@ -43,34 +33,13 @@ class _EventRitualFieldsState extends State<EventRitualFields> {
     widget.onChanged();
   }
 
-  void _pick(String? key) {
-    widget.onIconChosen?.call();
-    _change((d) => d.iconKey = key);
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final d = widget.draft;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: Tokens.space2),
-        Text(l10n.eventIconLabel, style: theme.textTheme.labelLarge),
-        if (widget.iconProposed && d.iconKey != null)
-          Text(
-            l10n.iconProposedFromTitle,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        const SizedBox(height: Tokens.space2),
-        EventIconRow(
-          selected: d.iconKey,
-          proposed: widget.iconProposed,
-          onPicked: _pick,
-        ),
         SwitchListTile(
           key: const ValueKey('event-countdown'),
           contentPadding: EdgeInsets.zero,

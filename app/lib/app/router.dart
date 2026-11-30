@@ -3,7 +3,9 @@ import 'package:flutter/material.dart' as flutter;
 import 'package:flutter/widgets.dart' as widgets;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/server_session.dart';
+import 'package:wuselwall/core/modules/family_module.dart';
 import 'package:wuselwall/features/birthdays/ui/birthday_list_page.dart';
 import 'package:wuselwall/features/calendar/domain/external_calendar.dart';
 import 'package:wuselwall/features/calendar/ui/event_edit_args.dart';
@@ -15,9 +17,11 @@ import 'package:wuselwall/features/calendar/ui/settings/external_calendar_form_p
 import 'package:wuselwall/features/calendar/ui/settings/external_calendars_page.dart';
 import 'package:wuselwall/features/calendar/ui/settings/feed_tokens_page.dart';
 import 'package:wuselwall/features/home/ui/register_home_page.dart';
+import 'package:wuselwall/features/household/application/functions_choice.dart';
 import 'package:wuselwall/features/household/application/household_providers.dart';
 import 'package:wuselwall/features/household/domain/household_models.dart';
 import 'package:wuselwall/features/household/ui/deleted_family_page.dart';
+import 'package:wuselwall/features/household/ui/functions_page.dart';
 import 'package:wuselwall/features/household/ui/members_page.dart';
 import 'package:wuselwall/features/household/ui/new_family_page.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
@@ -32,16 +36,9 @@ import 'package:wuselwall/features/invitations/domain/invitation.dart';
 import 'package:wuselwall/features/invitations/ui/invite_code_page.dart';
 import 'package:wuselwall/features/invitations/ui/invite_pending_page.dart';
 import 'package:wuselwall/features/invitations/ui/join_invite_page.dart';
-import 'package:wuselwall/features/meals/domain/meal_models.dart';
-import 'package:wuselwall/features/meals/ui/recipe_editor_page.dart';
-import 'package:wuselwall/features/meals/ui/recipe_view_page.dart';
-import 'package:wuselwall/features/meals/ui/recipes_page.dart';
+import 'package:wuselwall/features/region/ui/holidays_page.dart';
 import 'package:wuselwall/features/reminders/ui/reminders_page.dart';
-import 'package:wuselwall/features/school/ui/school_setup_page.dart';
-import 'package:wuselwall/features/school/ui/timetable_editor_page.dart';
-import 'package:wuselwall/features/school/ui/timetable_import_page.dart';
 import 'package:wuselwall/features/search/ui/search_page.dart';
-import 'package:wuselwall/features/services/ui/services_page.dart';
 import 'package:wuselwall/features/settings/application/settings_access.dart';
 import 'package:wuselwall/features/settings/application/settings_groups.dart';
 import 'package:wuselwall/features/settings/ui/family_members_page.dart';
@@ -64,19 +61,8 @@ import 'package:wuselwall/features/setup/ui/sign_in_choice_page.dart';
 import 'package:wuselwall/features/setup/ui/sign_in_page.dart';
 import 'package:wuselwall/features/setup/ui/splash_page.dart';
 import 'package:wuselwall/features/setup/ui/wizard_page.dart';
-import 'package:wuselwall/features/shopping/ui/shopping_history_page.dart';
-import 'package:wuselwall/features/shopping/ui/shopping_list_edit_page.dart';
-import 'package:wuselwall/features/shopping/ui/shopping_trip_page.dart';
-import 'package:wuselwall/features/shortcuts/ui/shortcuts_page.dart';
 import 'package:wuselwall/features/system/ui/system_page.dart';
-import 'package:wuselwall/features/trips/domain/trip_entry_args.dart';
 import 'package:wuselwall/features/trips/domain/trip_models.dart';
-import 'package:wuselwall/features/trips/ui/trip_compare_page.dart';
-import 'package:wuselwall/features/trips/ui/trip_discover_page.dart';
-import 'package:wuselwall/features/trips/ui/trip_entry_page.dart';
-import 'package:wuselwall/features/trips/ui/trip_page.dart';
-import 'package:wuselwall/features/trips/ui/trip_windows_page.dart';
-import 'package:wuselwall/features/trips/ui/trips_page.dart';
 
 abstract final class Routes {
   static const splash = '/splash';
@@ -99,6 +85,7 @@ abstract final class Routes {
   static const joinInvite = '/setup/join';
   static const inviteCode = '/setup/invite';
   static const welcomeMembers = '/welcome/members';
+  static const welcomeFunctions = '/welcome/functions';
   static const home = '/';
   static const settings = '/settings';
 
@@ -147,6 +134,9 @@ abstract final class Routes {
   static const baselines = '/settings/baselines';
   static const birthdayList = '/settings/birthdays';
   static const reminders = '/settings/reminders';
+
+  /// Ferien and free days of the family (core, specs/15 "Holidays"); a guardian's page.
+  static const holidays = '/settings/holidays';
   static const shortcuts = '/settings/shortcuts';
 
   /// Wetter und Karten: the opt-in services (ADR-023); a guardian's page.
@@ -251,7 +241,9 @@ class _SettingsScope extends ConsumerWidget {
 /// Builds a Flutter MaterialPage explicitly. GoRouter's default app-type
 /// detection checks a separate MaterialApp package and misses WuselWall's
 /// Flutter MaterialApp.router, otherwise disabling platform page transitions.
-GoRoute _materialRoute({
+/// A module builds its pages ([FamilyModule.routes]) with it too, so a page under
+/// `/settings` stands in the same [_SettingsScope] wherever it is declared.
+GoRoute materialRoute({
   required String path,
   required widgets.Widget Function(widgets.BuildContext, GoRouterState) builder,
   List<RouteBase> routes = const [],
@@ -295,384 +287,393 @@ final routerProvider = Provider<GoRouter>((ref) {
     ..listen(sessionStateProvider, (_, _) => refresh.value++)
     ..listen(pendingFirstRunProvider, (_, _) => refresh.value++)
     ..listen(signInChoiceOwedProvider, (_, _) => refresh.value++)
+    ..listen(functionsChoiceOwedProvider, (_, _) => refresh.value++)
     // Whoever acts decides what settings they may open; a change (the wall's idle
     // return, a switch to someone else) moves a settings page they may no longer see.
     ..listen(settingsAccessProvider, (_, _) => refresh.value++)
     ..onDispose(refresh.dispose);
 
-  return GoRouter(
+  String? redirect(widgets.BuildContext context, GoRouterState state) {
+    final path = state.matchedLocation;
+    // No page has this location (a link of a newer or older app, a mistyped address):
+    // it goes where an empty location would, never to go_router's error page.
+    final unknown = state.error != null;
+    final session = ref.read(sessionStateProvider);
+    // A setup link brought the key: the claim (S1) replaces the front door until the
+    // person leaves it or the key is used (specs/20 "Claiming the server").
+    if (session.value is SignedOut &&
+        setup.value &&
+        (path == Routes.setup || path == Routes.splash)) {
+      return Routes.claim;
+    }
+
+    // First evaluation: wait, but never flash the setup screen.
+    if (!session.hasValue && !session.hasError) {
+      return path == Routes.splash ? null : Routes.splash;
+    }
+
+    // The one-page household settings became the groups of Einstellungen.
+    if (path == Routes.householdSettings) return Routes.settings;
+
+    // The System page is a developer tool and does not exist in release builds.
+    if (path == Routes.system) return kDebugMode ? null : Routes.home;
+
+    return switch (session.value) {
+      NeedsMfa() => path == Routes.mfa ? null : Routes.mfa,
+      NeedsRegistration() => path == Routes.register ? null : Routes.register,
+      // A new account answers E3 once, before it starts or joins a family.
+      NeedsHousehold() when ref.read(signInChoiceOwedProvider) =>
+        path == Routes.signInChoice ? null : Routes.signInChoice,
+      // A deleted family the account can restore or leave (specs/20 J6).
+      NeedsHousehold(:final account) when account.deletedHousehold != null =>
+        path == Routes.deletedFamily ? null : Routes.deletedFamily,
+      NeedsHousehold(:final account, :final hasStoredInvite) =>
+        _householdRedirect(path, account, hasStoredInvite, state.extra),
+      // A founder who has just created the household sees H2 once, before Today.
+      Ready() when ref.read(onboardingPlanProvider) != null =>
+        path == Routes.welcomeMembers ? null : Routes.welcomeMembers,
+      // Then the functions, once, on the device that created the family.
+      Ready() when ref.read(functionsChoiceOwedProvider) =>
+        path == Routes.welcomeFunctions ? null : Routes.welcomeFunctions,
+      Ready() =>
+        settingsRedirect(ref.read(settingsAccessProvider), path) ??
+            _offModuleRedirect(ref, path) ??
+            _readyRedirect(ref, path) ??
+            (unknown ? Routes.home : null),
+      // SignedOut, or an error on first load (the splash page shows it).
+      _ =>
+        session.hasError
+            ? (path == Routes.splash ? null : Routes.splash)
+            : (Routes.isSetup(path) &&
+                      !unknown &&
+                      path != Routes.mfa &&
+                      path != Routes.register &&
+                      path != Routes.newFamily
+                  ? null
+                  : Routes.setup),
+    };
+  }
+
+  final coreRoutes = <RouteBase>[
+    materialRoute(path: Routes.splash, builder: (_, _) => const SplashPage()),
+    materialRoute(
+      path: Routes.setup,
+      builder: (_, _) => const SetupPage(),
+      routes: [
+        materialRoute(path: 'household', builder: (_, _) => const WizardPage()),
+        materialRoute(
+          path: 'invite',
+          builder: (_, state) => InviteCodePage(
+            initialSecret: state.extra is String
+                ? state.extra! as String
+                : null,
+          ),
+        ),
+        materialRoute(
+          path: 'invitations',
+          builder: (_, _) => const InvitePendingPage(),
+        ),
+        materialRoute(
+          path: 'join',
+          builder: (_, state) => JoinInvitePage(
+            pending: state.extra is PendingInvitation
+                ? state.extra! as PendingInvitation
+                : null,
+          ),
+        ),
+        materialRoute(
+          path: 'new-family',
+          builder: (_, _) => Consumer(
+            builder: (_, ref, _) {
+              final s = ref.watch(sessionStateProvider).value;
+              return NewFamilyPage(
+                account: s is NeedsHousehold ? s.account : null,
+              );
+            },
+          ),
+        ),
+        // An address travels in the navigation state, never in the location: on the
+        // web a location lands in the browser's history (F25).
+        materialRoute(
+          path: 'claim',
+          builder: (_, state) => ClaimPage(initialEmail: _email(state)),
+        ),
+        materialRoute(
+          path: 'sign-in',
+          builder: (_, state) => SignInPage(initialEmail: _email(state)),
+        ),
+        materialRoute(
+          path: 'email-code',
+          builder: (_, state) => EmailCodePage(email: _email(state) ?? ''),
+        ),
+        materialRoute(
+          path: 'sign-in-choice',
+          builder: (_, _) => const SignInChoicePage(),
+        ),
+        materialRoute(
+          path: 'password-reset',
+          builder: (_, state) => PasswordResetPage(initialEmail: _email(state)),
+        ),
+        materialRoute(
+          path: 'deleted-family',
+          builder: (_, _) => Consumer(
+            builder: (_, ref, _) {
+              final s = ref.watch(sessionStateProvider).value;
+              return DeletedFamilyPage(
+                account: s is NeedsHousehold ? s.account : null,
+              );
+            },
+          ),
+        ),
+        materialRoute(path: 'enrol', builder: (_, _) => const EnrolPage()),
+        materialRoute(path: 'pair', builder: (_, _) => const PairPage()),
+        materialRoute(path: 'mfa', builder: (_, _) => const MfaChallengePage()),
+        materialRoute(
+          path: 'register',
+          builder: (_, _) => Consumer(
+            builder: (_, ref, _) {
+              final s = ref.watch(sessionStateProvider).value;
+              return RegisterDevicePage(
+                guardianName: s is NeedsRegistration
+                    ? s.guardian.displayName
+                    : '',
+              );
+            },
+          ),
+        ),
+      ],
+    ),
+    materialRoute(
+      path: Routes.welcomeMembers,
+      builder: (_, _) => const MembersPage(),
+    ),
+    materialRoute(
+      path: Routes.welcomeFunctions,
+      builder: (_, _) => const FunctionsPage(),
+    ),
+    materialRoute(
+      path: Routes.home,
+      builder: (_, _) => Consumer(
+        builder: (_, ref, _) =>
+            RegisterHomePage(register: ref.watch(uiRegisterProvider)),
+      ),
+    ),
+    materialRoute(
+      path: Routes.settings,
+      builder: (_, _) => const SettingsPage(),
+    ),
+    materialRoute(
+      path: Routes.familyProfile,
+      builder: (_, _) => const FamilyPage(),
+    ),
+    materialRoute(
+      path: Routes.settingsMembers,
+      builder: (_, _) => const FamilyMembersPage(),
+    ),
+    for (final group in SettingsGroup.values)
+      materialRoute(
+        path: group.route,
+        // `row`: the row a search result leads to (Routes.settingsRow).
+        builder: (_, state) {
+          final page = SettingsGroupPage(
+            group: group,
+            focusRow: state.uri.queryParameters['row'],
+          );
+          return group == SettingsGroup.personal
+              ? Consumer(
+                  builder: (_, ref, _) =>
+                      ref.watch(settingsAccessProvider) == SettingsAccess.own
+                      ? const OwnSettingsPage()
+                      : page,
+                )
+              : page;
+        },
+      ),
+    materialRoute(
+      path: Routes.member,
+      builder: (_, state) => MemberPage(profileId: state.extra! as String),
+    ),
+    materialRoute(
+      path: Routes.devicePair,
+      builder: (_, state) => DevicePairPage(
+        initialKind: PairingKind.fromWire(state.uri.queryParameters['kind']),
+        initialCode: state.extra is String ? state.extra! as String : null,
+      ),
+    ),
+    materialRoute(
+      path: Routes.firstRun,
+      builder: (_, _) => Consumer(
+        builder: (_, ref, _) {
+          final kind = ref.watch(pendingFirstRunProvider).value;
+          return kind == null ? const SplashPage() : FirstRunPage(kind: kind);
+        },
+      ),
+    ),
+    materialRoute(path: Routes.system, builder: (_, _) => const SystemPage()),
+    materialRoute(
+      path: Routes.feedTokens,
+      builder: (_, _) => const FeedTokensPage(),
+    ),
+    materialRoute(
+      path: Routes.externalCalendars,
+      builder: (_, _) => const ExternalCalendarsPage(),
+    ),
+    materialRoute(
+      path: Routes.externalCalendarNew,
+      builder: (_, _) => const ExternalCalendarFormPage(),
+    ),
+    materialRoute(
+      path: Routes.externalCalendarEdit,
+      builder: (_, state) =>
+          ExternalCalendarFormPage(calendar: state.extra as ExternalCalendar?),
+    ),
+    materialRoute(
+      path: Routes.baselines,
+      builder: (_, _) => const BaselinePage(),
+    ),
+    materialRoute(
+      path: Routes.birthdayList,
+      builder: (_, _) => const BirthdayListPage(),
+    ),
+    materialRoute(
+      path: Routes.reminders,
+      builder: (_, _) => const RemindersPage(),
+    ),
+    materialRoute(
+      path: Routes.holidays,
+      builder: (_, _) => const HolidaysPage(),
+    ),
+    materialRoute(
+      path: Routes.search,
+      builder: (_, state) => SearchPage(
+        scope: state.uri.queryParameters['scope'] == 'events'
+            ? SearchScope.events
+            : SearchScope.all,
+      ),
+    ),
+    // Neuer Termin starts on its tiles (specs/28). A tap on a date heading,
+    // a tradition or a chosen template goes straight to the editor.
+    materialRoute(
+      path: Routes.eventNew,
+      builder: (_, state) {
+        final args = state.extra as EventEditArgs?;
+        return args != null &&
+                (args.allDay || args.tradition != null || args.template != null)
+            ? EventEditorPage(args: args)
+            : EventTemplatePage(args: args);
+      },
+    ),
+    materialRoute(
+      path: Routes.eventEdit,
+      builder: (_, state) =>
+          EventEditorPage(args: state.extra as EventEditArgs?),
+    ),
+    // A calendar file somebody sent (specs/05 "Sharing one event"): the bytes travel
+    // as the extra. Without them (a restored route) there is nothing to show.
+    materialRoute(
+      path: Routes.eventImport,
+      builder: (_, state) =>
+          ImportEventPage(bytes: state.extra as Uint8List? ?? Uint8List(0)),
+    ),
+  ];
+
+  // A module's pages exist only while it is on (ADR-024): the routes are the core's and
+  // those of the enabled modules. A switch that changes while the app runs swaps the
+  // routing table under the same router, which keeps its navigation, and re-reads the
+  // location: a page of a module just switched off goes home ([_offModuleRedirect]).
+  RoutingConfig routingFor(List<FamilyModule> modules) => RoutingConfig(
+    routes: [...coreRoutes, for (final module in modules) ...module.routes],
+    redirect: redirect,
+  );
+  final routing = ValueNotifier(routingFor(ref.read(enabledModulesProvider)));
+  final router = GoRouter.routingConfig(
+    routingConfig: routing,
     initialLocation: Routes.splash,
     overridePlatformDefaultLocation: setup.value,
     refreshListenable: refresh,
-    redirect: (context, state) {
-      final path = state.matchedLocation;
-      final session = ref.read(sessionStateProvider);
-      // A setup link brought the key: the claim (S1) replaces the front door until the
-      // person leaves it or the key is used (specs/20 "Claiming the server").
-      if (session.value is SignedOut &&
-          setup.value &&
-          (path == Routes.setup || path == Routes.splash)) {
-        return Routes.claim;
-      }
-
-      // First evaluation: wait, but never flash the setup screen.
-      if (!session.hasValue && !session.hasError) {
-        return path == Routes.splash ? null : Routes.splash;
-      }
-
-      // The one-page household settings became the groups of Einstellungen.
-      if (path == Routes.householdSettings) return Routes.settings;
-
-      // The System page is a developer tool and does not exist in release builds.
-      if (path == Routes.system) return kDebugMode ? null : Routes.home;
-
-      return switch (session.value) {
-        NeedsMfa() => path == Routes.mfa ? null : Routes.mfa,
-        NeedsRegistration() => path == Routes.register ? null : Routes.register,
-        // A new account answers E3 once, before it starts or joins a family.
-        NeedsHousehold() when ref.read(signInChoiceOwedProvider) =>
-          path == Routes.signInChoice ? null : Routes.signInChoice,
-        // A deleted family the account can restore or leave (specs/20 J6).
-        NeedsHousehold(:final account) when account.deletedHousehold != null =>
-          path == Routes.deletedFamily ? null : Routes.deletedFamily,
-        NeedsHousehold(:final account, :final hasStoredInvite) =>
-          _householdRedirect(path, account, hasStoredInvite, state.extra),
-        // A founder who has just created the household sees H2 once, before Today.
-        Ready() when ref.read(onboardingPlanProvider) != null =>
-          path == Routes.welcomeMembers ? null : Routes.welcomeMembers,
-        Ready() =>
-          settingsRedirect(ref.read(settingsAccessProvider), path) ??
-              _readyRedirect(ref, path),
-        // SignedOut, or an error on first load (the splash page shows it).
-        _ =>
-          session.hasError
-              ? (path == Routes.splash ? null : Routes.splash)
-              : (Routes.isSetup(path) &&
-                        path != Routes.mfa &&
-                        path != Routes.register &&
-                        path != Routes.newFamily
-                    ? null
-                    : Routes.setup),
-      };
-    },
-    routes: [
-      _materialRoute(
-        path: Routes.splash,
-        builder: (_, _) => const SplashPage(),
-      ),
-      _materialRoute(
-        path: Routes.setup,
-        builder: (_, _) => const SetupPage(),
-        routes: [
-          _materialRoute(
-            path: 'household',
-            builder: (_, _) => const WizardPage(),
-          ),
-          _materialRoute(
-            path: 'invite',
-            builder: (_, state) => InviteCodePage(
-              initialSecret: state.extra is String
-                  ? state.extra! as String
-                  : null,
-            ),
-          ),
-          _materialRoute(
-            path: 'invitations',
-            builder: (_, _) => const InvitePendingPage(),
-          ),
-          _materialRoute(
-            path: 'join',
-            builder: (_, state) => JoinInvitePage(
-              pending: state.extra is PendingInvitation
-                  ? state.extra! as PendingInvitation
-                  : null,
-            ),
-          ),
-          _materialRoute(
-            path: 'new-family',
-            builder: (_, _) => Consumer(
-              builder: (_, ref, _) {
-                final s = ref.watch(sessionStateProvider).value;
-                return NewFamilyPage(
-                  account: s is NeedsHousehold ? s.account : null,
-                );
-              },
-            ),
-          ),
-          // An address travels in the navigation state, never in the location: on the
-          // web a location lands in the browser's history (F25).
-          _materialRoute(
-            path: 'claim',
-            builder: (_, state) => ClaimPage(initialEmail: _email(state)),
-          ),
-          _materialRoute(
-            path: 'sign-in',
-            builder: (_, state) => SignInPage(initialEmail: _email(state)),
-          ),
-          _materialRoute(
-            path: 'email-code',
-            builder: (_, state) => EmailCodePage(email: _email(state) ?? ''),
-          ),
-          _materialRoute(
-            path: 'sign-in-choice',
-            builder: (_, _) => const SignInChoicePage(),
-          ),
-          _materialRoute(
-            path: 'password-reset',
-            builder: (_, state) =>
-                PasswordResetPage(initialEmail: _email(state)),
-          ),
-          _materialRoute(
-            path: 'deleted-family',
-            builder: (_, _) => Consumer(
-              builder: (_, ref, _) {
-                final s = ref.watch(sessionStateProvider).value;
-                return DeletedFamilyPage(
-                  account: s is NeedsHousehold ? s.account : null,
-                );
-              },
-            ),
-          ),
-          _materialRoute(path: 'enrol', builder: (_, _) => const EnrolPage()),
-          _materialRoute(path: 'pair', builder: (_, _) => const PairPage()),
-          _materialRoute(
-            path: 'mfa',
-            builder: (_, _) => const MfaChallengePage(),
-          ),
-          _materialRoute(
-            path: 'register',
-            builder: (_, _) => Consumer(
-              builder: (_, ref, _) {
-                final s = ref.watch(sessionStateProvider).value;
-                return RegisterDevicePage(
-                  guardianName: s is NeedsRegistration
-                      ? s.guardian.displayName
-                      : '',
-                );
-              },
-            ),
-          ),
-        ],
-      ),
-      _materialRoute(
-        path: Routes.welcomeMembers,
-        builder: (_, _) => const MembersPage(),
-      ),
-      _materialRoute(
-        path: Routes.home,
-        builder: (_, _) => Consumer(
-          builder: (_, ref, _) =>
-              RegisterHomePage(register: ref.watch(uiRegisterProvider)),
-        ),
-      ),
-      _materialRoute(
-        path: Routes.settings,
-        builder: (_, _) => const SettingsPage(),
-      ),
-      _materialRoute(
-        path: Routes.familyProfile,
-        builder: (_, _) => const FamilyPage(),
-      ),
-      _materialRoute(
-        path: Routes.settingsMembers,
-        builder: (_, _) => const FamilyMembersPage(),
-      ),
-      for (final group in SettingsGroup.values)
-        _materialRoute(
-          path: group.route,
-          // `row`: the row a search result leads to (Routes.settingsRow).
-          builder: (_, state) {
-            final page = SettingsGroupPage(
-              group: group,
-              focusRow: state.uri.queryParameters['row'],
-            );
-            return group == SettingsGroup.personal
-                ? Consumer(
-                    builder: (_, ref, _) =>
-                        ref.watch(settingsAccessProvider) == SettingsAccess.own
-                        ? const OwnSettingsPage()
-                        : page,
-                  )
-                : page;
-          },
-        ),
-      _materialRoute(
-        path: Routes.member,
-        builder: (_, state) => MemberPage(profileId: state.extra! as String),
-      ),
-      _materialRoute(
-        path: Routes.shoppingListEdit,
-        builder: (_, state) =>
-            ShoppingListEditPage(listId: state.extra! as String),
-      ),
-      _materialRoute(
-        path: Routes.devicePair,
-        builder: (_, state) => DevicePairPage(
-          initialKind: PairingKind.fromWire(state.uri.queryParameters['kind']),
-          initialCode: state.extra is String ? state.extra! as String : null,
-        ),
-      ),
-      _materialRoute(
-        path: Routes.firstRun,
-        builder: (_, _) => Consumer(
-          builder: (_, ref, _) {
-            final kind = ref.watch(pendingFirstRunProvider).value;
-            return kind == null ? const SplashPage() : FirstRunPage(kind: kind);
-          },
-        ),
-      ),
-      _materialRoute(
-        path: Routes.system,
-        builder: (_, _) => const SystemPage(),
-      ),
-      _materialRoute(
-        path: Routes.feedTokens,
-        builder: (_, _) => const FeedTokensPage(),
-      ),
-      _materialRoute(
-        path: Routes.externalCalendars,
-        builder: (_, _) => const ExternalCalendarsPage(),
-      ),
-      _materialRoute(
-        path: Routes.externalCalendarNew,
-        builder: (_, _) => const ExternalCalendarFormPage(),
-      ),
-      _materialRoute(
-        path: Routes.externalCalendarEdit,
-        builder: (_, state) => ExternalCalendarFormPage(
-          calendar: state.extra as ExternalCalendar?,
-        ),
-      ),
-      _materialRoute(
-        path: Routes.baselines,
-        builder: (_, _) => const BaselinePage(),
-      ),
-      _materialRoute(
-        path: Routes.birthdayList,
-        builder: (_, _) => const BirthdayListPage(),
-      ),
-      _materialRoute(
-        path: Routes.reminders,
-        builder: (_, _) => const RemindersPage(),
-      ),
-      _materialRoute(
-        path: Routes.shortcuts,
-        builder: (_, _) => const ShortcutsPage(),
-      ),
-      _materialRoute(
-        path: Routes.servicesSettings,
-        builder: (_, _) => const ServicesPage(),
-      ),
-      // Static paths first: `/trips/discover` is not a trip called "discover".
-      _materialRoute(
-        path: Routes.search,
-        builder: (_, state) => SearchPage(
-          scope: state.uri.queryParameters['scope'] == 'events'
-              ? SearchScope.events
-              : SearchScope.all,
-        ),
-      ),
-      _materialRoute(path: Routes.trips, builder: (_, _) => const TripsPage()),
-      _materialRoute(
-        path: Routes.tripDiscover,
-        builder: (_, state) =>
-            TripDiscoverPage(range: state.extra as flutter.DateTimeRange?),
-      ),
-      _materialRoute(
-        path: Routes.tripWindows,
-        builder: (_, state) =>
-            TripWindowsPage(tripId: state.uri.queryParameters['trip']),
-      ),
-      _materialRoute(
-        path: Routes.tripPathTemplate,
-        builder: (_, state) => TripPage(tripId: state.pathParameters['id']!),
-      ),
-      _materialRoute(
-        path: Routes.tripComparePathTemplate,
-        builder: (_, state) => TripComparePage(
-          tripId: state.pathParameters['id']!,
-          kind: switch (state.uri.queryParameters['kind']) {
-            'transport' => EntryKind.transport,
-            'stay' => EntryKind.stay,
-            'rental' => EntryKind.rental,
-            _ => null,
-          },
-        ),
-      ),
-      _materialRoute(
-        path: Routes.tripEntryPathTemplate,
-        builder: (_, state) => TripEntryPage(
-          tripId: state.pathParameters['id']!,
-          args: state.extra is TripEntryArgs
-              ? state.extra! as TripEntryArgs
-              : null,
-        ),
-      ),
-      _materialRoute(
-        path: Routes.shoppingHistory,
-        builder: (_, _) => const ShoppingHistoryPage(),
-      ),
-      _materialRoute(
-        path: Routes.shoppingTrip,
-        builder: (_, _) => const ShoppingTripPage(),
-      ),
-      // Neuer Termin starts on its tiles (specs/28). A tap on a date heading,
-      // a tradition or a chosen template goes straight to the editor.
-      _materialRoute(
-        path: Routes.eventNew,
-        builder: (_, state) {
-          final args = state.extra as EventEditArgs?;
-          return args != null &&
-                  (args.allDay ||
-                      args.tradition != null ||
-                      args.template != null)
-              ? EventEditorPage(args: args)
-              : EventTemplatePage(args: args);
-        },
-      ),
-      _materialRoute(
-        path: Routes.eventEdit,
-        builder: (_, state) =>
-            EventEditorPage(args: state.extra as EventEditArgs?),
-      ),
-      // A calendar file somebody sent (specs/05 "Sharing one event"): the bytes travel
-      // as the extra. Without them (a restored route) there is nothing to show.
-      _materialRoute(
-        path: Routes.eventImport,
-        builder: (_, state) =>
-            ImportEventPage(bytes: state.extra as Uint8List? ?? Uint8List(0)),
-      ),
-      _materialRoute(
-        path: Routes.recipes,
-        builder: (_, _) => const RecipesPage(),
-      ),
-      _materialRoute(
-        path: Routes.recipeEdit,
-        builder: (_, state) => RecipeEditorPage(recipe: state.extra as Recipe?),
-      ),
-      _materialRoute(
-        path: Routes.recipeView,
-        builder: (_, state) => RecipeViewPage(initial: state.extra! as Recipe),
-      ),
-      _materialRoute(
-        path: Routes.schoolSetup,
-        builder: (_, state) => SchoolSetupPage(
-          initialSchoolId: state.uri.queryParameters['school'],
-        ),
-      ),
-      _materialRoute(
-        path: Routes.timetableEdit,
-        builder: (_, state) =>
-            TimetableEditorPage(args: state.extra as TimetableEditArgs?),
-      ),
-      _materialRoute(
-        path: Routes.timetableImport,
-        builder: (_, state) =>
-            TimetableImportPage(args: state.extra as TimetableImportArgs?),
-      ),
-    ],
   );
+  ref.listen(enabledModulesProvider, (previous, next) {
+    // The settings refresh often; only a different set of modules changes the table.
+    if (_sameModules(previous, next)) return;
+    _closeOffModulePages(ref, router, next);
+    routing.value = routingFor(next);
+  });
+  return router;
 });
+
+/// Closes the pages pushed on top whose module [enabled] no longer holds, with every page
+/// above them: re-read under the new table they would be errors. The location underneath
+/// is the redirect's ([_offModuleRedirect]).
+void _closeOffModulePages(
+  Ref ref,
+  GoRouter router,
+  List<FamilyModule> enabled,
+) {
+  final on = {for (final m in enabled) m.id};
+  final off = [
+    for (final m in {...familyModules, ...ref.read(familyModulesProvider)})
+      if (!on.contains(m.id)) m,
+  ];
+  final open = router.routerDelegate.currentConfiguration;
+  final pushed = open.matches.whereType<ImperativeRouteMatch>().toList();
+  final first = pushed.indexWhere(
+    (match) => off.any((m) => routesMatch(m.routes, match.matches.uri.path)),
+  );
+  if (first < 0) return;
+  // Whoever pushed them is told they are closed.
+  for (final match in pushed.skip(first)) {
+    if (!match.completer.isCompleted) match.completer.complete();
+  }
+  router.restore(open.remove(pushed[first]));
+}
+
+bool _sameModules(List<FamilyModule>? a, List<FamilyModule> b) =>
+    a != null &&
+    a.length == b.length &&
+    [for (var i = 0; i < a.length; i++) a[i].id == b[i].id].every((s) => s);
+
+/// Home, for a page of a module that is off (ADR-024): the page does not exist then, and a
+/// link to it, or the page someone had open when the family switched the module off,
+/// leads home rather than to an error. Null for every other location (one no page knows
+/// goes home through the redirect's last rule).
+String? _offModuleRedirect(Ref ref, String path) {
+  final enabled = {for (final m in ref.read(enabledModulesProvider)) m.id};
+  for (final module in {...familyModules, ...ref.read(familyModulesProvider)}) {
+    if (enabled.contains(module.id)) continue;
+    if (routesMatch(module.routes, path)) return Routes.home;
+  }
+  return null;
+}
+
+/// Whether [path] is the location of one of [routes] or their children: a `:name`
+/// segment stands for any one segment, as in go_router.
+@visibleForTesting
+bool routesMatch(List<RouteBase> routes, String path, [String parent = '']) {
+  final segments = _segments(path);
+  for (final route in routes) {
+    var full = parent;
+    if (route is GoRoute) {
+      full = route.path.startsWith('/')
+          ? route.path
+          : '${parent == '/' ? '' : parent}/${route.path}';
+      final pattern = _segments(full);
+      if (pattern.length == segments.length &&
+          [
+            for (var i = 0; i < pattern.length; i++)
+              pattern[i].startsWith(':') || pattern[i] == segments[i],
+          ].every((s) => s)) {
+        return true;
+      }
+    }
+    if (routesMatch(route.routes, path, full)) return true;
+  }
+  return false;
+}
+
+List<String> _segments(String path) => [
+  for (final s in path.split('/'))
+    if (s.isNotEmpty) s,
+];
 
 /// Where an account without a household belongs: the join confirmation of a kept invitation,
 /// H0 when an invitation names its confirmed email, else H1. The code entry is open to it, as

@@ -2,6 +2,8 @@
 
 Der Stundenplan zeigt jedem Kind seine Woche: welche Stunden, welche Fächer und was anders ist. Eltern pflegen ihn. Die Küchenwand zeigt ihn an.
 
+Braucht eure Familie keinen Stundenplan, schaltet ihn ein Elternteil unter [Einstellungen → Familie → Funktionen](/settings/household) aus. Dann verschwindet er überall in der App, auch die Packliste und die Erinnerung am Vorabend. Gelöscht wird nichts: Eingeschaltet ist alles wieder da.
+
 <Shot name="school-week" alt="Stundenplan eines Kindes für die Woche, mit Entfall und Vertretung" wide />
 
 ## Einrichten
@@ -50,7 +52,7 @@ Tippt ihr auf **Ohne Region weiter**, bleibt die Region leer. Dann gibt es keine
 
 **Feiertage** kommen automatisch aus der Region. Ihr müsst nichts übernehmen: An einem Feiertag ist die Schule frei, der Tag trägt im Kopf der Woche die Bezeichnung „Feiertag · …“, und das warme Essen gilt an einem freien Tag wie am Wochenende.
 
-**Ferien** übernehmt ihr mit **Ferien übernehmen** unter **Ferien und freie Tage**. Die Vorschau zeigt die Schulferien der nächsten 18 Monate für die Region der Schule.
+**Ferien** übernehmt ihr mit **Ferien übernehmen** unter **Ferien und freie Tage**. Die Vorschau zeigt die Schulferien der nächsten 18 Monate für die Region der Schule. Dieselbe Liste findet ihr unter **Einstellungen → Kalender & Schule → Ferien und freie Tage** (in der Ansicht **Erweitert**), dort mit den Ferien aller Schulen. Ferien gehören zum Kalender: Auch wenn der Stundenplan unter [Funktionen](/settings/household#functions) ausgeschaltet ist, tragt ihr sie dort ein, ändert und löscht sie und übernehmt sie mit der Region der Familie.
 
 <Shot name="holiday-import" alt="Ferien übernehmen: die Vorschau der Schulferien, mit Häkchen und dem Hinweis „importiert“" />
 

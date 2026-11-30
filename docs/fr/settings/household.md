@@ -20,10 +20,10 @@ Les mêmes résultats figurent dans la [recherche globale](/fr/guide/concepts#se
 
 ## Les groupes {#the-areas}
 
-- **Personnel** (dès que quelqu’un est choisi ; toujours sur votre propre téléphone) : **Wusel** et **La tenue de Wusel**, le **son** des tâches et, sur votre propre téléphone, les **notifications** : **Rappels** sur ce téléphone, résumé du matin, rappel avant les rendez-vous, rappel du matériel et rappel des événements incertains. Ils concernent seulement la personne choisie (voir [Wusel et les couleurs](/fr/guide/wusel#how-lively)).
-- **Famille** : le **profil de la famille** (nom, fuseau horaire, export, suppression), la **région** des jours fériés et vacances, les **membres**, la **semaine habituelle** et deux réglages pour les enfants (aussi dans la vue de base) : **Courses pour les enfants** (si les enfants ont une liste de courses ; désactivé dans une nouvelle famille, les familles qui utilisaient déjà WuselWall le gardent activé) et **Calendrier pour les enfants** (si les enfants voient leurs propres rendez-vous d’aujourd’hui et des trois jours suivants ; activé, et désactivé ils ne voient qu’aujourd’hui). Les deux valent aussi sur la tablette pour tous tant que personne n’a touché son prénom ; ce qu’ils changent là et sur le mur est décrit sous [Courses et calendrier pour les enfants](/fr/guide/wall#kids-switches). La première école permet de choisir la région, modifiable ici.
+- **Personnel** (dès que quelqu’un est choisi ; toujours sur votre propre téléphone) : **Wusel** et **La tenue de Wusel**, le **son** des tâches et, sur votre propre téléphone, les **notifications** : **Rappels** sur ce téléphone, résumé du matin, rappel avant les rendez-vous, rappel du matériel et rappel des événements incertains. Ils concernent seulement la personne choisie (voir [Wusel et les couleurs](/fr/guide/wusel#how-lively)). La vue **Avancés** ajoute **Siri et assistants** avec **Apps et automatisations**, les [clés pour Siri et les autres apps](/fr/settings/shortcuts) (pas sur le mur, et seulement tant que la fonction est activée).
+- **Famille** : le **profil de la famille** (nom, fuseau horaire, export, suppression), la **région** des jours fériés et vacances, **Domicile pour les voyages** ([le lieu d’où les voyages comptent les distances](/fr/settings/services#home), tant que les voyages sont activés), les **membres**, la **semaine habituelle** les **fonctions** (voir [plus bas](#functions)) et deux réglages pour les enfants (aussi dans la vue de base) : **Courses pour les enfants** (si les enfants ont une liste de courses ; désactivé dans une nouvelle famille, les familles qui utilisaient déjà WuselWall le gardent activé) et **Calendrier pour les enfants** (si les enfants voient leurs propres rendez-vous d’aujourd’hui et des trois jours suivants ; activé, et désactivé ils ne voient qu’aujourd’hui). Les deux valent aussi sur la tablette pour tous tant que personne n’a touché son prénom ; ce qu’ils changent là et sur le mur est décrit sous [Courses et calendrier pour les enfants](/fr/guide/wall#kids-switches). La première école permet de choisir la région, modifiable ici.
 - **Tâches et récompenses** : points des obligations et bonus, type initial, vérification, jokers mensuels et approbation des récompenses.
-- **Calendrier et école** : modifications des enfants, affichage mural des nouveaux événements, signalement des changements de cours et matériel à apporter. La vue **Avancés** ajoute **Partage et connexions** : partager le calendrier familial et calendriers externes. Ce groupe contient aussi [Météo et cartes](/fr/settings/services) pour les voyages.
+- **Calendrier et école** : modifications des enfants, affichage mural des nouveaux événements, signalement des changements de cours et matériel à apporter. La vue **Avancés** ajoute **Partage et connexions** : partager le calendrier familial et calendriers externes. Toujours en vue **Avancés**, **Vacances et jours sans école** ouvre les vacances de la famille : vous y [importez avec la région et saisissez les vacances](/fr/school/), les modifiez et les supprimez, même quand l’emploi du temps est désactivé. Ce groupe contient aussi [Météo et cartes](/fr/settings/services) pour les voyages.
 - **Repas** : quel repas est le repas chaud les jours d’école et les jours sans école. Deux boutons, **Déjeuner** et **Dîner**, s’activent chacun à leur tour (par défaut : dîner les jours d’école, déjeuner les jours sans école). Avec les deux activés, le déjeuner et le dîner s’affichent ensemble comme repas principaux du jour sur le mur, dans le plan des repas et sur **Aujourd’hui**, et la question à table se pose aux deux ; avec les deux désactivés, il n’y a pas de repas chaud : la ligne des repas du mur reste vide ce jour-là, la question à table suit le dîner et un repas souhaité va au dîner. Aussi : absence signifiant ne pas manger, prise en compte de la garde pour le déjeuner et repas souhaités.
 - **Rituels** : question à table, notre semaine et compte à rebours, voir [plus bas](#rituals).
 - **Fêtes et saisons** : les décorations du ciel, d’abord **Au fil de l’année** (saisons, vacances, anniversaires), puis les **Jours de fête** (Pâques, Pâques orthodoxes, Fête nationale, Saint-Nicolas, Avent, Noël, Nouvel An).
@@ -40,6 +40,27 @@ Sur une tablette pour tous ou l’écran mural, les parents qui ont touché leur
 <Shot name="settings-tasks" alt="Le groupe Tâches et récompenses avec ses réglages" />
 
 La description sous chaque réglage explique son effet.
+
+## Activer et désactiver des fonctions {#functions}
+
+Toutes les familles n’ont pas besoin de tout. Sous **Paramètres → Famille → Fonctions**, chaque fonction de l’appli a son propre interrupteur, dans les deux vues :
+
+- **Emploi du temps** : emploi du temps, écoles et affaires à apporter
+- **Tâches** : tâches, points et récompenses
+- **Repas** : le plan des repas avec recettes et idées
+- **Liste de courses** : listes de courses et le mode courses
+- **Voyages** : préparer, comparer et faire les valises pour les voyages
+- **Rituels** : question à table, bilan de la semaine, comptes à rebours et souhaits de repas
+- **Météo et cartes** : météo, recherche de lieux, itinéraires et cartes de fournisseurs que vous activez
+- **Siri et assistants** : Siri via Raccourcis Apple et les clés associées
+
+Sous chaque interrupteur, une note dit : « Désactivé : disparaît de tous les écrans. Rien n’est supprimé. » Quand vous désactivez une fonction, son onglet disparaît de l’écran d’accueil et son groupe disparaît des paramètres. Tout ce que vous avez saisi reste enregistré ; réactivez la fonction et tout revient.
+
+Seuls les parents peuvent modifier les fonctions. Le calendrier et Wusel sont toujours là et n’ont pas d’interrupteur. Une nouvelle famille choisit ses fonctions dès sa création, sur une page à part après les membres de la famille ([Créer une famille](/fr/guide/setup#_2-creating-a-new-family)).
+
+Une fonction désactivée disparaît partout : sur **Aujourd’hui**, dans le calendrier, dans la recherche, dans les rappels, sur l’affichage mural et sur l’écran d’accueil des enfants. Un serveur plus ancien que cette version n’a pas encore la section **Fonctions**.
+
+<Shot name="settings-functions" alt="Le groupe Famille avec la section Fonctions et ses interrupteurs" />
 
 ## Rituels {#rituals}
 

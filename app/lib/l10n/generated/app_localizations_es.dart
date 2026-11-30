@@ -2050,6 +2050,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get schoolHolidays => 'Vacaciones y días libres';
 
   @override
+  String get settingsHolidaysSubtitle => 'Impórtalas o escríbelas a mano';
+
+  @override
   String get schoolAddHoliday => 'Añadir vacaciones';
 
   @override
@@ -3417,6 +3420,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Primero elige una región para el colegio.';
 
   @override
+  String get holidaysImportNeedsHouseholdRegion =>
+      'Primero elige la región de la familia (Ajustes → Familia).';
+
+  @override
   String get regionImportTitle => 'Vacaciones escolares';
 
   @override
@@ -4172,6 +4179,52 @@ class AppLocalizationsEs extends AppLocalizations {
       'Puedes invitar a los adultos más adelante.';
 
   @override
+  String get householdFunctionsTitle => '¿Qué queréis que haga WuselWall?';
+
+  @override
+  String get householdFunctionsIntro =>
+      'El calendario y Hoy siempre están. Elegid lo que necesitéis además.';
+
+  @override
+  String get householdFunctionsLater =>
+      'Podéis cambiarlo cuando queráis en Ajustes → Familia → Funciones.';
+
+  @override
+  String get householdFunctionsContinue => 'Continuar';
+
+  @override
+  String get householdFunctionsSaving => 'Guardando…';
+
+  @override
+  String get householdFunctionsFailed =>
+      'No ha funcionado. Vuelve a intentarlo o continúa: puedes cambiarlo más tarde en Ajustes → Familia → Funciones.';
+
+  @override
+  String get householdFunctionsContinueAnyway => 'Continuar de todos modos';
+
+  @override
+  String householdFunctionsAlsoOff(int count, String modules, String required) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$modules necesitan $required y ahora también están desactivados.',
+      one: '$modules necesita $required y ahora también está desactivado.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String householdFunctionsAlsoOn(int count, String module, String required) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$module necesita $required, que ahora también están activados.',
+      one: '$module necesita $required, que ahora también está activado.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String householdDeviceLabel(String owner, String device) {
     return '$owner $device';
   }
@@ -4834,6 +4887,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get shortcutTitle => 'Apps y automatizaciones';
+
+  @override
+  String get shortcutSettingsSubtitle =>
+      'Siri y otras automatizaciones, cada una con su clave';
 
   @override
   String get shortcutIntro =>
@@ -8820,6 +8877,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Para las distancias hace falta un lugar de casa. Una madre o un padre puede indicarlo.';
 
   @override
+  String get tripDiscoverNeedsHomeInFamily =>
+      'Para las distancias hace falta un lugar de casa. Una madre o un padre puede indicarlo en Ajustes → Familia.';
+
+  @override
   String get tripDiscoverOpenServices => 'Ajustes de tiempo y mapas';
 
   @override
@@ -8898,6 +8959,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tripHomeTitle => 'Casa';
+
+  @override
+  String get tripHomeSettingsTitle => 'Casa para los viajes';
+
+  @override
+  String get tripHomeSettingsSubtitle =>
+      'Desde donde se cuentan las distancias';
 
   @override
   String get tripHomeNotSet => 'Sin indicar';
@@ -9578,4 +9646,52 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get errBirthdayEntryInvalid =>
       'No se puede guardar: un nombre de 80 caracteres como mucho, un día que exista y un año de nacimiento desde 1900.';
+
+  @override
+  String get settingsSectionFunctions => 'Funciones';
+
+  @override
+  String get moduleRitualsName => 'Rituales';
+
+  @override
+  String get moduleServicesName => 'Tiempo y mapas';
+
+  @override
+  String get moduleAssistantsName => 'Siri y asistentes';
+
+  @override
+  String get moduleTasksHelp => 'Tareas, puntos y recompensas.';
+
+  @override
+  String get moduleShoppingHelp => 'Listas de la compra y el modo de compra.';
+
+  @override
+  String get moduleMealsHelp => 'El plan de comidas con recetas e ideas.';
+
+  @override
+  String get moduleSchoolHelp => 'Horario, colegios y lo que hay que llevar.';
+
+  @override
+  String get moduleTripsHelp =>
+      'Planificar, comparar y hacer la maleta para los viajes.';
+
+  @override
+  String get moduleRitualsHelp =>
+      'Pregunta en la mesa, repaso de la semana, cuentas atrás y deseos de comida.';
+
+  @override
+  String get moduleServicesHelp =>
+      'Tiempo, búsqueda de lugares, rutas y mapas de proveedores que activáis.';
+
+  @override
+  String get moduleAssistantsHelp =>
+      'Siri mediante Atajos de Apple y sus claves.';
+
+  @override
+  String get moduleOffNote =>
+      'Desactivado: desaparece de todas las pantallas. No se borra nada.';
+
+  @override
+  String get errModuleOff =>
+      'Esta función está desactivada para vuestra familia.';
 }

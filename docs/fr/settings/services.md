@@ -12,6 +12,8 @@ Les services peuvent ajouter :
 
 Vous l’activez sous **Paramètres → Calendrier et école → Partage et connexions → Météo et cartes**. Seuls les parents peuvent le faire. Les autres adultes voient la page et la remarque **Un parent peut modifier cela**.
 
+Météo et cartes peut être désactivé en entier sous **Paramètres → Famille → [Fonctions](/fr/settings/household#functions)**. Votre serveur n’interroge alors plus aucun fournisseur et la page disparaît ; rien n’est supprimé : les fournisseurs, leur ordre et les clés reviennent dès que vous réactivez la fonction.
+
 <Shot name="settings-services" alt="La page Météo et cartes avec le domicile et le fournisseur Open-Meteo, activé, avec le bouton Tester" />
 
 ## Trois promesses {#promises}
@@ -56,6 +58,8 @@ Les fournisseurs avec clé ont été conçus d’après leur documentation, pas 
 En haut de la page figure **Domicile**. Ce lieu sert aux distances dans **Où aller ?** et au temps de trajet. Touchez **Définir**, saisissez le **Nom du lieu** et touchez **Chercher** ; un résultat fixe le lieu. Pour cela, un fournisseur avec **Recherche de lieux** doit être activé. Sans lui, vous saisissez à la main la **Latitude** et la **Longitude**, avec deux décimales.
 
 Le lieu est enregistré arrondi à environ un kilomètre. **Modifier** en définit un nouveau ; **Oublier** fait disparaître les distances jusqu’à ce qu’un nouveau soit défini.
+
+Le même lieu se définit aussi dans **Paramètres → Famille → Domicile pour les voyages**, tant que les voyages sont activés. Cela marche aussi sans **Météo et cartes** ; vous saisissez alors la latitude et la longitude à la main.
 
 ## Saisir une clé {#keys}
 

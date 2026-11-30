@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
-import 'package:wuselwall/features/services/domain/service_models.dart';
+import 'package:wuselwall/features/services/services.dart';
 import 'package:wuselwall/features/trips/application/trip_service_providers.dart';
 import 'package:wuselwall/features/trips/domain/trip_models.dart';
 import 'package:wuselwall/features/trips/domain/trip_plan.dart';

@@ -12,6 +12,17 @@ function join(items: string[], word = "and"): string {
 
 const points = (n: number) => (n === 1 ? "1 point" : `${n} points`);
 
+// The functions as the app names them (the modules' names in app_en.arb).
+const MODULE_NAMES_EN: Record<string, string> = {
+  tasks: "Tasks",
+  shopping: "Shopping list",
+  meals: "Meals",
+  school: "Timetable",
+  trips: "Trips",
+  rituals: "Rituals",
+  services: "Weather and maps",
+};
+
 export const SHORTCUTS_EN: ShortcutMessages = {
   locale: "en-GB",
   today: "today",
@@ -24,6 +35,16 @@ export const SHORTCUTS_EN: ShortcutMessages = {
     "This shortcut is no longer valid. Create a new key in WuselWall under Settings → Siri and Shortcuts.",
   rateLimited:
     "This shortcut has added enough for today. It works again tomorrow.",
+  switchedOff:
+    "Siri and assistants are switched off for this family. A parent can switch them on again in WuselWall under Settings → Family → Functions.",
+  moduleOff: (module) => {
+    const name = Object.hasOwn(MODULE_NAMES_EN, module)
+      ? MODULE_NAMES_EN[module]
+      : null;
+    return name
+      ? `The function “${name}” is switched off for this family. A parent can switch it on again in WuselWall under Settings → Family → Functions.`
+      : "This function is switched off for this family. A parent can switch it on again in WuselWall under Settings → Family → Functions.";
+  },
   unknownAction: "WuselWall does not know this shortcut.",
   failed: "That did not work. Please try again later.",
   textRequired: "The shortcut sent no text.",

@@ -300,6 +300,37 @@ days, route 30 days, map 30 days, forecast 3 hours) in `app.service_cache`, whic
 facts and no household. A provider declares how many calls an hour and a day are polite; the
 server counts and stops (`service_limit`).
 
+### Switching the module off (ADR-024)
+
+*2026-11-29, issue #352, migration `20261130116000_module_services.sql`, pgTAP
+`370_module_services.test.sql`.* Wetter und Karten is the module `services`; a guardian
+switches it off under Einstellungen → Familie → Funktionen (`module.services`). Off, no
+provider is called for that household and nothing is deleted.
+
+- **Guarded**: `app.service_provider` (`app.module_guard`: writes refused with `WW-MOD-001`,
+  the household's devices read no row, so `api.service_providers` is empty and
+  `api.service_provider_set` fails) and `app.service_secret` (the guard's trigger only: no
+  device role reads or writes it at all, and it keeps having no policy for one). The keys and
+  the order stay stored and are back when the module is switched on.
+- **The door refuses**: `api.service_request` checks `app.require_module('services')` after
+  the actor check, because it reads the providers as their owner. The `services` and `trips`
+  Edge Functions turn that refusal into a runner without providers (`servicesOff`): every ask
+  answers `service_off`, as for a family without an enabled provider, and neither the keys nor
+  the cache are read. Discovery in the trips still ranks the bundled catalogue, without weather.
+  `api.service_secrets` answers no key for such a household (a second lock); a call counter
+  (`api.service_report`) is refused by the guard.
+- **Not guarded**: `app.service_cache`. It has no household (public facts shared by the whole
+  server), so no family's switch can decide over it, and no device role reads it. The
+  catalogue of providers (action `catalogue`) is the server's own static list and contacts
+  nobody; the app does not ask for it while the module is off.
+- **Kept**: the export still carries `service_provider` (never `service_secret`). There is no
+  job of this module. Deleting a household with the module off takes the rows along.
+- **App**: `servicesOnProvider` (server offers it and the module is on) gates the catalogue,
+  the household's states, `serviceOffersProvider` and the place search, so a trip's forecast,
+  route, map and place search get nothing without asking the server. The home place on the
+  page belongs to the trips (`app.trip_home`) and reaches the page through the slot
+  `servicesPageSectionSlot`, filled by the trips' manifest.
+
 ## Data and contract
 
 `api_version` stays 1: everything is additive. Feature flags `services` and `trips`. An older
@@ -436,6 +467,46 @@ The ways in, all in the adult register and only on a server that announces `trip
 - from 600 logical pixels a small luggage button above the calendar's *Neuer Termin*, like
   the tradition button (an app-bar action did not fit a 320-pixel toolbar);
 - *Wetter und Karten* in Einstellungen → Kalender und Schule, among the connections.
+
+## Switching the module off (ADR-024, 2026-11-30)
+
+Trips are the module `trips` ([ADR-024](adr/ADR-024-modules.md)); a guardian switches them
+off under Einstellungen → Familie → Funktionen (`module.trips`, issue #350). Off hides, it
+deletes nothing; on again, everything is back. Migration
+`20261130114000_module_trips.sql`, pgTAP `360_module_trips.test.sql`.
+
+- **Guarded** (`app.module_guard`): `app.trip`, `trip_member`, `trip_entry`, `trip_combo`,
+  `trip_combo_entry`, `trip_check` and `trip_home`. While off, the household's devices read none
+  of them (`api.trips`, `api.trip_entries`, `api.trip_combos`, `api.trip_checks`,
+  `api.trip_home` are empty) and every `api.trip_*` write fails with `WW-MOD-001`
+  (`module_off`). The export still carries them. Deleting the household takes them along.
+- **Not guarded: the trip's calendar entry.** `app.event` is core; a planned or fixed trip's
+  all-day entry stays in the calendar, on the wall and in the ICS feed as it was. It stays **read-only**: `app.trip_event_guard` and
+  `app.trip_override_guard` are unchanged, so `api.event_save`, `api.event_delete` and the
+  overrides still refuse it with `trip_event`, and the editor shows its notice without *Reise
+  öffnen*. This is the smallest safe choice: the entry cannot drift from its trip while
+  nobody sees the trip, and on again the trip finds it as it left it. A family that wants the
+  entry gone switches trips on and removes it in the trip (or makes the trip an idea).
+- **Edge Function `trips`**: acts as the caller, so `discover` sees no idea and no home place
+  while off; `windows` reads only the calendar and the school's holidays. No job belongs to
+  the module, and no function of another module or of core reads its tables, so nothing was
+  redefined.
+- **The app**: `tripsOnProvider` (the server announces `trips` and the module is on) gates
+  every provider of the module: the trips, entries, combinations, checks, the home place, the
+  windows and discovery answer their empty value without a request; `tripsOfferedProvider`
+  includes it, so the Today card and line, the countdown's trip, the calendar's luggage
+  button, the *Reise planen* tile and the calendar file's *Zur Reise hinzufügen* disappear,
+  and a trip's entry opens the editor's notice instead of the trip.
+- **Uses `services`**: with *Wetter und Karten* off (`module.services`), the trip pages ask no
+  service and show none: no forecast, climate, route or map picture
+  (`tripServiceOffersProvider`), no place search in the trip's sheet, and the discovery page's
+  wishes name no service and offer no way to set one up.
+- **Uses `shopping`**: declared in the manifest, but the trips import nothing of the shopping
+  list today.
+- A profile is deleted only with its household. If one were deleted on its own while trips is
+  off, its name on a trip, entry, combination or tick (`on delete set null`) would be a
+  cascaded update, which the guard refuses (`app.module_guard_row` lets only cascaded deletes
+  through).
 
 ## As built (2026-11-15)
 

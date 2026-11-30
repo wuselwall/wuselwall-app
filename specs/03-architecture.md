@@ -156,29 +156,84 @@ publisher is GitHub Pages at `docs.wuselwall.app`; see [ADR-019](adr/ADR-019-web
 
 ## Module boundaries
 
-The same six bounded contexts as before, now expressed as groups of tables, views and
-functions in the database (prefixed by module: `app.shopping_item`,
-`api.shopping_add_item`) plus the matching `features/` folder in the app:
+[ADR-024](adr/ADR-024-modules.md) (2026-11-29) draws the boundaries. The app is **core** plus
+**modules**; a module is a feature a family can switch off, compiled in and written by the
+project.
 
-| Module | Owns | May read from | Never touches |
+| | Folders of `app/lib/features` | Requires | Uses when on |
 |---|---|---|---|
-| `identity` | household, members, devices, PINs, audit log | — | anything |
-| `calendar` | calendars, events, occurrences, feed tokens, the composed occurrence read model | `identity`, `school` (read-only, for projection) | tasks, meals |
-| `school` | schools, bell times, terms, subjects, timetables, lessons, exceptions, holidays | `identity` | calendar, tasks, meals, shopping |
-| `tasks` | task definitions, instances, points ledger, rewards, streaks, badges | `identity` | calendar, meals |
-| `meals` | recipes, ingredients, meal plan entries | `identity` | tasks |
-| `shopping` | lists, items, catalogue, store layouts | `identity`, `meals` (read-only, for generation) | tasks, calendar |
+| core | `account`, `birthdays`, `board`, `calendar`, `home`, `household`, `identity`, `invitations`, `kid`, `region`, `reminders`, `search`, `settings`, `setup`, `system`, `today`, `wusel` | | |
+| `tasks` (Ämtli) | `tasks` | – | – |
+| `shopping` (Einkaufen) | `shopping` | – | – |
+| `meals` (Essen) | `meals` | – | `shopping` |
+| `school` (Stundenplan) | `school` | – | – |
+| `trips` (Reisen) | `trips` | – | `services`, `shopping` |
+| `rituals` (Rituale) | `rituals` | – | `meals`, `tasks`, `trips` |
+| `services` (Wetter und Karten) | `services` | – | – |
+| `assistants` (Siri und Assistenten) | `shortcuts` | – | – |
 
-`school` is a *source*, not a peer: it never writes an event and never learns that a
-calendar exists. The calendar's occurrence read model (an Edge Function using the shared
-recurrence code) asks it for projected lessons for a window and merges them with expanded
-events (see [05](05-module-calendar.md#occurrence-sources)). The same seam takes imported
-ICS feeds in M2.
+The table's source is `scripts/module-boundaries.json`. The rules, checked by
+`scripts/module-boundaries.test.mjs` in CI's `scripts` check:
 
-Cross-module effects stay inside one transaction: "meal plan generated shopping items" is
-`api.meals_commit_plan` calling the shopping module's internal function
-(`app.shopping_add_generated`), not a client making two calls. Internal functions live in
-`app` and are not callable from outside.
+- A module imports core, itself, and the modules it names under requires or uses. Nothing else.
+- Of a module it requires or uses, a module imports only that module's **public file**,
+  `features/<folder>/<id>.dart` (for example `features/meals/meals.dart`, and
+  `features/shortcuts/assistants.dart` for `assistants`). Every module has one; it exports
+  exactly what the modules that use it need, by name (`export … show …`), and nothing more.
+  An import of any other file of another module fails the boundary test, with the public file
+  to use instead (since 2026-12-01). `app/lib/app`, `app/lib/demo` and the tests may import
+  any file.
+- Core never imports a module: a shell declares **slots** (`ModuleSlot<T>`,
+  `app/lib/core/modules/family_module.dart`) and shows what the enabled modules put into them
+  (`ref.slot(...)`); it names no module. A module's manifest (`FamilyModule` in
+  `features/<folder>/<id>_module.dart`) lists its contributions; `app/lib/app/modules.dart`
+  is the one list of manifests and holds `enabledModulesProvider`.
+- The shells and their slot files (`features/<shell>/application/<shell>_slots.dart`): the
+  adult home (`home_slots.dart`: its tabs), Today (`today_slots.dart`), the calendar
+  (`calendar_slots.dart`), the wall (`board_slots.dart`), the kid home and the simple view
+  (`kid_slots.dart`), search (`search_slots.dart`), reminders (`reminder_slots.dart`), Wusel
+  (`wusel_slots.dart`), Settings (`settings_slots.dart`) and the family's holidays
+  (`region/application/holiday_slots.dart`). Two modules' pages have slots of their own for
+  the modules they meet: the meal page (`meals_slots.dart`, filled by the rituals) and
+  Wetter und Karten (`services_slots.dart`, filled by the trips' home place). What a module
+  puts into a shell lives in `features/<module>/contributions/<shell>.dart`
+  (`final List<Contribution<Object?>> <module><Shell>Contributions = [...]`), spread into
+  its manifest.
+- A module's pages are its `<id>_routes.dart`, listed as `FamilyModule.routes`; the router
+  takes the core's routes and those of the enabled modules, and swaps them when a switch
+  changes. A link to a page of a module that is off goes home, as does a link no page knows
+  (signed out: the front door). A core screen opens a module's page only through something
+  the module contributed (a getting-started step, a settings row).
+- Holidays (public holidays and Ferien) are core data in `features/region`
+  (`householdHolidaysProvider`, `HolidaysRepository`, the family's holidays page): the
+  calendar, the sky's Ferien ribbon and Vorfreude read them whatever is switched off.
+- `app/lib/core` imports no feature. `app/lib/app` may name all of them.
+- `scripts/module-boundaries.allow.json` held the imports that broke a rule when ADR-024
+  arrived. It is empty since 2026-11-30 and stays empty (the test fails on any entry): a new
+  need between a shell and a module is a slot, between two modules a contract or an
+  event.
+
+Two modules meet through a **contract** (one asks, the other answers, in one transaction) or
+an **event** (one announces, anyone may listen), never through each other's tables, providers
+or widgets. On the server a contract is an internal function in `app`, not callable from
+outside: "the meal plan puts ingredients on the list" is the meal plan calling the shopping
+module's intake, not a client making two calls and not the meal plan writing shopping rows
+(today it still does; #345).
+
+On the server a module is a group of tables, views and functions prefixed by its name
+(`app.shopping_item`, `api.shopping_add_item`). `school` stays a *source*, not a peer: it
+never writes an event and never learns that a calendar exists. The calendar's occurrence read
+model asks it for projected lessons for a window and merges them with expanded events (see
+[05](05-module-calendar.md#occurrence-sources)); the same seam takes imported ICS feeds.
+
+The household switch is the setting `module.<id>` ([21](21-household-settings.md#functions),
+migration `20261130100000_modules.sql`, feature `modules`). On the server a module puts each of
+its tables under the switch with `app.module_guard('app.<table>', '<module>')`: while the
+household's module is off, a row trigger refuses writes with `WW-MOD-001` (hint `module_off`)
+and a restrictive policy leaves the household's devices nothing to read; the data stays and the
+service role still reads it. `app.module_on(household, module)` is for jobs, which skip such
+households, and `app.require_module(module)` for a function that touches no guarded table.
+`app.module_table` records the owner of each guarded table.
 
 ## Cross-cutting concerns
 

@@ -66,10 +66,10 @@ for (const [lang, labels] of Object.entries(SCHOOL_IMPORT)) Object.assign(T[lang
 
 // The groups of Einstellungen (the top page) and the rows inside them.
 const SETTINGS_GROUPS = {
-  de: { gPersonal: 'Persönlich', gFamily: 'Familie', gTasks: 'Aufgaben & Belohnungen', gRituals: 'Rituale', gDevices: 'Geräte', gAccount: 'Konto & Sicherheit', gHelp: 'Hilfe & Info', members: 'Mitglieder', familyProfile: 'Familienprofil' },
-  en: { gPersonal: 'Personal', gFamily: 'Family', gTasks: 'Tasks & rewards', gRituals: 'Rituals', gDevices: 'Devices', gAccount: 'Account & security', gHelp: 'Help & about', members: 'Members', familyProfile: 'Family profile' },
-  fr: { gPersonal: 'Personnel', gFamily: 'Famille', gTasks: 'Tâches et récompenses', gRituals: 'Rituels', gDevices: 'Appareils', gAccount: 'Compte et sécurité', gHelp: 'Aide et infos', members: 'Membres', familyProfile: 'Profil de la famille' },
-  es: { gPersonal: 'Personal', gFamily: 'Familia', gTasks: 'Tareas y recompensas', gRituals: 'Rituales', gDevices: 'Dispositivos', gAccount: 'Cuenta y seguridad', gHelp: 'Ayuda e información', members: 'Miembros', familyProfile: 'Perfil de la familia' },
+  de: { gPersonal: 'Persönlich', gFamily: 'Familie', gTasks: 'Aufgaben & Belohnungen', gRituals: 'Rituale', gDevices: 'Geräte', gAccount: 'Konto & Sicherheit', gHelp: 'Hilfe & Info', members: 'Mitglieder', familyProfile: 'Familienprofil', functions: 'Funktionen' },
+  en: { gPersonal: 'Personal', gFamily: 'Family', gTasks: 'Tasks & rewards', gRituals: 'Rituals', gDevices: 'Devices', gAccount: 'Account & security', gHelp: 'Help & about', members: 'Members', familyProfile: 'Family profile', functions: 'Functions' },
+  fr: { gPersonal: 'Personnel', gFamily: 'Famille', gTasks: 'Tâches et récompenses', gRituals: 'Rituels', gDevices: 'Appareils', gAccount: 'Compte et sécurité', gHelp: 'Aide et infos', members: 'Membres', familyProfile: 'Profil de la famille', functions: 'Fonctions' },
+  es: { gPersonal: 'Personal', gFamily: 'Familia', gTasks: 'Tareas y recompensas', gRituals: 'Rituales', gDevices: 'Dispositivos', gAccount: 'Cuenta y seguridad', gHelp: 'Ayuda e información', members: 'Miembros', familyProfile: 'Perfil de la familia', functions: 'Funciones' },
 };
 for (const [lang, labels] of Object.entries(SETTINGS_GROUPS)) Object.assign(T[lang], labels);
 // The calendar bar's view menu (its tooltip), where the bar has no room for the view buttons.
@@ -384,6 +384,8 @@ const shots = [
   // A member's page (Family, Members, the daughter's row) and the family profile, the latter in the Advanced view.
   { name: 'settings-member', scenario: 'adult', viewport: PHONE, steps: async (p, t) => { await press(p, t.settings); await openGroup(p, t.gFamily); await tapAny(p, t.members, { exact: false }); await scrollUntil(p, t.daughter, { any: true }); await tapAny(p, t.daughter, { exact: false }); } },
   { name: 'settings-family', scenario: 'adult', viewport: PHONE, steps: async (p, t) => { await press(p, t.settings); await showAdvanced(p, t); await openGroup(p, t.gFamily); await tapAny(p, t.familyProfile, { exact: false }); } },
+  // The Familie group, scrolled to its Funktionen section (ADR-024): one switch per function.
+  { name: 'settings-functions', scenario: 'adult', viewport: PHONE, steps: async (p, t) => { await press(p, t.settings); await openGroup(p, t.gFamily); await scrollToHeading(p, t.functions, 110); await p.mouse.move(0, 0); await settle(p); } },
   { name: 'settings-sign-in', scenario: 'adult', viewport: PHONE, steps: async (p, t) => { await press(p, t.settings); await showAdvanced(p, t); await openGroup(p, t.gAccount); await scrollUntil(p, t.setPassword); } },
   // A guardian's phone approves new devices (pair-approve); the code is the way for an older device.
   { name: 'settings-code', scenario: 'adult', viewport: PHONE, steps: async (p, t) => { await press(p, t.settings); await showAdvanced(p, t); await openGroup(p, t.gDevices); await scrollUntil(p, t.oldCode); await tapAny(p, t.oldCode); await p.getByRole('textbox', { name: t.deviceName }).fill(t.kitchenTablet); await press(p, t.createCode); } },
@@ -396,6 +398,8 @@ const shots = [
     await p.getByText(warning[lang]).waitFor({ state: 'visible' });
   } },
   { name: 'new-family', scenario: 'newfamily', viewport: PHONE },
+  // The choice of functions after H2, once on the phone that created the family (specs/20 "Choosing the functions").
+  { name: 'functions-choice', scenario: 'adult', viewport: PHONE, query: 'functions=1' },
   // The new device's pairing screen, reached from the front door.
   { name: 'pair-device', scenario: 'setup', viewport: PHONE, steps: async (p, t) => press(p, t.pairFront) },
   // A guardian's phone: enter the code the new device shows, then review it before approving.

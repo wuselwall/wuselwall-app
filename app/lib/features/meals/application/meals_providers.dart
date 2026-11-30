@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/core/realtime/household_channel.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/meals/data/meals_repository.dart';
@@ -28,9 +29,14 @@ final mealsWeekProvider = NotifierProvider<MealsWeekNotifier, DateTime>(
   MealsWeekNotifier.new,
 );
 
+/// Whether the family has the meal plan on (ADR-024). While it is off, the providers
+/// below answer with nothing and never ask the server.
+bool _mealsOn(Ref ref) => ref.watch(moduleOnProvider('meals'));
+
 /// The week's entries, from Monday to Sunday. Refetched on the `meals` topic.
 final mealEntriesProvider = FutureProvider.autoDispose
     .family<List<MealEntry>, DateTime>((ref, weekStart) async {
+      if (!_mealsOn(ref)) return const [];
       _refreshOnMeals(ref);
       final to = DateTime(weekStart.year, weekStart.month, weekStart.day + 6);
       return (await ref
@@ -41,6 +47,7 @@ final mealEntriesProvider = FutureProvider.autoDispose
 
 /// Every recipe of the household with its ingredients. Refetched on the `meals` topic.
 final recipesProvider = FutureProvider.autoDispose<List<Recipe>>((ref) async {
+  if (!_mealsOn(ref)) return const [];
   _refreshOnMeals(ref);
   return (await ref.watch(mealsRepositoryProvider).recipes()).unwrap();
 });
@@ -50,6 +57,7 @@ final recipesProvider = FutureProvider.autoDispose<List<Recipe>>((ref) async {
 final mealHistoryProvider = FutureProvider.autoDispose<List<MealHistoryEntry>>((
   ref,
 ) async {
+  if (!_mealsOn(ref)) return const [];
   _refreshOnMeals(ref);
   return (await ref.watch(mealsRepositoryProvider).history()).unwrap();
 });

@@ -2,6 +2,8 @@
 
 Les menus répondent à « Qu’est-ce qu’on mange ? » et alimentent la liste de courses.
 
+Si votre famille n’a pas besoin de menus, les parents les désactivent dans **Paramètres → Famille → Fonctions**. Rien n’est supprimé : réactivez **Repas** et le menu et les recettes reviennent.
+
 <Shot name="meals-week" alt="Les repas prévus pour la semaine" wide />
 
 ## Prévoir la semaine {#planning-the-week}
@@ -38,7 +40,7 @@ WuselWall utilise les présences et les horaires de garde. Une personne absente 
 
 ## Remplir la liste de courses {#filling-the-shopping-list}
 
-L’aperçu indique les ingrédients nécessaires, leur repas et ceux déjà sur la liste. Ajoutez-les à la [liste de courses](/fr/shopping/add). Une simple note n’a pas d’ingrédients ; une recette en a. Les articles indiquent leur provenance dans le menu et le repas concerné.
+L’aperçu indique les ingrédients nécessaires, leur repas et ceux déjà sur la liste. Ajoutez-les à la [liste de courses](/fr/shopping/add). Une simple note n’a pas d’ingrédients ; une recette en a. Le bouton n’apparaît que si la **Liste de courses** est activée. Les articles indiquent leur provenance dans le menu et le repas concerné.
 
 ### Exemple : des pâtes mercredi
 

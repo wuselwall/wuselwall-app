@@ -131,7 +131,7 @@ test('the committed sources are valid, cover the home country of every language 
 });
 
 test('every picture of a dish is one the app has', () => {
-  const keys = read('app/lib/features/rituals/domain/meal_icons.dart').match(/const mealIconKeys = \[([^;]*)\];/)[1].match(/'([a-z_]+)'/g).map((k) => k.slice(1, -1));
+  const keys = read('app/lib/features/meals/domain/meal_icons.dart').match(/const mealIconKeys = \[([^;]*)\];/)[1].match(/'([a-z_]+)'/g).map((k) => k.slice(1, -1));
   const { json } = load();
   for (const c of Object.values(json.countries)) for (const d of c.dishes) assert.ok(keys.includes(d.icon), `unknown picture "${d.icon}"`);
 });

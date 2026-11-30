@@ -2,6 +2,8 @@
 
 Les parents saisissent l’emploi du temps ; chaque enfant consulte sa semaine et les changements. L’écran de cuisine les affiche aussi.
 
+Si votre famille n’a pas besoin d’emploi du temps, un parent le désactive sous [Paramètres → Famille → Fonctions](/fr/settings/household). Il disparaît alors de tous les écrans, avec la liste des affaires à emporter et le rappel de la veille. Rien n’est supprimé : réactivé, tout revient.
+
 <Shot name="school-week" alt="L’emploi du temps d’un enfant avec un cours annulé et un remplacement" wide />
 
 ## Configurer l’école {#setting-up}
@@ -48,7 +50,7 @@ Vous pouvez continuer sans région ; il n’y a alors aucun jour férié automat
 
 Les **jours fériés** s’appliquent automatiquement. Le jour est sans cours, son nom apparaît dans l’en-tête et les repas le traitent comme un jour libre.
 
-Pour les **vacances scolaires**, touchez **Importer les vacances scolaires** dans les vacances et jours libres. L’aperçu couvre les **18 prochains mois**.
+Pour les **vacances scolaires**, touchez **Importer les vacances scolaires** dans les vacances et jours libres. L’aperçu couvre les **18 prochains mois**. La même liste se trouve sous **Paramètres → Calendrier et école → Vacances et jours sans école** (en vue **Avancés**), avec les vacances de toutes les écoles. Les vacances appartiennent au calendrier : même quand l’emploi du temps est désactivé dans les [fonctions](/fr/settings/household#functions), vous les y saisissez, modifiez et supprimez, et vous les importez avec la région de la famille.
 
 <Shot name="holiday-import" alt="L’aperçu des vacances à importer et des périodes déjà importées" />
 

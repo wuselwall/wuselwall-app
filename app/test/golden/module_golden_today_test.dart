@@ -1,0 +1,10 @@
+// A reference picture of Heute (the adult Today tab) for every combination of the modules
+// that show on it (issue #355, ADR-024), German, light, at 390 px wide and tall enough
+// for the whole page. Update with:
+//   flutter test --update-goldens test/golden/module_golden_today_test.dart
+import '../support/module_golden.dart';
+import '../support/module_matrix.dart';
+
+void main() {
+  moduleGoldenSuite(todayScreen);
+}

@@ -6,6 +6,7 @@ import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/core/error/result.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
+import 'package:wuselwall/core/links/open_links.dart';
 import 'package:wuselwall/core/ui/content_width.dart';
 import 'package:wuselwall/core/ui/empty_view.dart';
 import 'package:wuselwall/core/ui/snackbars.dart';
@@ -17,7 +18,6 @@ import 'package:wuselwall/features/trips/domain/trip_models.dart';
 import 'package:wuselwall/features/trips/ui/trip_date_field.dart';
 import 'package:wuselwall/features/trips/ui/trip_entry_dialogs.dart';
 import 'package:wuselwall/features/trips/ui/trip_labels.dart';
-import 'package:wuselwall/features/trips/ui/trip_links.dart';
 import 'package:wuselwall/features/trips/ui/trip_price_input.dart';
 
 /// Adding or changing one entry of a trip (`Routes.tripEntryPath`).

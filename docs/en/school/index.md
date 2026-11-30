@@ -2,6 +2,8 @@
 
 The timetable shows each child their week: which lessons, which subjects and what is different. Adults maintain it. The kitchen wall displays it.
 
+If your family has no use for a timetable, a parent switches it off under [Settings → Family → Functions](/en/settings/household). It is then gone from every screen, the packing list and the evening reminder included. Nothing is deleted: switched on again, everything is back.
+
 <Shot name="school-week" alt="A child's timetable for the week, with a cancelled lesson and a substitute" wide />
 
 ## Setting up
@@ -50,7 +52,7 @@ If you tap **Continue without a region**, the region stays empty. Then there are
 
 **Public holidays** come automatically from the region. You do not have to import anything: on a public holiday the school day is free, the day's header in the week shows "Public holiday · …", and the warm meal counts a free day like a weekend.
 
-**School holidays** you bring in with **Import school holidays** under **Holidays and free days**. The preview shows the school holidays of the next 18 months for the school's region.
+**School holidays** you bring in with **Import school holidays** under **Holidays and free days**. The preview shows the school holidays of the next 18 months for the school's region. The same list is under **Settings → Calendar & school → Holidays and free days** (in the **Advanced** view), there with the holidays of every school. Holidays belong to the calendar: even while the timetable is switched off under [Functions](/en/settings/household#functions), you enter, change and delete them there and import them with the family’s region.
 
 <Shot name="holiday-import" alt="Import school holidays: the preview of the school holidays, with ticks and the word imported" />
 

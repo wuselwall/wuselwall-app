@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:wuselwall/core/error/failure.dart';
 import 'package:wuselwall/core/error/result.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
+import 'package:wuselwall/features/region/data/holidays_repository.dart';
 import 'package:wuselwall/features/school/data/proposals_repository.dart';
 import 'package:wuselwall/features/school/data/scan_repository.dart';
 import 'package:wuselwall/features/school/data/school_repository.dart';
@@ -578,6 +579,78 @@ class FakeSchoolRepository implements SchoolRepository {
 }
 
 /// In-memory proposals: serves [open] and records every verdict.
+/// The core holiday read (ADR-024) of the same in-memory backend: whatever holidays
+/// [school] holds, so a test that gives the school fake holidays sees them everywhere.
+class FakeHolidaysRepository implements HolidaysRepository {
+  FakeHolidaysRepository(this.school);
+
+  /// Where the holidays live, as the server's one table: the school's data reads them too.
+  final FakeSchoolRepository school;
+  final saves = <HolidayRecord>[];
+  final deletes = <String>[];
+  final actors = <String?>[];
+  var _next = 0;
+
+  @override
+  Future<Result<List<HolidayRecord>>> holidays() async =>
+      Ok(school.data.holidays);
+
+  @override
+  Future<Result<String>> saveHoliday({
+    required String? actor,
+    required HolidayRecord holiday,
+  }) async {
+    actors.add(actor);
+    saves.add(holiday);
+    final id = holiday.id.isEmpty ? 'holiday-new-${_next++}' : holiday.id;
+    final saved = HolidayRecord(
+      id: id,
+      schoolId: holiday.schoolId,
+      name: holiday.name,
+      startsOn: holiday.startsOn,
+      endsOn: holiday.endsOn,
+      kind: holiday.kind,
+      source: holiday.source,
+    );
+    _set(
+      [
+        for (final h in school.data.holidays)
+          if (h.id != id) h,
+        saved,
+      ]..sort((a, b) => a.startsOn.compareTo(b.startsOn)),
+    );
+    return Ok(id);
+  }
+
+  @override
+  Future<Result<void>> deleteHoliday({
+    required String? actor,
+    required String id,
+  }) async {
+    actors.add(actor);
+    deletes.add(id);
+    _set([
+      for (final h in school.data.holidays)
+        if (h.id != id) h,
+    ]);
+    return const Ok(null);
+  }
+
+  void _set(List<HolidayRecord> holidays) {
+    final d = school.data;
+    school.data = SchoolData(
+      schools: d.schools,
+      periods: d.periods,
+      terms: d.terms,
+      subjects: d.subjects,
+      timetables: d.timetables,
+      lessons: d.lessons,
+      exceptions: d.exceptions,
+      holidays: holidays,
+    );
+  }
+}
+
 class FakeProposalsRepository implements ProposalsRepository {
   FakeProposalsRepository({List<ProposalRecord>? open}) : open_ = open ?? [];
 

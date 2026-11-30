@@ -9,6 +9,8 @@ import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/ui/async_value_view.dart';
 import 'package:wuselwall/core/ui/emoji_picture.dart';
 import 'package:wuselwall/features/birthdays/application/birthday_list_providers.dart';
+import 'package:wuselwall/features/birthdays/domain/birthday_dates.dart'
+    show ageOn;
 import 'package:wuselwall/features/birthdays/ui/birthday_text.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart' show isoWeekOf;
@@ -17,13 +19,12 @@ import 'package:wuselwall/features/board/ui/board_primitives.dart'
     show MemberDot;
 import 'package:wuselwall/features/calendar/application/calendar_providers.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
+import 'package:wuselwall/features/calendar/domain/event_icons.dart';
 import 'package:wuselwall/features/calendar/ui/calendar_month_layout.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
-import 'package:wuselwall/features/rituals/domain/countdown.dart' show ageOn;
-import 'package:wuselwall/features/rituals/domain/event_icons.dart';
-import 'package:wuselwall/features/school/application/school_providers.dart';
-import 'package:wuselwall/features/school/domain/school_models.dart';
+import 'package:wuselwall/features/region/application/holiday_providers.dart';
+import 'package:wuselwall/features/region/domain/holiday_models.dart';
 
 /// The smallest edge of a day's tap target (specs/17).
 const _minTap = 48.0;
@@ -58,8 +59,7 @@ class CalendarMonthView extends ConsumerWidget {
     final occurrences = ref.watch(monthOccurrencesProvider(window));
     final members = ref.watch(membersProvider).value ?? const <Member>[];
     final schoolHolidays =
-        ref.watch(schoolDataProvider).value?.holidays ??
-        const <HolidayRecord>[];
+        ref.watch(householdHolidaysProvider).value ?? const <HolidayRecord>[];
     final today = ref.watch(nowProvider.select(dateOnly));
     // The last month stays, dimmed, while the next one loads.
     return AsyncValueView(

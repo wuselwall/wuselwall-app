@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 
 /// One destination of the adult home (specs/09 "Screens by register"): its tab, its app
@@ -13,6 +14,7 @@ class HomeSection {
     this.bottom,
     this.appBar,
     this.fab,
+    this.badge,
   });
 
   final IconData icon;
@@ -31,6 +33,10 @@ class HomeSection {
   )?
   appBar;
   final Widget Function(BuildContext context)? fab;
+
+  /// A count on the destination's icon, such as what waits for a guardian; zero shows
+  /// none.
+  final int Function(WidgetRef ref)? badge;
 }
 
 /// Whether a section's app bar has room for the title next to its controls: 900 logical

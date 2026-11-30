@@ -307,7 +307,7 @@ const sets = {
   },
   // Dishes: the pictures of recipes, meal suggestions and meal wishes (specs/27
   // "Wunschessen"); meal_wish.icon_key, and the icon_key app.meal_icon_for() picks from a
-  // title. app/lib/features/rituals/domain/meal_icons.dart lists them.
+  // title. app/lib/features/meals/domain/meal_icons.dart lists them.
   meals: {
     pizza: 'Pizza/Flat/pizza_flat.svg', pasta: 'Spaghetti/Flat/spaghetti_flat.svg',
     pancakes: 'Pancakes/Flat/pancakes_flat.svg', waffle: 'Waffle/Flat/waffle_flat.svg',

@@ -234,6 +234,38 @@ supermarket availability, meal-plan templates, AI meal suggestion. FR-3.8 (sugge
 history, "not cooked in 60 days") is the highest-value follow-up and needs no AI at all —
 just a query.
 
+## Switching the module off (ADR-024, 2026-11-30)
+
+The meal plan is the module `meals` (Essen); a guardian switches it with `module.meals`
+under Einstellungen → Familie → Funktionen. Off hides it and deletes nothing.
+
+- **Guarded** (migration `20261130112000_module_meals.sql`, `app.module_guard`):
+  `app.recipe`, `app.recipe_ingredient` and `app.meal_plan_entry`. While off, the
+  household's devices read none of their rows (`api.recipes`, `api.recipe_ingredients`,
+  `api.meal_plan_entries` and `api.meal_history` come back empty, so an older app shows an
+  empty plan), and every write (`recipe_save`, `recipe_delete`, `meal_set`, `meal_clear`,
+  `meal_move`, `meal_eating_set`) is refused with `WW-MOD-001`.
+- **Left out while off**, by readers that act as the owner: the assistant's and Siri's
+  context (`app.key_context`: the parts `meals` and `recipes` answer with empty lists) and
+  the week review (`api.week_review`: no meals, no "cooked" or "wish on the table"
+  highlight). The week board reads the plan with the caller's JWT and finds nothing. The
+  household export still carries the plan.
+- **Not guarded**: `app.meal_wish` and `app.tradition_meal` belong to the rituals module
+  (Wunschessen, traditions), even though they point at a meal or a recipe; the shopping
+  seam (`api.meal_shopping_preview`, `api.meal_shopping_generate`, `app.meal_shopping_rows`,
+  `app.shopping_item.source_meal_entry_ids`) is the shopping module's intake contract
+  (#345).
+- **Cascades pass while off**: deleting the household takes the plan along, and a
+  cascade's `ON DELETE SET NULL` (forgetting a shopping tile that a recipe names, deleting a
+  member who is a meal's cook) clears the reference, because the guard lets writes from a
+  cascade through (pgTAP `350_module_meals`).
+- **In the app** the module's reads (`mealEntriesProvider`, `recipesProvider`,
+  `mealHistoryProvider`) answer with nothing and never ask the server while it is off. The
+  plan offers **Einkaufsliste füllen** only while the shopping module is on. What the
+  rituals show in the plan (the wishes above the week, a tradition's meal on its day, "Wunsch
+  von …" on a meal) comes through the plan's slots (`features/meals/application/meals_slots.dart`)
+  and is absent while the rituals are off.
+
 ---
 
 # Shopping List (A4)
@@ -530,3 +562,50 @@ appears → adjust → commit.
 items including four kinds of flour into the list, the human has to weed it, and after
 two attempts the feature is never used again. The preview is the difference between a
 feature that works and one that is technically present.
+
+**Through the intake (2026-11-29, ADR-024, issue #345).** Step 4 no longer writes shopping
+rows from the meal plan. `api.meal_shopping_generate` hands the chosen lines to
+`app.shopping_intake(household, actor, items, source)`, the one function through which any
+module puts items on a list: shopping picks the default list, merges with an open item of
+the same name (one more, both quantities kept, as any add), takes the category from the name
+and answers per item `added`, `merged` or `already` (an item asked for `once` that is open
+already). The preview asks `app.shopping_intake_preview` for the name a catalogue-linked line
+shows and whether it is on the list. An item records where it came from in
+`shopping_item.source`, `[{"module", "ref": [...]}]` (for the meal plan, the meal entries);
+`source_meal_entry_ids` is still written for the previous app release. With the shopping list
+switched off, preview and generate refuse with `WW-MOD-001` (hint `module_off`).
+
+---
+
+# Switching the module off (ADR-024, 2026-11-29)
+
+A guardian switches the shopping list off with `module.shopping` (Einstellungen → Familie →
+Funktionen). Migration `20261130111000_module_shopping.sql`, pgTAP `345_module_shopping`.
+
+**Guarded** (`app.module_guard`): `shopping_list`, `shopping_item`, `shopping_trip`,
+`shopping_category`, `catalog_item`, `shopping_op`, `shopping_item_alias`, `shopping_run` and
+`match_correction`. While off, every write to them refuses with `WW-MOD-001` (including a job's
+or a migration's write for that household), and the household's devices read none of their rows:
+the `api.shopping_*` views and `api.match_corrections` come back empty, which an older app shows
+as an empty list. The data stays and is in the export; switched on again, everything is back.
+
+**Not guarded:** `app.match_word`, the server's dictionary, which belongs to no household; and
+the meal plan's tables, including `recipe_ingredient.catalog_item_id` (a column of meals that
+points at the catalogue).
+
+**Functions that answer differently while off:** `app.shopping_target_list` refuses with
+`WW-MOD-001`, so every write that names a list says why; `app.shopping_ensure_lists` creates no
+list (a family created without the shopping list gets none until it is switched on);
+`api.shopping_apply` refuses the whole batch (it used to answer the open items, read as the
+owner); `app.notices_for` shows no trip in progress; the meal plan's preview and generate refuse.
+No server job touches a shopping table. Deleting a household or deactivating a member works
+while off.
+
+**The app** reads `module.shopping` with the other settings. While off, the sync fetches and
+sends nothing and the list reads empty; the learned words, the meals behind an item, the trip
+history and the trip notice (banner and local notification) ask the server nothing. Changes
+still in the outbox **stay on the device**: they are sent when the module is on again, and the
+server skips what no longer applies. If the server refuses a batch with `module_off` before the
+device learned the switch, the outbox is kept, not dropped and not retried by a timer, and the
+settings are fetched again. `household.kid_shopping` stays a switch of its own and combines with
+this one: with the module off nobody sees a list, whatever the children's switch says.
