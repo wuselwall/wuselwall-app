@@ -52,7 +52,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
     // The buttons' height stays free at the grids' end (the FAB stack of
     // calendar_section.dart).
     final clearance = calendarFabClearance(
-      traditions: CalendarFab.showsTradition(context, ref),
+      smallButtons: CalendarFab.moduleActions(context, ref).isNotEmpty,
     );
     // A child has one calendar: their own appointments, today and the next three
     // days, with no way to another day or to anyone else's (specs/09).

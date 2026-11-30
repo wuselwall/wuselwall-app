@@ -1,6 +1,6 @@
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/calendar/domain/event_templates.dart';
-import 'package:wuselwall/features/calendar/domain/tradition_starters.dart';
+import 'package:wuselwall/features/calendar/domain/tradition_template.dart';
 
 /// What the editor receives. An existing appointment is opened with its [eventId] and
 /// the occurrence it was tapped on (its title shows at once, and its original start

@@ -9,8 +9,9 @@ import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/ui/emoji_picture.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/calendar/domain/event_icons.dart';
-import 'package:wuselwall/features/calendar/domain/tradition_starters.dart';
+import 'package:wuselwall/features/calendar/domain/tradition_template.dart';
 import 'package:wuselwall/features/calendar/ui/event_edit_args.dart';
+import 'package:wuselwall/features/rituals/domain/tradition_starters.dart';
 
 /// A starter's name in the household's language.
 String traditionStarterName(AppLocalizations l10n, TraditionStarter s) =>

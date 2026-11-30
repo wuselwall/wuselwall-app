@@ -23,11 +23,9 @@ import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/calendar/domain/event_icons.dart';
 import 'package:wuselwall/features/calendar/domain/event_templates.dart';
 import 'package:wuselwall/features/calendar/ui/event_edit_args.dart';
-import 'package:wuselwall/features/calendar/ui/new_tradition_sheet.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
-import 'package:wuselwall/features/wusel/application/wusel_settings.dart';
 
 /// A built-in template's name in the household's language.
 String eventStarterName(AppLocalizations l10n, EventStarter s) => switch (s) {
@@ -240,19 +238,10 @@ class EventTemplatePage extends ConsumerWidget {
                       icon: Icons.upload_file_outlined,
                       onTap: () => unawaited(_fromFile(context, ref)),
                     ),
-                  // A weekly family tradition starts here too (specs/27), so a phone
-                  // needs no second floating button over the calendar.
-                  if (ref.watch(lighterDaySupportedProvider))
-                    _TemplateTile(
-                      key: const ValueKey('event-template-tradition'),
-                      title: l10n.calendarNewTradition,
-                      // One example: a second one no longer fits a phone's tile.
-                      line: '${l10n.traditionStarterGameNight}, …',
-                      icon: Icons.celebration_outlined,
-                      onTap: () => unawaited(
-                        openNewTradition(context, inView: day, now: now),
-                      ),
-                    ),
+                  // The modules' tiles that lead the built-in ones (a weekly family
+                  // tradition, specs/27, so a phone needs no second floating button).
+                  for (final tile in moduleTiles)
+                    if (tile.lead) moduleTile(tile),
                   for (final s in byHabit(EventStarter.general)) ...[
                     starterTile(s),
                     // A module's tile beside its built-in one (planning the whole trip
@@ -261,7 +250,7 @@ class EventTemplatePage extends ConsumerWidget {
                       if (tile.after == s) moduleTile(tile),
                   ],
                   for (final tile in moduleTiles)
-                    if (tile.after == null) moduleTile(tile),
+                    if (tile.after == null && !tile.lead) moduleTile(tile),
                 ],
               ),
               // The modules' sections (school events, for a family with a child).

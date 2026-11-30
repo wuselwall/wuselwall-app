@@ -36,7 +36,8 @@ class CalendarFabAction {
   final void Function(BuildContext context) onPressed;
 }
 
-/// The floating buttons above the tradition button and "Neuer Termin", top first.
+/// The small floating buttons above "Neuer Termin", top first (the trips, a new
+/// tradition).
 const calendarFabSlot = ModuleSlot<CalendarFabAction>('calendar.fab');
 
 /// Opens an appointment of the grid somewhere else than in the editor (a trip's entry
@@ -87,6 +88,7 @@ class NewEventTile {
     required this.offered,
     required this.onTap,
     this.after,
+    this.lead = false,
   });
 
   final Key key;
@@ -101,12 +103,16 @@ class NewEventTile {
   /// habits put it; null places it at the end of the built-in tiles.
   final EventStarter? after;
 
+  /// In [newEventTileSlot]: placed before the built-in starters, after *Ohne Vorlage* and
+  /// the file tile (a new family tradition); [after] is then ignored.
+  final bool lead;
+
   /// What a tap does. True closes *Neuer Termin* as well.
   final Future<bool> Function(BuildContext context, NewEventPlace place) onTap;
 }
 
-/// Tiles among the built-in ones of *Neuer Termin* (planning a whole trip beside the
-/// holiday tile).
+/// Tiles among the built-in ones of *Neuer Termin* (a new family tradition before them,
+/// planning a whole trip beside the holiday tile).
 const newEventTileSlot = ModuleSlot<NewEventTile>('calendar.new_event_tile');
 
 /// A section of *Neuer Termin* under the built-in tiles: its own [tiles] first, then the

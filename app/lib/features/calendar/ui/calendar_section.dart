@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,10 +9,8 @@ import 'package:wuselwall/features/calendar/application/calendar_providers.dart'
 import 'package:wuselwall/features/calendar/application/calendar_slots.dart';
 import 'package:wuselwall/features/calendar/ui/calendar_page.dart';
 import 'package:wuselwall/features/calendar/ui/event_edit_args.dart';
-import 'package:wuselwall/features/calendar/ui/new_tradition_sheet.dart';
 import 'package:wuselwall/features/home/application/home_section.dart';
 import 'package:wuselwall/features/kid/application/child_view.dart';
-import 'package:wuselwall/features/wusel/application/wusel_settings.dart';
 
 /// The adult home's calendar destination.
 final calendarSection = HomeSection(
@@ -41,24 +37,17 @@ final calendarSection = HomeSection(
   fab: (context) => const CalendarFab(),
 );
 
-/// The calendar's buttons: a new event, and above it a new family tradition (specs/27
-/// "Familientraditionen"), only where the server knows traditions, and above that what the
-/// modules add ([calendarFabSlot]: the way to Reisen, specs/30). A phone keeps the one
-/// button, so less of the grid is covered; the tradition and the trips start from tiles on
-/// the *Neuer Termin* page there. (The app bar has no room: a 48 px action there pushes "Heute" and
-/// the date out of a narrow bar.) A child's calendar, their own four days, has the one
-/// button as well.
+/// The calendar's buttons: a new event, and above it what the modules add
+/// ([calendarFabSlot]: the way to Reisen, specs/30, and a new family tradition, specs/27
+/// "Familientraditionen"). A phone keeps the one button, so less of the grid is covered;
+/// the trips and the tradition start from tiles on the *Neuer Termin* page there. (The app
+/// bar has no room: a 48 px action there pushes "Heute" and the date out of a narrow bar.)
+/// A child's calendar, their own four days, has the one button as well.
 class CalendarFab extends ConsumerWidget {
   const CalendarFab({super.key});
 
   /// Below this width only "Neuer Termin" floats.
   static const phoneWidth = 600.0;
-
-  /// Whether the small tradition button floats above "Neuer Termin" in this [context].
-  static bool showsTradition(BuildContext context, WidgetRef ref) =>
-      ref.watch(childCalendarProvider) == null &&
-      ref.watch(lighterDaySupportedProvider) &&
-      MediaQuery.sizeOf(context).width >= phoneWidth;
 
   /// The modules' small buttons that float in this [context].
   static List<CalendarFabAction> moduleActions(
@@ -89,9 +78,8 @@ class CalendarFab extends ConsumerWidget {
       icon: const Icon(Icons.add),
       label: Text(l10n.calendarNewEvent),
     );
-    final tradition = showsTradition(context, ref);
     final actions = moduleActions(context, ref);
-    if (!tradition && actions.isEmpty) return newEvent;
+    if (actions.isEmpty) return newEvent;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -103,21 +91,6 @@ class CalendarFab extends ConsumerWidget {
             tooltip: action.tooltip(l10n),
             onPressed: () => action.onPressed(context),
             child: Icon(action.icon),
-          ),
-          const SizedBox(height: 12),
-        ],
-        if (tradition) ...[
-          FloatingActionButton.small(
-            heroTag: 'calendar-new-tradition',
-            tooltip: l10n.calendarNewTradition,
-            onPressed: () => unawaited(
-              openNewTradition(
-                context,
-                inView: day(),
-                now: ref.read(nowProvider),
-              ),
-            ),
-            child: const Icon(Icons.celebration_outlined),
           ),
           const SizedBox(height: 12),
         ],

@@ -12,6 +12,8 @@ import 'package:wuselwall/features/calendar/application/calendar_providers.dart'
 import 'package:wuselwall/features/calendar/application/calendar_slots.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/calendar/domain/event_templates.dart';
+import 'package:wuselwall/features/calendar/ui/calendar_board.dart';
+import 'package:wuselwall/features/calendar/ui/calendar_layout.dart';
 import 'package:wuselwall/features/calendar/ui/event_edit_args.dart';
 import 'package:wuselwall/features/calendar/ui/event_editor_page.dart';
 import 'package:wuselwall/features/calendar/ui/event_template_page.dart';
@@ -191,6 +193,12 @@ final _tradition = _key('event-tradition');
 final _picture = find.text(_de.eventIconLabel, skipOffstage: false);
 final _toTrip = _key('import-event-to-trip');
 final _ferienBand = _key('month-ferien-band');
+final _traditionFab = _key('calendar-new-tradition');
+final _traditionTile = _key('event-template-tradition');
+
+/// The room the week's grid leaves free under its last hour for the buttons.
+double _clearance(WidgetTester t) =>
+    t.widget<CalendarBoard>(find.byType(CalendarBoard)).bottomClearance;
 
 /// What each module shows in the calendar, checked on one family at a time.
 Future<void> _expectTrips(
@@ -284,6 +292,43 @@ void main() {
       expect(_ferienBand, findsWidgets);
     });
 
+    testWidgets(
+      'the rituals: a new tradition, as a button and as the first tile',
+      (t) async {
+        await _calendar(t);
+        expect(_traditionFab, findsOneWidget);
+        final newEvent = find.widgetWithText(
+          FloatingActionButton,
+          _de.calendarNewEvent,
+        );
+        // Between the trips' button and "Neuer Termin", as before.
+        expect(
+          t.getTopLeft(_traditionFab).dy,
+          greaterThan(t.getTopLeft(_tripsFab).dy),
+        );
+        expect(
+          t.getTopLeft(_traditionFab).dy,
+          lessThan(t.getTopLeft(newEvent).dy),
+        );
+        expect(_clearance(t), calendarFabClearance(smallButtons: true));
+        await _newEventPage(t);
+        expect(_traditionTile, findsOneWidget);
+        // After the blank tile, before the built-in starters.
+        final first = _key(
+          'event-template-builtin-${EventStarter.general.first.name}',
+        );
+        expect(
+          t.getTopLeft(_traditionTile).dy,
+          greaterThanOrEqualTo(t.getTopLeft(_key('event-template-blank')).dy),
+        );
+        expect(
+          t.getTopLeft(_traditionTile).dy * 10000 +
+              t.getTopLeft(_traditionTile).dx,
+          lessThan(t.getTopLeft(first).dy * 10000 + t.getTopLeft(first).dx),
+        );
+      },
+    );
+
     testWidgets('a child\'s calendar keeps its one button', (t) async {
       await _calendar(t, child: (id: kidId, from: _today));
       expect(_tripsFab, findsNothing);
@@ -326,6 +371,19 @@ void main() {
       expect(find.text('Herbstferien'), findsWidgets);
     });
 
+    testWidgets('rituals: no tradition button and no tradition tile', (
+      t,
+    ) async {
+      await _calendar(t, without: const {'rituals'});
+      expect(_traditionFab, findsNothing);
+      // The trips' button still floats: the room for one small button stays.
+      expect(_tripsFab, findsOneWidget);
+      expect(_clearance(t), calendarFabClearance(smallButtons: true));
+      await _newEventPage(t);
+      expect(_traditionTile, findsNothing);
+      expect(_key('event-template-blank'), findsOneWidget);
+    });
+
     testWidgets('rituals: no countdown, no tradition, the picture stays', (
       t,
     ) async {
@@ -347,7 +405,11 @@ void main() {
     ) async {
       await _calendar(t, without: _allIds);
       expect(_tripsFab, findsNothing);
+      expect(_traditionFab, findsNothing);
+      // Only "Neuer Termin" floats: the grid keeps no room for a small button.
+      expect(_clearance(t), calendarFabClearance(smallButtons: false));
       await _newEventPage(t);
+      expect(_traditionTile, findsNothing);
       expect(find.byType(EventTemplatePage), findsOneWidget);
       expect(_schoolHeading, findsNothing);
       expect(_tripTile, findsNothing);
