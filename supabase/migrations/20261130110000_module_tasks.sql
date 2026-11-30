@@ -6,8 +6,9 @@
 --     20261013170000_tasks.sql (task_definition, task_instance, point_transaction, reward,
 --     reward_redemption, streak, badge_definition, badge_award, tasks_day_closed). Only the tasks
 --     module writes them, and neither core nor another module needs them while Ämtli is off.
---     Nothing else is guarded: the tasks.* settings live in core's settings table, and the
---     Ämtli columns of core's tables (none today) would stay as they are.
+--     Nothing else is guarded: the tasks.* settings live in core's settings table, the new
+--     app.tasks_pause (below) is written as Ämtli goes off, and the Ämtli columns of core's
+--     tables (none today) would stay as they are.
 --   * The nightly job leaves it alone. api.tasks_schedule_all lists only households with Ämtli on,
 --     so tasks-nightly neither materialises nor closes a day there, and the guard's trigger is never
 --     reached: one family's switch cannot make the job fail for the others. api.tasks_materialise
@@ -22,14 +23,24 @@
 --     only these lines changed.
 -- What the devices read through the api views and api.board_week (security invoker) is empty by
 -- the guard's policy and needs no change. The export reads with the owner's rights and still
--- carries everything: off keeps the data, and switching Ämtli on again brings it all back. Open
--- tasks whose window passed while Ämtli was off expire at the first nightly close after it is on
--- again, as missed days do (a joker or a broken chain, once per chore).
+-- carries everything: off keeps the data, and switching Ämtli on again brings it all back.
+--
+-- A pause costs nothing (owner's decision, 2026-11-30): days while Ämtli was off do not count.
+-- app.tasks_pause records when a household switched it off and on again, written by a trigger on
+-- the switch's row in app.household_setting, whoever writes it (api.set_setting, an operator).
+-- When Ämtli comes back on, every task still open whose window ended on a paused day (from the
+-- day it was switched off to the day before it came back) is marked 'skipped', the status a
+-- guardian's skip already has: neither done nor missed, so no joker is spent and no streak breaks
+-- (a streak counts completed due days; only a miss, an expired task, touches it), and the nightly
+-- close never sees it. The rows stay, and so do points, rewards and streaks. A task whose window
+-- still runs on the day Ämtli comes back on stays open and counts as usual; off and on again on
+-- the same day therefore skips nothing. A task missed before the switch-off (its window ended the
+-- day before) is still a miss.
 --
 -- api_version: unchanged. An older app that does not know the switch reads empty lists and its
 -- writes fail with WW-MOD-001.
--- Portable: the triggers and restrictive policies of app.module_guard and plain functions; no
--- superuser right.
+-- Portable: the triggers and restrictive policies of app.module_guard, one row trigger on
+-- app.household_setting and plain functions; no superuser right.
 
 -- ================================================================== the guard
 
@@ -42,6 +53,72 @@ select app.module_guard('app.streak', 'tasks');
 select app.module_guard('app.badge_definition', 'tasks');
 select app.module_guard('app.badge_award', 'tasks');
 select app.module_guard('app.tasks_day_closed', 'tasks');
+
+-- ================================================================== a pause costs nothing
+
+-- When a household had Ämtli off: one row per pause, on_at null while it lasts. Not guarded: it
+-- is written as the module goes off. No device reads it; the export carries it.
+create table app.tasks_pause (
+  id           uuid primary key default gen_random_uuid(),
+  household_id uuid not null references app.household on delete cascade,
+  off_at       timestamptz not null default now(),
+  on_at        timestamptz,
+  check (on_at is null or on_at >= off_at)
+);
+create unique index tasks_pause_running on app.tasks_pause (household_id) where on_at is null;
+alter table app.tasks_pause enable row level security;
+alter table app.tasks_pause force row level security;
+create policy owner_all on app.tasks_pause to postgres using (true) with check (true);
+revoke all on app.tasks_pause from public, anon, authenticated, service_role;
+
+insert into app.export_table (name, position, omit, keep) values ('tasks_pause', 365, '{}', null);
+
+-- Follows the household's switch `module.tasks`: off opens a pause; on closes it and skips the
+-- tasks whose window ended while Ämtli was off (see the top of this file).
+create function app.tasks_pause_follow() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_row   app.household_setting := case when tg_op = 'DELETE' then old else new end;
+  v_pause app.tasks_pause;
+  v_tz    text;
+  v_today date;
+begin
+  if v_row.key <> 'module.tasks' or v_row.profile_id is not null or v_row.device_id is not null then
+    return null;
+  end if;
+  -- A household being deleted takes its settings along: nothing to follow.
+  select h.timezone into v_tz from app.household h where h.id = v_row.household_id;
+  if not found then
+    return null;
+  end if;
+  select * into v_pause from app.tasks_pause p
+   where p.household_id = v_row.household_id and p.on_at is null for update;
+
+  if not app.module_on(v_row.household_id, 'tasks') then
+    if v_pause.id is null then
+      insert into app.tasks_pause (household_id) values (v_row.household_id);
+    end if;
+  elsif v_pause.id is not null then
+    update app.tasks_pause set on_at = now() where id = v_pause.id;
+    v_today := (now() at time zone v_tz)::date;
+    update app.task_instance set status = 'skipped', updated_at = now()
+     where household_id = v_row.household_id and status = 'open'
+       and closes_on >= (v_pause.off_at at time zone v_tz)::date and closes_on < v_today;
+    if found then
+      perform app.broadcast(v_row.household_id, 'tasks');
+    end if;
+  end if;
+  return null;
+end $$;
+
+create trigger tasks_pause_follow after insert or update or delete on app.household_setting
+  for each row execute function app.tasks_pause_follow();
+
+revoke all on function app.tasks_pause_follow() from public, anon, authenticated, service_role;
+
+-- A household that has Ämtli off already is in a pause from now on.
+insert into app.tasks_pause (household_id)
+  select h.id from app.household h where not app.module_on(h.id, 'tasks');
 
 -- ================================================================== the jobs
 

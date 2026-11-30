@@ -1,5 +1,5 @@
 begin;
-select plan(49);
+select plan(62);
 
 -- Ämtli behind its switch (ADR-024), migrations/20261130110000_module_tasks.sql: on, nothing
 -- changes; switched off by a guardian, the devices read nothing, every kind of write is refused,
@@ -269,6 +269,82 @@ select pg_temp.as_service();
 select ok(exists (select 1 from jsonb_array_elements(api.tasks_schedule_all()) s
                    where (s ->> 'household_id')::uuid = pg_temp.id('hh_a')),
   'on again: the nightly job lists the household');
+
+-- ---- a pause costs nothing (owner, 2026-11-30) -----------------------------------------------
+-- Emma brushes her teeth every day: a chain of 5, no joker spent this month. The nightly job has
+-- materialised the days ahead, so the tasks of the last three days and of today exist and are open.
+select pg_temp.owner();
+insert into app.task_definition (household_id, title, kind, points, rrule, starts_on, assignment, assignee_profile_ids)
+  values (pg_temp.id('hh_a'), 'Zähne putzen', 'duty', 1, 'FREQ=DAILY', pg_temp.today() - 10, 'fixed',
+          array[pg_temp.id('emma')]);
+insert into ids select 'teeth', id from app.task_definition where title = 'Zähne putzen';
+insert into app.streak (household_id, profile_id, definition_id, current_length, longest_length,
+                        last_completed_on, jokers_used, jokers_month)
+  values (pg_temp.id('hh_a'), pg_temp.id('emma'), pg_temp.id('teeth'), 5, 5, pg_temp.today() - 4, 0,
+          date_trunc('month', pg_temp.today()::timestamp)::date);
+insert into app.task_instance (household_id, definition_id, title, points, kind, due_on, opens_on, closes_on,
+                               assigned_profile_id)
+  select pg_temp.id('hh_a'), pg_temp.id('teeth'), 'Zähne putzen', 1, 'duty', pg_temp.today() - n,
+         pg_temp.today() - n, pg_temp.today() - n, pg_temp.id('emma')
+    from generate_series(0, 3) n;
+create function pg_temp.teeth(p_days_ago int) returns text language sql stable as $$
+  select status from app.task_instance
+   where definition_id = pg_temp.id('teeth') and due_on = pg_temp.today() - p_days_ago
+$$;
+create function pg_temp.chain() returns text language sql stable as $$
+  select current_length || '/' || jokers_used from app.streak
+   where profile_id = pg_temp.id('emma') and definition_id = pg_temp.id('teeth')
+$$;
+insert into snap select 'emma_points', to_jsonb(app.tasks_balance(pg_temp.id('emma')));
+
+-- Off and on again the same day: nothing is skipped.
+select pg_temp.as_papa();
+select api.set_setting(null, 'module.tasks', 'false');
+select pg_temp.owner();
+select is((select count(*)::int from app.tasks_pause where household_id = pg_temp.id('hh_a') and on_at is null), 1,
+  'switching Ämtli off starts a pause');
+select pg_temp.as_papa();
+select api.set_setting(null, 'module.tasks', 'true');
+select pg_temp.owner();
+select is((select count(*)::int from app.tasks_pause where household_id = pg_temp.id('hh_a') and on_at is null), 0,
+  'switching it on again ends the pause');
+select is((select count(*)::int from app.task_instance where definition_id = pg_temp.id('teeth') and status = 'open'), 4,
+  'off and on again the same day: no task is skipped');
+
+-- Off for three days, with the nights in between.
+select pg_temp.as_papa();
+select api.set_setting(null, 'module.tasks', 'false');
+select pg_temp.owner();
+update app.tasks_pause set off_at = off_at - interval '3 days'
+ where household_id = pg_temp.id('hh_a') and on_at is null;
+select pg_temp.as_service();
+select lives_ok($$ select api.tasks_close_day((s ->> 'household_id')::uuid, pg_temp.today() - 3)
+                     from jsonb_array_elements(api.tasks_schedule_all()) s $$, 'paused: the first night runs');
+select is(api.tasks_close_day(pg_temp.id('hh_a'), pg_temp.today() - 2) ->> 'module_off', 'true',
+  'paused: a night closes nothing for the household');
+select pg_temp.as_papa();
+select api.set_setting(null, 'module.tasks', 'true');
+select pg_temp.owner();
+select is(array[pg_temp.teeth(3), pg_temp.teeth(2), pg_temp.teeth(1), pg_temp.teeth(0)],
+  array['skipped', 'skipped', 'skipped', 'open'],
+  'on again: the tasks of the paused days are skipped, today''s stays open');
+select is(pg_temp.chain(), '5/0', 'on again: the chain and the jokers are as they were');
+select is(to_jsonb(app.tasks_balance(pg_temp.id('emma'))), (select v from snap where name = 'emma_points'),
+  'on again: the points are as they were');
+
+select pg_temp.as_service();
+select is((api.tasks_close_day(pg_temp.id('hh_a'), pg_temp.today() - 2) ->> 'expired')::int, 0,
+  'the next night counts no missed task');
+select pg_temp.owner();
+select is(pg_temp.chain(), '5/0', 'and the chain and the jokers stay');
+
+-- Missed after Ämtli is on again: counts as usual (here the month's joker).
+select pg_temp.as_service();
+select is((api.tasks_close_day(pg_temp.id('hh_a'), pg_temp.today()) ->> 'expired')::int, 1,
+  'a task missed after Ämtli is on again expires');
+select pg_temp.owner();
+select is(pg_temp.teeth(0), 'expired', 'as a miss');
+select is(pg_temp.chain(), '5/1', 'and spends the joker as any missed day');
 
 -- ---- deleting a household with Ämtli off ------------------------------------------------------
 select pg_temp.as_papa();

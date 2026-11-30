@@ -223,9 +223,18 @@ or another module needs them while Ämtli is off, so none is left unguarded. Not
 - the weekly review (`api.week_review`, rituals): no chores counted, no badge, streak, reward or
   chore highlight.
 
-The export still carries everything. Switched on again, everything is back; open tasks whose
-window passed while Ämtli was off expire at the first nightly close after, as missed days do
-(a joker or a broken chain, once per chore).
+The export still carries everything. Switched on again, everything is back.
+
+**A pause costs nothing** (2026-11-30, owner's decision): days while Ämtli was off do not count.
+`app.tasks_pause` records each pause (switched off at, on again at), written by a trigger on the
+switch's row in `app.household_setting`, whoever writes it. When Ämtli comes back on, every task
+still open whose window ended on a paused day (from the day it was switched off to the day before
+it came back) gets the status `skipped`, the one a guardian's skip has: neither done nor missed.
+No joker is spent and no chain breaks (a chain counts completed due days and only an expired task
+touches it), and the nightly close never sees those tasks; their rows stay. Streaks continue where
+they were; points and rewards are untouched. A task whose window still runs on the day Ämtli
+comes back on stays open and counts as usual, so off and on again the same day skips nothing; a
+task missed before the switch-off is still a miss.
 
 **In the app**, `tasksRepositoryProvider` hands out a repository whose reads are empty and ask the
 server nothing while `moduleOnProvider('tasks')` is false. Every reader of the module goes through
