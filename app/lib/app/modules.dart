@@ -30,12 +30,20 @@ final familyModulesProvider = Provider<List<FamilyModule>>(
   (ref) => familyModules,
 );
 
+/// The switches while the family's settings load, and on a device that cannot read them:
+/// empty, so nothing disappears and returns. This one map, not just any empty one, says
+/// that the switches are not known yet ([enabledModules]' `settled`).
+final Map<String, bool> moduleSwitchesUnknown = Map.unmodifiable(
+  <String, bool>{},
+);
+
 /// The family's switches as the server has them: module id → on. A module without an
-/// entry counts as on (an older server has no switches). While the settings load, and on
-/// a device that cannot read them, the map is empty, so nothing disappears and returns.
+/// entry counts as [FamilyModule.onWithoutSwitch] (an older server has no switches);
+/// while the settings load the map is [moduleSwitchesUnknown] and every module counts as
+/// on.
 final moduleSwitchesProvider = Provider<Map<String, bool>>((ref) {
   final entries = ref.watch(householdSettingsProvider).value;
-  if (entries == null) return const {};
+  if (entries == null) return moduleSwitchesUnknown;
   final switches = <String, bool>{};
   for (final entry in entries) {
     if (entry.profileId != null || entry.deviceId != null) continue;
@@ -46,15 +54,14 @@ final moduleSwitchesProvider = Provider<Map<String, bool>>((ref) {
 });
 
 /// The modules that are on for this family.
-final enabledModulesProvider = Provider<List<FamilyModule>>(
-  (ref) => enabledModules(
+final enabledModulesProvider = Provider<List<FamilyModule>>((ref) {
+  final switches = ref.watch(moduleSwitchesProvider);
+  return enabledModules(
     ref.watch(familyModulesProvider),
-    ref.watch(moduleSwitchesProvider),
-    settled: ref.watch(
-      householdSettingsProvider.select((s) => s.value != null),
-    ),
-  ),
-);
+    switches,
+    settled: !identical(switches, moduleSwitchesUnknown),
+  );
+});
 
 /// Whether the module [id] is on. For a module's own code that outlives its screens (a
 /// notification planner, a contract's provider), never for a shell: a shell reads a slot.

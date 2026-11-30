@@ -31,8 +31,10 @@ final _de = lookupAppLocalizations(const Locale('de'));
 
 /// The family's switches, changed by a test while the app runs.
 class _Switches extends Notifier<Map<String, bool>> {
+  // Every module on: those older than the switches by having none, pocket money, which
+  // is off without its switch (specs/31), by its own.
   @override
-  Map<String, bool> build() => const {};
+  Map<String, bool> build() => const {'pocket_money': true};
 
   void set(String id, {required bool on}) => state = {...state, id: on};
 }
