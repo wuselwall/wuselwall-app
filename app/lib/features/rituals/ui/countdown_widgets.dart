@@ -12,7 +12,7 @@ import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/kid/ui/kid_widgets.dart';
 import 'package:wuselwall/features/rituals/application/ritual_providers.dart';
 import 'package:wuselwall/features/rituals/domain/countdown.dart';
-import 'package:wuselwall/features/trips/application/trip_providers.dart';
+import 'package:wuselwall/features/trips/trips.dart';
 
 /// What a countdown is called on screen: a birthday says the age the member turns
 /// ("Paul wird 8", specs/27), or just whose birthday it is when the age is unknown.

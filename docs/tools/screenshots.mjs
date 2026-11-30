@@ -414,6 +414,8 @@ const shots = [
     await p.getByText(warning[lang]).waitFor({ state: 'visible' });
   } },
   { name: 'new-family', scenario: 'newfamily', viewport: PHONE },
+  // The choice of functions after H2, once on the phone that created the family (specs/20 "Choosing the functions").
+  { name: 'functions-choice', scenario: 'adult', viewport: PHONE, query: 'functions=1' },
   // The new device's pairing screen, reached from the front door.
   { name: 'pair-device', scenario: 'setup', viewport: PHONE, steps: async (p, t) => press(p, t.pairFront) },
   // A guardian's phone: enter the code the new device shows, then review it before approving.

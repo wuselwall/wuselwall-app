@@ -1,10 +1,12 @@
 begin;
-select plan(35);
+select plan(43);
 
 -- Holidays are core (ADR-024, issue #333), migrations/20261130130000_holidays_core.sql: Ferien
 -- are entered, changed, removed and imported by the family's region with the Stundenplan
 -- switched off; the household's import brings school holidays for every school, never twice,
 -- and only a guardian away from the wall may run it; another household sees none of it.
+-- 20261201090000_holiday_import_once.sql: the import for one school does not bring again what
+-- the household's import brought for every school, and still brings another school's Ferien.
 -- Start from an empty system, whatever the database already holds (all rolled back).
 delete from app.household;
 delete from app.holiday_feed;
@@ -176,6 +178,27 @@ select ok(exists (select 1 from app.audit_log where entity_type = 'school_holida
 select pg_temp.act_as_dev('papa');
 select lives_ok($$ select api.school_holiday_delete(null, (select id from api.school_holidays where feed_id = 'feed-winter')) $$,
   'off: imported Ferien are deleted');
+
+-- ---- on again: the import for one school after the household's ------------------------------
+-- feed-herbst is the family's (every school), feed-sport the first school's.
+select lives_ok($$ select api.set_setting(null, 'module.school', 'true') $$, 'the Stundenplan is on again');
+insert into ids select 'school2', (api.school_save(null,
+  '{"name":"Oberstufe","region_code":"CH-ZH"}'::jsonb) ->> 'id')::uuid;
+select is((select (e ->> 'already_imported')::boolean from jsonb_array_elements(api.holiday_import_preview(null,
+  pg_temp.id('school2'), 'CH-ZH', '2026-07-01', '2027-06-30')) e where e ->> 'feed_id' = 'feed-herbst'), true,
+  'the preview for a school counts the family''s Ferien as imported');
+select is((select (e ->> 'already_imported')::boolean from jsonb_array_elements(api.holiday_import_preview(null,
+  pg_temp.id('school2'), 'CH-ZH', '2026-07-01', '2027-06-30')) e where e ->> 'feed_id' = 'feed-sport'), false,
+  'but not the Ferien of another school');
+select is(api.holiday_import(null, pg_temp.id('school2'), array['feed-herbst', 'feed-sport'], 'de'), 1,
+  'the import for a school skips the family''s Ferien and brings the other school''s');
+select is((select count(*)::int from api.school_holidays where feed_id = 'feed-herbst'), 1, 'the family''s Herbstferien are there once');
+select is((select count(*)::int from api.school_holidays where feed_id = 'feed-sport'
+  and school_id = pg_temp.id('school2')), 1,
+  'the Sportferien are imported for the second school');
+select is((select count(*)::int from api.school_holidays where feed_id = 'feed-sport'), 2, 'beside the first school''s');
+select is(api.holiday_import(null, pg_temp.id('school'), array['feed-herbst'], 'de'), 0,
+  'the first school does not get the family''s Ferien again either');
 
 -- ---- household B sees none of it --------------------------------------------------------------
 reset role;

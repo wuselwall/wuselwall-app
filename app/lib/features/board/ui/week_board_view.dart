@@ -22,7 +22,8 @@ import 'package:wuselwall/features/board/ui/kiosk_canvas.dart';
 /// Seven day columns; every column has the same zones in the same order at the same
 /// height, so the eye reads by position (specs/09 "The rule that makes it readable").
 /// The fixed bands are the header (with the next-up line), the day names, the dividers
-/// between the zones and the footer; the zones share the rest and never scroll. The
+/// between the zones and the footer (absent while it has nothing to show, see
+/// [BoardFooter]); the zones share the rest and never scroll. The
 /// zones under the appointments come from the modules ([boardZoneSlot]: the warm meal);
 /// without one, the appointments take their room.
 /// There is no narrow-screen variant: the canvas is never narrower than

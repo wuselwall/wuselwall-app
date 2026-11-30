@@ -11,8 +11,7 @@ import 'package:wuselwall/features/calendar/application/calendar_providers.dart'
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
-import 'package:wuselwall/features/meals/application/meals_providers.dart';
-import 'package:wuselwall/features/meals/domain/meal_models.dart';
+import 'package:wuselwall/features/meals/meals.dart';
 import 'package:wuselwall/features/region/application/holiday_providers.dart';
 import 'package:wuselwall/features/region/domain/holiday_models.dart';
 import 'package:wuselwall/features/rituals/data/rituals_repository.dart';

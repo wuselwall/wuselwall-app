@@ -12,6 +12,7 @@
 //   &still=1           nothing moves and Wusel's words are fixed, for screenshots
 //   &light=sonnig&dark=kakao   the device's colour themes (specs/17 "Themes")
 //   &firstlook=1       the themes are still to be offered: the sheet of the first arrival
+//   &functions=1       the family was just created here: the choice of its functions first
 // On a device (no URL): flutter run -t lib/main_demo.dart --dart-define=DEMO_SCENARIO=kid
 // Language and light/dark follow the browser, as on a real device.
 import 'package:flutter/foundation.dart';
@@ -80,6 +81,7 @@ void main() {
           kidShopping: _switch('kidshopping'),
           kidCalendar: _switch('kidcalendar'),
           pocketMoney: _switch('pocketmoney'),
+          functionsOwed: Uri.base.queryParameters['functions'] == '1',
           appearance: _appearance(),
         ),
         notificationSchedulerProvider.overrideWithValue(

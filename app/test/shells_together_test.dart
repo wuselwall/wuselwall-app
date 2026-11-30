@@ -529,7 +529,7 @@ void main() {
       expect(find.byType(KidSimpleSchool), findsNothing);
     });
 
-    _test('the wall: its own parts and an empty footer', (t) async {
+    _test('the wall: its own parts and no footer', (t) async {
       await _app(
         t,
         switches: _allOff,
@@ -543,7 +543,9 @@ void main() {
       expect(find.byType(BoardHeader), findsOneWidget);
       expect(find.byType(PresenceRows), findsOneWidget);
       expect(find.text('Zahnarzt'), findsWidgets);
+      // Nothing for the footer to show, and not night: no bar (specs/09).
       expect(find.byType(BoardFooter), findsOneWidget);
+      expect(t.getSize(find.byType(BoardFooter)).height, 0);
       for (final MapEntry(key: id, value: part) in _wallParts.entries) {
         expect(part(), findsNothing, reason: id);
       }

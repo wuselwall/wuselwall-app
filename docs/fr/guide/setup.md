@@ -72,7 +72,13 @@ Si vous fermez l’application ici, le nom de la famille, votre prénom, votre c
 
 Touchez **Créer la famille**. Si la confirmation prend plus de 15 secondes, l’app propose de signaler une invitation ou de se déconnecter. La création reste bloquée pour éviter un doublon ; si la confirmation arrive plus tard, l’app continue automatiquement.
 
-La page suivante demande qui fait encore partie de la famille. Ajoutez les enfants et les adultes par leur prénom ; vous inviterez les adultes ensuite. Vous pouvez aussi passer cette étape. Ce téléphone devient votre appareil personnel, avec un nom automatique modifiable dans les paramètres. L’onglet **Aujourd’hui** s’ouvre.
+La page suivante demande qui fait encore partie de la famille. Ajoutez les enfants et les adultes par leur prénom ; vous inviterez les adultes ensuite. Vous pouvez aussi passer cette étape. Ensuite, WuselWall demande une fois : **Que doit faire WuselWall pour vous ?** Chaque fonction de l’app est une tuile, avec son nom et une phrase. Ce que votre serveur active pour une nouvelle famille est déjà choisi, en général tout. Touchez une tuile pour la retirer ou la choisir à nouveau, puis **Continuer**. Ce que vous retirez disparaît de l’app ; rien n’est supprimé, pas même les exemples déjà créés. Si vous laissez tout tel quel, **Continuer** ne change rien. Vous pouvez le changer à tout moment dans [Paramètres → Famille → Fonctions](/fr/settings/household#functions).
+
+<Shot name="functions-choice" alt="Que doit faire WuselWall pour vous ? Les fonctions en tuiles, toutes choisies" />
+
+Cette page ne vient qu’une fois, et seulement sur le téléphone qui a créé la famille. Une personne invitée, un appareil connecté et une famille qui utilise déjà WuselWall ne la voient jamais. Si vous fermez l’app avant, elle revient au prochain démarrage. Si l’enregistrement échoue, réessayez ou continuez avec **Continuer quand même**. Un serveur qui ne connaît pas encore les fonctions saute cette page.
+
+Ce téléphone devient votre appareil personnel, avec un nom automatique modifiable dans les paramètres. L’onglet **Aujourd’hui** s’ouvre.
 
 ## 3. Rejoindre une famille {#_3-joining-a-family}
 

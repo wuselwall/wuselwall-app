@@ -27,6 +27,7 @@ import 'package:wuselwall/features/calendar/ui/settings/external_calendars_page.
 import 'package:wuselwall/features/calendar/ui/settings/feed_tokens_page.dart';
 import 'package:wuselwall/features/household/domain/household_models.dart';
 import 'package:wuselwall/features/household/ui/deleted_family_page.dart';
+import 'package:wuselwall/features/household/ui/functions_page.dart';
 import 'package:wuselwall/features/household/ui/members_page.dart';
 import 'package:wuselwall/features/household/ui/new_family_page.dart';
 import 'package:wuselwall/features/identity/application/first_run.dart';
@@ -244,6 +245,7 @@ class _Destination extends ConsumerWidget {
     'join-invite' => JoinInvitePage(pending: qualificationInvitation),
     'invite-code' => const InviteCodePage(),
     'welcome-members' => const MembersPage(),
+    'welcome-functions' => const FunctionsPage(),
     'family-members' => const FamilyMembersPage(),
     'member-edit' => MemberPage(profileId: DemoData.papa),
     'shopping-list-edit' => const ShoppingListEditPage(listId: 'l-super'),

@@ -1,9 +1,10 @@
-// The boundaries between features (ADR-024): no new import across them, and the
-// allow-list of old ones stays empty (emptied 2026-11-30). No third-party dependencies.
+// The boundaries between features (ADR-024): no new import across them, a module reaches
+// another only through its public file, and the allow-list of old ones stays empty
+// (emptied 2026-11-30). No third-party dependencies.
 import assert from 'node:assert/strict';
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
-import { compare, imports, libFiles, owners, readAllowed, readMap, violations } from './module-boundaries.mjs';
+import { compare, imports, libFiles, owners, publicFile, readAllowed, readMap, violations } from './module-boundaries.mjs';
 
 const map = readMap();
 
@@ -55,12 +56,14 @@ test('the rules', () => {
     },
   };
   const from = (file, target) => violations({ [file]: `import 'package:wuselwall/${target}';` }, rules);
-  // Allowed: a module into core, into itself (also across its folders) and into what it uses.
+  // Allowed: a module into core, into itself (also across its folders) and into the public
+  // file of what it uses.
   assert.deepEqual(from('features/tasks/ui/a.dart', 'features/identity/x.dart'), []);
   assert.deepEqual(from('features/meals/ui/a.dart', 'features/recipes/x.dart'), []);
-  assert.deepEqual(from('features/meals/ui/a.dart', 'features/shopping/x.dart'), []);
+  assert.deepEqual(from('features/meals/ui/a.dart', 'features/shopping/shopping.dart'), []);
   assert.deepEqual(from('features/today/ui/a.dart', 'features/identity/x.dart'), []);
   assert.deepEqual(from('app/router.dart', 'features/tasks/x.dart'), []);
+  assert.deepEqual(from('demo/demo_overrides.dart', 'features/shopping/ui/x.dart'), []);
   assert.deepEqual(from('features/tasks/ui/a.dart', 'core/ui/x.dart'), []);
   // Refused: a module into a module it does not name, core into a module, core/ into a feature.
   assert.deepEqual(from('features/shopping/ui/a.dart', 'features/meals/x.dart'),
@@ -69,6 +72,55 @@ test('the rules', () => {
     ['features/today/ui/a.dart -> tasks: core imports the module tasks']);
   assert.deepEqual(from('core/ui/a.dart', 'features/identity/x.dart'),
     ['core/ui/a.dart -> identity: core/ imports a feature']);
+});
+
+test('a module imports a module it uses only through that module\'s public file', () => {
+  const rules = {
+    core: ['identity'],
+    modules: {
+      shopping: { folders: ['shopping'], requires: [], uses: [] },
+      meals: { folders: ['meals', 'recipes'], requires: ['shopping'], uses: [] },
+      rituals: { folders: ['rituals'], requires: [], uses: ['meals'] },
+    },
+  };
+  const check = (file, source) => violations({ [file]: source }, rules);
+  // The public file: features/<folder>/<id>.dart, by package or relative URI, in any of the
+  // module's folders, whether the module is required or used.
+  assert.deepEqual(check('features/rituals/ui/a.dart', "import 'package:wuselwall/features/meals/meals.dart';"), []);
+  assert.deepEqual(check('features/rituals/ui/a.dart', "import '../../meals/meals.dart';"), []);
+  assert.deepEqual(check('features/rituals/ui/a.dart', "import 'package:wuselwall/features/recipes/meals.dart';"), []);
+  assert.deepEqual(check('features/meals/ui/a.dart', "import 'package:wuselwall/features/shopping/shopping.dart';"), []);
+  // Any other file of the module is refused, imported or exported, and says which file to use.
+  assert.deepEqual(check('features/rituals/ui/a.dart', "import 'package:wuselwall/features/meals/application/p.dart';"), [
+    'features/rituals/ui/a.dart -> meals: the module rituals imports features/meals/application/p.dart of the module ' +
+      'meals; import only its public file features/meals/meals.dart',
+  ]);
+  assert.deepEqual(check('features/rituals/ui/a.dart', "export '../../recipes/domain/r.dart' show R;"), [
+    'features/rituals/ui/a.dart -> recipes: the module rituals imports features/recipes/domain/r.dart of the module ' +
+      'meals; import only its public file features/recipes/meals.dart',
+  ]);
+  assert.deepEqual(check('features/meals/ui/a.dart', "import 'package:wuselwall/features/shopping/data/repo.dart';"), [
+    'features/meals/ui/a.dart -> shopping: the module meals imports features/shopping/data/repo.dart of the module ' +
+      'shopping; import only its public file features/shopping/shopping.dart',
+  ]);
+  // A file named like a public file in the wrong place is not one.
+  assert.equal(check('features/rituals/ui/a.dart', "import 'package:wuselwall/features/meals/ui/meals.dart';").length, 1);
+  assert.equal(check('features/rituals/ui/a.dart', "import 'package:wuselwall/features/meals/rituals.dart';").length, 1);
+  // A module it does not name stays refused, public file or not.
+  assert.deepEqual(check('features/shopping/ui/a.dart', "import 'package:wuselwall/features/meals/meals.dart';"),
+    ['features/shopping/ui/a.dart -> meals: the module shopping names neither requires nor uses for meals']);
+  // Core imports no module, not even its public file.
+  assert.deepEqual(check('features/identity/ui/a.dart', "import 'package:wuselwall/features/meals/meals.dart';"),
+    ['features/identity/ui/a.dart -> meals: core imports the module meals']);
+});
+
+test('every module has its public file', () => {
+  for (const [id, module] of Object.entries(map.modules)) {
+    assert.ok(
+      module.folders.some((folder) => existsSync(new URL(`../app/lib/${publicFile(folder, id)}`, import.meta.url))),
+      `the module ${id} has no public file app/lib/${publicFile(module.folders[0], id)} (ADR-024)`,
+    );
+  }
 });
 
 test('the allow-list is compared both ways', () => {

@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wuselwall/features/calendar/application/calendar_providers.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
-import 'package:wuselwall/features/meals/domain/meal_models.dart';
+import 'package:wuselwall/features/meals/meals.dart';
 import 'package:wuselwall/features/rituals/application/ritual_providers.dart';
 
 /// A tradition's meal, offered on the tradition's day (specs/27 "Familientraditionen":

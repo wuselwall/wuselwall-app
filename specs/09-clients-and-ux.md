@@ -384,7 +384,14 @@ household settings with these values as defaults.
 | **Wer ist wo** | One row per member, always in the household's member order (`profile.sort_order`) | Children: the school-day span from the Stundenplan, plus the lessons worth knowing about the evening before (Sport, Schwimmen, FreiDay) and the Hort end time — never the individual subjects. Adults: the **deviation** from their baseline, as a filled band; the baseline itself stays a quiet muted chip, and under either a "Termine bis 17:00" line (FR-1.19) saying when that person is out of meetings. Bands span multiple columns where they span multiple days. | [15](15-module-school-timetable.md) |
 | **Termine** | 3 fixed bands — Vormittag (< 12:00), Nachmittag (12–17), Abend (≥ 17:00) — 2 slots each, then "+n weitere" | Key appointments only (`importance='key'`), time above title, and a **dot per attendee** in their member colour at the right edge; four dots means the whole family. Day parts rather than a time axis: a wall display is read for "which afternoon is full", not for "what happens at 14:15". | [05](05-module-calendar.md) |
 | **Warmes Essen** | 1 row | One warm meal a day — Mittag at the weekend, Abend on school days, with the slot named in the cell; a household that eats warm twice gets lunch above dinner in the cell, one that does not an empty cell (`meals.warm_meal.*`, specs/21). Under it, one dot per member, filled when they are eating, hollow when not, plus who is cooking (as a name, not an icon) and a guest count. | [07](07-module-meals-shopping.md) |
-| **Footer** | 1 line | Open tasks per member, shopping-list count, night-mode indicator | [06](06-module-tasks.md) |
+| **Footer** | 1 line, or none | Open tasks per member, shopping-list count, countdowns, Sunday's look-back, night-mode indicator. Without anything to show it is not drawn (see below). | [06](06-module-tasks.md) |
+
+**An empty footer is left out** *(2026-12-01)*. The footer's entries come from the modules
+(the open chores, Sunday's look-back, the countdowns, the shopping count; ADR-024). When none
+of them has anything to show (their modules are off, or an entry has nothing, such as the
+countdowns without a countdown), the wall draws no footer bar and the zones above take its
+height. At night the bar stays, because the night-mode indicator lives there. With any entry
+present the layout is the one above, unchanged.
 
 **Why the zones carry no titles.** Narrow sunken bands separate the zones; the gutter
 names every row — a member, a day part, "Warmes Essen" — so a title band over each zone

@@ -37,7 +37,7 @@ second adult decides it in the first sixty seconds. Everything below is ordered 
 
 | | Journey | Who | Device | Target (NFR-17) |
 |---|---|---|---|---|
-| J1 | **Start a family** | The first adult | Their own phone or laptop | ≤ 3 screens after sign-in, ≤ 90 s from the email code, no typing beyond names |
+| J1 | **Start a family** | The first adult | Their own phone or laptop | ≤ 4 screens after sign-in (3 until 2026-11-30: the fourth is [the choice of functions](#choosing-the-functions)), ≤ 90 s from the email code, no typing beyond names |
 | J2 | **Join a family** | An invited adult (the other parent, a grandparent, an au pair) | Their own phone | ≤ 2 screens after sign-in, ≤ 60 s from tapping the link |
 | J3 | **Connect a shared device** | A guardian, holding their phone | Wall display, children's iPad, a family tablet | Zero typing on the shared device, ≤ 30 s of the guardian's time |
 | J4 | **Come back** | Any adult with an account | A new or reset phone, the laptop | Sign-in, then straight to Today |
@@ -292,8 +292,10 @@ Passkeys sit in Einstellungen → Sicherheit, only in a build that names its own
 
 > **Built 2026-10-15.** For an account without a family, H1 "Neue Familie" comes right after sign-in: family name, own name, colour, the examples checkbox (on H1, not on H2) and, only in `code` mode, the founder code. Then H2 "Wer gehört noch zu euch?" once. This phone becomes the founder's personal device, named automatically. Server: `api.my_account`, `api.household_create`, `api.household_add_members`, `app.founder_attempt`; `scripts/remote-setup-token.sh --founder` issues further founder codes. Sign-up is on (`enable_signup = true`). Since 2026-10-30 the founder's address claims the key on S1 before sign-in, and H1 asks for no key ([Claiming the server](#claiming-the-server)).
 
+> **Built 2026-11-30 (issue #344):** after H2, F "Was soll WuselWall für euch tun?" once ([Choosing the functions](#choosing-the-functions)). J1 is four screens after sign-in: H1, H2, F, Today.
+
 ```
- Front door ─► [E1 ─► E2 ─► E3] ─┬─► H1 Neue Familie ─► H2 Wer gehört dazu? ─► Today
+ Front door ─► [E1 ─► E2 ─► E3] ─┬─► H1 Neue Familie ─► H2 Wer gehört dazu? ─► F Funktionen ─► Today
                                  │
                                  └─► H0 Einladung wartet ─► J2   (instead of H1, only if
                                                                  an invitation matches
@@ -343,6 +345,56 @@ At the bottom: "Ich wurde eingeladen" for anyone who arrived here by mistake.
   "Supermarkt" and its categories are always created: they are structure, not examples.
 - Adults added here are *not* invited yet. Inviting is one tap from the getting-started
   card, once the founder has seen the app.
+
+### Choosing the functions
+
+*Decided by the owner and built 2026-11-30 (issue #344, [ADR-024](adr/ADR-024-modules.md)).*
+**F — "Was soll WuselWall für euch tun?"**, one screen after H2 (and after H2's *Überspringen*),
+before the first arrival on Today:
+
+```
+  Was soll WuselWall für euch tun?
+  Kalender und Heute sind immer dabei. Wählt dazu, was ihr braucht.
+
+  [▣ Stundenplan  Stundenplan, Schulen und was mitzubringen ist.     ✓]
+  [▣ Aufgaben     Aufgaben, Punkte und Belohnungen.                  ✓]
+  [▣ Reisen       Reisen planen, vergleichen und packen.             ○]
+  …
+  Ändern könnt ihr das jederzeit unter Einstellungen → Familie → Funktionen.
+  [ Weiter ]
+```
+
+- **The tiles** are the modules the app has a manifest for *and* the server a switch
+  `module.<id>` for, in the app's module order: the icon, the name and the one sentence of
+  the manifest. A switch the app does not know and a module the server does not know are
+  not shown. One column on a phone, two from 600 logical pixels (the adult rail's 840
+  included); each tile is one toggle for a screen reader (name, sentence, state), and the
+  state is a tick or an empty ring as well as the tile's tint.
+- **Chosen as the server has them**: for a family just created, every switch's catalogue
+  default, so everything is chosen today and a later module whose default is off is
+  shown unchosen. *Weiter* writes only the switches that differ, through
+  `api.set_setting` as the founder (a guardian); with nothing changed it writes nothing,
+  so there is no *Überspringen*. Rule 2 holds in that sense: nothing has to be answered.
+- **`requires`** comes from the manifests: deselecting a module deselects every module
+  that requires it, and choosing one chooses what it requires; a message says which.
+- **A failed write** shows the usual error, a line above the buttons, and *Trotzdem weiter*
+  under *Weiter* (which retries); the buttons stay in view below the tiles. What was written stays written; nobody is held on
+  the screen.
+- **Once, on the device that created the family.** H1's success records in secure storage,
+  per server and account like H1's draft, that this device owes the choice; passing F clears
+  it. So an app closed on H2 or F shows F at the next start (H2 is not repeated: its plan is in
+  memory), and a restart after F never shows it. A family that existed before, an invited
+  adult (J2), a paired device (J3) and another account on the same device never owe it, and
+  only a personal device in its family is sent there. A server older than the switches (no
+  `module.*` in `api.settings`) never shows it, and the record is dropped once the catalogue
+  says so; H1 records nothing on a server whose discovery document lacks the feature
+  `modules`.
+- **Off only hides.** H1 and H2 have already seeded the family with everything on (starter
+  chores and rewards when *Mit Beispielen starten* is on, the shopping list "Supermarkt" and
+  its categories); deselecting a module keeps them, as switching it off later does.
+- It is a route (`/welcome/functions`), so it counts as a screen: J1 is four screens after
+  sign-in, J2 and J3 are unchanged (the journey tests in `app/test/journeys` assert all three).
+  The first look follows it, on the first arrival on Today.
 
 **Then:** this phone becomes the founder's **personal device**, silently, named from the
 profile and the model ("Thomas’ iPhone", en "David's iPhone"; renamed in Settings). The
@@ -598,6 +650,7 @@ oder nimm eine von den Beispielen." These are written with the module, in all fo
 | Wrong email code | "Der Code stimmt nicht." The field clears; after five wrong codes: "Fordere einen neuen Code an." |
 | Expired email code | "Der Code ist abgelaufen." with **Neuen Code senden** directly under it |
 | Invitation expired, used or withdrawn | "Diese Einladung gilt nicht mehr. Bitte ‹Thomas› um eine neue." |
+| Created the family, closed the app on H2 or F | The next launch opens F (the choice of functions is recorded on the device); H2 is not repeated, its people are added from Einstellungen → Familie → Mitglieder |
 | Signed up, closed the app before H1 | The next launch opens H1 with the local draft (built 2026-11-10, #129): family name, own name, colour and examples choice, isolated by server and Auth account in device-bound secure storage. Setup/founder codes are excluded; the existing setup-key store stays separate. Success, sign-out or choosing the invitation path clears the draft |
 | Household creation in `code` mode, no code | "Neue Familien gibt es gerade nur mit Gründungscode." plus "Ich wurde eingeladen" |
 | Pairing request approved but the tablet went offline | The tablet collects its credentials on its next poll, within the request's lifetime; otherwise the guardian sees it unconnected in Geräte and repeats J3 |

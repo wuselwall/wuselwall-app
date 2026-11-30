@@ -10,10 +10,7 @@ import 'package:wuselwall/core/ui/snackbars.dart';
 import 'package:wuselwall/features/calendar/domain/event_icons.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
-import 'package:wuselwall/features/meals/application/meals_providers.dart';
-import 'package:wuselwall/features/meals/application/meals_slots.dart';
-import 'package:wuselwall/features/meals/data/meals_repository.dart';
-import 'package:wuselwall/features/meals/ui/meals_format.dart';
+import 'package:wuselwall/features/meals/meals.dart';
 import 'package:wuselwall/features/rituals/application/tradition_meal_providers.dart';
 import 'package:wuselwall/features/rituals/ui/meal_wish_widgets.dart';
 

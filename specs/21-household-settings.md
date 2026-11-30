@@ -126,6 +126,11 @@ while it is on.
 
 The calendar and Wusel are not functions: they are part of every installation.
 
+*Built 2026-11-30 (issue #344):* a new family chooses its functions at creation, on one screen
+after H2 on the device that created it ([20, Choosing the functions](20-onboarding.md#choosing-the-functions)).
+The screen starts from these defaults and writes only the switches the founder changed, with
+`api.set_setting`; everything else is this section's switches as described above.
+
 ### Tasks and gamification (M1.2)
 
 | Key | Scope | Default | Range | Context | Source |

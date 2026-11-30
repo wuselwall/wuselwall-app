@@ -2295,6 +2295,41 @@
   "householdMembersDone": "Listo",
   "householdMembersSkip": "Omitir",
   "householdMembersHelp": "Puedes invitar a los adultos más adelante.",
+  "householdFunctionsTitle": "¿Qué queréis que haga WuselWall?",
+  "householdFunctionsIntro": "El calendario y Hoy siempre están. Elegid lo que necesitéis además.",
+  "householdFunctionsLater": "Podéis cambiarlo cuando queráis en Ajustes → Familia → Funciones.",
+  "householdFunctionsContinue": "Continuar",
+  "householdFunctionsSaving": "Guardando…",
+  "householdFunctionsFailed": "No ha funcionado. Vuelve a intentarlo o continúa: puedes cambiarlo más tarde en Ajustes → Familia → Funciones.",
+  "householdFunctionsContinueAnyway": "Continuar de todos modos",
+  "householdFunctionsAlsoOff": "{count, plural, =1{{modules} necesita {required} y ahora también está desactivado.} other{{modules} necesitan {required} y ahora también están desactivados.}}",
+  "@householdFunctionsAlsoOff": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "modules": {
+        "type": "String"
+      },
+      "required": {
+        "type": "String"
+      }
+    }
+  },
+  "householdFunctionsAlsoOn": "{count, plural, =1{{module} necesita {required}, que ahora también está activado.} other{{module} necesita {required}, que ahora también están activados.}}",
+  "@householdFunctionsAlsoOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "module": {
+        "type": "String"
+      },
+      "required": {
+        "type": "String"
+      }
+    }
+  },
   "householdDeviceLabel": "{owner} {device}",
   "@householdDeviceLabel": {
     "placeholders": {

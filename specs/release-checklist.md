@@ -168,7 +168,7 @@ hesitation, not only the total. The screen count follows the journey test's defi
 
 | ID | Check | Mode | Pass when | Result | Evidence |
 |---|---|---|---|---|---|
-| T1 | J1: start a family using the sign-in method offered by its server (email code or password), on the candidate app, on a clean install | Manual | At most 3 screens after sign-in, and at most 90 s. Typed: names only | NOT RUN | time, screen count, hesitations |
+| T1 | J1: start a family using the sign-in method offered by its server (email code or password), on the candidate app, on a clean install | Manual | At most 4 screens after sign-in (H1, H2, the functions, Today), and at most 90 s. Typed: names only | NOT RUN | time, screen count, hesitations |
 | T2 | J2: join by invitation link, with the app installed | Manual | At most 2 screens after sign-in, and at most 60 s | NOT RUN | time, screen count, hesitations |
 | T3 | J3: connect a shared device by pairing (nothing typed on the device) | Manual | At most 30 s of a guardian's time. Nothing typed on the shared device | NOT RUN | time, hesitations |
 | T4 | J1 with the email code: time from the code request to Today, with the mail delay recorded apart from the app's own time | Manual | The app's part meets T1's limit; the mail delay is recorded, not counted against NFR-17 | NOT RUN | app time, mail delay |
