@@ -71,6 +71,8 @@ export const MCP_ES: McpMessages = {
   baseline: "habitualmente",
   nobodyAway: "todo el mundo como de costumbre",
   week: (from) => `Semana del ${from}`,
+  switchedOff:
+    "Siri y asistentes están desactivados para esta familia: WuselWall no responde a ningún asistente. Un padre o una madre puede volver a activarlos en WuselWall en Ajustes → Familia → Funciones.",
   windowInvalid:
     "Indica un periodo de 62 días como máximo, que comience como pronto hace 7 días, con from anterior o igual a to, en formato AAAA-MM-DD.",
   memberRequired: "Indica el nombre de un niño o una niña (member).",

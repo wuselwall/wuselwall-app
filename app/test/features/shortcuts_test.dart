@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/core/error/result.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
+import 'package:wuselwall/features/identity/application/device_providers.dart';
+import 'package:wuselwall/features/shortcuts/application/shortcut_providers.dart';
 import 'package:wuselwall/features/shortcuts/data/shortcut_repository.dart';
 
 import '../support/fakes.dart';
@@ -16,9 +20,13 @@ class FakeShortcutRepository implements ShortcutRepository {
   final created =
       <({String? actor, String? profileId, String label, KeyKind kind})>[];
   final revoked = <({String? actor, String id})>[];
+  var reads = 0;
 
   @override
-  Future<Result<List<ShortcutToken>>> tokens() async => Ok(tokensList);
+  Future<Result<List<ShortcutToken>>> tokens() async {
+    reads++;
+    return Ok(tokensList);
+  }
 
   @override
   Future<Result<CreatedShortcutToken>> create({
@@ -69,6 +77,7 @@ Future<void> _open(
   FakeShortcutRepository keys, {
   String? profileId = guardianId,
   Locale locale = const Locale('de'),
+  List<Override> overrides = const [],
 }) async {
   await pumpApp(
     tester,
@@ -79,6 +88,7 @@ Future<void> _open(
         identity: FakeIdentityRepository(current: device(profileId: profileId)),
       ),
       shortcutRepositoryProvider.overrideWithValue(keys),
+      ...overrides,
     ],
   );
   final container = ProviderScope.containerOf(
@@ -284,5 +294,59 @@ void main() {
       'use_count': 0,
     });
     expect(t.kind, KeyKind.shortcut);
+  });
+
+  group('Siri und Assistenten switched off (ADR-024)', () {
+    final off = moduleSwitchesProvider.overrideWithValue(const {
+      'assistants': false,
+    });
+
+    test('the keys read as none, without a call', () async {
+      final keys = FakeShortcutRepository(tokensList: [_token()]);
+      final c = ProviderContainer(
+        overrides: [shortcutRepositoryProvider.overrideWithValue(keys), off],
+      );
+      addTearDown(c.dispose);
+      expect(c.read(assistantsOnProvider), isFalse);
+      expect(await c.read(shortcutTokensProvider.future), isEmpty);
+      expect(keys.reads, 0);
+    });
+
+    test('another module off leaves the keys alone', () async {
+      final keys = FakeShortcutRepository(tokensList: [_token()]);
+      final c = ProviderContainer(
+        overrides: [
+          shortcutRepositoryProvider.overrideWithValue(keys),
+          moduleSwitchesProvider.overrideWithValue(const {'tasks': false}),
+          deviceKeyProvider.overrideWithValue((
+            deviceId: 'd1',
+            deviceClass: null,
+            profileId: null,
+          )),
+        ],
+      );
+      addTearDown(c.dispose);
+      expect(c.read(assistantsOnProvider), isTrue);
+      expect(await c.read(shortcutTokensProvider.future), hasLength(1));
+      expect(keys.reads, 1);
+    });
+
+    for (final language in ['de', 'en', 'fr', 'es']) {
+      testWidgets('the page says so and offers nothing in $language', (
+        tester,
+      ) async {
+        final locale = Locale(language);
+        final l10n = lookupAppLocalizations(locale);
+        final keys = FakeShortcutRepository(tokensList: [_token()]);
+        await _open(tester, keys, locale: locale, overrides: [off]);
+        expect(find.text(l10n.shortcutTitle), findsOneWidget);
+        expect(find.text(l10n.moduleOffNote), findsOneWidget);
+        expect(find.byType(FloatingActionButton), findsNothing);
+        expect(find.text(l10n.shortcutNew), findsNothing);
+        expect(find.textContaining('iPhone'), findsNothing);
+        expect(keys.reads, 0);
+        expect(tester.takeException(), isNull);
+      });
+    }
   });
 }

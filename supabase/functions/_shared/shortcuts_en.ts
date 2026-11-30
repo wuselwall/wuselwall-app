@@ -24,6 +24,8 @@ export const SHORTCUTS_EN: ShortcutMessages = {
     "This shortcut is no longer valid. Create a new key in WuselWall under Settings → Siri and Shortcuts.",
   rateLimited:
     "This shortcut has added enough for today. It works again tomorrow.",
+  switchedOff:
+    "Siri and assistants are switched off for this family. A parent can switch them on again in WuselWall under Settings → Family → Functions.",
   unknownAction: "WuselWall does not know this shortcut.",
   failed: "That did not work. Please try again later.",
   textRequired: "The shortcut sent no text.",

@@ -22,13 +22,28 @@ import 'package:wuselwall/features/shortcuts/data/shortcut_repository.dart';
 
 /// Siri, Shortcuts and other automations, one key per person and device.
 /// MCP and AI assistant setup is deferred (specs/23). Retained assistant keys from
-/// earlier servers are excluded from this page.
+/// earlier servers are excluded from this page. While the family has Siri und Assistenten
+/// switched off (ADR-024), the page says so and offers nothing.
 class ShortcutsPage extends ConsumerWidget {
   const ShortcutsPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    if (!ref.watch(assistantsOnProvider)) {
+      return Scaffold(
+        appBar: AppBar(
+          title: Text(l10n.shortcutTitle),
+          leading: BackButton(onPressed: () => context.go(Routes.settings)),
+        ),
+        body: EmptyView(
+          // A settings page: no Wusel (specs/25 "Where Wusel never appears").
+          illustrated: false,
+          title: l10n.moduleAssistantsName,
+          message: l10n.moduleOffNote,
+        ),
+      );
+    }
     final tokens = ref.watch(shortcutTokensProvider);
     final members = ref.watch(membersProvider).value ?? const <Member>[];
     final acting = ref.watch(actingProfileProvider);
