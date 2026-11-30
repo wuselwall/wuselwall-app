@@ -142,3 +142,23 @@ itself.
   switched that module off. Such a migration disables the table's `module_guard` trigger around
   its backfill (`alter table … disable trigger module_guard`, then `enable` again in the same
   migration).
+
+## As built (2026-11-30)
+
+- Every shell reads slots and names no module: the adult home, Today, the calendar, the wall,
+  the kid home and the simple view, search, reminders, Wusel and Settings, each with its
+  `features/<shell>/application/<shell>_slots.dart`. A module's part of a shell is
+  `features/<module>/contributions/<shell>.dart`, spread into its manifest.
+- `FamilyModule.routes` (`features/<module>/<id>_routes.dart`) is what the router takes; the
+  table changes with the switches. A link to an off module's page, and a link no page knows,
+  goes home (signed out: the front door). Core opens a module's page only through something
+  the module contributed (the Stundenplan's getting-started step, a settings row).
+- `scripts/module-boundaries.allow.json` is empty; the boundary test fails on any entry.
+- Holidays and Ferien are core data in `features/region` (`householdHolidaysProvider`,
+  `HolidaysRepository`, the family's holidays page under Einstellungen → Kalender & Schule);
+  the Stundenplan's page shows the same block for one school and offers its schools through
+  `holidaySchoolsSlot`. The server imports Ferien by the family's region for the whole household
+  (`20261130130000_holidays_core.sql`, feature `household-holidays`). The rituals no longer
+  use the Stundenplan: `rituals` uses `meals`, `tasks`, `trips`.
+- The birthday card on Today is core; a new family tradition (its button above "Neuer
+  Termin" and its tile) is the rituals'.

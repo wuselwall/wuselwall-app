@@ -52,7 +52,7 @@ Tippt ihr auf **Ohne Region weiter**, bleibt die Region leer. Dann gibt es keine
 
 **Feiertage** kommen automatisch aus der Region. Ihr müsst nichts übernehmen: An einem Feiertag ist die Schule frei, der Tag trägt im Kopf der Woche die Bezeichnung „Feiertag · …“, und das warme Essen gilt an einem freien Tag wie am Wochenende.
 
-**Ferien** übernehmt ihr mit **Ferien übernehmen** unter **Ferien und freie Tage**. Die Vorschau zeigt die Schulferien der nächsten 18 Monate für die Region der Schule. Diese Seite öffnet auch **Einstellungen → Kalender & Schule → Ferien und freie Tage** (in der Ansicht **Erweitert**). Solange der Stundenplan unter [Funktionen](/settings/household#functions) ausgeschaltet ist, gibt es die Zeile nicht, und die Ferien lassen sich nicht bearbeiten; die schon eingetragenen gelten weiter.
+**Ferien** übernehmt ihr mit **Ferien übernehmen** unter **Ferien und freie Tage**. Die Vorschau zeigt die Schulferien der nächsten 18 Monate für die Region der Schule. Dieselbe Liste findet ihr unter **Einstellungen → Kalender & Schule → Ferien und freie Tage** (in der Ansicht **Erweitert**), dort mit den Ferien aller Schulen. Ferien gehören zum Kalender: Auch wenn der Stundenplan unter [Funktionen](/settings/household#functions) ausgeschaltet ist, tragt ihr sie dort ein, ändert und löscht sie und übernehmt sie mit der Region der Familie.
 
 <Shot name="holiday-import" alt="Ferien übernehmen: die Vorschau der Schulferien, mit Häkchen und dem Hinweis „importiert“" />
 

@@ -1,5 +1,5 @@
 // The boundaries between features (ADR-024): no new import across them, and the
-// allow-list of old ones only shrinks. No third-party dependencies.
+// allow-list of old ones stays empty (emptied 2026-11-30). No third-party dependencies.
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { test } from 'node:test';
@@ -82,4 +82,11 @@ test('no new violation in app/lib, and none on the allow-list that is already fi
   assert.deepEqual(added, [], 'new imports across a module boundary (ADR-024): use the other module\'s contract or an event, or move the shared code to core');
   assert.deepEqual(gone, [], 'fixed violations still on the allow-list: run node scripts/module-boundaries.mjs --write');
   console.log(`module boundaries: ${allowed.length} allowed violations left`);
+});
+
+test('the allow-list is empty and stays empty', () => {
+  assert.deepEqual(readAllowed(), [],
+    'scripts/module-boundaries.allow.json must stay empty (ADR-024): a shell that needs a module\'s part declares a slot ' +
+    '(features/<shell>/application/<shell>_slots.dart) that the module fills; two modules meet through a contract or an event. ' +
+    'Never add a line to the allow-list.');
 });

@@ -50,7 +50,7 @@ Puedes continuar sin región: no habrá festivos automáticos y tendrás que añ
 
 Los **festivos** se aplican automáticamente. El día queda sin clases, su nombre aparece en la cabecera y las comidas lo tratan como día libre.
 
-Para **vacaciones escolares**, usa **Importar vacaciones escolares** en vacaciones y días libres. La vista previa cubre los **próximos 18 meses**. **Ajustes → Calendario y colegio → Vacaciones y días libres** (con la vista **Avanzados**) también abre esta página. Mientras el horario esté desactivado en las [funciones](/es/settings/household#functions), esa fila no aparece y las vacaciones no se pueden editar; las ya anotadas siguen valiendo.
+Para **vacaciones escolares**, usa **Importar vacaciones escolares** en vacaciones y días libres. La vista previa cubre los **próximos 18 meses**. La misma lista está en **Ajustes → Calendario y colegio → Vacaciones y días libres** (con la vista **Avanzados**), con las vacaciones de todos los colegios. Las vacaciones pertenecen al calendario: aunque el horario esté desactivado en las [funciones](/es/settings/household#functions), allí las anotáis, cambiáis y borráis, y las importáis con la región de la familia.
 
 <Shot name="holiday-import" alt="Las vacaciones para importar y las ya importadas" />
 

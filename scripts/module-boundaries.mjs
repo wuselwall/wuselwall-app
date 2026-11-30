@@ -101,7 +101,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const current = violations(libFiles(), readMap());
   if (process.argv.includes('--write')) {
     writeFileSync(allowPath, `${JSON.stringify({
-      comment: 'Boundary violations that existed when ADR-024 arrived. This list only shrinks: remove a line when its import is gone (node scripts/module-boundaries.mjs --write), never add one.',
+      comment: 'Boundary violations that existed when ADR-024 arrived, all fixed by 2026-11-30. This list stays empty (module-boundaries.test.mjs): use a slot or a contract instead, never add a line.',
       violations: current,
     }, null, 2)}\n`);
     console.log(`wrote ${current.length} violations`);

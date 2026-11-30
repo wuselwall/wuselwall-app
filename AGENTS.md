@@ -368,24 +368,34 @@ See [specs/03-architecture.md](specs/03-architecture.md),
 - **Features are core or modules** ([ADR-024](specs/adr/ADR-024-modules.md), 2026-11-29;
   the map is `scripts/module-boundaries.json`). Modules: `tasks`, `shopping`, `meals`,
   `school`, `trips`, `rituals`, `services`, `assistants`; the calendar, the birthday list,
-  Wusel and the shells (home, Today, wall, kid home, search, Settings) are core. A module
-  imports core, itself and the modules it names under `requires`/`uses`; core never imports a
-  module; `app/lib/core` imports no feature. Two modules meet through a contract (needs an
-  answer) or an event (announces a fact), never through each other's tables, providers or
-  widgets. `scripts/module-boundaries.test.mjs` checks the imports; its allow-list of old
-  violations only shrinks (`node scripts/module-boundaries.mjs --write` after removing one,
-  never to admit a new one). A new feature folder goes into the map. A module's manifest is
-  `features/<folder>/<id>_module.dart` (`FamilyModule`), listed in `app/lib/app/modules.dart`;
-  a shell declares a `ModuleSlot<T>` and reads it with `ref.slot(...)`, a module adds to it in
-  its manifest (the adult home's tabs: `homeSectionSlot`). The family's switch is the setting
+  birthdays, Wusel with celebrations, holidays and Ferien (core data in `features/region`,
+  with the family's holidays page) and the shells (home, Today, calendar, wall, kid home,
+  search, reminders, Settings) are core. A module imports core, itself and the modules it
+  names under `requires`/`uses`; core never imports a module; `app/lib/core` imports no
+  feature. Two modules meet through a contract (needs an answer) or an event (announces a
+  fact), never through each other's tables, providers or widgets.
+  `scripts/module-boundaries.test.mjs` checks the imports; its allow-list
+  (`scripts/module-boundaries.allow.json`) is empty since 2026-11-30 and stays empty (the test
+  fails on any entry): a shell that needs a module's part declares a slot, two modules use a
+  contract. A new feature folder goes into the map. A module's manifest is
+  `features/<folder>/<id>_module.dart` (`FamilyModule`), listed in `app/lib/app/modules.dart`.
+  Every shell reads slots: it declares `ModuleSlot<T>`s in
+  `features/<shell>/application/<shell>_slots.dart` and reads them with `ref.slot(...)`; a
+  module's part of a shell lives in `features/<module>/contributions/<shell>.dart`
+  (`final List<Contribution<Object?>> <module><Shell>Contributions = [...]`, spread into the
+  manifest), its pages in `features/<module>/<id>_routes.dart` (`FamilyModule.routes`, which
+  the router takes only while the module is on; a link to an off module's page, or to no
+  page at all, goes home). A core screen opens a module's page only through something the
+  module contributed. The family's switch is the setting
   `module.<id>` (Einstellungen → Familie → Funktionen); a module's settings are tagged in
-  `moduleOfSettingKey`. On the server a module's migration calls
+  `moduleOfSettingKey`/`modulesOfSettingKey`. On the server a module's migration calls
   `app.module_guard('app.<table>', '<id>')` for each of its tables (writes refuse with
   `WW-MOD-001`, devices read nothing, data stays) and its jobs skip households where
   `app.module_on` is false. All eight modules' tables are guarded (migrations
   `20261130110000`–`20261130117000`; the functions several of them changed are combined in
   `20261130120000_modules_together.sql`), and each module's own providers are idle while it is
-  off. Another module puts items on a shopping list only through the intake contract
+  off. Holidays are not guarded; `20261130130000_holidays_core.sql` imports Ferien by the
+  family's region for the whole household (feature `household-holidays`). Another module puts items on a shopping list only through the intake contract
   `app.shopping_intake`; pausing Ämtli costs no joker and breaks no streak (`app.tasks_pause`).
   A migration that updates a guarded table for every household (a backfill) must disable the
   `module_guard` trigger around that update, or it fails for families that switched the module

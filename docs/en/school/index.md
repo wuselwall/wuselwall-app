@@ -52,7 +52,7 @@ If you tap **Continue without a region**, the region stays empty. Then there are
 
 **Public holidays** come automatically from the region. You do not have to import anything: on a public holiday the school day is free, the day's header in the week shows "Public holiday · …", and the warm meal counts a free day like a weekend.
 
-**School holidays** you bring in with **Import school holidays** under **Holidays and free days**. The preview shows the school holidays of the next 18 months for the school's region. **Settings → Calendar & school → Holidays and free days** (in the **Advanced** view) opens this page too. While the timetable is switched off under [Functions](/en/settings/household#functions), that row is not there and the holidays cannot be edited; the ones already entered still apply.
+**School holidays** you bring in with **Import school holidays** under **Holidays and free days**. The preview shows the school holidays of the next 18 months for the school's region. The same list is under **Settings → Calendar & school → Holidays and free days** (in the **Advanced** view), there with the holidays of every school. Holidays belong to the calendar: even while the timetable is switched off under [Functions](/en/settings/household#functions), you enter, change and delete them there and import them with the family’s region.
 
 <Shot name="holiday-import" alt="Import school holidays: the preview of the school holidays, with ticks and the word imported" />
 

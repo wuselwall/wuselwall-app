@@ -30,6 +30,6 @@ editing it. The value is in the trail.
 | [021](ADR-021-local-matching.md) | Local matching: one bundled dictionary, a layered matcher on device and server, corrections per household; models only bundled, never a service | Accepted; dictionary, matcher and shopping integration built 2026-10-31; other integrations follow |
 | [022](ADR-022-encrypted-push-relay.md) | Optional project-operated encrypted push relay; APNs direct for iOS, FCM for Android | Accepted 2026-11-15; implementation pending (#274) |
 | [023](ADR-023-opt-in-services.md) | Opt-in services: weather, place search, routes and map pictures from providers a household switches on, called by the family's server with the family's keys; off by default | Accepted 2026-11-15 |
-| [024](ADR-024-modules.md) | Modules: features a family switches on and off, compiled in, with manifests, contracts and events between them, and a boundary test; the calendar and Wusel are core | Accepted 2026-11-29; boundary test, manifests, slots and the server's switches and table guard built; the modules move behind them one by one |
+| [024](ADR-024-modules.md) | Modules: features a family switches on and off, compiled in, with manifests, contracts and events between them, and a boundary test; the calendar and Wusel are core | Accepted 2026-11-29; built 2026-11-30: all eight modules behind their switches on the server, every shell reads slots, the allow-list is empty (see "As built") |
 
 Format: Context · Decision · Alternatives considered · Consequences.

@@ -176,16 +176,35 @@ The table's source is `scripts/module-boundaries.json`. The rules, checked by
 `scripts/module-boundaries.test.mjs` in CI's `scripts` check:
 
 - A module imports core, itself, and the modules it names under requires or uses. Nothing else.
-- Core never imports a module: a shell (the home, Today, the wall, the kid home, search,
-  Settings) declares **slots** (`ModuleSlot<T>`, `app/lib/core/modules/family_module.dart`) and
-  shows what the enabled modules put into them (`ref.slot(homeSectionSlot)`); it names no
-  module. A module's manifest (`FamilyModule` in `features/<folder>/<id>_module.dart`) lists
-  its contributions; `app/lib/app/modules.dart` is the one list of manifests and holds
-  `enabledModulesProvider`. The adult home's tabs are the first slot; the other shells follow
-  module by module.
+- Core never imports a module: a shell declares **slots** (`ModuleSlot<T>`,
+  `app/lib/core/modules/family_module.dart`) and shows what the enabled modules put into them
+  (`ref.slot(...)`); it names no module. A module's manifest (`FamilyModule` in
+  `features/<folder>/<id>_module.dart`) lists its contributions; `app/lib/app/modules.dart`
+  is the one list of manifests and holds `enabledModulesProvider`.
+- The shells and their slot files (`features/<shell>/application/<shell>_slots.dart`): the
+  adult home (`home_slots.dart`: its tabs), Today (`today_slots.dart`), the calendar
+  (`calendar_slots.dart`), the wall (`board_slots.dart`), the kid home and the simple view
+  (`kid_slots.dart`), search (`search_slots.dart`), reminders (`reminder_slots.dart`), Wusel
+  (`wusel_slots.dart`), Settings (`settings_slots.dart`) and the family's holidays
+  (`region/application/holiday_slots.dart`). Two modules' pages have slots of their own for
+  the modules they meet: the meal page (`meals_slots.dart`, filled by the rituals) and
+  Wetter und Karten (`services_slots.dart`, filled by the trips' home place). What a module
+  puts into a shell lives in `features/<module>/contributions/<shell>.dart`
+  (`final List<Contribution<Object?>> <module><Shell>Contributions = [...]`), spread into
+  its manifest.
+- A module's pages are its `<id>_routes.dart`, listed as `FamilyModule.routes`; the router
+  takes the core's routes and those of the enabled modules, and swaps them when a switch
+  changes. A link to a page of a module that is off goes home, as does a link no page knows
+  (signed out: the front door). A core screen opens a module's page only through something
+  the module contributed (a getting-started step, a settings row).
+- Holidays (public holidays and Ferien) are core data in `features/region`
+  (`householdHolidaysProvider`, `HolidaysRepository`, the family's holidays page): the
+  calendar, the sky's Ferien ribbon and Vorfreude read them whatever is switched off.
 - `app/lib/core` imports no feature. `app/lib/app` may name all of them.
-- Imports that broke a rule when it arrived are in `scripts/module-boundaries.allow.json`.
-  That list only shrinks; never add a line to it.
+- `scripts/module-boundaries.allow.json` held the imports that broke a rule when ADR-024
+  arrived. It is empty since 2026-11-30 and stays empty (the test fails on any entry): a new
+  need between a shell and a module is a slot, between two modules a contract or an
+  event.
 
 Two modules meet through a **contract** (one asks, the other answers, in one transaction) or
 an **event** (one announces, anyone may listen), never through each other's tables, providers
