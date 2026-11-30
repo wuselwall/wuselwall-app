@@ -551,13 +551,14 @@ final routerProvider = Provider<GoRouter>((ref) {
             : SearchScope.all,
       ),
     ),
-    // Neuer Termin starts on its tiles (specs/28); a tradition or a chosen template
-    // goes straight to the editor.
+    // Neuer Termin starts on its tiles (specs/28). A tap on a date heading,
+    // a tradition or a chosen template goes straight to the editor.
     materialRoute(
       path: Routes.eventNew,
       builder: (_, state) {
         final args = state.extra as EventEditArgs?;
-        return args?.tradition != null || args?.template != null
+        return args != null &&
+                (args.allDay || args.tradition != null || args.template != null)
             ? EventEditorPage(args: args)
             : EventTemplatePage(args: args);
       },

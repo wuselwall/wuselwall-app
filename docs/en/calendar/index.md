@@ -40,6 +40,8 @@ Birthdays always appear in the month, even with the **Birthdays** occasion switc
 
 Tap **New event**. It starts on the day the calendar is showing (today, while today is in view).
 
+In Day, 3-day or Week view, tap the date at the top of a column. The editor opens for that date with **All day** already selected.
+
 In the day, 3-day and week views there is a quicker way, right in the grid: tap or click a free time on a day. A box with a **+** appears there; a second tap on that box opens **New event**. That way nothing opens when a tap slips while you scroll; a tap on another free time moves the box. The new event starts on that day at the half hour you tapped (a tap at 9:40 gives 9:30), also when you choose a template; an all-day template stays all day. A tap on an existing appointment opens that appointment, as before.
 
 ### Starting from a template {#templates}
@@ -109,7 +111,7 @@ Then the usual editor opens, already filled in: the name, the picture, **Weekly*
 
 ## Meetings until …
 
-Tap a day's heading to set **Meetings until**: from that time on you are not available. It shows on the kitchen wall, for example as "Meetings until 17". It shows only the time, no appointments and no details. With **Apply to the whole week (Mon–Fri)** it applies to every weekday of that week.
+Press and hold a day's heading to set **Meetings until**: from that time on you are not available. It shows on the kitchen wall, for example as "Meetings until 17". It shows only the time, no appointments and no details. With **Apply to the whole week (Mon–Fri)** it applies to every weekday of that week.
 
 ## Usual week
 
