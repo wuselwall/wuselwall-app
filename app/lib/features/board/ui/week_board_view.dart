@@ -2,16 +2,17 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/theme/night.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/features/birthdays/application/birthday_providers.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
+import 'package:wuselwall/features/board/application/board_slots.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/board/ui/board_footer.dart';
 import 'package:wuselwall/features/board/ui/board_geometry.dart';
 import 'package:wuselwall/features/board/ui/board_grid.dart';
 import 'package:wuselwall/features/board/ui/board_header.dart';
-import 'package:wuselwall/features/board/ui/board_meal.dart';
 import 'package:wuselwall/features/board/ui/board_presence.dart';
 import 'package:wuselwall/features/board/ui/board_zones.dart';
 import 'package:wuselwall/features/board/ui/kiosk_canvas.dart';
@@ -21,8 +22,9 @@ import 'package:wuselwall/features/board/ui/kiosk_canvas.dart';
 /// Seven day columns; every column has the same zones in the same order at the same
 /// height, so the eye reads by position (specs/09 "The rule that makes it readable").
 /// The fixed bands are the header (with the next-up line), the day names, the dividers
-/// between the zones and the footer; the three zones share the rest by flex and never
-/// scroll.
+/// between the zones and the footer; the zones share the rest and never scroll. The
+/// zones under the appointments come from the modules ([boardZoneSlot]: the warm meal);
+/// without one, the appointments take their room.
 /// There is no narrow-screen variant: the canvas is never narrower than
 /// [KioskCanvas.designWidth]; a wider panel widens the day columns.
 ///
@@ -47,6 +49,8 @@ class WeekBoardView extends ConsumerWidget {
     if (today == null) return const SizedBox.shrink();
 
     final night = ref.watch(nightProvider);
+    // The zones the modules put under the appointments (the warm meal).
+    final zones = ref.slot(boardZoneSlot);
     final allEvents = ref.watch(boardAllEventsProvider);
     BoardFrame frameOf(WeekBoard board) => BoardFrame(
       board: board,
@@ -127,12 +131,17 @@ class WeekBoardView extends ConsumerWidget {
                       final line = (scaler.scale(24) * 1.15).ceilToDouble();
                       final dayHeight = math.max(headerHeight, line);
                       final memberHeight = math.max(56.0, line);
+                      // A zone under the appointments keeps at least one line.
+                      final zoneFloor = math.max(
+                        56,
+                        scaler.scale(24) * 1.1 + 10,
+                      );
                       final reserved =
                           dayHeight +
                           memberHeight * board.members.length +
                           math.max(56, scaler.scale(24) * 1.15 + 12) +
-                          2 * BoardDivider.height +
-                          math.max(56, scaler.scale(24) * 1.1 + 10);
+                          (1 + zones.length) * BoardDivider.height +
+                          zones.length * zoneFloor;
                       // Reduce appointment summaries before squeezing any action or
                       // meal below its floor. The zone and all seven days remain.
                       // Its full form is a line for each of the three day parts.
@@ -141,6 +150,7 @@ class WeekBoardView extends ConsumerWidget {
                           constraints.maxHeight - reserved >= fullAppointments
                           ? fullAppointments
                           : math.max(56.0, line);
+                      final appointments = TermineRows(frame: frame);
                       return Column(
                         children: [
                           SizedBox(
@@ -154,12 +164,19 @@ class WeekBoardView extends ConsumerWidget {
                             child: PresenceRows(frame: frame),
                           ),
                           const BoardDivider(trailing: BoardViewSwitches()),
-                          SizedBox(
-                            height: appointmentHeight,
-                            child: TermineRows(frame: frame),
-                          ),
-                          const BoardDivider(),
-                          Expanded(flex: 8, child: MealRow(frame: frame)),
+                          // Without a zone under them, the appointments take the
+                          // room that is left.
+                          if (zones.isEmpty)
+                            Expanded(child: appointments)
+                          else
+                            SizedBox(
+                              height: appointmentHeight,
+                              child: appointments,
+                            ),
+                          for (final zone in zones) ...[
+                            const BoardDivider(),
+                            Expanded(flex: 8, child: zone(frame)),
+                          ],
                         ],
                       );
                     },

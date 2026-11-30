@@ -8,6 +8,7 @@ import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/ui/snackbars.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
+import 'package:wuselwall/features/board/ui/board_detail.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/board/ui/board_primitives.dart';
 import 'package:wuselwall/features/board/ui/board_scroll_cue.dart';
@@ -16,6 +17,14 @@ import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/ui/acting_profile_bar.dart';
 import 'package:wuselwall/features/meals/data/meals_repository.dart';
 import 'package:wuselwall/features/meals/domain/meal_models.dart';
+
+/// Tap on the meal zone: the week's meals with who is eating.
+Future<void> openMealWeek(BuildContext context, WeekBoard board) =>
+    showBoardDetail(
+      context,
+      title: context.l10n.boardMealWeek,
+      body: MealWeekDetailBody(board: board),
+    );
 
 /// The week's hot meals, one row per day, with who is eating. Today is raised, past
 /// days recede.

@@ -2,9 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/time/clock.dart';
+import 'package:wuselwall/features/board/application/board_slots.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/board/ui/board_bands.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
@@ -64,9 +66,13 @@ class _MemberRow extends ConsumerWidget {
             .firstOrNull
             ?.isYoungChildOn(ref.watch(todayProvider)) ??
         false;
+    // A child's week as a module shows it (the Stundenplan); without one, their week
+    // like an adult's.
+    final childWeek = ref.slot(boardChildWeekSlot).firstOrNull;
     return _build(
       context,
       nowMinutes,
+      childWeek: childWeek,
       openSimpleView: young && !adultHere
           ? () {
               guardianStepDown(ref);
@@ -79,6 +85,7 @@ class _MemberRow extends ConsumerWidget {
   Widget _build(
     BuildContext context,
     int nowMinutes, {
+    BoardChildWeek? childWeek,
     VoidCallback? openSimpleView,
   }) => LayoutBuilder(
     builder: (context, constraints) {
@@ -97,8 +104,8 @@ class _MemberRow extends ConsumerWidget {
       void openWeek() {
         if (openSimpleView != null) return openSimpleView();
         unawaited(
-          member.isChild
-              ? openChildWeek(context, board, member.id)
+          member.isChild && childWeek != null
+              ? childWeek(context, board, member.id)
               : openMemberWeek(context, board, member.id),
         );
       }

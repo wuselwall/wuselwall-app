@@ -9,9 +9,10 @@ import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/board/ui/board_geometry.dart';
 import 'package:wuselwall/features/board/ui/board_grid.dart';
 import 'package:wuselwall/features/board/ui/board_primitives.dart';
-import 'package:wuselwall/features/board/ui/details/board_details.dart';
+import 'package:wuselwall/features/meals/ui/meal_week_detail.dart';
 
-/// Zone "Warmes Essen": one warm meal per day. The whole zone is one tap target.
+/// Zone "Warmes Essen" of the wall (ADR-024: the meal plan's zone, which the wall sizes):
+/// one warm meal per day. The whole zone is one tap target and opens the week's meals.
 class MealRow extends StatelessWidget {
   const MealRow({required this.frame, super.key});
 

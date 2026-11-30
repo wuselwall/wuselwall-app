@@ -5,10 +5,8 @@ import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/board/ui/board_detail.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
-import 'package:wuselwall/features/board/ui/details/child_week_detail.dart';
 import 'package:wuselwall/features/board/ui/details/day_detail.dart';
 import 'package:wuselwall/features/board/ui/details/detail_parts.dart';
-import 'package:wuselwall/features/board/ui/details/meal_week_detail.dart';
 import 'package:wuselwall/features/board/ui/details/member_week_detail.dart';
 import 'package:wuselwall/features/board/ui/details/school_day_detail.dart';
 
@@ -25,29 +23,6 @@ Future<void> openDayDetail(
     title: context.fullDate(day.date),
     subtitle: isSameDay(day.date, board.today) ? context.l10n.boardToday : null,
     body: DayDetailBody(board: board, dayIndex: dayIndex, host: context),
-  );
-}
-
-/// Tap on a child's name: that child's Stundenplan for the week, in the paper
-/// timetable's own shape.
-Future<void> openChildWeek(
-  BuildContext context,
-  WeekBoard board,
-  String memberId,
-) {
-  final l10n = context.l10n;
-  final timetable = board.timetableOf(memberId);
-  final name = nameOf(context, board, memberId) ?? '';
-  return showBoardDetail(
-    context,
-    title: l10n.boardTimetableTitle(name),
-    subtitle: timetable == null
-        ? null
-        : joinParts([
-            if (timetable.classLabel case final label?) l10n.boardClass(label),
-            timetable.schoolName,
-          ]),
-    body: ChildWeekDetailBody(board: board, memberId: memberId),
   );
 }
 
@@ -95,14 +70,6 @@ Future<void> openMemberWeek(
     body: MemberWeekDetailBody(board: board, memberId: memberId),
   );
 }
-
-/// Tap on the meal zone: the week's meals with who is eating.
-Future<void> openMealWeek(BuildContext context, WeekBoard board) =>
-    showBoardDetail(
-      context,
-      title: context.l10n.boardMealWeek,
-      body: MealWeekDetailBody(board: board),
-    );
 
 /// "Klasse 5b · Gesamtschule", or the care that is still on: "Mittwoch … · Betreuung bis
 /// 15:00". Null when the day has no school data at all.
