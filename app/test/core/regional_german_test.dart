@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
@@ -121,6 +124,32 @@ void main() {
       expect(l.eventStarterParentsEvening, 'Elternabend');
       expect(l.eventStarterSchoolParty, 'Schulfest');
       expect(l.eventTemplatesSchool, 'Schule');
+    }
+  });
+
+  test('Swiss German says Sackgeld, never Taschengeld (specs/31)', () {
+    final de = jsonDecode(File('l10n/app_de.arb').readAsStringSync()) as Map;
+    final ch = lookupAppLocalizations(const Locale('de', 'CH'));
+    final at = lookupAppLocalizations(const Locale('de', 'AT'));
+    expect(ch.modulePocketMoneyName, 'Sackgeld');
+    expect(ch.pocketMoneyMine, 'Mein Sackgeld');
+    expect(at.modulePocketMoneyName, 'Taschengeld');
+    expect(at.pocketMoneyWordAllowance, 'Taschengeld');
+    // Every German message that says Taschengeld has its Swiss word.
+    final swiss =
+        jsonDecode(File('l10n/app_de_CH.arb').readAsStringSync()) as Map;
+    final keys = [
+      for (final MapEntry(:key, :value) in de.entries)
+        if (!(key as String).startsWith('@') &&
+            (value as String).contains('Taschengeld'))
+          key,
+    ];
+    expect(keys, isNotEmpty);
+    for (final key in keys) {
+      final value = swiss[key] as String?;
+      expect(value, isNotNull, reason: '$key needs a de_CH override');
+      expect(value, isNot(contains('Taschengeld')), reason: key);
+      expect(value, contains('Sackgeld'), reason: key);
     }
   });
 

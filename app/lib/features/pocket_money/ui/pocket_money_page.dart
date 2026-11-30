@@ -105,14 +105,14 @@ class PocketMoneyChildCard extends StatelessWidget {
     final rule = account.rule;
     final goal = account.goal;
     final request = account.request;
-    final ruleLine = rule == null
+    String ruleLine(String Function(int) money) => rule == null
         ? l10n.pocketMoneyRuleNone
         : rule.paused
         ? l10n.pocketMoneyRulePaused
         : rule.nextOn == null
-        ? ruleWords(context, rule, currency)
+        ? ruleWords(context, rule, money)
         : l10n.pocketMoneyNext(
-            context.money(rule.amountMinor, currency),
+            money(rule.amountMinor),
             context.moneyDay(rule.nextOn!),
           );
     return Card(
@@ -148,7 +148,11 @@ class PocketMoneyChildCard extends StatelessWidget {
                             fontWeight: FontWeight.w700,
                           ),
                         ),
-                        Text(ruleLine, style: theme.textTheme.bodyMedium),
+                        SpokenMoneyText(
+                          ruleLine,
+                          currency: currency,
+                          style: theme.textTheme.bodyMedium,
+                        ),
                       ],
                     ),
                   ),
@@ -172,11 +176,12 @@ class PocketMoneyChildCard extends StatelessWidget {
                     Icon(Icons.front_hand_outlined, color: context.ww.warning),
                     const SizedBox(width: Tokens.space2),
                     Expanded(
-                      child: Text(
-                        l10n.pocketMoneyRequestLine(
+                      child: SpokenMoneyText(
+                        (money) => l10n.pocketMoneyRequestLine(
                           child.displayName,
-                          context.money(request.amountMinor, currency),
+                          money(request.amountMinor),
                         ),
+                        currency: currency,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),

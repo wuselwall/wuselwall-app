@@ -4,8 +4,8 @@ import 'package:wuselwall/core/error/result.dart';
 import 'package:wuselwall/core/server/server_providers.dart';
 import 'package:wuselwall/core/supabase/api_client.dart';
 import 'package:wuselwall/core/supabase/supabase_providers.dart';
-import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
 import 'package:wuselwall/features/pocket_money/domain/pocket_money_models.dart';
+import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
 
 /// The id the server knows pocket money by: the setting `module.pocket_money` switches it.
 const pocketMoneyModuleId = 'pocket_money';

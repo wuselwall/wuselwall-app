@@ -70,10 +70,15 @@ String reasonLabel(AppLocalizations l10n, MoneyReason reason) =>
       MoneyReason.allowance => l10n.pocketMoneyWordAllowance,
     };
 
-/// The rule in one line: "CHF 5 jeden Samstag", "EUR 20 am 1. jedes Monats".
-String ruleWords(BuildContext context, AllowanceRule rule, String currency) {
+/// The rule in one line: "CHF 5 jeden Samstag", "EUR 20 am 1. jedes Monats". [money]
+/// writes the amount, for the screen or ([SpokenMoneyText]) for a screen reader.
+String ruleWords(
+  BuildContext context,
+  AllowanceRule rule,
+  String Function(int minor) money,
+) {
   final l10n = context.l10n;
-  final amount = context.money(rule.amountMinor, currency);
+  final amount = money(rule.amountMinor);
   return switch (rule.cadence) {
     MoneyCadence.weekly => l10n.pocketMoneyRuleWeekly(
       amount,
@@ -87,4 +92,27 @@ String ruleWords(BuildContext context, AllowanceRule rule, String currency) {
       rule.monthDay ?? 1,
     ),
   };
+}
+
+/// A sentence with amounts in it: written as the screen writes money, read out with the
+/// amounts in words ("CHF 5 jeden Samstag" is heard as "5 Franken jeden Samstag").
+class SpokenMoneyText extends StatelessWidget {
+  const SpokenMoneyText(
+    this.sentence, {
+    required this.currency,
+    this.style,
+    super.key,
+  });
+
+  /// The sentence, given how to write an amount.
+  final String Function(String Function(int minor) money) sentence;
+  final String currency;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: sentence((m) => context.spokenMoney(m, currency)),
+    excludeSemantics: true,
+    child: Text(sentence((m) => context.money(m, currency)), style: style),
+  );
 }

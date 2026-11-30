@@ -132,17 +132,18 @@ class _AccountBody extends ConsumerWidget {
                   ),
                   if (rule != null) ...[
                     const SizedBox(height: Tokens.space2),
-                    Text(
-                      rule.paused
+                    SpokenMoneyText(
+                      (money) => rule.paused
                           ? l10n.pocketMoneyRulePausedLine(
-                              ruleWords(context, rule, currency),
+                              ruleWords(context, rule, money),
                             )
                           : rule.nextOn == null
-                          ? ruleWords(context, rule, currency)
+                          ? ruleWords(context, rule, money)
                           : l10n.pocketMoneyRuleNextLine(
-                              ruleWords(context, rule, currency),
+                              ruleWords(context, rule, money),
                               context.moneyDay(rule.nextOn!),
                             ),
+                      currency: currency,
                     ),
                   ],
                   if (own && request == null) ...[
@@ -202,14 +203,12 @@ class _AccountBody extends ConsumerWidget {
                     if (goal.priceMinor case final price?)
                       Padding(
                         padding: const EdgeInsets.only(top: Tokens.space1),
-                        child: Text(
-                          l10n.pocketMoneyGoalOf(
-                            context.money(
-                              account.balance.clamp(0, price),
-                              currency,
-                            ),
-                            context.money(price, currency),
+                        child: SpokenMoneyText(
+                          (money) => l10n.pocketMoneyGoalOf(
+                            money(account.balance.clamp(0, price)),
+                            money(price),
                           ),
+                          currency: currency,
                           style: theme.textTheme.bodySmall,
                         ),
                       ),
@@ -256,10 +255,11 @@ class _AccountBody extends ConsumerWidget {
                       style: theme.textTheme.titleMedium,
                     ),
                     const SizedBox(height: Tokens.space2),
-                    Text(
-                      rule == null
+                    SpokenMoneyText(
+                      (money) => rule == null
                           ? l10n.pocketMoneyRuleNone
-                          : ruleWords(context, rule, currency),
+                          : ruleWords(context, rule, money),
+                      currency: currency,
                     ),
                     if (rule != null && rule.paused)
                       Text(
@@ -358,7 +358,6 @@ class _RequestCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final amount = context.money(request.amountMinor, currency);
     final note = request.note;
     return Card(
       key: const ValueKey('money-request'),
@@ -368,10 +367,14 @@ class _RequestCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              own
-                  ? l10n.pocketMoneyAskWaiting(amount)
-                  : l10n.pocketMoneyRequestLine(child.displayName, amount),
+            SpokenMoneyText(
+              (money) => own
+                  ? l10n.pocketMoneyAskWaiting(money(request.amountMinor))
+                  : l10n.pocketMoneyRequestLine(
+                      child.displayName,
+                      money(request.amountMinor),
+                    ),
+              currency: currency,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w700,
               ),

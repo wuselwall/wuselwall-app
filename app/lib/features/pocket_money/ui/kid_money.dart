@@ -112,10 +112,10 @@ class KidMoneyTile extends ConsumerWidget {
             ],
             if (request != null) ...[
               const SizedBox(height: Tokens.space2),
-              Text(
-                l10n.pocketMoneyAskWaiting(
-                  context.money(request.amountMinor, currency),
-                ),
+              SpokenMoneyText(
+                (money) =>
+                    l10n.pocketMoneyAskWaiting(money(request.amountMinor)),
+                currency: currency,
                 style: theme.textTheme.bodyLarge,
               ),
             ],
@@ -270,7 +270,6 @@ class KidMoneyDecisionCard extends ConsumerWidget {
     if (notice == null || decision == null) return const SizedBox.shrink();
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final text = decisionWords(context, notice.name, decision);
     return Padding(
       padding: const EdgeInsets.only(top: Tokens.space3),
       child: KidCard(
@@ -288,8 +287,10 @@ class KidMoneyDecisionCard extends ConsumerWidget {
             ),
             const SizedBox(width: Tokens.space3),
             Expanded(
-              child: Text(
-                text,
+              child: SpokenMoneyText(
+                (money) =>
+                    decisionWords(context, notice.name, decision, money: money),
+                currency: decision.currency,
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
@@ -320,10 +321,13 @@ class KidMoneyDecisionCard extends ConsumerWidget {
 String decisionWords(
   BuildContext context,
   String guardian,
-  MoneyDecision decision,
-) {
+  MoneyDecision decision, {
+  String Function(int minor)? money,
+}) {
   final l10n = context.l10n;
-  final amount = context.money(decision.amountMinor, decision.currency);
+  final amount =
+      money?.call(decision.amountMinor) ??
+      context.money(decision.amountMinor, decision.currency);
   return decision.approved
       ? l10n.pocketMoneyDecidedYes(guardian, amount)
       : l10n.pocketMoneyDecidedNo(guardian, amount, decision.reason ?? '');
