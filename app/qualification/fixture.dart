@@ -131,6 +131,7 @@ Widget qualificationApp({
       ...demoOverrides(
         scenario: scenario,
         locales: [locale],
+        pocketMoney: qualificationPocketMoneyStates.contains(stateId),
         config: stateId == 'password-sign-in' || stateId == 'password-reset'
             ? qualificationPasswordServerConfig()
             : stateId == 'learned-words'

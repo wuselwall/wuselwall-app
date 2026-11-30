@@ -4,7 +4,7 @@ The [qualification design](../specs/accessibility-and-ui-qualification.md) is im
 as a manually dispatched evidence suite and an enforced beta/live app/server release gate.
 During alpha it is optional; [release policy and routine steps](../specs/releasing.md)
 require ordinary app/security/backend checks without the exhaustive matrix. The shared
-inventory contains 88 states and accounts for every release route. Two exclusions are
+inventory contains 91 states and accounts for every release route. Two exclusions are
 checked against the production router: the legacy settings redirect and the developer-only
 diagnostics page. Route coverage does not mean every dialog, permission state or backend
 journey has been exercised.
@@ -21,7 +21,7 @@ from a recognized engine crash does not establish a clean release-candidate run.
 - Flutter: bundled fonts, four locales, Android/iOS widget adaptations, light/dark and
   kiosk night, semantics, labels, target sizes and rendered text contrast. The responsive
   tier adds relevant widths, 599/600/601 boundaries and 100/200% text. Every inventory
-  state runs regardless of changed paths. Fixture integrity checks render all 58 direct
+  state runs regardless of changed paths. Fixture integrity checks render all 60 direct
   destination fixtures in four languages before their audit results can count.
 - Browser: the release-compiled synthetic-data entry point, stable screenshots and ARIA
   snapshots, axe-core DOM/ARIA checks, console/page errors and blocked external requests.

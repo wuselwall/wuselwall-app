@@ -40,6 +40,8 @@ import 'package:wuselwall/features/meals/application/meals_providers.dart';
 import 'package:wuselwall/features/meals/ui/recipe_editor_page.dart';
 import 'package:wuselwall/features/meals/ui/recipe_view_page.dart';
 import 'package:wuselwall/features/meals/ui/recipes_page.dart';
+import 'package:wuselwall/features/pocket_money/ui/money_account_page.dart';
+import 'package:wuselwall/features/pocket_money/ui/pocket_money_page.dart';
 import 'package:wuselwall/features/school/application/school_providers.dart';
 import 'package:wuselwall/features/school/domain/timetable_import.dart';
 import 'package:wuselwall/features/school/ui/school_setup_page.dart';
@@ -186,6 +188,14 @@ Uint8List qualificationEventFile({int events = 1}) => utf8.encode(
 /// The demo's fixed trip, which the trips fixtures open (`demo_trips.dart`).
 const _qualificationTrip = 'trip-sardinia';
 
+/// The states that show pocket money, which is off by default (specs/31): the demo
+/// family switches it on for them.
+const qualificationPocketMoneyStates = {
+  'pocket-money',
+  'pocket-money-child',
+  'settings-pocket-money',
+};
+
 /// Direct page composition is deliberately separate from production route guards.
 /// Every destination still uses its real widgets, repositories, theme and semantics.
 GoRouter qualificationFixtureRouter(String id) {
@@ -286,6 +296,11 @@ class _Destination extends ConsumerWidget {
       ),
     ),
     'services-settings' => const ServicesPage(),
+    'pocket-money' => const PocketMoneyPage(),
+    // The demo's older child: a rule, a goal on its way and an open request.
+    'pocket-money-child' => const MoneyAccountPage(
+      profileId: DemoData.daughter,
+    ),
     'recipe-create' => const RecipeEditorPage(),
     'recipe-edit' || 'recipe-view' => AsyncValueView(
       value: ref.watch(recipesProvider),

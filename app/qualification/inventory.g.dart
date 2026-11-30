@@ -24,6 +24,8 @@ import 'package:wuselwall/features/meals/ui/meals_page.dart';
 import 'package:wuselwall/features/meals/ui/recipe_editor_page.dart';
 import 'package:wuselwall/features/meals/ui/recipe_view_page.dart';
 import 'package:wuselwall/features/meals/ui/recipes_page.dart';
+import 'package:wuselwall/features/pocket_money/ui/money_account_page.dart';
+import 'package:wuselwall/features/pocket_money/ui/pocket_money_page.dart';
 import 'package:wuselwall/features/region/ui/holidays_page.dart';
 import 'package:wuselwall/features/reminders/ui/reminders_page.dart';
 import 'package:wuselwall/features/school/ui/schedule_section.dart';
@@ -94,10 +96,12 @@ bool isQualificationDestination(Widget widget, String name) => switch (name) {
   'MemberPage' => widget is MemberPage,
   'MembersPage' => widget is MembersPage,
   'MfaChallengePage' => widget is MfaChallengePage,
+  'MoneyAccountPage' => widget is MoneyAccountPage,
   'NewFamilyPage' => widget is NewFamilyPage,
   'PairPage' => widget is PairPage,
   'PasswordResetPage' => widget is PasswordResetPage,
   'PasswordSignInPage' => widget is PasswordSignInPage,
+  'PocketMoneyPage' => widget is PocketMoneyPage,
   'RecipeEditorPage' => widget is RecipeEditorPage,
   'RecipeViewPage' => widget is RecipeViewPage,
   'RecipesPage' => widget is RecipesPage,
@@ -169,6 +173,8 @@ const qualificationFixtureRoutes = <String, String>{
   'trip-compare': '/trips/:id/compare',
   'trip-entry': '/trips/:id/entry',
   'services-settings': '/settings/services',
+  'pocket-money': '/pocket-money',
+  'pocket-money-child': '/pocket-money/child/:id',
   'recipe-create': '/meals/recipes/edit',
   'recipe-edit': '/meals/recipes/edit',
   'recipe-view': '/meals/recipes/view',
