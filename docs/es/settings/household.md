@@ -56,7 +56,7 @@ No todas las familias necesitan todo. En **Ajustes → Familia → Funciones**, 
 
 Bajo cada interruptor hay una nota: «Desactivado: desaparece de todas las pantallas. No se borra nada.» Al desactivar una función, su pestaña desaparece de la pantalla de inicio y su grupo desaparece de los ajustes. Todo lo que habéis anotado sigue guardado; si la volvéis a activar, todo vuelve.
 
-Solo los padres pueden cambiar las funciones. El calendario y Wusel siempre están y no tienen interruptor.
+Solo los padres pueden cambiar las funciones. El calendario y Wusel siempre están y no tienen interruptor. Una familia nueva elige sus funciones al crearse, en una página propia después de los miembros de la familia ([Crear una familia](/es/guide/setup#_2-creating-a-new-family)).
 
 ::: warning Todavía no en todas partes
 En esta versión desaparecen la pestaña y los ajustes de una función desactivada. Sus tarjetas en **Hoy**, en la pantalla de pared y en la pantalla de inicio de los niños llegarán en las próximas actualizaciones. Un servidor más antiguo que esta versión todavía no tiene la sección **Funciones**.

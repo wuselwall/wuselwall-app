@@ -94,6 +94,12 @@ continues automatically.
 
 Tap **Create family**. Then comes the page **Who else is in your family?**: enter children and other adults by name, so they appear in the lists. You can invite adults later; **Skip** continues at once.
 
+Then WuselWall asks once: **What should WuselWall do for you?** Each function of the app is a tile with its name and one sentence about it. What your server switches on for a new family is already chosen, usually everything. Tap a tile to deselect it or choose it again, then tap **Continue**. What you deselect disappears from the app; nothing is deleted, not even the examples already created. If you leave everything as it is, **Continue** changes nothing. You can change it any time under [Settings → Family → Functions](/en/settings/household#functions).
+
+<Shot name="functions-choice" alt="What should WuselWall do for you? The functions as tiles, all chosen" />
+
+This page comes only once, and only on the phone that created the family. Someone who joins by invitation, a connected device and a family that already uses WuselWall never see it. If you close the app before, it comes again at the next start. If saving fails, try again or go on with **Continue anyway**. A server that does not know the functions yet skips the page.
+
 This phone becomes your **personal phone**. It gets a name automatically, such as "David's iPhone", which you can change under **Settings → Devices**. Then the **Today** tab opens.
 
 ## 3. Joining a family

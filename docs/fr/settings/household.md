@@ -56,7 +56,7 @@ Toutes les familles n’ont pas besoin de tout. Sous **Paramètres → Famille �
 
 Sous chaque interrupteur, une note dit : « Désactivé : disparaît de tous les écrans. Rien n’est supprimé. » Quand vous désactivez une fonction, son onglet disparaît de l’écran d’accueil et son groupe disparaît des paramètres. Tout ce que vous avez saisi reste enregistré ; réactivez la fonction et tout revient.
 
-Seuls les parents peuvent modifier les fonctions. Le calendrier et Wusel sont toujours là et n’ont pas d’interrupteur.
+Seuls les parents peuvent modifier les fonctions. Le calendrier et Wusel sont toujours là et n’ont pas d’interrupteur. Une nouvelle famille choisit ses fonctions dès sa création, sur une page à part après les membres de la famille ([Créer une famille](/fr/guide/setup#_2-creating-a-new-family)).
 
 ::: warning Pas encore partout
 Dans cette version, l’onglet et les paramètres d’une fonction désactivée disparaissent. Ses cartes sur **Aujourd’hui**, sur l’affichage mural et sur l’écran d’accueil des enfants suivront dans les prochaines mises à jour. Un serveur plus ancien que cette version n’a pas encore la section **Fonctions**.
