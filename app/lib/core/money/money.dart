@@ -37,22 +37,27 @@ String formatMoney(
   bool alwaysDecimals = false,
 }) {
   final unit = _unit(currency);
-  final whole = minor % unit == 0;
+  final decimals = moneyDecimals(currency);
+  final short = minor % unit == 0 && !alwaysDecimals;
   final format = NumberFormat.simpleCurrency(
     locale: locale,
     name: currency,
-    decimalDigits: whole && !alwaysDecimals ? 0 : null,
+    decimalDigits: short ? 0 : decimals,
   );
   final abs = minor.abs();
-  // intl formats a num: the amount is read from its exact decimal string, and at most
-  // 1 000 000.00 it is a double that prints back the same digits.
-  final text = format.format(
-    whole && !alwaysDecimals
-        ? abs ~/ unit
-        : num.parse(
-            '${abs ~/ unit}.${(abs % unit).toString().padLeft(moneyDecimals(currency), '0')}',
-          ),
-  );
+  // intl formats the whole units, an integer, with zeros for decimals; the minor units
+  // replace those zeros as digits. No float is ever involved, whatever the amount.
+  var text = format.format(abs ~/ unit);
+  if (!short) {
+    final separator = format.symbols.DECIMAL_SEP;
+    final zeros = format.symbols.ZERO_DIGIT * decimals;
+    final at = text.lastIndexOf('$separator$zeros') + separator.length;
+    text = text.replaceRange(
+      at,
+      at + decimals,
+      (abs % unit).toString().padLeft(decimals, '0'),
+    );
+  }
   return minor < 0 ? '-$text' : text;
 }
 

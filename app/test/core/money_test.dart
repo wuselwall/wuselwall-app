@@ -112,6 +112,82 @@ void main() {
     });
   });
 
+  group('round trips', () {
+    const locales = ['de', 'de-AT', 'de-CH', 'en', 'fr', 'es'];
+    const amounts = [1, 5, 50, 99, 100, 1205, 1250, 123456, moneyMaxMinor];
+
+    test('a negative amount is the positive one with a minus in front', () {
+      for (final locale in locales) {
+        for (final currency in moneyCurrencies) {
+          for (final minor in amounts) {
+            for (final always in [false, true]) {
+              String f(int m) => formatMoney(
+                m,
+                currency: currency,
+                locale: locale,
+                alwaysDecimals: always,
+              );
+              expect(f(-minor), '-${f(minor)}', reason: '$locale $currency');
+            }
+          }
+        }
+      }
+    });
+
+    test('what the pad shows reads back, in every language and currency', () {
+      for (final locale in locales) {
+        for (final currency in moneyCurrencies) {
+          for (final minor in [0, ...amounts]) {
+            final text = moneyInputText(
+              minor,
+              currency: currency,
+              locale: locale,
+            );
+            expect(
+              parseMoney(text, currency: currency, locale: locale),
+              minor,
+              reason: '$locale $currency "$text"',
+            );
+            // The pad takes magnitudes; a debit's sign comes from its reason.
+            expect(
+              moneyInputText(-minor, currency: currency, locale: locale),
+              text,
+            );
+          }
+        }
+      }
+    });
+
+    test('the formatted decimals are the minor units, digit for digit', () {
+      for (final locale in locales) {
+        for (final currency in moneyCurrencies) {
+          for (final minor in amounts) {
+            final text = formatMoney(
+              minor,
+              currency: currency,
+              locale: locale,
+              alwaysDecimals: true,
+            );
+            final separator = moneyDecimalSeparator(locale);
+            final cents = (minor % 100).toString().padLeft(2, '0');
+            expect(text, contains('$separator$cents'), reason: text);
+          }
+        }
+      }
+    });
+
+    test('a balance far above one amount still prints exactly', () {
+      expect(
+        formatMoney(123456789012345, currency: 'EUR', locale: 'de'),
+        '1.234.567.890.123,45$_nb€',
+      );
+      expect(
+        formatMoney(-900719925474099, currency: 'CHF', locale: 'de-CH'),
+        "-CHF${_nb}9'007'199'254'740.99",
+      );
+    });
+  });
+
   group('parseMoney', () {
     int? de(String s) => parseMoney(s, currency: 'EUR', locale: 'de');
     int? ch(String s) => parseMoney(s, currency: 'CHF', locale: 'de-CH');
