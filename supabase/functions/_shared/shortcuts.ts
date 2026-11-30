@@ -142,6 +142,11 @@ export interface ShortcutMessages {
   rateLimited: string;
   /** The family switched Siri und Assistenten off (ADR-024). */
   switchedOff: string;
+  /**
+   * Another function the call needs is switched off for the family (ADR-024): [module] is its
+   * id (`shopping`, `tasks`, …), named as the app names it; an unknown id is "this function".
+   */
+  moduleOff(module: string): string;
   unknownAction: string;
   failed: string;
   textRequired: string;

@@ -54,8 +54,17 @@ export async function assistantsOff(
  * WW-MOD-001 (the meal plan off, say) is not this one.
  */
 export function isAssistantsOffError(err: unknown): boolean {
+  return moduleOffOf(err) === "assistants";
+}
+
+/**
+ * The module whose switch refused a database call (WW-MOD-001, hint `module_off`, raised by
+ * app.module_guard_row, app.require_module and the modules' own checks as "WW-MOD-001 module
+ * <id> is switched off"), or null for any other error. A key's write can meet another module's
+ * switch: Siri adding to the shopping list while the family switched the list off.
+ */
+export function moduleOffOf(err: unknown): string | null {
   const e = err as { hint?: unknown; message?: unknown } | null;
-  return e?.hint === "module_off" &&
-    typeof e.message === "string" &&
-    e.message.includes("module assistants ");
+  if (e?.hint !== "module_off" || typeof e.message !== "string") return null;
+  return /\bmodule ([a-z_]+) /.exec(e.message)?.[1] ?? null;
 }

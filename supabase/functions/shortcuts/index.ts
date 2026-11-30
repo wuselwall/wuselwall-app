@@ -19,7 +19,7 @@
 //
 // A family can switch Siri und Assistenten off (ADR-024): then every action answers that, in the
 // family's language, before anything else runs (_shared/assistants_switch.ts).
-import { assistantsOff, isAssistantsOffError } from "../_shared/assistants_switch.ts";
+import { assistantsOff, isAssistantsOffError, moduleOffOf } from "../_shared/assistants_switch.ts";
 import { serviceClient } from "../_shared/client.ts";
 import {
   type Answer,
@@ -111,6 +111,10 @@ function refusalOf(err: unknown, params: Params): Refusal {
   if (err instanceof Refusal) return err;
   // Switched off between the entry check and this call.
   if (isAssistantsOffError(err)) return new Refusal(403, (m) => m.switchedOff);
+  // Another function the key's call needs is switched off (Siri adding to a shopping list the
+  // family switched off): say which one, not a general failure.
+  const module = moduleOffOf(err);
+  if (module !== null) return new Refusal(403, (m) => m.moduleOff(module));
   const hint = (err as { hint?: unknown } | null)?.hint;
   switch (hint) {
     case "shortcut_token_invalid":
