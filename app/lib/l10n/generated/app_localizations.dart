@@ -16133,6 +16133,18 @@ abstract class AppLocalizations {
   /// **'Siri through Apple Shortcuts and the keys for it.'**
   String get moduleAssistantsHelp;
 
+  /// No description provided for @modulePocketMoneyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Pocket money'**
+  String get modulePocketMoneyName;
+
+  /// No description provided for @modulePocketMoneyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'An account for each child, with a regular allowance, payouts and a savings goal.'**
+  String get modulePocketMoneyHelp;
+
   /// No description provided for @moduleOffNote.
   ///
   /// In en, this message translates to:

@@ -3338,6 +3338,8 @@
   "moduleRitualsHelp": "Tischfrage, Wochenrückblick, Vorfreude und Wunschessen.",
   "moduleServicesHelp": "Wetter, Ortssuche, Routen und Kartenbilder von Anbietern, die ihr einschaltet.",
   "moduleAssistantsHelp": "Siri über Apple Kurzbefehle und die Schlüssel dafür.",
+  "modulePocketMoneyName": "Taschengeld",
+  "modulePocketMoneyHelp": "Ein Konto für jedes Kind, mit festem Betrag, Auszahlungen und einem Sparziel.",
   "moduleOffNote": "Aus: verschwindet überall in der App. Gelöscht wird nichts.",
   "errModuleOff": "Diese Funktion ist für eure Familie ausgeschaltet."
 }

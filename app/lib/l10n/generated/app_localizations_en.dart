@@ -9554,6 +9554,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Siri through Apple Shortcuts and the keys for it.';
 
   @override
+  String get modulePocketMoneyName => 'Pocket money';
+
+  @override
+  String get modulePocketMoneyHelp =>
+      'An account for each child, with a regular allowance, payouts and a savings goal.';
+
+  @override
   String get moduleOffNote =>
       'Off: gone from every screen. Nothing is deleted.';
 

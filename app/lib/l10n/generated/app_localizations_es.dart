@@ -9620,6 +9620,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Siri mediante Atajos de Apple y sus claves.';
 
   @override
+  String get modulePocketMoneyName => 'Paga';
+
+  @override
+  String get modulePocketMoneyHelp =>
+      'Una cuenta para cada niño, con una cantidad fija, pagos y una meta de ahorro.';
+
+  @override
   String get moduleOffNote =>
       'Desactivado: desaparece de todas las pantallas. No se borra nada.';
 

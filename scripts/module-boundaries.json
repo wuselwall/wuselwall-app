@@ -11,6 +11,7 @@
     "trips": { "folders": ["trips"], "requires": [], "uses": ["services", "shopping"] },
     "rituals": { "folders": ["rituals"], "requires": [], "uses": ["meals", "school", "tasks", "trips"] },
     "services": { "folders": ["services"], "requires": [], "uses": [] },
-    "assistants": { "folders": ["shortcuts"], "requires": [], "uses": [] }
+    "assistants": { "folders": ["shortcuts"], "requires": [], "uses": [] },
+    "pocket_money": { "folders": ["pocket_money"], "requires": [], "uses": [] }
   }
 }

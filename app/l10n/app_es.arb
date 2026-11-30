@@ -4067,6 +4067,8 @@
   "moduleRitualsHelp": "Pregunta en la mesa, repaso de la semana, cuentas atrás y deseos de comida.",
   "moduleServicesHelp": "Tiempo, búsqueda de lugares, rutas y mapas de proveedores que activáis.",
   "moduleAssistantsHelp": "Siri mediante Atajos de Apple y sus claves.",
+  "modulePocketMoneyName": "Paga",
+  "modulePocketMoneyHelp": "Una cuenta para cada niño, con una cantidad fija, pagos y una meta de ahorro.",
   "moduleOffNote": "Desactivado: desaparece de todas las pantallas. No se borra nada.",
   "errModuleOff": "Esta función está desactivada para vuestra familia."
 }

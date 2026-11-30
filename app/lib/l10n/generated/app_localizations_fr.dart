@@ -9643,6 +9643,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Siri via Raccourcis Apple et les clés associées.';
 
   @override
+  String get modulePocketMoneyName => 'Argent de poche';
+
+  @override
+  String get modulePocketMoneyHelp =>
+      'Un compte pour chaque enfant, avec un montant régulier, des versements et un objectif d’épargne.';
+
+  @override
   String get moduleOffNote =>
       'Désactivé : disparaît de tous les écrans. Rien n’est supprimé.';
 

@@ -4067,6 +4067,8 @@
   "moduleRitualsHelp": "Question à table, bilan de la semaine, comptes à rebours et souhaits de repas.",
   "moduleServicesHelp": "Météo, recherche de lieux, itinéraires et cartes de fournisseurs que vous activez.",
   "moduleAssistantsHelp": "Siri via Raccourcis Apple et les clés associées.",
+  "modulePocketMoneyName": "Argent de poche",
+  "modulePocketMoneyHelp": "Un compte pour chaque enfant, avec un montant régulier, des versements et un objectif d’épargne.",
   "moduleOffNote": "Désactivé : disparaît de tous les écrans. Rien n’est supprimé.",
   "errModuleOff": "Cette fonction est désactivée pour votre famille."
 }

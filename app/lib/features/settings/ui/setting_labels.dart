@@ -216,6 +216,10 @@ SettingText settingText(AppLocalizations l10n, String key) => switch (key) {
     title: l10n.moduleAssistantsName,
     help: '${l10n.moduleAssistantsHelp} ${l10n.moduleOffNote}',
   ),
+  'module.pocket_money' => (
+    title: l10n.modulePocketMoneyName,
+    help: '${l10n.modulePocketMoneyHelp} ${l10n.moduleOffNote}',
+  ),
   'household.kid_shopping' => (
     title: l10n.settingHouseholdKidShoppingTitle,
     help: l10n.settingHouseholdKidShoppingHelp,

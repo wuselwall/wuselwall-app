@@ -762,7 +762,7 @@ const _catalogue = <_Definition>[
     constraints: {},
     selfService: false,
   ),
-  // The family's functions (ADR-024), all on.
+  // The family's functions (ADR-024), all on but pocket money, which starts off.
   (
     key: 'module.school',
     scope: SettingScope.household,
@@ -824,6 +824,14 @@ const _catalogue = <_Definition>[
     scope: SettingScope.household,
     type: SettingType.boolean,
     defaultValue: true,
+    constraints: {},
+    selfService: false,
+  ),
+  (
+    key: 'module.pocket_money',
+    scope: SettingScope.household,
+    type: SettingType.boolean,
+    defaultValue: false,
     constraints: {},
     selfService: false,
   ),
