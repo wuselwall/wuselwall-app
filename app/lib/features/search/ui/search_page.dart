@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/core/error/error_mapper.dart';
@@ -15,21 +16,10 @@ import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/calendar/application/calendar_providers.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/home/application/home_tab.dart';
-import 'package:wuselwall/features/identity/application/device_providers.dart';
-import 'package:wuselwall/features/identity/domain/models.dart';
-import 'package:wuselwall/features/meals/application/meals_providers.dart';
-import 'package:wuselwall/features/meals/domain/meal_models.dart';
+import 'package:wuselwall/features/search/application/search_slots.dart';
 import 'package:wuselwall/features/settings/application/settings_access.dart';
 import 'package:wuselwall/features/settings/application/settings_groups.dart';
 import 'package:wuselwall/features/settings/ui/settings_search.dart';
-import 'package:wuselwall/features/shopping/application/shopping_providers.dart';
-import 'package:wuselwall/features/shopping/domain/shopping_item.dart';
-import 'package:wuselwall/features/tasks/application/task_defaults.dart';
-import 'package:wuselwall/features/tasks/application/tasks_providers.dart';
-import 'package:wuselwall/features/tasks/domain/tasks_models.dart';
-import 'package:wuselwall/features/tasks/ui/task_editor.dart';
-import 'package:wuselwall/features/tasks/ui/task_widgets.dart';
-import 'package:wuselwall/features/tasks/ui/tasks_rewards_tab.dart';
 
 /// What a search looks through.
 enum SearchScope {
@@ -40,9 +30,11 @@ enum SearchScope {
   events,
 }
 
-/// The kinds of things the search finds, in the order of the home's tabs; settings,
-/// which have no tab, come last.
-enum SearchKind { events, tasks, recipes, shopping, settings }
+/// The section of the appointments (`search-section-events`), first.
+const _events = 'events';
+
+/// The section of the settings, which have no tab, last.
+const _settings = 'settings';
 
 /// A section shows this many rows until "Show all" is tapped: five kinds share a screen.
 const searchSectionRows = 5;
@@ -51,8 +43,9 @@ const searchSectionRows = 5;
 const searchDebounce = Duration(milliseconds: 350);
 
 /// The search of the adult home (FR-10.2, FR-10.3): one field, and under it what answers
-/// it, grouped by kind. Tasks, recipes, shopping items and settings are what the app
-/// already holds and answer as the person types; appointments are asked of the server
+/// it, grouped by kind. What the app already holds answers as the person types: the
+/// sections the modules that are on add ([searchSourceSlot]: chores and rewards,
+/// recipes, shopping items) and the settings. Appointments are asked of the server
 /// (`search`), which knows more than the weeks in view. A server without that function
 /// leaves the appointments out and the rest works the same.
 class SearchPage extends ConsumerStatefulWidget {
@@ -71,7 +64,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
   /// What the server was last asked: [_query] once it has rested for [searchDebounce].
   String _asked = '';
   Timer? _debounce;
-  final _expanded = <SearchKind>{};
+  final _expanded = <String>{};
 
   @override
   void dispose() {
@@ -159,13 +152,13 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     final sections = <Widget>[
       if (waiting || (events != null && events.isLoading && found == null))
         _Section(
-          kind: SearchKind.events,
+          kind: _events,
           title: l10n.searchSectionEvents,
           children: const [LinearProgressIndicator()],
         )
       else if (events != null && events.hasError && found == null)
         _Section(
-          kind: SearchKind.events,
+          kind: _events,
           title: l10n.searchSectionEvents,
           children: [
             ListTile(
@@ -182,7 +175,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
       else if (found != null) ...[
         if (found.upcoming.isNotEmpty)
           _section(
-            SearchKind.events,
+            _events,
             l10n.searchSectionEvents,
             [for (final o in found.upcoming) _EventTile(occurrence: o)],
             // From the calendar the appointments are all there is to show.
@@ -190,7 +183,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
           ),
         if (found.past.isNotEmpty)
           _Section(
-            kind: SearchKind.events,
+            kind: _events,
             title: l10n.searchSectionPast,
             past: true,
             children: [
@@ -234,37 +227,11 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     );
   }
 
-  /// What the app holds itself. A list that has not loaded, or failed to, finds nothing:
-  /// its own tab says why.
+  /// What the app holds itself: each module's section, then the settings.
   List<Widget> _localSections(BuildContext context, List<String> terms) {
     final l10n = context.l10n;
     final query = _query;
 
-    final chores = searchIn(
-      query,
-      ref.watch(taskDefinitionsProvider).value ?? const <TaskDefinition>[],
-      (d) => [d.title],
-    );
-    final rewards = searchIn(
-      query,
-      ref.watch(rewardsProvider).value ?? const <Reward>[],
-      (r) => [r.title],
-    );
-    final recipes = searchIn(
-      query,
-      ref.watch(recipesProvider).value ?? const <Recipe>[],
-      (r) => [r.title, ...r.tags],
-    );
-    final lists = {
-      for (final list
-          in ref.watch(shoppingListsProvider).value ?? const <ShoppingList>[])
-        list.id: list,
-    };
-    final items = searchIn(query, [
-      for (final item
-          in ref.watch(shoppingItemsProvider).value ?? const <ShoppingItem>[])
-        if (!item.checked) item,
-    ], (i) => [i.name]);
     final settings = ref.watch(settingsAccessProvider) == SettingsAccess.full
         ? searchSettings(
             l10n,
@@ -274,21 +241,11 @@ class _SearchPageState extends ConsumerState<SearchPage> {
         : const <SettingsHit>[];
 
     return [
-      if (chores.isNotEmpty || rewards.isNotEmpty)
-        _section(SearchKind.tasks, l10n.searchSectionTasks, [
-          for (final d in chores) _ChoreTile(definition: d),
-          for (final r in rewards) _RewardTile(reward: r),
-        ]),
-      if (recipes.isNotEmpty)
-        _section(SearchKind.recipes, l10n.mealsRecipesTitle, [
-          for (final r in recipes) _RecipeTile(recipe: r),
-        ]),
-      if (items.isNotEmpty)
-        _section(SearchKind.shopping, l10n.shoppingTitle, [
-          for (final i in items) _ItemTile(item: i, list: lists[i.listId]),
-        ]),
+      for (final source in ref.slot(searchSourceSlot))
+        if (source.find(ref, query) case final rows when rows.isNotEmpty)
+          _section(source.id, source.title(l10n), rows),
       if (settings.isNotEmpty)
-        _section(SearchKind.settings, l10n.settingsTitle, [
+        _section(_settings, l10n.settingsTitle, [
           for (final hit in settings) SettingsHitTile(hit: hit),
         ]),
     ];
@@ -297,7 +254,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
   /// A section of [rows], cut at [searchSectionRows] with a way to see the rest unless
   /// it is shown [whole].
   Widget _section(
-    SearchKind kind,
+    String kind,
     String title,
     List<Widget> rows, {
     bool whole = false,
@@ -315,7 +272,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: Tokens.space2),
               child: TextButton(
-                key: ValueKey('search-all-${kind.name}'),
+                key: ValueKey('search-all-$kind'),
                 onPressed: () => setState(() => _expanded.add(kind)),
                 child: Text(l10n.searchShowAll(rows.length)),
               ),
@@ -357,14 +314,15 @@ class _Section extends StatelessWidget {
     this.past = false,
   });
 
-  final SearchKind kind;
+  /// `events`, `settings` or a module's [SearchSource.id].
+  final String kind;
   final String title;
   final List<Widget> children;
   final bool past;
 
   @override
   Widget build(BuildContext context) => Column(
-    key: ValueKey('search-section-${kind.name}${past ? '-past' : ''}'),
+    key: ValueKey('search-section-$kind${past ? '-past' : ''}'),
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Padding(
@@ -382,17 +340,6 @@ class _Section extends StatelessWidget {
       ...children,
     ],
   );
-}
-
-/// Leaves the search for the home tab [tab]. The search lies above the home it was opened
-/// from; opened by its address alone, it leads there.
-void _showTab(BuildContext context, WidgetRef ref, HomeTab tab) {
-  ref.read(homeTabProvider.notifier).select(tab);
-  if (context.canPop()) {
-    context.pop();
-  } else {
-    context.go(Routes.home);
-  }
 }
 
 /// One appointment: what, when and where. A tap shows its day in the calendar, where it
@@ -433,91 +380,7 @@ class _EventTile extends ConsumerWidget {
         final today = dateOnly(ref.read(nowProvider));
         final running = from.isBefore(today) && !to.isBefore(today);
         ref.read(calendarViewProvider.notifier).openDay(running ? today : from);
-        _showTab(context, ref, HomeTab.calendar);
-      },
-    );
-  }
-}
-
-class _ChoreTile extends ConsumerWidget {
-  const _ChoreTile({required this.definition});
-
-  final TaskDefinition definition;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) => ListTile(
-    key: ValueKey('search-chore-${definition.id}'),
-    leading: SearchLeading(child: TaskGlyph(iconKey: definition.iconKey)),
-    title: Text(definition.title),
-    subtitle: Text(context.l10n.searchKindChore),
-    onTap: () async {
-      final members = ref.read(membersProvider).value ?? const <Member>[];
-      final defaults = await ref.read(taskDefaultsProvider.future);
-      if (!context.mounted) return;
-      await showTaskEditor(
-        context,
-        members: members,
-        defaults: defaults,
-        existing: definition,
-      );
-    },
-  );
-}
-
-class _RewardTile extends ConsumerWidget {
-  const _RewardTile({required this.reward});
-
-  final Reward reward;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) => ListTile(
-    key: ValueKey('search-reward-${reward.id}'),
-    leading: const SearchLeading(child: Icon(Icons.card_giftcard_outlined)),
-    title: Text(reward.title),
-    subtitle: Text(context.l10n.searchKindReward),
-    onTap: () => openRewardEditor(context, ref, existing: reward),
-  );
-}
-
-class _RecipeTile extends StatelessWidget {
-  const _RecipeTile({required this.recipe});
-
-  final Recipe recipe;
-
-  @override
-  Widget build(BuildContext context) => ListTile(
-    key: ValueKey('search-recipe-${recipe.id}'),
-    leading: const SearchLeading(child: Icon(Icons.menu_book)),
-    title: Text(recipe.title),
-    subtitle: recipe.tags.isEmpty ? null : Text(recipe.tags.join(', ')),
-    onTap: () => context.push(Routes.recipeView, extra: recipe),
-  );
-}
-
-/// An open item of a shopping list. A tap shows the list it is on.
-class _ItemTile extends ConsumerWidget {
-  const _ItemTile({required this.item, required this.list});
-
-  final ShoppingItem item;
-  final ShoppingList? list;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final quantity = item.quantity;
-    return ListTile(
-      key: ValueKey('search-item-${item.id}'),
-      leading: const SearchLeading(child: Icon(Icons.shopping_basket_outlined)),
-      title: Text(
-        quantity == null || quantity.trim().isEmpty
-            ? item.name
-            : '${item.name} · $quantity',
-      ),
-      subtitle: list == null ? null : Text(list!.name),
-      onTap: () {
-        if (item.listId case final id?) {
-          ref.read(selectedListIdProvider.notifier).select(id);
-        }
-        _showTab(context, ref, HomeTab.shopping);
+        leaveSearchFor(context, ref, HomeTab.calendar);
       },
     );
   }
