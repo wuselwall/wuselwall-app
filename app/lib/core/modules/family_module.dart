@@ -61,11 +61,13 @@ class FamilyModule {
 
   final List<Contribution<Object?>> contributions;
 
-  /// Whether it counts as on while its switch is unknown: while the family's settings
-  /// load, and on a server older than the switch. True for the modules every server had
-  /// before the switches; false for a module that starts off and that an older server
-  /// does not have at all (pocket money), so that none of its pages, rows or slots exists
-  /// there and nothing shows before the settings say it is on.
+  /// Whether it counts as on when the family's settings have loaded without its switch,
+  /// as from a server older than the switch. True for the modules every server had before
+  /// the switches; false for a module that starts off and that an older server does not
+  /// have at all (pocket money), so that none of its pages, rows or slots exists there.
+  /// While the settings load every module counts as on, so that a link opened at the start
+  /// reaches its page; the module's own code waits for the settings before it shows
+  /// anything.
   final bool onWithoutSwitch;
 
   /// The setting that switches it.
@@ -78,13 +80,14 @@ String moduleSettingKey(String id) => 'module.$id';
 String? moduleOfSwitch(String key) =>
     key.startsWith('module.') ? key.substring('module.'.length) : null;
 
-/// The modules of [all] that are on: switched on (a missing switch counts as
-/// [FamilyModule.onWithoutSwitch], on for the modules older than the switches) and with
-/// everything they require on as well.
+/// The modules of [all] that are on: switched on (once the switches are [settled], a
+/// missing switch counts as [FamilyModule.onWithoutSwitch], on for the modules older than
+/// the switches; before, as on) and with everything they require on as well.
 List<FamilyModule> enabledModules(
   List<FamilyModule> all,
-  Map<String, bool> switches,
-) {
+  Map<String, bool> switches, {
+  bool settled = true,
+}) {
   final byId = {for (final module in all) module.id: module};
   final known = <String, bool>{};
   bool on(String id, Set<String> seen) {
@@ -92,7 +95,7 @@ List<FamilyModule> enabledModules(
     final module = byId[id];
     if (module == null || !seen.add(id)) return false;
     final value =
-        (switches[id] ?? module.onWithoutSwitch) &&
+        (switches[id] ?? (module.onWithoutSwitch || !settled)) &&
         module.requires.every((other) => on(other, seen));
     return known[id] = value;
   }

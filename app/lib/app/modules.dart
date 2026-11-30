@@ -50,6 +50,9 @@ final enabledModulesProvider = Provider<List<FamilyModule>>(
   (ref) => enabledModules(
     ref.watch(familyModulesProvider),
     ref.watch(moduleSwitchesProvider),
+    settled: ref.watch(
+      householdSettingsProvider.select((s) => s.value != null),
+    ),
   ),
 );
 

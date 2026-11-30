@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -851,6 +853,35 @@ void main() {
       expect(c.read(pocketMoneyOnProvider), isFalse);
     });
 
+    _tw('a link opened while the settings load reaches its page', (t) async {
+      final settings = _SlowSettings();
+      final c = await _pump(t, money: _money(), settings: settings);
+      c.read(routerProvider).go(Routes.pocketMoney);
+      await t.pumpAndSettle();
+      String path() =>
+          c.read(routerProvider).routerDelegate.currentConfiguration.uri.path;
+      expect(path(), Routes.pocketMoney, reason: 'the route exists meanwhile');
+      expect(find.text(_de.pocketMoneyIntro), findsNothing, reason: 'it waits');
+      settings.done.complete();
+      await t.pumpAndSettle();
+      expect(path(), Routes.pocketMoney);
+      expect(find.text(_de.pocketMoneyIntro), findsOneWidget);
+    });
+
+    _tw('the same link goes home once the settings say it is off', (t) async {
+      final settings = _SlowSettings(on: false);
+      final c = await _pump(t, money: _money(), settings: settings);
+      c.read(routerProvider).go(Routes.pocketMoney);
+      await t.pumpAndSettle();
+      settings.done.complete();
+      await t.pumpAndSettle();
+      expect(
+        c.read(routerProvider).routerDelegate.currentConfiguration.uri.path,
+        isNot(startsWith(Routes.pocketMoney)),
+      );
+      expect(find.text(_de.pocketMoneyIntro), findsNothing);
+    });
+
     _tw('an older server: no tile for a child', (t) async {
       final api = FakeTasksApi();
       await _pump(
@@ -1240,5 +1271,18 @@ class _BookedSetting extends DemoHouseholdSettingsRepository {
         profileId: kidId,
       ),
     ]);
+  }
+}
+
+/// The demo's catalogue, answered only once [done] completes: the settings still load.
+class _SlowSettings extends DemoHouseholdSettingsRepository {
+  _SlowSettings({bool on = true}) : super(pocketMoney: on);
+
+  final done = Completer<void>();
+
+  @override
+  Future<Result<List<SettingEntry>>> all() async {
+    await done.future;
+    return super.all();
   }
 }

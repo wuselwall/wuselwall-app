@@ -231,9 +231,10 @@ only in `app/modules.dart`, the router's `Routes` and `app/app.dart` (the host b
 **When it is on.** `pocketMoneyOnProvider`: the server announces `pocket-money`, the family's
 settings have loaded with the switch in them, and `module.pocket_money` is on. Its manifest
 says `onWithoutSwitch: false`: unlike the modules that are older than the switches, a missing
-switch counts as off, so a server older than the module has none of its pages, rows, tiles or
-slots, and while the settings load the module waits, so a family that has it off never sees it
-come and go. While it is off the
+switch counts as off once the settings have loaded, so a server older than the module has none
+of its pages, rows, tiles or slots. While the settings load every module counts as on, so a link
+opened at the start (a notification's) reaches its page; the module's own code waits for the
+settings, so a family that has it off never sees it come and go. While it is off the
 repository is `SwitchedOffPocketMoneyRepository` (every read empty, nothing asked) and the routes
 are not in the router.
 
