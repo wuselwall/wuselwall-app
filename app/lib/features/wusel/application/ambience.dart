@@ -1,14 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' show Color, DateUtils;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/theme/night.dart';
 import 'package:wuselwall/app/theme/palette.dart';
 import 'package:wuselwall/features/birthdays/application/birthday_providers.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
+import 'package:wuselwall/features/region/application/holiday_providers.dart';
+import 'package:wuselwall/features/region/domain/holiday_models.dart';
 import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
 import 'package:wuselwall/features/wusel/application/wusel_settings.dart';
-import 'package:wuselwall/features/wusel/application/wusel_slots.dart';
 
 /// The seasons of the northern hemisphere, by month (specs/26 "Seasons and occasions").
 enum Season { spring, summer, autumn, winter }
@@ -499,10 +499,14 @@ Ambience ambienceFor(
 }
 
 /// Today's first or last day of the school holidays, for the sky's ribbon, from the
-/// holidays the modules that are on bring ([skyHolidaysSlot]): none without them.
+/// family's holidays. Holidays are core (ADR-024): the ribbon shows whatever modules are
+/// switched off, the Stundenplan included.
 final ferienEdgeTodayProvider = Provider.autoDispose<FerienEdge?>(
   (ref) => ferienEdgeOn([
-    for (final read in ref.slot(skyHolidaysSlot)) ...read(ref),
+    for (final h
+        in ref.watch(householdHolidaysProvider).value ??
+            const <HolidayRecord>[])
+      (startsOn: h.startsOn, endsOn: h.endsOn, kind: h.kind),
   ], ref.watch(nowProvider.select(DateUtils.dateOnly))),
 );
 

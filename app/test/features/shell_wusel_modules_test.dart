@@ -13,11 +13,11 @@ import 'package:wuselwall/core/wusel/wusel.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
+import 'package:wuselwall/features/region/application/holiday_providers.dart';
+import 'package:wuselwall/features/region/domain/holiday_models.dart';
 import 'package:wuselwall/features/rituals/application/ritual_providers.dart';
 import 'package:wuselwall/features/rituals/application/today_tradition_provider.dart';
 import 'package:wuselwall/features/rituals/domain/countdown.dart';
-import 'package:wuselwall/features/school/application/school_providers.dart';
-import 'package:wuselwall/features/school/domain/school_models.dart';
 import 'package:wuselwall/features/wusel/application/ambience.dart';
 import 'package:wuselwall/features/wusel/application/wusel_settings.dart';
 import 'package:wuselwall/features/wusel/application/wusel_slots.dart';
@@ -25,8 +25,8 @@ import 'package:wuselwall/features/wusel/ui/board_wusel.dart';
 import 'package:wuselwall/l10n/generated/app_localizations_de.dart';
 
 // Wusel and his sky as a shell (ADR-024): today's tradition and the countdown he waves
-// for come from the rituals, the holidays of the Ferien ribbon from the school, through
-// Wusel's slots. Birthdays are core and stay with every module off.
+// for come from the rituals through Wusel's slots. Birthdays and the holidays of the
+// Ferien ribbon are core and stay with every module off.
 
 final _de = AppLocalizationsDe();
 
@@ -56,15 +56,6 @@ FamilyModule _marker() => FamilyModule(
   contributions: [
     wallWuselOccasionSlot.add((ref) => 'Marker-Fest'),
     wallWuselWaveSlot.add((ref) => 'marker-wave'),
-    skyHolidaysSlot.add(
-      (ref) => [
-        (
-          startsOn: DateTime(2026, 11, 16),
-          endsOn: DateTime(2026, 11, 29),
-          kind: 'holiday',
-        ),
-      ],
-    ),
   ],
 );
 
@@ -139,24 +130,15 @@ Future<FerienEdge?> _ferienEdge(List<FamilyModule> modules) async {
       familyModulesProvider.overrideWithValue(modules),
       moduleSwitchesProvider.overrideWithValue(const {}),
       nowProvider.overrideWithValue(_lastDay),
-      schoolDataProvider.overrideWith(
-        (ref) async => SchoolData(
-          schools: const [],
-          periods: const [],
-          terms: const [],
-          subjects: const [],
-          timetables: const [],
-          lessons: const [],
-          exceptions: const [],
-          holidays: [
-            HolidayRecord(
-              id: 'h1',
-              name: 'Herbstferien',
-              startsOn: DateTime(2026, 11, 16),
-              endsOn: DateTime(2026, 11, 29),
-            ),
-          ],
-        ),
+      householdHolidaysProvider.overrideWith(
+        (ref) async => [
+          HolidayRecord(
+            id: 'h1',
+            name: 'Herbstferien',
+            startsOn: DateTime(2026, 11, 16),
+            endsOn: DateTime(2026, 11, 29),
+          ),
+        ],
       ),
     ],
   );
@@ -241,27 +223,25 @@ void main() {
   });
 
   group('the sky\'s Ferien ribbon', () {
+    // Holidays are core (ADR-024): the ribbon reads the family's holidays, whatever
+    // modules are switched off.
     test(
-      'with every module on, the school\'s holidays mark the last day',
+      'with every module on, the family\'s holidays mark the last day',
       () async {
         expect(await _ferienEdge(familyModules), FerienEdge.last);
       },
     );
 
-    test('without the school there is no ribbon', () async {
-      expect(await _ferienEdge(_without('school')), isNull);
+    test('without the school the ribbon stays', () async {
+      expect(await _ferienEdge(_without('school')), FerienEdge.last);
     });
 
     test('without the rituals the ribbon stays', () async {
       expect(await _ferienEdge(_without('rituals')), FerienEdge.last);
     });
 
-    test('with every module off there is none, and no error', () async {
-      expect(await _ferienEdge(const []), isNull);
-    });
-
-    test('a module\'s holidays reach the ribbon', () async {
-      expect(await _ferienEdge([_marker()]), FerienEdge.last);
+    test('with every module off the ribbon stays, and no error', () async {
+      expect(await _ferienEdge(const []), FerienEdge.last);
     });
   });
 }

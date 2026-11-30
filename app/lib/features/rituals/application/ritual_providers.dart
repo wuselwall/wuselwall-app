@@ -13,12 +13,12 @@ import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/meals/application/meals_providers.dart';
 import 'package:wuselwall/features/meals/domain/meal_models.dart';
+import 'package:wuselwall/features/region/application/holiday_providers.dart';
+import 'package:wuselwall/features/region/domain/holiday_models.dart';
 import 'package:wuselwall/features/rituals/data/rituals_repository.dart';
 import 'package:wuselwall/features/rituals/domain/countdown.dart';
 import 'package:wuselwall/features/rituals/domain/ritual_models.dart';
 import 'package:wuselwall/features/rituals/domain/table_question.dart';
-import 'package:wuselwall/features/school/application/school_providers.dart';
-import 'package:wuselwall/features/school/domain/school_models.dart';
 import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
 import 'package:wuselwall/features/wusel/application/wusel_settings.dart';
 
@@ -29,14 +29,12 @@ final ritualsOnProvider = Provider<bool>(
   (ref) => ref.watch(moduleOnProvider('rituals')),
 );
 
-/// The school holidays, read from the timetable's data while the school module is on
-/// (ADR-024 `uses`); empty without a request while it is off. Holidays are core data
-/// (regions), but today they reach the app only through the timetable's read.
-final _holidaysProvider = Provider.autoDispose<List<HolidayRecord>>((ref) {
-  if (!ref.watch(moduleOnProvider('school'))) return const <HolidayRecord>[];
-  return ref.watch(schoolDataProvider).value?.holidays ??
-      const <HolidayRecord>[];
-});
+/// The family's holidays, for the countdown to the next Ferien. Holidays are core
+/// (ADR-024): they count down with the Stundenplan off too.
+final _holidaysProvider = Provider.autoDispose<List<HolidayRecord>>(
+  (ref) =>
+      ref.watch(householdHolidaysProvider).value ?? const <HolidayRecord>[],
+);
 
 /// Today's date, changing once a day rather than with every tick of the clock.
 final ritualTodayProvider = Provider<DateTime>(

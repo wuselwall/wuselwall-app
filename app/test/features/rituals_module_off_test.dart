@@ -8,19 +8,19 @@ import 'package:wuselwall/features/calendar/application/calendar_providers.dart'
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
+import 'package:wuselwall/features/region/application/holiday_providers.dart';
+import 'package:wuselwall/features/region/domain/holiday_models.dart';
 import 'package:wuselwall/features/rituals/application/ritual_providers.dart';
 import 'package:wuselwall/features/rituals/application/today_tradition_provider.dart';
 import 'package:wuselwall/features/rituals/application/tradition_meal_providers.dart';
 import 'package:wuselwall/features/rituals/data/rituals_repository.dart';
 import 'package:wuselwall/features/rituals/domain/ritual_models.dart';
-import 'package:wuselwall/features/school/application/school_providers.dart';
-import 'package:wuselwall/features/school/domain/school_models.dart';
 import 'package:wuselwall/features/wusel/application/ambience.dart';
 import 'package:wuselwall/features/wusel/application/wusel_settings.dart';
 
 /// A family that switched the rituals off (ADR-024): the module's providers answer their
-/// empty value and nothing asks the server. With the school module off, Vorfreude and the
-/// sky's Ferien ribbon do without the holidays, without a request.
+/// empty value and nothing asks the server. The holidays are core: with the school module
+/// off, Vorfreude and the sky's Ferien ribbon still have them.
 
 /// Counts every call; a call while the module is off is the failure this file looks for.
 class _CountingRituals implements RitualsRepository {
@@ -88,18 +88,9 @@ ProviderContainer _container({
         ),
       ),
       membersProvider.overrideWith((ref) async => const <Member>[]),
-      schoolDataProvider.overrideWith((ref) async {
-        asked.add('school');
-        return SchoolData(
-          schools: const [],
-          periods: const [],
-          terms: const [],
-          subjects: const [],
-          timetables: const [],
-          lessons: const [],
-          exceptions: const [],
-          holidays: _holidays,
-        );
+      householdHolidaysProvider.overrideWith((ref) async {
+        asked.add('holidays');
+        return _holidays;
       }),
       occurrencesProvider.overrideWith((ref, window) async {
         asked.add('occurrences');
@@ -142,7 +133,7 @@ void main() {
     expect(c.read(weekReviewDueProvider), isNull);
 
     expect(rituals.calls, isEmpty, reason: 'no call to the rituals');
-    expect(asked, isEmpty, reason: 'no occurrences and no school data');
+    expect(asked, isEmpty, reason: 'no occurrences and no holidays');
   });
 
   test('switched on, the same providers ask the server', () async {
@@ -158,12 +149,12 @@ void main() {
     final countdowns = c.listen(countdownsProvider, (_, _) {});
     await pumpEventQueue();
     expect(rituals.calls, ['wishes', 'questions', 'weekReview']);
-    expect(asked, containsAll(['occurrences', 'school']));
+    expect(asked, containsAll(['occurrences', 'holidays']));
     expect(countdowns.read().map((c) => c.title), ['Weihnachtsferien']);
   });
 
   test(
-    'with the school module off there are no Ferien and no request',
+    'with the school module off the Ferien still count down and mark the sky',
     () async {
       final rituals = _CountingRituals();
       final asked = <String>[];
@@ -176,9 +167,9 @@ void main() {
       final countdowns = c.listen(countdownsProvider, (_, _) {});
       final edge = c.listen(ferienEdgeTodayProvider, (_, _) {});
       await pumpEventQueue();
-      expect(countdowns.read(), isEmpty);
-      expect(edge.read(), isNull);
-      expect(asked, isNot(contains('school')));
+      expect(countdowns.read().map((c) => c.title), ['Weihnachtsferien']);
+      expect(edge.read(), isNotNull);
+      expect(asked, contains('holidays'));
     },
   );
 
@@ -195,7 +186,7 @@ void main() {
       final edge = c.listen(ferienEdgeTodayProvider, (_, _) {});
       await pumpEventQueue();
       expect(edge.read(), isNotNull);
-      expect(asked, ['school']);
+      expect(asked, ['holidays']);
     },
   );
 }

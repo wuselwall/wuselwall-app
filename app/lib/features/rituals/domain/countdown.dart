@@ -5,7 +5,7 @@ import 'package:wuselwall/features/board/domain/week_board.dart'
     show PresenceState;
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
-import 'package:wuselwall/features/school/domain/school_models.dart';
+import 'package:wuselwall/features/region/domain/holiday_models.dart';
 
 /// Where a countdown comes from (specs/27 "Vorfreude").
 enum CountdownKind {
