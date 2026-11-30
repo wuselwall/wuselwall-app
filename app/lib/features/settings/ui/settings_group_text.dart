@@ -117,4 +117,5 @@ String? settingsSectionTitle(AppLocalizations l10n, SettingsSectionId id) =>
       SettingsSectionId.security => l10n.settingsSecurity,
       SettingsSectionId.leave => l10n.settingsSectionLeave,
       SettingsSectionId.other => l10n.settingsSectionOther,
+      SettingsSectionId.assistants => l10n.moduleAssistantsName,
     };

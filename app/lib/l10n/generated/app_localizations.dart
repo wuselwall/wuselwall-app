@@ -3620,6 +3620,12 @@ abstract class AppLocalizations {
   /// **'Holidays and free days'**
   String get schoolHolidays;
 
+  /// No description provided for @settingsHolidaysSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import them or enter them by hand, for each school'**
+  String get settingsHolidaysSubtitle;
+
   /// No description provided for @schoolAddHoliday.
   ///
   /// In en, this message translates to:
@@ -8184,6 +8190,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Apps and automations'**
   String get shortcutTitle;
+
+  /// No description provided for @shortcutSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Siri and other automations, each with a key'**
+  String get shortcutSettingsSubtitle;
 
   /// No description provided for @shortcutIntro.
   ///
@@ -14920,6 +14932,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Home'**
   String get tripHomeTitle;
+
+  /// No description provided for @tripHomeSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Home for trips'**
+  String get tripHomeSettingsTitle;
+
+  /// No description provided for @tripHomeSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where distances are counted from'**
+  String get tripHomeSettingsSubtitle;
 
   /// No description provided for @tripHomeNotSet.
   ///

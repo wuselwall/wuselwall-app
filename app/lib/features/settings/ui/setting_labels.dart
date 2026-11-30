@@ -359,6 +359,18 @@ SettingText settingsTileText(AppLocalizations l10n, SettingsTile tile) =>
         title: l10n.settingsServicesTitle,
         help: l10n.settingsServicesSubtitle,
       ),
+      SettingsTile.schoolHolidays => (
+        title: l10n.schoolHolidays,
+        help: l10n.settingsHolidaysSubtitle,
+      ),
+      SettingsTile.shortcutKeys => (
+        title: l10n.shortcutTitle,
+        help: l10n.shortcutSettingsSubtitle,
+      ),
+      SettingsTile.tripHome => (
+        title: l10n.tripHomeSettingsTitle,
+        help: l10n.tripHomeSettingsSubtitle,
+      ),
       SettingsTile.learnedWords => (
         title: l10n.settingsSectionLearnedWords,
         help: l10n.learnedWordsHelp,

@@ -19,7 +19,7 @@ Ein Schlüssel gehört zu **einer Person**. Ein Kurzbefehl mit diesem Schlüssel
 
 ## Einen Schlüssel erstellen
 
-1. Öffne **Einstellungen → Erweitert → Apps und Automationen** und tippe auf **Neuer Schlüssel**.
+1. Öffne **Einstellungen → Persönlich** in der Ansicht **Erweitert**. Unter **Siri und Assistenten** tippst du auf **Apps und Automationen** und dann auf **Neuer Schlüssel**. Die Suche in den Einstellungen findet die Zeile auch mit „Siri“.
 2. Gib ihm einen **Namen**, zum Beispiel „iPhone“.
 3. Als Elternteil wählst du unter **Für wen?** die Person. Alle anderen erstellen ihren eigenen Schlüssel auf dem eigenen Handy.
 4. Tippe auf **Schlüssel erstellen**.

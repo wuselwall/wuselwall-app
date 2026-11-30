@@ -22,7 +22,7 @@ Two separate things, on different timelines:
 ## Part 1 — Siri today, via Shortcuts
 
 > **Built 2026-10-16 on `feature/shortcuts`, not yet on the server:** the `shortcuts` Edge
-> Function, `app.shortcut_token` with Settings → Erweitert → Apps und Automationen (renamed 2026-10-24), and every shortcut below
+> Function, `app.shortcut_token` with Settings → Erweitert → Apps und Automationen (renamed 2026-10-24; since 2026-11-30 under Persönlich → Siri und Assistenten, Advanced, while the module is on), and every shortcut below
 > except "Wann ist …" for a member's baseline (only presence entries are read). The contract is
 > under [The endpoint as built](#the-endpoint-as-built); the family's guide is
 > `docs/settings/shortcuts.md`.

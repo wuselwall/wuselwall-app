@@ -50,7 +50,7 @@ Vous pouvez continuer sans région ; il n’y a alors aucun jour férié automat
 
 Les **jours fériés** s’appliquent automatiquement. Le jour est sans cours, son nom apparaît dans l’en-tête et les repas le traitent comme un jour libre.
 
-Pour les **vacances scolaires**, touchez **Importer les vacances scolaires** dans les vacances et jours libres. L’aperçu couvre les **18 prochains mois**.
+Pour les **vacances scolaires**, touchez **Importer les vacances scolaires** dans les vacances et jours libres. L’aperçu couvre les **18 prochains mois**. **Paramètres → Calendrier et école → Vacances et jours sans école** (en vue **Avancés**) ouvre aussi cette page. Tant que l’emploi du temps est désactivé dans les [fonctions](/fr/settings/household#functions), cette ligne n’existe pas et les vacances ne se modifient pas ; celles déjà saisies restent valables.
 
 <Shot name="holiday-import" alt="L’aperçu des vacances à importer et des périodes déjà importées" />
 

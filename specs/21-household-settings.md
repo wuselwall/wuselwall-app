@@ -317,10 +317,10 @@ a test checks that every key with a title is placed in exactly one group.
 
 | Group | Holds |
 |---|---|
-| Personal (someone must be acting) | Wusel: `member.wusel`, `member.wusel_outfit` · `member.completion_sound` · Notifications (personal phone only): Reminders on this phone, `notify.morning_summary`, `notify.event_reminder`, `notify.packing_reminder`, `notify.shopping_start`, `calendar.tentative_nudge` |
-| Family | family profile (name, time zone, export, delete) · `household.region` · Members (reorder, add, invite) · usual week · `household.kid_shopping` · `household.kid_calendar` |
+| Personal (someone must be acting) | Wusel: `member.wusel`, `member.wusel_outfit` · `member.completion_sound` · Notifications (personal phone only): Reminders on this phone, `notify.morning_summary`, `notify.event_reminder`, `notify.packing_reminder`, `notify.shopping_start`, `calendar.tentative_nudge` · Siri and assistants (Advanced, not on the wall, while `assistants` is on): Apps and automations, the keys of [12](12-mcp-and-assistants.md) |
+| Family | family profile (name, time zone, export, delete) · `household.region` · home for trips (while `trips` is on; the editor of [30](30-trips.md), also without Wetter und Karten) · Members (reorder, add, invite) · usual week · `household.kid_shopping` · `household.kid_calendar` |
 | Tasks and rewards | `tasks.*` |
-| Calendar and school | `calendar.members_edit_own_events`, `calendar.key_default`, `school.*` · Connections (Advanced): calendar feeds, subscribed calendars |
+| Calendar and school | `calendar.members_edit_own_events`, `calendar.key_default`, `school.*` · Ferien and free days (Advanced, while `school` is on: opens the school's page, where they are edited) · Connections (Advanced): calendar feeds, subscribed calendars |
 | Meals | `meals.*`, including the wishes |
 | Rituals | table question (`rituals.table_question*`, "Our questions") · `rituals.week_review` · countdowns (`rituals.countdown_*`) |
 | Celebrations and seasons | through the year (`ambience.season`, `.ferien`, `.birthdays`) · holidays in the year's order (`ambience.easter_*`, `.national_day`, `.st_nicholas`, `.advent`, `.christmas`, `.new_year`) |
@@ -329,6 +329,8 @@ a test checks that every key with a title is placed in exactly one group.
 | Account and security (personal phone only) | sign-in methods, password, two-factor, PIN, passkeys, leaving the family, deleting the account |
 | Server (Advanced, builds that chose a server) | address and QR code, switching server |
 | Help and about | getting started, versions, licences |
+
+*Modules (ADR-024, 2026-11-30).* A row whose widget belongs to a module (the learned words, "Our questions", Apps and automations, home for trips) is placed by the map and drawn by its module through `settingsTileSlot` (`features/settings/application/settings_slots.dart`); while the module is off nothing draws it, so neither the page nor the search shows it, and a group left empty has no tile (the Meals group goes with the meal plan, its wishes included). Leaving a server empties what every module keeps on the device (`serverLeaveSlot`), switched on or not. Ferien still have no place of their own while the Stundenplan is off: their editor lives on the school's page.
 
 *Basic* shows the keys of `basicSettingKeys` (unchanged by the regrouping; `ambience.season`
 added 2026-11-01, so Basic never shows holidays without the seasons) and the rows a family

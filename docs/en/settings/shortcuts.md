@@ -19,7 +19,7 @@ A key belongs to **one person**. A shortcut with that key acts as that person: i
 
 ## Creating a key
 
-1. Open **Settings → Advanced → Apps and automations** and tap **New key**.
+1. Open **Settings → Personal** in the **Advanced** view. Under **Siri and assistants**, tap **Apps and automations**, then **New key**. The settings search also finds the row with “Siri”.
 2. Give it a **name**, for example "iPhone".
 3. As a parent, choose the person under **For whom?**. Everyone else creates their own key on their own phone.
 4. Tap **Create key**.

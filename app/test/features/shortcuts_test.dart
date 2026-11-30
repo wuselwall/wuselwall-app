@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -9,6 +11,7 @@ import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/shortcuts/application/shortcut_providers.dart';
 import 'package:wuselwall/features/shortcuts/data/shortcut_repository.dart';
+import 'package:wuselwall/features/shortcuts/ui/shortcuts_page.dart';
 
 import '../support/fakes.dart';
 
@@ -78,6 +81,10 @@ Future<void> _open(
   String? profileId = guardianId,
   Locale locale = const Locale('de'),
   List<Override> overrides = const [],
+
+  /// Opens the page itself, past the router: while the module is off the router has
+  /// no such page (ADR-024), and the page still guards itself.
+  bool direct = false,
 }) async {
   await pumpApp(
     tester,
@@ -94,7 +101,20 @@ Future<void> _open(
   final container = ProviderScope.containerOf(
     tester.element(find.byType(Scaffold).first),
   );
-  container.read(routerProvider).go(Routes.shortcuts);
+  if (direct) {
+    final navigator = container
+        .read(routerProvider)
+        .routerDelegate
+        .navigatorKey
+        .currentState!;
+    unawaited(
+      navigator.push(
+        MaterialPageRoute<void>(builder: (_) => const ShortcutsPage()),
+      ),
+    );
+  } else {
+    container.read(routerProvider).go(Routes.shortcuts);
+  }
   await tester.pumpAndSettle();
 }
 
@@ -338,7 +358,13 @@ void main() {
         final locale = Locale(language);
         final l10n = lookupAppLocalizations(locale);
         final keys = FakeShortcutRepository(tokensList: [_token()]);
-        await _open(tester, keys, locale: locale, overrides: [off]);
+        await _open(
+          tester,
+          keys,
+          locale: locale,
+          overrides: [off],
+          direct: true,
+        );
         expect(find.text(l10n.shortcutTitle), findsOneWidget);
         expect(find.text(l10n.moduleOffNote), findsOneWidget);
         expect(find.byType(FloatingActionButton), findsNothing);

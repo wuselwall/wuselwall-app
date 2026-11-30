@@ -7,6 +7,7 @@ import 'package:wuselwall/features/school/contributions/calendar.dart';
 import 'package:wuselwall/features/school/contributions/kid.dart';
 import 'package:wuselwall/features/school/contributions/reminders.dart';
 import 'package:wuselwall/features/school/contributions/wusel.dart';
+import 'package:wuselwall/features/school/school_routes.dart';
 import 'package:wuselwall/features/school/ui/schedule_section.dart';
 
 /// The manifest of this module (ADR-024): what the rest of the app knows about it. What
@@ -16,6 +17,7 @@ final schoolModule = FamilyModule(
   name: (l10n) => l10n.scheduleTitle,
   description: (l10n) => l10n.moduleSchoolHelp,
   icon: Icons.school_outlined,
+  routes: schoolRoutes,
   contributions: [
     homeSectionSlot.add((
       tab: HomeTab.schedule,

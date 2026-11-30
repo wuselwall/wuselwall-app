@@ -7,6 +7,7 @@ import 'package:wuselwall/features/shopping/contributions/kid.dart';
 import 'package:wuselwall/features/shopping/contributions/search.dart';
 import 'package:wuselwall/features/shopping/contributions/settings.dart';
 import 'package:wuselwall/features/shopping/contributions/today.dart';
+import 'package:wuselwall/features/shopping/shopping_routes.dart';
 import 'package:wuselwall/features/shopping/ui/shopping_section.dart';
 
 /// The id the server knows Einkaufen by: the setting `module.shopping` switches it.
@@ -19,6 +20,7 @@ final shoppingModule = FamilyModule(
   name: (l10n) => l10n.shoppingTitle,
   description: (l10n) => l10n.moduleShoppingHelp,
   icon: Icons.shopping_basket,
+  routes: shoppingRoutes,
   contributions: [
     homeSectionSlot.add((
       tab: HomeTab.shopping,

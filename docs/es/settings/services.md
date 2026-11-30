@@ -59,6 +59,8 @@ Arriba en la página está **Casa**. Ese lugar sirve para las distancias en **¿
 
 El lugar se guarda redondeado a aproximadamente un kilómetro. **Cambiar** fija uno nuevo; **Olvidar** hace desaparecer las distancias hasta que se fije uno nuevo.
 
+El mismo lugar también se fija en **Ajustes → Familia → Casa para los viajes**, mientras los viajes estén activados. Funciona también sin **Tiempo y mapas**; entonces escribís la latitud y la longitud a mano.
+
 ## Escribir una clave {#keys}
 
 Un proveedor con clave muestra primero **Primero necesita una clave**. Consigue la clave en el proveedor, escríbela en el campo **Clave** y elige **Guardar la clave y activar**.

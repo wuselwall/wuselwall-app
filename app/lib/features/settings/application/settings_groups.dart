@@ -8,6 +8,7 @@ import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
 import 'package:wuselwall/features/settings/application/settings_access.dart';
+import 'package:wuselwall/features/settings/application/settings_slots.dart';
 import 'package:wuselwall/features/settings/application/settings_view.dart';
 import 'package:wuselwall/features/settings/domain/household_setting.dart';
 import 'package:wuselwall/features/wusel/application/ambience.dart';
@@ -45,6 +46,7 @@ enum SettingsSectionId {
   learnedWords,
   holidays,
   throughTheYear,
+  assistants,
   connections,
   thisDevice,
   allDevices,
@@ -59,9 +61,11 @@ enum SettingsSectionId {
 enum SettingsTile {
   familyProfile,
   members,
+  tripHome,
   baselines,
   birthdayList,
   reminders,
+  shortcutKeys,
   familyQuestions,
   language,
   appearance,
@@ -69,6 +73,7 @@ enum SettingsTile {
   feedTokens,
   externalCalendars,
   services,
+  schoolHolidays,
   learnedWords,
   signInMethods,
   security,
@@ -83,8 +88,21 @@ enum SettingsTile {
   /// stays whole in Basic: a parent looking for the password or leaving the family should
   /// not need Advanced, and the group's title promises them (specs/21).
   bool get basic => switch (this) {
-    feedTokens || externalCalendars || learnedWords || server => false,
+    feedTokens ||
+    externalCalendars ||
+    learnedWords ||
+    server ||
+    // The keys for Siri and other apps have always been under Advanced (specs/12).
+    shortcutKeys ||
+    // Ferien are also kept on the Stundenplan's own page.
+    schoolHolidays => false,
     _ => true,
+  };
+
+  /// Whether a module draws the row ([settingsTileSlot]) rather than Settings itself.
+  bool get drawnByModule => switch (this) {
+    learnedWords || familyQuestions || shortcutKeys || tripHome => true,
+    _ => false,
   };
 
   bool visible(SettingsEnv env) => switch (this) {
@@ -102,6 +120,8 @@ enum SettingsTile {
     birthdayList => env.birthdayList,
     // What the family taught the app is for its guardians to read and forget.
     learnedWords => env.guardian && env.localMatching,
+    // A key is made on the phone or tablet the shortcut runs on, never on the wall.
+    shortcutKeys => env.deviceClass != DeviceClass.kiosk,
     _ => true,
   };
 }
@@ -165,11 +185,17 @@ const settingsGroupSections = <SettingsGroup, List<SettingsSection>>{
       SettingKey('notify.shopping_start'),
       SettingKey('calendar.tentative_nudge'),
     ], gate: _personalPhone),
+    // A key belongs to one person: whoever is acting makes their own (specs/12).
+    SettingsSection(SettingsSectionId.assistants, [
+      SettingTileItem(SettingsTile.shortcutKeys),
+    ]),
   ],
   SettingsGroup.family: [
     SettingsSection(SettingsSectionId.none, [
       SettingTileItem(SettingsTile.familyProfile),
       SettingKey('household.region'),
+      // Where the trips count their distances from: the family's home (specs/30).
+      SettingTileItem(SettingsTile.tripHome),
       SettingTileItem(SettingsTile.members),
       SettingTileItem(SettingsTile.baselines),
       SettingTileItem(SettingsTile.birthdayList),
@@ -205,6 +231,9 @@ const settingsGroupSections = <SettingsGroup, List<SettingsSection>>{
       SettingKey('calendar.key_default'),
       SettingKey('school.members_report_changes'),
       SettingKey('school.equipment_hint'),
+      // Ferien and free days are the family's (specs/15 "Holidays"); for now they are
+      // edited on the Stundenplan's page, so the row is there while the Stundenplan is.
+      SettingTileItem(SettingsTile.schoolHolidays),
     ]),
     SettingsSection(SettingsSectionId.connections, [
       SettingTileItem(SettingsTile.feedTokens),
@@ -402,11 +431,22 @@ String? moduleOfSettingKey(String key) => switch (key) {
   },
 };
 
+/// The modules a catalogue setting needs on: its own, and for a setting of the meal plan
+/// that another module owns (the rituals' meal wishes) the meal plan as well, so the
+/// Meals group is gone with the meal plan.
+Set<String> modulesOfSettingKey(String key) => {
+  ?moduleOfSettingKey(key),
+  if (key.startsWith('meals.')) 'meals',
+};
+
 /// The module a tile belongs to, or null for a core tile.
 String? moduleOfSettingsTile(SettingsTile tile) => switch (tile) {
   SettingsTile.learnedWords => 'shopping',
   SettingsTile.services => 'services',
   SettingsTile.familyQuestions => 'rituals',
+  SettingsTile.schoolHolidays => 'school',
+  SettingsTile.shortcutKeys => 'assistants',
+  SettingsTile.tripHome => 'trips',
   _ => null,
 };
 
@@ -427,6 +467,7 @@ class SettingsEnv {
     this.services = false,
     this.birthdayList = false,
     this.modulesOff = const {},
+    this.moduleTiles,
   });
 
   final List<SettingEntry> entries;
@@ -453,6 +494,11 @@ class SettingsEnv {
 
   /// The modules the family switched off (ADR-024): their settings and tiles do not show.
   final Set<String> modulesOff;
+
+  /// The rows the enabled modules draw on this device ([settingsTileSlot]): a row
+  /// [SettingsTile.drawnByModule] shows only when its module put it here. Null when the
+  /// environment is built by hand, where [modulesOff] alone decides.
+  final Set<SettingsTile>? moduleTiles;
 
   /// A non-guardian at a shared or kiosk device: only the settings the server lets a
   /// member change for themselves (`self_service`, member scope), no tiles.
@@ -492,6 +538,7 @@ class SettingsEnv {
     services: services,
     birthdayList: birthdayList,
     modulesOff: modulesOff,
+    moduleTiles: moduleTiles,
   );
 
   /// The definition of [key] in the catalogue, or null on a server without it.
@@ -502,7 +549,7 @@ class SettingsEnv {
   /// setting a device).
   bool showsKey(String key) {
     if (unusedSettingKeys.contains(key)) return false;
-    if (modulesOff.contains(moduleOfSettingKey(key))) return false;
+    if (modulesOfSettingKey(key).any(modulesOff.contains)) return false;
     final definition = resolve(key);
     if (definition == null) return false;
     if (!advanced && !_basic(key)) return false;
@@ -553,6 +600,8 @@ List<VisibleSection> visibleSections(SettingsGroup group, SettingsEnv env) {
             !env.ownOnly &&
                 (env.advanced || tile.basic) &&
                 !env.modulesOff.contains(moduleOfSettingsTile(tile)) &&
+                (!tile.drawnByModule ||
+                    (env.moduleTiles?.contains(tile) ?? true)) &&
                 tile.visible(env),
         })
           item,
@@ -605,6 +654,7 @@ final settingsEnvProvider = Provider.autoDispose<SettingsEnv>((ref) {
     for (final m in ref.watch(membersProvider).value ?? const <Member>[])
       if (m.isGuardian) m.id,
   };
+  final enabled = {for (final m in ref.watch(enabledModulesProvider)) m.id};
   return SettingsEnv(
     entries: ref.watch(householdSettingsProvider).value ?? const [],
     advanced: ownOnly || ref.watch(showAdvancedSettingsProvider),
@@ -618,9 +668,19 @@ final settingsEnvProvider = Provider.autoDispose<SettingsEnv>((ref) {
     localMatching: ref.watch(serverSupportsProvider(featureLocalMatching)),
     services: ref.watch(servicesSupportedProvider),
     birthdayList: ref.watch(birthdayListSupportedProvider),
+    // Switched off, or off because a module it requires is (or, in a test, left out).
     modulesOff: {
       for (final entry in ref.watch(moduleSwitchesProvider).entries)
         if (!entry.value) entry.key,
+      for (final module in [
+        ...familyModules,
+        ...ref.watch(familyModulesProvider),
+      ])
+        if (!enabled.contains(module.id)) module.id,
+    },
+    moduleTiles: {
+      for (final row in ref.slot(settingsTileSlot))
+        if (row.available?.call(ref) ?? true) row.tile,
     },
   );
 });

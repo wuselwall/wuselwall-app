@@ -22,7 +22,7 @@ Eltern können Reisen unter **Einstellungen → Familie → Funktionen** ausscha
 | Wer | Was |
 |---|---|
 | Erwachsene | Reisen anlegen, Optionen sammeln, vergleichen, planen, packen. Eine Reise sehen alle Erwachsenen der Familie |
-| Eltern | Dazu: [Wetter und Karten](/settings/services) einschalten und den Ort für Zuhause festlegen |
+| Eltern | Dazu: [Wetter und Karten](/settings/services) einschalten und den Ort für Zuhause festlegen (auch unter **Einstellungen → Familie → Zuhause für die Reisen**) |
 | Kinder | Sehen den Termin der Reise im Kalender und den Countdown, etwa „noch 9× schlafen“. Eine Reisen-Seite haben sie nicht |
 | Die Wandanzeige | Zeigt den Termin und den Countdown. Sie ändert nichts |
 

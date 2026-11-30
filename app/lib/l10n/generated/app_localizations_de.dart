@@ -2049,6 +2049,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get schoolHolidays => 'Ferien und freie Tage';
 
   @override
+  String get settingsHolidaysSubtitle =>
+      'Importieren oder von Hand eintragen, für jede Schule';
+
+  @override
   String get schoolAddHoliday => 'Ferien hinzufügen';
 
   @override
@@ -4823,6 +4827,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shortcutTitle => 'Apps und Automationen';
+
+  @override
+  String get shortcutSettingsSubtitle =>
+      'Siri und andere Automationen, jeweils mit Schlüssel';
 
   @override
   String get shortcutIntro =>
@@ -8885,6 +8893,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tripHomeTitle => 'Zuhause';
+
+  @override
+  String get tripHomeSettingsTitle => 'Zuhause für die Reisen';
+
+  @override
+  String get tripHomeSettingsSubtitle =>
+      'Von hier aus werden die Entfernungen gezählt';
 
   @override
   String get tripHomeNotSet => 'Nicht festgelegt';

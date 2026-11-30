@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +12,7 @@ import 'package:wuselwall/features/services/application/service_actions.dart';
 import 'package:wuselwall/features/services/application/service_providers.dart';
 import 'package:wuselwall/features/services/application/services_slots.dart';
 import 'package:wuselwall/features/services/domain/service_models.dart';
+import 'package:wuselwall/features/services/ui/services_page.dart';
 
 import '../support/fake_trips.dart';
 import '../support/fakes.dart';
@@ -134,8 +137,11 @@ void main() {
     Future<void> open(
       WidgetTester tester,
       FakeServicesRepository services,
-      Map<String, bool> modules,
-    ) async {
+      Map<String, bool> modules, {
+      // Past the router: while the module is off the router has no such page
+      // (ADR-024), and the page still guards itself.
+      bool direct = false,
+    }) async {
       final container = await pumpApp(
         tester,
         locale: const Locale('en'),
@@ -149,7 +155,16 @@ void main() {
           moduleSwitchesProvider.overrideWithValue(modules),
         ],
       );
-      container.read(routerProvider).go(Routes.servicesSettings);
+      final router = container.read(routerProvider);
+      if (direct) {
+        unawaited(
+          router.routerDelegate.navigatorKey.currentState!.push(
+            MaterialPageRoute<void>(builder: (_) => const ServicesPage()),
+          ),
+        );
+      } else {
+        router.go(Routes.servicesSettings);
+      }
       await tester.pumpAndSettle();
     }
 
@@ -158,7 +173,7 @@ void main() {
     ) async {
       final services = _services()
         ..failure = const NetworkFailure(code: 'unreachable');
-      await open(tester, services, {'services': false});
+      await open(tester, services, {'services': false}, direct: true);
 
       expect(
         find.text('Weather and maps are not available here.'),
