@@ -51,7 +51,6 @@ import 'package:wuselwall/features/identity/data/pairing_repository.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/invitations/application/invitation_providers.dart';
 import 'package:wuselwall/features/invitations/data/invitation_repository.dart';
-import 'package:wuselwall/features/kid/data/kid_badges_repository.dart';
 import 'package:wuselwall/features/meals/data/meals_repository.dart';
 import 'package:wuselwall/features/region/data/holidays_repository.dart';
 import 'package:wuselwall/features/region/data/region_repository.dart';
@@ -66,6 +65,7 @@ import 'package:wuselwall/features/settings/data/household_settings_repository.d
 import 'package:wuselwall/features/shopping/data/shopping_mode_store.dart';
 import 'package:wuselwall/features/shopping/data/shopping_repository.dart';
 import 'package:wuselwall/features/shortcuts/data/shortcut_repository.dart';
+import 'package:wuselwall/features/tasks/data/kid_badges_repository.dart';
 import 'package:wuselwall/features/tasks/data/tasks_repository.dart';
 import 'package:wuselwall/features/today/data/getting_started_repository.dart';
 import 'package:wuselwall/features/today/data/notices_repository.dart';

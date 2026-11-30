@@ -1,14 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wuselwall/core/realtime/household_channel.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
-import 'package:wuselwall/features/identity/application/device_providers.dart';
-import 'package:wuselwall/features/kid/application/child_view.dart';
 import 'package:wuselwall/features/kid/application/kid_logic.dart';
-import 'package:wuselwall/features/kid/data/kid_badges_repository.dart';
+import 'package:wuselwall/features/kid/application/kid_slots.dart';
 
-/// The destinations of the kid register (specs/09 "Screens by register"); which of them a
-/// family has says [kidTabsProvider].
+/// The destinations of the kid register (specs/09 "Screens by register"): "Mein Tag" and
+/// the family are the kid home's own, the others come from the modules that fill them
+/// ([kidTabSlot]); which of them a family has says [kidTabsProvider].
 enum KidTab {
   today,
   school,
@@ -19,17 +17,25 @@ enum KidTab {
   /// Whose things these tabs show. Shopping and family are for everyone, so they open
   /// without an acting child.
   bool get needsPerson => this != shopping && this != family;
+
+  /// The kid home's own tabs, there whatever the modules are.
+  bool get isCore => this == today || this == family;
 }
 
-/// The tabs this family's children see: Shopping only when a guardian switched it on
-/// (`household.kid_shopping`). A server older than the switch has no row and keeps the tab;
-/// so does a device that cannot read the settings, as a child only adds and ticks there.
-/// While they load the tab waits, so a family without it never sees it come and go.
+/// The tabs this family's children see: the kid home's own, and each a module that is on
+/// fills and offers (the shopping list only where a guardian switched it on for
+/// children, `household.kid_shopping`).
 final kidTabsProvider = Provider<List<KidTab>>((ref) {
-  final shopping = ref.watch(childSwitchProvider(kidShoppingKey));
+  final pages = ref.watch(kidTabPagesProvider);
+  bool offered(KidTab tab) {
+    if (tab.isCore) return true;
+    final page = pages[tab];
+    return page != null && (page.offered?.call(ref) ?? true);
+  }
+
   return [
     for (final tab in KidTab.values)
-      if (tab != KidTab.shopping || shopping) tab,
+      if (offered(tab)) tab,
   ];
 });
 
@@ -84,35 +90,3 @@ final kidMealsProvider = Provider.autoDispose.family<List<BoardMeal>, DateTime>(
     return on(ref.watch(boardWeekProvider(monday)).value) ?? const [];
   },
 );
-
-/// A child's badges (earned and unearned). Refetched on the `tasks` topic, with the
-/// rest of the chores.
-final kidBadgesProvider = FutureProvider.autoDispose
-    .family<List<KidBadge>, String>((ref, profileId) async {
-      ref.watch(deviceKeyProvider);
-      final householdId = ref.watch(deviceProvider).value?.householdId;
-      if (householdId != null) {
-        refreshOnInvalidation(ref, householdId: householdId, topic: 'tasks');
-      }
-      return (await ref.watch(kidBadgesRepositoryProvider).badges(profileId))
-          .unwrap();
-    });
-
-/// The child's badge earned in the last two days, newest first; null for none. A badge
-/// usually arrives with the nightly job, so "new" lasts long enough to be seen the next
-/// day (specs/25: Wusel is proud of it).
-final kidNewBadgeProvider = Provider.autoDispose.family<KidBadge?, String>((
-  ref,
-  profileId,
-) {
-  final now = ref.watch(
-    nowProvider.select((n) => DateTime(n.year, n.month, n.day)),
-  );
-  final since = DateTime(now.year, now.month, now.day - 1);
-  final fresh = [
-    for (final b
-        in ref.watch(kidBadgesProvider(profileId)).value ?? const <KidBadge>[])
-      if (b.earned && b.awardedAt != null && !b.awardedAt!.isBefore(since)) b,
-  ]..sort((a, b) => b.awardedAt!.compareTo(a.awardedAt!));
-  return fresh.firstOrNull;
-});
