@@ -20,6 +20,7 @@ import 'package:wuselwall/core/wusel/wusel_stage.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
+import 'package:wuselwall/features/pocket_money/ui/pocket_money_host.dart';
 import 'package:wuselwall/features/reminders/application/reminder_providers.dart';
 import 'package:wuselwall/features/settings/application/app_locale_provider.dart';
 import 'package:wuselwall/features/shopping/ui/shopping_start_host.dart';
@@ -73,10 +74,12 @@ class WuselWallApp extends ConsumerWidget {
               child: FileHost(
                 child: _ReminderHost(
                   child: ShoppingStartHost(
-                    child: _MemberAccent(
-                      child: EmptyIllustration(
-                        builder: _emptyWusel,
-                        child: child!,
+                    child: PocketMoneyHost(
+                      child: _MemberAccent(
+                        child: EmptyIllustration(
+                          builder: _emptyWusel,
+                          child: child!,
+                        ),
                       ),
                     ),
                   ),
