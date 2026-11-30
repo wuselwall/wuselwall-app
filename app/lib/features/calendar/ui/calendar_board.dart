@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
@@ -86,9 +87,9 @@ class CalendarBoard extends StatefulWidget {
   /// it once scrolled to the end.
   final double bottomClearance;
 
-  /// The mark on a free time was tapped: the day (local midnight) and the half hour, in
-  /// minutes from midnight. Null: the grid's free room does nothing.
-  final void Function(DateTime day, int startMinute)? onNewEvent;
+  /// Opens a new event on the given day. A date heading passes no start minute for
+  /// an all-day event. The mark in the time grid passes minutes from midnight.
+  final void Function(DateTime day, int? startMinute)? onNewEvent;
 
   @override
   State<CalendarBoard> createState() => _CalendarBoardState();
@@ -169,7 +170,11 @@ class _CalendarBoardState extends State<CalendarBoard> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _DayHeaders(days: days, today: today),
+              _DayHeaders(
+                days: days,
+                today: today,
+                onNewEvent: widget.onNewEvent,
+              ),
               if (!pinned.isEmpty)
                 _Pinned(
                   plan: pinned,
@@ -245,10 +250,15 @@ class _CalendarBoardState extends State<CalendarBoard> {
 }
 
 class _DayHeaders extends StatelessWidget {
-  const _DayHeaders({required this.days, required this.today});
+  const _DayHeaders({
+    required this.days,
+    required this.today,
+    required this.onNewEvent,
+  });
 
   final List<DateTime> days;
   final DateTime today;
+  final void Function(DateTime, int?)? onNewEvent;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -261,6 +271,9 @@ class _DayHeaders extends StatelessWidget {
             isToday: dateOnly(day) == today,
             single: days.length == 1,
             narrow: days.length >= 7,
+            onNewAllDayEvent: onNewEvent == null
+                ? null
+                : () => onNewEvent!(dateOnly(day), null),
           ),
         ),
     ],
@@ -273,12 +286,14 @@ class _DayHeader extends ConsumerWidget {
     required this.isToday,
     required this.single,
     required this.narrow,
+    required this.onNewAllDayEvent,
   });
 
   final DateTime day;
   final bool isToday;
   final bool single;
   final bool narrow;
+  final VoidCallback? onNewAllDayEvent;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -286,22 +301,28 @@ class _DayHeader extends ConsumerWidget {
     final ww = context.ww;
     final text = Theme.of(context).textTheme;
     final accent = isToday ? cs.primary : null;
-    // A tap on a day's header sets "Termine bis …" for that day (FR-1.19).
-    final busyTitle = context.l10n.busyTitle;
+    final l10n = context.l10n;
     void openBusyUntil() => showBusyUntilSheet(context, ref, day);
+    final tap = onNewAllDayEvent ?? openBusyUntil;
+    final hint = onNewAllDayEvent == null ? l10n.busyTitle : l10n.eventAllDay;
     return Tooltip(
-      message: busyTitle,
+      message: hint,
+      triggerMode: TooltipTriggerMode.manual,
       excludeFromSemantics: true,
       child: Semantics(
         container: true,
         excludeSemantics: true,
         button: true,
         label: context.fullDate(day),
-        hint: busyTitle,
-        onTap: openBusyUntil,
+        hint: hint,
+        onTap: tap,
+        customSemanticsActions: onNewAllDayEvent == null
+            ? null
+            : {CustomSemanticsAction(label: l10n.busyTitle): openBusyUntil},
         child: InkWell(
           excludeFromSemantics: true,
-          onTap: openBusyUntil,
+          onTap: tap,
+          onLongPress: onNewAllDayEvent == null ? null : openBusyUntil,
           child: TouchTarget(
             child: Center(
               heightFactor: 1,

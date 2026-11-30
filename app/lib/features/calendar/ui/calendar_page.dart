@@ -98,11 +98,14 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
         now: now,
         bottomClearance: clearance,
         birthdays: birthdays,
-        // The mark on a free time is "Neuer Termin" for that day and time (specs/05).
         onNewEvent: (day, startMinute) => unawaited(
           context.push(
             Routes.eventNew,
-            extra: EventEditArgs(date: day, startMinute: startMinute),
+            extra: EventEditArgs(
+              date: day,
+              startMinute: startMinute,
+              allDay: startMinute == null,
+            ),
           ),
         ),
       ),

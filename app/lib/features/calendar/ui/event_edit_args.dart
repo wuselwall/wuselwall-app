@@ -15,6 +15,7 @@ class EventEditArgs {
     this.occurrence,
     this.date,
     this.startMinute,
+    this.allDay = false,
     this.tradition,
     this.template,
   });
@@ -28,6 +29,9 @@ class EventEditArgs {
   /// The time of day a new event starts at, in minutes from midnight: the free time
   /// tapped in the grid. Null: the next full hour, or the template's own time.
   final int? startMinute;
+
+  /// Start in the editor with a one-day all-day appointment.
+  final bool allDay;
 
   /// A new tradition's starting point; null for anything else.
   final TraditionTemplate? tradition;

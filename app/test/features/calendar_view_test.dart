@@ -363,6 +363,68 @@ void main() {
     );
   });
 
+  testWidgets('tapping a week date saves an all-day appointment on that date', (
+    t,
+  ) async {
+    final calendar = FakeCalendarRepository();
+    final container = await pumpApp(
+      t,
+      size: const Size(1000, 844),
+      overrides: baseOverrides(
+        identity: FakeIdentityRepository(current: device()),
+      ),
+      calendar: calendar,
+    );
+    await openTab(t, 'Kalender');
+    final day = container.read(calendarViewProvider).days.last;
+    final heading = find.bySemanticsLabel(
+      DateFormat.MMMMEEEEd('de').format(day),
+    );
+
+    await t.tap(heading);
+    await t.pumpAndSettle();
+    expect(find.text(_de.eventAllDay), findsOneWidget);
+    expect(calendar.saved, isEmpty);
+
+    await t.enterText(find.byType(TextField).first, 'Familienausflug');
+    final save = find.widgetWithText(FilledButton, _de.save);
+    await t.dragUntilVisible(
+      save,
+      find.byType(ListView).first,
+      const Offset(0, -300),
+    );
+    await t.pumpAndSettle();
+    await t.tap(save);
+    await t.pumpAndSettle();
+
+    final event = calendar.saved.single;
+    expect(event.kind, EventKind.appointment);
+    expect(event.isAllDay, isTrue);
+    expect(event.startDate, day);
+    expect(event.endDate, day);
+  });
+
+  testWidgets('holding a date still opens Meetings until', (t) async {
+    final container = await pumpApp(
+      t,
+      size: const Size(390, 844),
+      overrides: baseOverrides(
+        identity: FakeIdentityRepository(current: device()),
+      ),
+    );
+    await openTab(t, 'Kalender');
+    final day = container.read(calendarViewProvider).from;
+    final heading = find.bySemanticsLabel(
+      DateFormat.MMMMEEEEd('de').format(day),
+    );
+
+    await t.longPress(heading);
+    await t.pumpAndSettle();
+
+    expect(find.text(_de.busyTitle), findsOneWidget);
+    expect(find.text(_de.eventAllDay), findsNothing);
+  });
+
   testWidgets('the time grid scrolls its last hour clear of the buttons', (
     t,
   ) async {
