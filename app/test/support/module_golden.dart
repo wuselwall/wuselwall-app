@@ -12,6 +12,7 @@ import 'package:wuselwall/core/ui/motion.dart';
 
 import 'fakes.dart';
 import 'module_matrix.dart';
+import 'module_screens.dart';
 import 'module_world.dart';
 
 /// How a picture is made: the family's switches, the language and the theme.
@@ -103,11 +104,19 @@ Future<void> settleImages(WidgetTester t) async {
   }
 }
 
+/// Call from `tearDownAll`: the settings `prepareGoldens` changed.
+void restoreGoldens() {
+  StillMode.enabled = false;
+  WidgetsApp.debugAllowBannerOverride = true;
+}
+
 /// Call from `setUpAll` of a golden file: the app's fonts and the comparator.
 Future<void> prepareGoldens() async {
   // The pictures need the same words and poses every time: Wusel says the first variant
   // of a line (otherwise the greeting follows the real time of day) and never blinks.
   StillMode.enabled = true;
+  // No red debug ribbon over the top-right corner of every picture.
+  WidgetsApp.debugAllowBannerOverride = false;
   await loadGoldenFonts();
   final base = goldenFileComparator;
   if (base is LocalFileComparator) {
@@ -150,20 +159,40 @@ Future<void> expectCroppedGolden(WidgetTester t, Rect area, String file) async {
   });
 }
 
+/// The pixels of the app as the screen shows them ([crop] when it is a part): to compare
+/// two renderings exactly.
+Future<Uint8List> captureRgba(WidgetTester t, Rect? crop) async {
+  return (await t.runAsync(() async {
+    final whole = await captureImage(t.element(find.byType(WuselWallApp)));
+    final area =
+        crop ??
+        Rect.fromLTWH(0, 0, whole.width.toDouble(), whole.height.toDouble());
+    final recorder = ui.PictureRecorder();
+    Canvas(recorder).drawImageRect(
+      whole,
+      area,
+      Rect.fromLTWH(0, 0, area.width, area.height),
+      Paint(),
+    );
+    final cropped = await recorder.endRecording().toImage(
+      area.width.round(),
+      area.height.round(),
+    );
+    final data = await cropped.toByteData(format: ui.ImageByteFormat.rawRgba);
+    whole.dispose();
+    cropped.dispose();
+    return data!.buffer.asUint8List();
+  }))!;
+}
+
 /// The suite of one screen: a picture for every subset of its modules (German, light),
 /// and for all on and none on additionally in the dark theme and in English.
-void moduleGoldenSuite(
-  ModuleScreen screen, {
-  required ModuleScreenPump pump,
-  Set<String>? modules,
-
-  /// Checks the picture against [file] by other means than the whole app (a crop).
-  Future<void> Function(WidgetTester t, String file)? capture,
-}) {
-  final shown = modules ?? derivedModules(screen);
+void moduleGoldenSuite(ModuleScreen screen) {
+  final shown = shownModules(screen);
+  final setup = screenSetups[screen.id]!;
 
   setUpAll(prepareGoldens);
-  tearDownAll(() => StillMode.enabled = false);
+  tearDownAll(restoreGoldens);
 
   Future<void> picture(
     WidgetTester t,
@@ -172,12 +201,12 @@ void moduleGoldenSuite(
     bool dark = false,
     String variant = '',
   }) async {
-    final container = await pump(t, switchesFor(shown, on), locale, dark);
+    final container = await setup.pump(t, switchesFor(shown, on), locale, dark);
     expect(t.takeException(), isNull);
     await settleImages(t);
     final file = goldenFile(screen, on, variant: variant);
-    if (capture != null) {
-      await capture(t, file);
+    if (setup.crop != null) {
+      await expectCroppedGolden(t, setup.crop!(t), file);
     } else {
       await expectLater(find.byType(WuselWallApp), matchesGoldenFile(file));
     }

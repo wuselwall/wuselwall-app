@@ -1,9 +1,12 @@
 // Which modules show on which screen, and every combination of them (issue #355).
 //
-// The set of modules of a screen is derived, never typed: it is the modules whose
-// contributions go into the slots the screen reads (ADR-024). The only typed part is
-// which slots a screen reads, and a test (module_matrix_test.dart) checks that against
-// the slot files, so a new slot or a new contribution cannot slip past the goldens.
+// The set of modules of a screen is derived, not typed: it is the modules whose
+// contributions go into the slots the screen reads (ADR-024), plus the modules whose DATA
+// the screen draws itself without a slot (the timetable in the wall's presence rows, the
+// meal in a child's greeting). The typed parts are which slots a screen reads and which
+// data it shows; module_matrix_test.dart checks the slots against the slot files, and
+// module_outside_set_test.dart proves that no module outside a screen's set changes a
+// single pixel of it, so a part that shows through data cannot stay unlisted.
 import 'dart:io';
 
 import 'package:wuselwall/app/modules.dart';
@@ -11,7 +14,7 @@ import 'package:wuselwall/core/modules/family_module.dart';
 
 /// A screen with a picture per combination of its modules.
 class ModuleScreen {
-  const ModuleScreen(this.id, this.slots, {this.note});
+  const ModuleScreen(this.id, this.slots, {this.data = const {}});
 
   /// Names the golden folder and the files.
   final String id;
@@ -19,18 +22,24 @@ class ModuleScreen {
   /// The slots (by their names, such as `board.zone`) whose contents this screen draws.
   final Set<String> slots;
 
-  /// What a reader of the pictures should know about the screen.
-  final String? note;
+  /// Modules that show on this screen through data the screen draws itself, not through a
+  /// slot, with what shows. Merged into the screen's set.
+  final Map<String, String> data;
 }
 
 /// The wall (the week board) as it stands, without a child's detail.
+const _wallData = {
+  'school': 'the school spans ("8-11:45") in the children\'s presence rows, from the board\'s school days',
+  'meals': 'the meal in the header\'s next-up line, from the board\'s meal',
+};
+
 const wallScreen = ModuleScreen('wall', {
   'board.header_middle',
   'board.zone',
   'board.footer',
   'wusel.wall_occasion',
   'wusel.wall_wave',
-});
+}, data: _wallData);
 
 /// The wall with a child's detail open: the timetable is the school's part of it.
 const wallChildScreen = ModuleScreen('wall_child', {
@@ -40,7 +49,7 @@ const wallChildScreen = ModuleScreen('wall_child', {
   'board.child_week',
   'wusel.wall_occasion',
   'wusel.wall_wave',
-});
+}, data: _wallData);
 
 /// Today in the adult register.
 const todayScreen = ModuleScreen('today', {
@@ -54,6 +63,10 @@ const todayScreen = ModuleScreen('today', {
 });
 
 /// "Mein Tag" of the kid home, with the bar of its tabs.
+const _kidData = {
+  'meals': 'the meal line in Wusel\'s greeting and the meal card, from the meal plan',
+};
+
 const kidTodayScreen = ModuleScreen('kid_today', {
   'kid.balance',
   'kid.greeting_news',
@@ -61,7 +74,7 @@ const kidTodayScreen = ModuleScreen('kid_today', {
   'kid.today_sections',
   'kid.after_meal',
   'kid.tab',
-});
+}, data: _kidData);
 
 /// The simple view of a child under twelve.
 const kidSimpleScreen = ModuleScreen('kid_simple', {
@@ -73,7 +86,7 @@ const kidSimpleScreen = ModuleScreen('kid_simple', {
   'kid.after_meal',
   'kid.simple_end',
   'kid.simple_page',
-});
+}, data: _kidData);
 
 /// The adult home's navigation, as a bar on a phone and as a rail on a wide window.
 const navBarScreen = ModuleScreen('nav_bar', {'home.section'});
@@ -152,8 +165,10 @@ Set<String> modulesInSlots(
 };
 
 /// The modules that show on [screen], from the modules the app has.
-Set<String> derivedModules(ModuleScreen screen) =>
-    modulesInSlots(familyModules, screen.slots);
+Set<String> derivedModules(ModuleScreen screen) => {
+  ...modulesInSlots(familyModules, screen.slots),
+  ...screen.data.keys,
+};
 
 /// Every module of the app, sorted.
 List<String> get allModuleIds => [for (final m in familyModules) m.id]..sort();

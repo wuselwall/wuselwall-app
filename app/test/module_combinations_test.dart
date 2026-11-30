@@ -41,13 +41,18 @@ final _todayParts = <String, List<Finder>>{
   'school': [find.text(_de.todayStartSchool)],
 };
 
+// Parts that show through the screen's own data, not a slot: the meal line in Wusel's
+// greeting and the meal card (a child's day), the school spans and the meal in the
+// wall's rows and next-up line.
 final _kidParts = <String, List<Finder>>{
+  'meals': [find.textContaining('Nudeln')],
   'tasks': [find.byType(KidTasksSection), find.byType(KidPointsBalance)],
   'school': [find.byType(KidSchoolSection)],
   'rituals': [find.byType(KidCountdowns), find.byType(KidWishCard)],
 };
 
 final _simpleParts = <String, List<Finder>>{
+  'meals': [find.textContaining('Nudeln')],
   'tasks': [find.byType(KidTasksSection)],
   'school': [find.byType(KidSimpleSchool)],
   'shopping': [find.byKey(const ValueKey('kid-simple-shopping'))],
@@ -55,9 +60,10 @@ final _simpleParts = <String, List<Finder>>{
 };
 
 final _wallParts = <String, List<Finder>>{
+  'school': [find.textContaining('11:45')],
   'tasks': [find.byType(BoardOpenTasksTile)],
   'shopping': [find.byType(BoardShoppingTile)],
-  'meals': [find.byType(MealRow)],
+  'meals': [find.byType(MealRow), find.textContaining('Nudeln')],
   'rituals': [find.byType(BoardCountdowns)],
 };
 

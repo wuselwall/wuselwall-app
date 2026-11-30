@@ -27,9 +27,7 @@ const _suiteOf = {
   'event_editor_trip': 'module_golden_event_editor_test.dart',
 };
 
-Set<String> _modulesOf(ModuleScreen screen) => screen == settingsScreen
-    ? derivedSettingsModules()
-    : derivedModules(screen);
+Set<String> _modulesOf(ModuleScreen screen) => shownModules(screen);
 
 /// The names of the pictures in a screen's folder, without `.png`.
 Set<String> _picturesOf(ModuleScreen screen) {

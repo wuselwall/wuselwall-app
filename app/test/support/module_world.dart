@@ -584,6 +584,9 @@ Future<ProviderContainer> pumpWorld(
   /// golden helper).
   Duration assets = Duration.zero,
 }) async {
+  // A module that is off has no data for the device: the server's module guard answers
+  // nothing for its tables (ADR-024), so the fakes are empty for it.
+  bool on(String id) => switches[id] ?? true;
   final container = await pumpApp(
     t,
     size: size,
@@ -595,11 +598,13 @@ Future<ProviderContainer> pumpWorld(
           members: members,
         ),
         shopping: FakeShoppingRepository([
-          item('i1', 'Wusel-Eis'),
-          item('i2', 'Milch'),
-          item('i3', 'Brot'),
+          if (on('shopping')) ...[
+            item('i1', 'Wusel-Eis'),
+            item('i2', 'Milch'),
+            item('i3', 'Brot'),
+          ],
         ]),
-        trips: FakeTripsRepository(trips: [sardinia]),
+        trips: FakeTripsRepository(trips: [if (on('trips')) sardinia]),
         settingsView: settingsView,
         appearance: MemoryAppearanceStore(
           dark ? ThemeMode.dark : ThemeMode.light,
@@ -635,9 +640,11 @@ Future<ProviderContainer> pumpWorld(
         tripId: 't1',
       ),
     }),
-    tasks: tasks(),
-    meals: meals(),
-    school: WorldSchoolRepository(data: schoolData()),
+    tasks: on('tasks') ? tasks() : FakeTasksApi(),
+    meals: on('meals') ? meals() : FakeMealsRepository(),
+    school: WorldSchoolRepository(
+      data: on('school') ? schoolData() : SchoolData.none(holidays: [ferien]),
+    ),
     notices: FakeNoticesRepository(notices),
     gettingStarted: FakeGettingStartedRepository(gettingStarted),
     board: FakeBoardRepository(board(switches)),
