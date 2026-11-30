@@ -20,7 +20,9 @@ only `app.proven_email`, a guardian's one-time code or `wuselwall password` rese
 any SMTP server, Gmail included), and the setup key claims the server (2026-10-30, specs/20 "Claiming the
 server": S1 `ClaimPage` checks the key and announces the founder's address with `api.setup_claim`; the Before
 User Created hook `app.before_user_created_hook` refuses every other sign-up while no household exists; H1
-asks for no key after a claim; the key stays on the device). The onboarding journeys J1–J3 are
+asks for no key after a claim; the key stays on the device), and after H2 the founder chooses the family's
+functions once, on the device that created it (issue #344, specs/20 "Choosing the functions": `FunctionsPage` at
+`/welcome/functions`, writing only the `module.<id>` switches that changed). The onboarding journeys J1–J3 are
 integration tests (CI's backend job) and screen-count tests (`app/test/journeys`). Built besides: household settings
 (specs/21), the kiosk week board (specs/09) with "Alle Termine", M1.3a calendar (events,
 presence, recurrence expanded in Edge Functions, the ICS feed with tokens, and since 2026-10-24 a read-only month view), M1.3b Stundenplan
@@ -371,7 +373,9 @@ See [specs/03-architecture.md](specs/03-architecture.md),
   birthdays, Wusel with celebrations, holidays and Ferien (core data in `features/region`,
   with the family's holidays page) and the shells (home, Today, calendar, wall, kid home,
   search, reminders, Settings) are core. A module imports core, itself and the modules it
-  names under `requires`/`uses`; core never imports a module; `app/lib/core` imports no
+  names under `requires`/`uses`, the latter only through their **public file**
+  `features/<folder>/<id>.dart` (one per module, exporting by name exactly what the modules
+  that use it need; since 2026-12-01); core never imports a module; `app/lib/core` imports no
   feature. Two modules meet through a contract (needs an answer) or an event (announces a
   fact), never through each other's tables, providers or widgets.
   `scripts/module-boundaries.test.mjs` checks the imports; its allow-list
@@ -395,7 +399,11 @@ See [specs/03-architecture.md](specs/03-architecture.md),
   `20261130110000`–`20261130117000`; the functions several of them changed are combined in
   `20261130120000_modules_together.sql`), and each module's own providers are idle while it is
   off. Holidays are not guarded; `20261130130000_holidays_core.sql` imports Ferien by the
-  family's region for the whole household (feature `household-holidays`). Another module puts items on a shopping list only through the intake contract
+  family's region for the whole household (feature `household-holidays`), and the import for
+  one school skips what the household already has for every school
+  (`20261201090000_holiday_import_once.sql`). The wall draws no footer bar while no footer
+  entry has anything to show (except at night, for the night sign), and the week takes its
+  room (specs/09 "An empty footer is left out"). Another module puts items on a shopping list only through the intake contract
   `app.shopping_intake`; pausing Ämtli costs no joker and breaks no streak (`app.tasks_pause`).
   A migration that updates a guarded table for every household (a backfill) must disable the
   `module_guard` trigger around that update, or it fails for families that switched the module

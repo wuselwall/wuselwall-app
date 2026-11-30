@@ -162,3 +162,7 @@ itself.
   use the Stundenplan: `rituals` uses `meals`, `tasks`, `trips`.
 - The birthday card on Today is core; a new family tradition (its button above "Neuer
   Termin" and its tile) is the rituals'.
+- *2026-12-01.* Each module has its public file, `features/<folder>/<id>.dart`, and a module
+  reaches a module it uses only through it (the boundary test checks it); a new family chooses
+  its functions after creating the household; the wall leaves out a footer with nothing to
+  show, except at night.

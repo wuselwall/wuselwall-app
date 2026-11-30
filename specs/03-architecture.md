@@ -176,6 +176,13 @@ The table's source is `scripts/module-boundaries.json`. The rules, checked by
 `scripts/module-boundaries.test.mjs` in CI's `scripts` check:
 
 - A module imports core, itself, and the modules it names under requires or uses. Nothing else.
+- Of a module it requires or uses, a module imports only that module's **public file**,
+  `features/<folder>/<id>.dart` (for example `features/meals/meals.dart`, and
+  `features/shortcuts/assistants.dart` for `assistants`). Every module has one; it exports
+  exactly what the modules that use it need, by name (`export … show …`), and nothing more.
+  An import of any other file of another module fails the boundary test, with the public file
+  to use instead (since 2026-12-01). `app/lib/app`, `app/lib/demo` and the tests may import
+  any file.
 - Core never imports a module: a shell declares **slots** (`ModuleSlot<T>`,
   `app/lib/core/modules/family_module.dart`) and shows what the enabled modules put into them
   (`ref.slot(...)`); it names no module. A module's manifest (`FamilyModule` in
