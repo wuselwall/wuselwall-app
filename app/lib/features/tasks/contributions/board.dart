@@ -1,5 +1,12 @@
 import 'package:wuselwall/core/modules/family_module.dart';
+import 'package:wuselwall/features/board/application/board_slots.dart';
+import 'package:wuselwall/features/tasks/ui/board_open_tasks.dart';
 
-/// What this module adds to the `board` shell's slots (ADR-024). Empty until the shell
-/// reads slots instead of importing the module.
-final tasksBoardContributions = <Contribution<Object?>>[];
+/// What Ämtli adds to the wall (ADR-024): today's open chores at the start of the
+/// footer, which open the family's chore board.
+final tasksBoardContributions = <Contribution<Object?>>[
+  boardFooterSlot.add((
+    place: BoardFooterPlace.start,
+    build: (context, ref, board) => BoardOpenTasksTile(board: board),
+  ), order: 10),
+];

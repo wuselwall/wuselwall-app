@@ -16,6 +16,8 @@ import 'package:wuselwall/app/theme/ui_register.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/board/ui/details/board_details.dart';
+import 'package:wuselwall/features/meals/ui/meal_week_detail.dart';
+import 'package:wuselwall/features/school/ui/child_week_detail.dart';
 
 // Kiosk detail views, actually rendered with the bundled fonts (t_10f0b348): DE/EN x
 // light/dark/true night x 100/150/200 % text, for non-reference households of four, five

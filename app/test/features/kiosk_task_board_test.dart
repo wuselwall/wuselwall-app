@@ -3,9 +3,9 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wuselwall/app/theme/ui_register.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
-import 'package:wuselwall/features/board/ui/details/task_board_detail.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/identity/ui/acting_profile_bar.dart';
+import 'package:wuselwall/features/tasks/ui/task_board_detail.dart';
 import 'package:wuselwall/features/tasks/ui/task_widgets.dart';
 
 import '../support/fake_tasks.dart';

@@ -9,10 +9,10 @@ import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/server/server_providers.dart';
 import 'package:wuselwall/features/board/data/board_repository.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
-import 'package:wuselwall/features/board/ui/details/board_details.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/school/data/school_repository.dart';
 import 'package:wuselwall/features/school/domain/school_models.dart';
+import 'package:wuselwall/features/school/ui/child_week_detail.dart';
 import 'package:wuselwall/features/school/ui/pack_item_sheet.dart';
 
 import '../support/fake_school.dart';

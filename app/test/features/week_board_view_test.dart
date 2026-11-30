@@ -15,7 +15,6 @@ import 'package:wuselwall/features/board/ui/board_footer.dart';
 import 'package:wuselwall/features/board/ui/board_geometry.dart';
 import 'package:wuselwall/features/board/ui/board_grid.dart';
 import 'package:wuselwall/features/board/ui/board_header.dart';
-import 'package:wuselwall/features/board/ui/board_meal.dart';
 import 'package:wuselwall/features/board/ui/board_next_up.dart';
 import 'package:wuselwall/features/board/ui/board_presence.dart';
 import 'package:wuselwall/features/board/ui/board_primitives.dart';
@@ -25,6 +24,7 @@ import 'package:wuselwall/features/board/ui/week_board_view.dart';
 import 'package:wuselwall/features/home/ui/register_home_page.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
+import 'package:wuselwall/features/meals/ui/board_meal_row.dart';
 
 // The reference household (specs/21) in test data only: nothing below is logic.
 // Week of Mon 12 Oct 2026; today is Wed 14 Oct, 14:05.

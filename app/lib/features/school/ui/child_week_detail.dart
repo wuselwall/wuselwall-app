@@ -5,10 +5,34 @@ import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
+import 'package:wuselwall/features/board/ui/board_detail.dart';
 import 'package:wuselwall/features/board/ui/board_scroll_cue.dart';
 import 'package:wuselwall/features/board/ui/details/detail_parts.dart';
 import 'package:wuselwall/features/board/ui/details/timetable_grid.dart';
 import 'package:wuselwall/features/school/ui/pack_item_sheet.dart';
+
+/// Tap on a child's name: that child's Stundenplan for the week, in the paper
+/// timetable's own shape.
+Future<void> openChildWeek(
+  BuildContext context,
+  WeekBoard board,
+  String memberId,
+) {
+  final l10n = context.l10n;
+  final timetable = board.timetableOf(memberId);
+  final name = nameOf(context, board, memberId) ?? '';
+  return showBoardDetail(
+    context,
+    title: l10n.boardTimetableTitle(name),
+    subtitle: timetable == null
+        ? null
+        : joinParts([
+            if (timetable.classLabel case final label?) l10n.boardClass(label),
+            timetable.schoolName,
+          ]),
+    body: ChildWeekDetailBody(board: board, memberId: memberId),
+  );
+}
 
 /// A child's Stundenplan for the week, in the paper timetable's own shape. Today's
 /// column is raised; tomorrow's packing list sits underneath, with the things noted for

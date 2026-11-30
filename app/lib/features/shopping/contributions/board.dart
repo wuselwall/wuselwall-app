@@ -1,5 +1,12 @@
 import 'package:wuselwall/core/modules/family_module.dart';
+import 'package:wuselwall/features/board/application/board_slots.dart';
+import 'package:wuselwall/features/shopping/ui/wall_shopping.dart';
 
-/// What this module adds to the `board` shell's slots (ADR-024). Empty until the shell
-/// reads slots instead of importing the module.
-final shoppingBoardContributions = <Contribution<Object?>>[];
+/// What the shopping list adds to the wall (ADR-024): its count at the end of the
+/// footer, which opens the list.
+final shoppingBoardContributions = <Contribution<Object?>>[
+  boardFooterSlot.add((
+    place: BoardFooterPlace.end,
+    build: (context, ref, board) => BoardShoppingTile(board: board),
+  ), order: 40),
+];
