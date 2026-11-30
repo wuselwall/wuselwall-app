@@ -17,6 +17,9 @@ final pocketMoneyModule = FamilyModule(
   description: (l10n) => l10n.modulePocketMoneyHelp,
   icon: Icons.savings_outlined,
   routes: pocketMoneyRoutes,
+  // Off by default and unknown to a server older than specs/31: without its switch it
+  // is off, so an older server gets no page, row or tile of it.
+  onWithoutSwitch: false,
   contributions: [
     ...pocketMoneyKidContributions,
     ...pocketMoneyRemindersContributions,

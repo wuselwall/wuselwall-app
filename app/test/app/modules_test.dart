@@ -39,6 +39,28 @@ void main() {
       expect(on(const {}), ['a', 'b', 'c', 'd']);
     });
 
+    test('a module that starts off stays off without its switch', () {
+      final late = FamilyModule(
+        id: 'late',
+        name: (_) => 'late',
+        description: (_) => 'late',
+        icon: Icons.extension,
+        onWithoutSwitch: false,
+      );
+      final needsLate = _module('n', requires: {'late'});
+      List<String> with_(Map<String, bool> switches) => [
+        for (final m in enabledModules([...all, late, needsLate], switches))
+          m.id,
+      ];
+      expect(with_(const {}), ['a', 'b', 'c', 'd']);
+      expect(with_(const {'late': true}), ['a', 'b', 'c', 'd', 'late', 'n']);
+      expect(with_(const {'late': false}), ['a', 'b', 'c', 'd']);
+      // Pocket money is such a module (specs/31).
+      expect(familyModules.where((m) => !m.onWithoutSwitch).map((m) => m.id), [
+        'pocket_money',
+      ]);
+    });
+
     test('a switch turns its module off and nothing else', () {
       expect(on({'d': false}), ['a', 'b', 'c']);
     });

@@ -39,6 +39,7 @@ class FamilyModule {
     this.uses = const {},
     this.routes = const [],
     this.contributions = const [],
+    this.onWithoutSwitch = true,
   });
 
   /// The id the server knows it by: the setting `module.<id>` switches it.
@@ -60,6 +61,13 @@ class FamilyModule {
 
   final List<Contribution<Object?>> contributions;
 
+  /// Whether it counts as on while its switch is unknown: while the family's settings
+  /// load, and on a server older than the switch. True for the modules every server had
+  /// before the switches; false for a module that starts off and that an older server
+  /// does not have at all (pocket money), so that none of its pages, rows or slots exists
+  /// there and nothing shows before the settings say it is on.
+  final bool onWithoutSwitch;
+
   /// The setting that switches it.
   String get settingKey => moduleSettingKey(id);
 }
@@ -70,8 +78,9 @@ String moduleSettingKey(String id) => 'module.$id';
 String? moduleOfSwitch(String key) =>
     key.startsWith('module.') ? key.substring('module.'.length) : null;
 
-/// The modules of [all] that are on: switched on (a missing switch counts as on, as on a
-/// server older than the switches) and with everything they require on as well.
+/// The modules of [all] that are on: switched on (a missing switch counts as
+/// [FamilyModule.onWithoutSwitch], on for the modules older than the switches) and with
+/// everything they require on as well.
 List<FamilyModule> enabledModules(
   List<FamilyModule> all,
   Map<String, bool> switches,
@@ -83,7 +92,7 @@ List<FamilyModule> enabledModules(
     final module = byId[id];
     if (module == null || !seen.add(id)) return false;
     final value =
-        (switches[id] ?? true) &&
+        (switches[id] ?? module.onWithoutSwitch) &&
         module.requires.every((other) => on(other, seen));
     return known[id] = value;
   }
