@@ -169,7 +169,10 @@ class _TripDiscoverPageState extends ConsumerState<TripDiscoverPage> {
                 climateKnown:
                     servicesOn && ref.watch(serviceSetupProvider).hasValue,
                 homeAvailable: home.value != null,
-                homeKnown: servicesOn && home.hasValue,
+                // The home place is the trips' own (set under Einstellungen → Familie):
+                // its hint shows with Wetter und Karten off too.
+                homeKnown: home.hasValue,
+                servicesOn: servicesOn,
                 onTempMin: (v) => _setFilters(tempMin: v, keepTempMin: false),
                 onTempMax: (v) => _setFilters(tempMax: v, keepTempMax: false),
                 onDry: (on) => _setFilters(dry: on),

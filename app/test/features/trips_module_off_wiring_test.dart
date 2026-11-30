@@ -258,6 +258,9 @@ void main() {
       expect(find.text(_de.tripDiscoverNeedsClimate), findsNothing);
       expect(find.text(_de.tripDiscoverNeedsHome), findsNothing);
       expect(find.text(_de.tripDiscoverOpenServices), findsNothing);
+      // The home place is the trips' own: without one, the hint says where a parent
+      // sets it (Einstellungen → Familie), with no way to the services.
+      expect(find.text(_de.tripDiscoverNeedsHomeInFamily), findsOneWidget);
       expect(trips.discoverRequests, isNotEmpty);
       expect(t.takeException(), isNull);
     });
@@ -265,6 +268,7 @@ void main() {
     testWidgets('offers the weather wishes once they are on', (t) async {
       await _discover(t, servicesOn: true);
       expect(_dry(t).onSelected, isNotNull);
+      expect(find.text(_de.tripDiscoverNeedsHomeInFamily), findsNothing);
     });
   });
 }

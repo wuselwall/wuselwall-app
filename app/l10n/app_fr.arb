@@ -3851,6 +3851,7 @@
   "tripDiscoverEffortLong": "très loin",
   "tripDiscoverNeedsClimate": "Avec un service météo, WuselWall montre quelle température il fait. Un parent peut en activer un.",
   "tripDiscoverNeedsHome": "Les distances demandent un lieu de domicile. Un parent peut l’indiquer.",
+  "tripDiscoverNeedsHomeInFamily": "Les distances demandent un lieu de domicile. Un parent peut l’indiquer dans Paramètres → Famille.",
   "tripDiscoverOpenServices": "Réglages météo et cartes",
   "tripDiscoverIdea": "Votre idée",
   "tripDiscoverKeep": "Garder comme idée",

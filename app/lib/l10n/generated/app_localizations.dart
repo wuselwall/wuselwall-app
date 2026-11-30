@@ -14837,6 +14837,12 @@ abstract class AppLocalizations {
   /// **'Distances need a home place. A parent can set one.'**
   String get tripDiscoverNeedsHome;
 
+  /// No description provided for @tripDiscoverNeedsHomeInFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Distances need a home place. A parent can set one under Settings → Family.'**
+  String get tripDiscoverNeedsHomeInFamily;
+
   /// No description provided for @tripDiscoverOpenServices.
   ///
   /// In en, this message translates to:

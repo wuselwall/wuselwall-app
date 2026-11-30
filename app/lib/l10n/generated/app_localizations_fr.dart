@@ -8851,6 +8851,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les distances demandent un lieu de domicile. Un parent peut l’indiquer.';
 
   @override
+  String get tripDiscoverNeedsHomeInFamily =>
+      'Les distances demandent un lieu de domicile. Un parent peut l’indiquer dans Paramètres → Famille.';
+
+  @override
   String get tripDiscoverOpenServices => 'Réglages météo et cartes';
 
   @override

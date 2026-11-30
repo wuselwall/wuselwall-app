@@ -3122,6 +3122,7 @@
   "tripDiscoverEffortLong": "weit weg",
   "tripDiscoverNeedsClimate": "Mit einem Wetterdienst zeigt WuselWall, wie warm es ist. Ein Elternteil kann einen einschalten.",
   "tripDiscoverNeedsHome": "Für Entfernungen braucht es einen Ort für Zuhause. Ein Elternteil kann ihn eintragen.",
+  "tripDiscoverNeedsHomeInFamily": "Für Entfernungen braucht es einen Ort für Zuhause. Ein Elternteil kann ihn unter Einstellungen → Familie eintragen.",
   "tripDiscoverOpenServices": "Einstellungen für Wetter und Karten",
   "tripDiscoverIdea": "Eure Idee",
   "tripDiscoverKeep": "Als Idee merken",

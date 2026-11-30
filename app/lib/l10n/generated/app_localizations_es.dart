@@ -8831,6 +8831,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Para las distancias hace falta un lugar de casa. Una madre o un padre puede indicarlo.';
 
   @override
+  String get tripDiscoverNeedsHomeInFamily =>
+      'Para las distancias hace falta un lugar de casa. Una madre o un padre puede indicarlo en Ajustes → Familia.';
+
+  @override
   String get tripDiscoverOpenServices => 'Ajustes de tiempo y mapas';
 
   @override

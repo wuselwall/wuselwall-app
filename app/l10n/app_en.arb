@@ -5399,6 +5399,7 @@
   "tripDiscoverEffortLong": "far away",
   "tripDiscoverNeedsClimate": "With a weather service, WuselWall shows how warm it is. A parent can switch one on.",
   "tripDiscoverNeedsHome": "Distances need a home place. A parent can set one.",
+  "tripDiscoverNeedsHomeInFamily": "Distances need a home place. A parent can set one under Settings → Family.",
   "tripDiscoverOpenServices": "Weather and maps settings",
   "tripDiscoverIdea": "Your idea",
   "tripDiscoverKeep": "Keep as idea",

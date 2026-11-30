@@ -8767,6 +8767,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Distances need a home place. A parent can set one.';
 
   @override
+  String get tripDiscoverNeedsHomeInFamily =>
+      'Distances need a home place. A parent can set one under Settings → Family.';
+
+  @override
   String get tripDiscoverOpenServices => 'Weather and maps settings';
 
   @override

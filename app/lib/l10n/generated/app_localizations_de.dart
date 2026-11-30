@@ -8818,6 +8818,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Für Entfernungen braucht es einen Ort für Zuhause. Ein Elternteil kann ihn eintragen.';
 
   @override
+  String get tripDiscoverNeedsHomeInFamily =>
+      'Für Entfernungen braucht es einen Ort für Zuhause. Ein Elternteil kann ihn unter Einstellungen → Familie eintragen.';
+
+  @override
   String get tripDiscoverOpenServices => 'Einstellungen für Wetter und Karten';
 
   @override

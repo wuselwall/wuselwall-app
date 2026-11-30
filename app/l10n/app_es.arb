@@ -3851,6 +3851,7 @@
   "tripDiscoverEffortLong": "muy lejos",
   "tripDiscoverNeedsClimate": "Con un servicio del tiempo, WuselWall muestra qué temperatura hace. Una madre o un padre puede activar uno.",
   "tripDiscoverNeedsHome": "Para las distancias hace falta un lugar de casa. Una madre o un padre puede indicarlo.",
+  "tripDiscoverNeedsHomeInFamily": "Para las distancias hace falta un lugar de casa. Una madre o un padre puede indicarlo en Ajustes → Familia.",
   "tripDiscoverOpenServices": "Ajustes de tiempo y mapas",
   "tripDiscoverIdea": "Tu idea",
   "tripDiscoverKeep": "Guardar como idea",
