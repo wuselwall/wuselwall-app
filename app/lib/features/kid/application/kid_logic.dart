@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart' show TimeOfDay;
+import 'package:wuselwall/features/birthdays/domain/birthday_dates.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
-import 'package:wuselwall/features/kid/data/kid_badges_repository.dart';
-import 'package:wuselwall/features/rituals/domain/countdown.dart';
-import 'package:wuselwall/features/tasks/domain/tasks_models.dart';
+import 'package:wuselwall/features/identity/domain/models.dart';
 
 /// Pure rules of the kid register. Kept apart from the widgets so they can be read and
 /// tested without a tree. Nothing here compares children with each other.
@@ -13,20 +12,6 @@ DateTime kidDayOf(DateTime d) => DateTime(d.year, d.month, d.day);
 
 /// The next calendar day at local midnight (no 24 h arithmetic across a DST change).
 DateTime kidTomorrowOf(DateTime d) => DateTime(d.year, d.month, d.day + 1);
-
-/// The chores a child sees: their own and the ones open for anyone. Open ones first,
-/// then the ticked ones, so the child sees what is left.
-List<TaskInstance> kidMyTasks(List<TaskInstance> all, String actor) {
-  final mine = [
-    for (final t in all)
-      if (t.assignedProfileId == actor || t.assignedProfileId == null) t,
-  ];
-  return [...mine.where((t) => !t.isTicked), ...mine.where((t) => t.isTicked)];
-}
-
-/// The acting child's balance. Other members' balances never leave this function.
-int kidBalanceOf(Map<String, int> balances, String actor) =>
-    balances[actor] ?? 0;
 
 /// Whether [lesson] is running at [minutesNow] (minutes since midnight).
 bool kidLessonIsNow(Lesson lesson, int minutesNow) =>
@@ -130,59 +115,6 @@ bool kidLooksToTomorrow(List<Occurrence> today, DateTime day, int minutesNow) =>
   return null;
 }
 
-/// What a reward card shows for the acting child.
-enum KidRewardState {
-  /// Not affordable yet: encouraging, with the missing points.
-  needMore,
-
-  /// Asked for and waiting for a guardian.
-  waiting,
-  soldOut,
-
-  /// Affordable and free to ask for.
-  ready,
-}
-
-KidRewardState kidRewardState({
-  required int costPoints,
-  required int balance,
-  required bool waiting,
-  required bool soldOut,
-}) {
-  if (waiting) return KidRewardState.waiting;
-  if (soldOut) return KidRewardState.soldOut;
-  if (balance < costPoints) return KidRewardState.needMore;
-  return KidRewardState.ready;
-}
-
-/// Points still missing for a reward, never negative.
-int kidPointsMissing(int costPoints, int balance) =>
-    (costPoints - balance).clamp(0, costPoints);
-
-/// Earned badges first, then the rest, at most [max] in all.
-List<KidBadge> kidBadgeRow(List<KidBadge> badges, {int max = 8}) {
-  final sorted = [...badges]
-    ..sort((a, b) => (b.earned ? 1 : 0).compareTo(a.earned ? 1 : 0));
-  return sorted.take(max).toList();
-}
-
-/// The streaks of the acting child that are running, with their chore's title. A streak
-/// whose chore is no longer active is left out.
-List<({int days, String title})> kidStreakRows({
-  required List<Streak> streaks,
-  required List<TaskDefinition> definitions,
-  required String actor,
-}) {
-  final titles = {for (final d in definitions) d.id: d.title};
-  return [
-    for (final s in streaks)
-      if (s.profileId == actor &&
-          s.currentLength > 0 &&
-          titles[s.definitionId] != null)
-        (days: s.currentLength, title: titles[s.definitionId]!),
-  ]..sort((a, b) => b.days.compareTo(a.days));
-}
-
 /// The one fact Wusel adds to a child's greeting (specs/25 "Where Wusel appears"):
 /// the most useful thing about today, never a list.
 sealed class KidFact {
@@ -224,11 +156,12 @@ class KidMealFact extends KidFact {
   final String dish;
 }
 
-/// The nearest thing the child looks forward to.
-class KidCountdownFact extends KidFact {
+/// The nearest thing the child looks forward to, as the module that counts it down
+/// tells it.
+class KidCountdownFact<C extends Object> extends KidFact {
   const KidCountdownFact(this.countdown);
 
-  final Countdown countdown;
+  final C countdown;
 }
 
 /// Lunch stops being news at two (minutes since midnight).
@@ -237,14 +170,14 @@ const _lunchOver = 14 * 60;
 /// The first useful fact of a child's day, in the order of specs/25: their own
 /// birthday, a new badge, today's tradition, the first lesson (until it starts), today's warm meal
 /// (lunch until two), then the nearest countdown. Null when there is nothing to say.
-KidFact? kidFirstFact({
+KidFact? kidFirstFact<C extends Object>({
   required bool ownBirthday,
   required int minutesNow,
   String? newBadge,
   String? tradition,
   SchoolDay? school,
   BoardMeal? meal,
-  Countdown? countdown,
+  C? countdown,
 }) {
   if (ownBirthday) return const KidBirthdayFact();
   if (newBadge != null) return KidBadgeFact(newBadge);
@@ -266,26 +199,13 @@ KidFact? kidFirstFact({
       (meal.slot == MealSlot.dinner || minutesNow < _lunchOver)) {
     return KidMealFact(meal.slot, meal.title!);
   }
-  if (countdown != null) return KidCountdownFact(countdown);
+  if (countdown != null) return KidCountdownFact<C>(countdown);
   return null;
 }
 
-/// The redemptions of [actor] that were waiting in [before] and that a grown-up has
-/// since approved or handed over in [after]: a yes that arrived from another device.
-List<String> kidNewlyApproved(
-  List<RewardRedemption> before,
-  List<RewardRedemption> after,
-  String actor,
-) {
-  final waiting = {
-    for (final r in before)
-      if (r.profileId == actor && r.status == RedemptionStatus.requested) r.id,
-  };
-  return [
-    for (final r in after)
-      if (waiting.contains(r.id) &&
-          (r.status == RedemptionStatus.approved ||
-              r.status == RedemptionStatus.fulfilled))
-        r.id,
-  ];
-}
+/// Whether today is [member]'s birthday (an active member's, as the birthday list
+/// counts it).
+bool kidBirthdayToday(Member member, DateTime today) =>
+    member.active &&
+    member.birthday != null &&
+    nextBirthday(member.birthday!, today) == today;

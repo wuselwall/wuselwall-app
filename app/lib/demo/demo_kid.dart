@@ -1,7 +1,7 @@
 import 'package:wuselwall/core/error/result.dart';
 import 'package:wuselwall/demo/demo_clock.dart';
 import 'package:wuselwall/demo/demo_data.dart';
-import 'package:wuselwall/features/kid/data/kid_badges_repository.dart';
+import 'package:wuselwall/features/tasks/data/kid_badges_repository.dart';
 
 /// Badges for the kid screenshots: the starter set, with the first one earned by the
 /// child who is shown. In memory only, as the rest of the demo.

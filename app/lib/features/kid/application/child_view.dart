@@ -1,4 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wuselwall/app/modules.dart';
+import 'package:wuselwall/core/modules/family_module.dart';
 import 'package:wuselwall/core/time/clock.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
@@ -53,12 +55,17 @@ final childSwitchProvider = Provider.family<bool, String>((ref, key) {
 const kidShoppingKey = 'household.kid_shopping';
 const kidCalendarKey = 'household.kid_calendar';
 
+/// Who is offered the shopping list (ADR-024): the module that keeps the list puts its
+/// rule here. Without it nobody is offered one.
+const shoppingOfferSlot = ModuleSlot<bool Function(Ref ref)>(
+  'kid.shopping_offered',
+);
+
 /// Whether whoever is at the device is offered the shopping list: an adult always, a
-/// child and a shared device with nobody chosen only where the family switched it on.
+/// child and a shared device with nobody chosen only where the family switched it on;
+/// nobody while the family has no shopping list.
 final shoppingOfferedProvider = Provider<bool>(
-  (ref) =>
-      ref.watch(viewerProvider) == Viewer.adult ||
-      ref.watch(childSwitchProvider(kidShoppingKey)),
+  (ref) => ref.slot(shoppingOfferSlot).any((offered) => offered(ref)),
 );
 
 /// Whether whoever is at the device is offered a calendar: the adult calendar, or for a

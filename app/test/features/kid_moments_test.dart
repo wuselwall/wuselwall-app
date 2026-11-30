@@ -13,10 +13,10 @@ import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/kid/application/kid_logic.dart';
 import 'package:wuselwall/features/kid/application/kid_providers.dart';
-import 'package:wuselwall/features/kid/ui/kid_new_badge.dart';
 import 'package:wuselwall/features/kid/ui/kid_today_page.dart';
 import 'package:wuselwall/features/rituals/domain/countdown.dart';
 import 'package:wuselwall/features/tasks/application/tasks_providers.dart';
+import 'package:wuselwall/features/tasks/ui/kid_new_badge.dart';
 import 'package:wuselwall/features/wusel/application/celebration.dart';
 
 import '../support/fake_tasks.dart';

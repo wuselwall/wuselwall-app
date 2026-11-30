@@ -15,11 +15,11 @@ import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/kid/application/child_view.dart';
 import 'package:wuselwall/features/kid/ui/kid_home.dart';
-import 'package:wuselwall/features/kid/ui/kid_points_page.dart';
 import 'package:wuselwall/features/kid/ui/kid_simple_home.dart';
 import 'package:wuselwall/features/settings/data/household_settings_repository.dart';
 import 'package:wuselwall/features/settings/domain/household_setting.dart';
 import 'package:wuselwall/features/shopping/ui/shopping_page.dart';
+import 'package:wuselwall/features/tasks/ui/kid_points_page.dart';
 import 'package:wuselwall/l10n/generated/app_localizations.dart';
 
 import '../support/fake_tasks.dart';
