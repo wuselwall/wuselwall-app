@@ -36,12 +36,19 @@ class MoneyAccountPage extends ConsumerWidget {
     final child = members.where((m) => m.id == profileId).firstOrNull;
     final accounts = ref.watch(moneyAccountsProvider);
     final own = ref.watch(actingProfileProvider) == profileId;
+    // The child's name only with an account the person may see: a child that opens a
+    // sibling's link learns nothing of the sibling, not even the name.
+    final visible =
+        accounts.value?.any((a) => a.profileId == profileId && !a.wallOnly) ??
+        false;
     return Scaffold(
       appBar: AppBar(
         title: Text(
           own
               ? l10n.pocketMoneyMine
-              : child?.displayName ?? l10n.modulePocketMoneyName,
+              : visible
+              ? child?.displayName ?? l10n.modulePocketMoneyName
+              : l10n.modulePocketMoneyName,
         ),
       ),
       body: AsyncValueView(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/app/theme/ui_register.dart';
 import 'package:wuselwall/core/config/app_config.dart';
@@ -667,6 +668,16 @@ void main() {
         isEmpty,
       );
       expect(find.text('Fussball'), findsNothing);
+      // Not even the sibling's name: the page is titled for pocket money only.
+      expect(find.text('Ben'), findsNothing);
+      expect(
+        find.descendant(
+          of: find.byType(AppBar),
+          matching: find.text(_de.modulePocketMoneyName),
+        ),
+        findsOneWidget,
+      );
+      expect(t.takeException(), isNull);
     });
 
     _tw('the goal is set by the child itself, with a picture', (t) async {
@@ -803,6 +814,13 @@ void main() {
         c.read(routerProvider).routerDelegate.currentConfiguration.uri.path,
         isNot(Routes.pocketMoney),
       );
+      c.read(routerProvider).go(Routes.pocketMoneyChild(kidId));
+      await t.pumpAndSettle();
+      expect(
+        c.read(routerProvider).routerDelegate.currentConfiguration.uri.path,
+        isNot(startsWith(Routes.pocketMoney)),
+        reason: 'no page of a child either',
+      );
       expect(api.named('pocket_money'), isEmpty);
       expect(api.named('pocket_money_history'), isEmpty);
       final env = _env(c);
@@ -824,6 +842,30 @@ void main() {
       );
       c.read(routerProvider).go(Routes.pocketMoneyChild(kidId));
       await t.pumpAndSettle();
+      expect(api.named('pocket_money'), isEmpty);
+      expect(
+        c.read(routerProvider).routerDelegate.currentConfiguration.uri.path,
+        isNot(startsWith(Routes.pocketMoney)),
+        reason: 'no route',
+      );
+      expect(c.read(pocketMoneyOnProvider), isFalse);
+    });
+
+    _tw('an older server: no tile for a child', (t) async {
+      final api = FakeTasksApi();
+      await _pump(
+        t,
+        api: api,
+        appConfig: _olderServer(),
+        settings: _WithoutPocketMoney(),
+        current: device(
+          deviceClass: DeviceClass.shared,
+          register: UiRegister.kid,
+          profileId: null,
+        ),
+      );
+      await _choose(t, kidId);
+      expect(find.byKey(const ValueKey('kid-money-tile')), findsNothing);
       expect(api.named('pocket_money'), isEmpty);
     });
 
@@ -962,6 +1004,117 @@ void main() {
       );
     });
 
+    // The allowance reminder as the phone plans it (specs/31 "The allowance"): only on
+    // the child's own personal phone, only while `notify.pocket_money_booked` is on, and
+    // gone from the plan once the module goes off or the rule is paused.
+    group('the allowance reminder on the phone', () {
+      // A rule since long ago, so that this week's Saturday is in the plan whatever day
+      // the test runs.
+      MoneyAccount account({bool paused = false}) => MoneyAccount(
+        profileId: kidId,
+        balanceMinor: 3550,
+        currency: 'CHF',
+        rule: AllowanceRule(
+          id: 'r-anna',
+          amountMinor: 500,
+          cadence: MoneyCadence.weekly,
+          weekday: DateTime.saturday,
+          startsOn: DateTime(2000),
+          paused: paused,
+        ),
+      );
+
+      bool planned(FakeNotificationScheduler n) =>
+          n.active.any((r) => r.title == _de.pocketMoneyNotifyAllowanceTitle);
+
+      Future<(ProviderContainer, FakeNotificationScheduler)> phone(
+        WidgetTester t, {
+        DeviceInfo? current,
+        bool on = true,
+        bool booked = true,
+        FakePocketMoneyRepository? money,
+        List<Override> extra = const [],
+      }) async {
+        final n = FakeNotificationScheduler();
+        final c = await _pump(
+          t,
+          money: money ?? _money(anna: account()),
+          current: current ?? device(profileId: kidId),
+          settings: _BookedSetting(on: on, booked: booked),
+          notifications: n,
+          extra: extra,
+        );
+        await t.pump(const Duration(seconds: 2));
+        await t.pumpAndSettle();
+        return (c, n);
+      }
+
+      _tw('the child\'s own phone plans it', (t) async {
+        final (_, n) = await phone(t);
+        expect(planned(n), isTrue);
+      });
+
+      _tw('not on a shared device with the child chosen', (t) async {
+        final (_, shared) = await phone(
+          t,
+          current: device(
+            deviceClass: DeviceClass.shared,
+            register: UiRegister.kid,
+            profileId: null,
+          ),
+        );
+        await _choose(t, kidId);
+        await t.pump(const Duration(seconds: 2));
+        await t.pumpAndSettle();
+        expect(planned(shared), isFalse);
+      });
+
+      _tw('not on a parent\'s phone', (t) async {
+        final (_, n) = await phone(t, current: device());
+        expect(planned(n), isFalse);
+      });
+
+      _tw('not while the child has switched it off', (t) async {
+        final (_, n) = await phone(t, booked: false);
+        expect(planned(n), isFalse);
+      });
+
+      _tw('not while pocket money is off', (t) async {
+        final (_, n) = await phone(t, on: false);
+        expect(planned(n), isFalse);
+      });
+
+      _tw('cancelled when the module goes off', (t) async {
+        final (c, n) = await phone(
+          t,
+          extra: [
+            moduleSwitchesProvider.overrideWith((ref) => ref.watch(_switches)),
+          ],
+        );
+        expect(planned(n), isTrue);
+        c.read(_switches.notifier).set({pocketMoneyModuleId: false});
+        await t.pump(const Duration(seconds: 2));
+        await t.pumpAndSettle();
+        expect(planned(n), isFalse);
+      });
+
+      _tw('cancelled when the rule is paused', (t) async {
+        final money = _money(anna: account());
+        final (c, n) = await phone(t, money: money);
+        expect(planned(n), isTrue);
+        await money.pauseRule(
+          actor: guardianId,
+          profileId: kidId,
+          paused: true,
+        );
+        // The realtime invalidation a booking's broadcast brings.
+        c.invalidate(moneyAccountsProvider);
+        await t.pump(const Duration(seconds: 2));
+        await t.pumpAndSettle();
+        expect(planned(n), isFalse);
+      });
+    });
+
     test('the allowance day comes in the morning of each due day', () {
       final rule = AllowanceRule(
         id: 'r',
@@ -1048,6 +1201,44 @@ class _WithoutPocketMoney extends DemoHouseholdSettingsRepository {
     return Ok([
       for (final r in rows)
         if (!r.key.contains('pocket_money')) r,
+    ]);
+  }
+}
+
+/// The family's switches, changed while the app runs.
+final _switches = NotifierProvider<_Switches, Map<String, bool>>(_Switches.new);
+
+class _Switches extends Notifier<Map<String, bool>> {
+  @override
+  Map<String, bool> build() => const {pocketMoneyModuleId: true};
+
+  void set(Map<String, bool> value) => state = value;
+}
+
+/// The demo's catalogue with pocket money [on], and the child's own
+/// `notify.pocket_money_booked` set to [booked].
+class _BookedSetting extends DemoHouseholdSettingsRepository {
+  _BookedSetting({required bool on, required this.booked})
+    : super(pocketMoney: on);
+
+  final bool booked;
+
+  @override
+  Future<Result<List<SettingEntry>>> all() async {
+    final rows = (await super.all()).valueOrNull ?? const <SettingEntry>[];
+    return Ok([
+      ...rows,
+      SettingEntry(
+        key: 'notify.pocket_money_booked',
+        scope: SettingScope.member,
+        type: SettingType.boolean,
+        constraints: const {},
+        selfService: true,
+        defaultValue: true,
+        value: booked,
+        isDefault: false,
+        profileId: kidId,
+      ),
     ]);
   }
 }
