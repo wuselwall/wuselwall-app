@@ -59,7 +59,6 @@ const _groupOf = {
 const _tilesOf = {
   'shopping': [SettingsTile.learnedWords],
   'rituals': [SettingsTile.familyQuestions],
-  'school': [SettingsTile.schoolHolidays],
   'trips': [SettingsTile.tripHome],
   'services': [SettingsTile.services],
   'assistants': [SettingsTile.shortcutKeys],

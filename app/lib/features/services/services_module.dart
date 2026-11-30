@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:wuselwall/core/modules/family_module.dart';
+import 'package:wuselwall/features/services/contributions/settings.dart';
 import 'package:wuselwall/features/services/services_routes.dart';
 
 /// The manifest of this module (ADR-024): what the rest of the app knows about it. What
@@ -10,4 +11,5 @@ final servicesModule = FamilyModule(
   description: (l10n) => l10n.moduleServicesHelp,
   icon: Icons.cloud_outlined,
   routes: servicesRoutes,
+  contributions: [...servicesSettingsContributions],
 );

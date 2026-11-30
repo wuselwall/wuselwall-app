@@ -101,7 +101,11 @@ enum SettingsTile {
 
   /// Whether a module draws the row ([settingsTileSlot]) rather than Settings itself.
   bool get drawnByModule => switch (this) {
-    learnedWords || familyQuestions || shortcutKeys || tripHome => true,
+    learnedWords ||
+    familyQuestions ||
+    shortcutKeys ||
+    tripHome ||
+    services => true,
     _ => false,
   };
 

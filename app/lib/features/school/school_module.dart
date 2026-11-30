@@ -7,6 +7,7 @@ import 'package:wuselwall/features/school/contributions/calendar.dart';
 import 'package:wuselwall/features/school/contributions/holidays.dart';
 import 'package:wuselwall/features/school/contributions/kid.dart';
 import 'package:wuselwall/features/school/contributions/reminders.dart';
+import 'package:wuselwall/features/school/contributions/today.dart';
 import 'package:wuselwall/features/school/contributions/wusel.dart';
 import 'package:wuselwall/features/school/school_routes.dart';
 import 'package:wuselwall/features/school/ui/schedule_section.dart';
@@ -29,6 +30,7 @@ final schoolModule = FamilyModule(
     ...schoolHolidaysContributions,
     ...schoolKidContributions,
     ...schoolRemindersContributions,
+    ...schoolTodayContributions,
     ...schoolWuselContributions,
   ],
 );

@@ -109,6 +109,10 @@ Future<ProviderContainer> _pump(
   Map<String, bool>? switches,
   bool withEvent = true,
   bool withData = true,
+  List<GettingStartedItem> start = const [
+    GettingStartedItem(item: StartItem.setPin, done: true),
+    GettingStartedItem(item: StartItem.wallDisplay, done: false),
+  ],
   Size size = _tall,
 }) async {
   final container = await pumpApp(
@@ -137,10 +141,7 @@ Future<ProviderContainer> _pump(
       ],
     ),
     notices: FakeNoticesRepository([_joined, if (withData) _shoppingTrip]),
-    gettingStarted: FakeGettingStartedRepository(const [
-      GettingStartedItem(item: StartItem.setPin, done: true),
-      GettingStartedItem(item: StartItem.wallDisplay, done: false),
-    ]),
+    gettingStarted: FakeGettingStartedRepository(start),
   );
   // Make sure the Today tab is the one on screen.
   await t.tap(find.text(_de.todayTitle).last);
@@ -305,6 +306,23 @@ void main() {
         expect(_onToday(find.text(_de.calendarNewEvent)), findsOneWidget);
       });
     }
+  });
+
+  testWidgets('the Stundenplan\'s step of getting started needs the module', (
+    t,
+  ) async {
+    const start = [
+      GettingStartedItem(item: StartItem.wallDisplay, done: false),
+      GettingStartedItem(item: StartItem.school, done: false),
+    ];
+    await _pump(t, start: start);
+    expect(_onToday(find.text(_de.todayStartSchool)), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+
+    // A server that still lists it: the app leads nowhere, so it does not show it.
+    await _pump(t, start: start, switches: const {'school': false});
+    expect(_onToday(find.text(_de.todayStartSchool)), findsNothing);
+    expect(_onToday(find.text(_de.todayStartWallDisplay)), findsOneWidget);
   });
 
   testWidgets('an empty day with every module on still says so', (t) async {

@@ -32,10 +32,17 @@ final gettingStartedProvider =
       }
       final actor = ref.watch(actingProfileProvider);
       if (actor == null) return const [];
-      return (await ref
-              .watch(gettingStartedRepositoryProvider)
-              .items(actor: actor))
-          .unwrap();
+      // A module's step shows only while the module leads to its page (ADR-024).
+      final led = {for (final step in ref.slot(todayStartStepSlot)) step.item};
+      final items =
+          (await ref
+                  .watch(gettingStartedRepositoryProvider)
+                  .items(actor: actor))
+              .unwrap();
+      return [
+        for (final entry in items)
+          if (!entry.item.module || led.contains(entry.item)) entry,
+      ];
     });
 
 /// The notices for the acting profile. A failure (a server without notices, offline)

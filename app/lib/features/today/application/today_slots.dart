@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/modules/family_module.dart';
+import 'package:wuselwall/features/today/domain/getting_started.dart';
 import 'package:wuselwall/features/today/domain/notice.dart';
 
 // The places where modules add to the adult Today tab (ADR-024). Today reads them with
@@ -24,6 +25,13 @@ const todayCardSlot = ModuleSlot<Widget>('today.card');
 /// day (the look-back, the table question, a countdown, a wish). It draws nothing on a
 /// day it has nothing for.
 const todayMomentSlot = ModuleSlot<Widget>('today.moment');
+
+/// Where a step of the getting-started card leads when it is a module's page
+/// ([StartItem.module]): the step and the page's route. A module step that no enabled
+/// module leads to is not shown.
+typedef TodayStartStep = ({StartItem item, String route});
+
+const todayStartStepSlot = ModuleSlot<TodayStartStep>('today.start_step');
 
 /// One block of the agenda: a heading and its rows, in one card.
 class TodayBlock {
