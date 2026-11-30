@@ -86,23 +86,32 @@ class KidMoneyTile extends ConsumerWidget {
                   color: context.ww.points,
                 ),
                 const SizedBox(width: Tokens.space3),
+                // The label and the balance share the line while both fit; otherwise
+                // the balance goes under the label, and no word is broken.
                 Expanded(
-                  child: Text(
-                    l10n.pocketMoneyMine,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: Tokens.space2,
+                    children: [
+                      Text(
+                        l10n.pocketMoneyMine,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      MoneyAmount(
+                        key: const ValueKey('kid-money-balance'),
+                        minor: account.balance,
+                        currency: currency,
+                        style:
+                            (large
+                                    ? theme.textTheme.headlineMedium
+                                    : theme.textTheme.headlineSmall)
+                                ?.copyWith(fontWeight: FontWeight.w800),
+                      ),
+                    ],
                   ),
-                ),
-                MoneyAmount(
-                  key: const ValueKey('kid-money-balance'),
-                  minor: account.balance,
-                  currency: currency,
-                  style:
-                      (large
-                              ? theme.textTheme.headlineMedium
-                              : theme.textTheme.headlineSmall)
-                          ?.copyWith(fontWeight: FontWeight.w800),
                 ),
               ],
             ),

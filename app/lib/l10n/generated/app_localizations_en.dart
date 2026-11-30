@@ -9957,7 +9957,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String pocketMoneyDecidedYes(String name, String amount) {
-    return '$name paid out $amount to you.';
+    return '$name paid you $amount.';
   }
 
   @override

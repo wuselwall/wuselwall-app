@@ -6333,7 +6333,7 @@
       }
     }
   },
-  "pocketMoneyDecidedYes": "{name} paid out {amount} to you.",
+  "pocketMoneyDecidedYes": "{name} paid you {amount}.",
   "@pocketMoneyDecidedYes": {
     "description": "The child's notice; name is the parent who decided",
     "placeholders": {

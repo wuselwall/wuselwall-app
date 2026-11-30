@@ -16772,7 +16772,7 @@ abstract class AppLocalizations {
   /// The child's notice; name is the parent who decided
   ///
   /// In en, this message translates to:
-  /// **'{name} paid out {amount} to you.'**
+  /// **'{name} paid you {amount}.'**
   String pocketMoneyDecidedYes(String name, String amount);
 
   /// No description provided for @pocketMoneyDecidedNo.
