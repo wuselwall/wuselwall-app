@@ -453,7 +453,7 @@ void main() {
           await openTab(t, l10n.calendarTitle);
 
           final day = container.read(calendarViewProvider).days.first;
-          final header = find.byTooltip(l10n.busyTitle).first;
+          final header = find.byTooltip(l10n.eventAllDay).first;
           final fullDate = t.element(header).fullDate(day);
           expect(t.getSize(header).height, greaterThanOrEqualTo(48));
           expect(t.getSize(header).width, greaterThanOrEqualTo(48));
@@ -462,7 +462,7 @@ void main() {
           expect(semanticHeader, findsOneWidget);
           final semantics = t.getSemantics(semanticHeader).getSemanticsData();
           expect(semantics.label, fullDate);
-          expect(semantics.hint, l10n.busyTitle);
+          expect(semantics.hint, l10n.eventAllDay);
           expect(semantics.flagsCollection.isButton, isTrue);
           expect(semantics.hasAction(SemanticsAction.tap), isTrue);
           expect(t.takeException(), isNull);

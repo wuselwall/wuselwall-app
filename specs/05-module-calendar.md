@@ -101,6 +101,10 @@ appointments inside it would be controls within a control); the mark is a button
 pinned area and the month view do not take the tap. App only: the time travels in
 `EventEditArgs.startMinute`, no server change.
 
+**A tap on the date heading** (issue #366). In the day, three-day and week grids,
+a tap or click on a date heading opens the editor with an all-day appointment for that
+date. Press and hold the date heading for *Termine bis* (FR-1.19).
+
 **Proposals while typing** (*added 2026-11-14, issue #239*). While somebody types the title or
 the place of an event, a short list under the field proposes what the family entered
 before; a tap, or the arrow keys and Enter, takes one over. Enter alone (the keyboard's
