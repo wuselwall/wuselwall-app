@@ -11,6 +11,10 @@ import 'package:wuselwall/features/board/ui/board_grid.dart';
 /// countdowns, the shopping list) and the night indicator. The bar keeps its places:
 /// the start entries at their own width, the middle in the room left, the night sign,
 /// then the end entries, which give way first.
+///
+/// When no entry has anything to show and it is not night, there is no bar at all: the
+/// footer takes no height and the week above it gets the room (specs/09 "The footer").
+/// At night the bar stays, for the night sign.
 class BoardFooter extends ConsumerWidget {
   const BoardFooter({required this.board, required this.night, super.key});
 
@@ -26,10 +30,17 @@ class BoardFooter extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final ww = context.ww;
-    final entries = ref.slot(boardFooterSlot);
+    // Each entry built once; one that has nothing to show leaves nothing.
+    final shown = [
+      for (final entry in ref.slot(boardFooterSlot))
+        if (entry.build(context, ref, board) case final widget?)
+          (place: entry.place, widget: widget),
+    ];
+    // Nothing to show and no night sign: no bar, and no height taken.
+    if (shown.isEmpty && !night) return const SizedBox.shrink();
     List<Widget> at(BoardFooterPlace place) => [
-      for (final entry in entries)
-        if (entry.place == place) ?entry.build(context, ref, board),
+      for (final entry in shown)
+        if (entry.place == place) entry.widget,
     ];
     final middle = at(BoardFooterPlace.middle);
 
@@ -73,10 +84,13 @@ class BoardFooter extends ConsumerWidget {
                 child: switch (middle) {
                   [] => const SizedBox.shrink(),
                   [final only] => Center(child: only),
+                  // Several share the room, so none of them overflows it.
                   _ => Center(
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
-                      children: middle,
+                      children: [
+                        for (final entry in middle) Flexible(child: entry),
+                      ],
                     ),
                   ),
                 },

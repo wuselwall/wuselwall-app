@@ -23,6 +23,8 @@ import 'package:wuselwall/features/home/ui/register_home_page.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/meals/ui/board_meal_row.dart';
+import 'package:wuselwall/features/rituals/application/ritual_providers.dart';
+import 'package:wuselwall/features/rituals/domain/countdown.dart';
 import 'package:wuselwall/features/rituals/ui/countdown_widgets.dart';
 import 'package:wuselwall/features/school/ui/child_week_detail.dart';
 import 'package:wuselwall/features/shopping/ui/wall_shopping.dart';
@@ -114,8 +116,12 @@ class _FixedBoard extends BoardNotifier {
 }
 
 class _FixedNight extends NightNotifier {
+  _FixedNight(this.night);
+
+  final bool night;
+
   @override
-  bool build() => false;
+  bool build() => night;
 }
 
 /// The modules of the app without the ones in [off], and [extra] after them.
@@ -128,21 +134,41 @@ List<FamilyModule> _modules({
   ...extra,
 ];
 
-List<Override> _overrides(List<FamilyModule> modules) => [
-  familyModulesProvider.overrideWithValue(modules),
-  boardProvider.overrideWith(_FixedBoard.new),
-  nowProvider.overrideWithValue(DateTime(2026, 10, 14, 14, 5)),
-  nightProvider.overrideWith(_FixedNight.new),
+/// Vorfreude has one countdown, so the rituals draw their part of the footer.
+final _countdowns = [
+  Countdown(
+    kind: CountdownKind.event,
+    date: DateTime(2026, 10, 24),
+    title: 'Zoo',
+    iconKey: 'zoo',
+  ),
 ];
 
-Future<void> _pumpBoard(WidgetTester t, List<FamilyModule> modules) async {
+List<Override> _overrides(
+  List<FamilyModule> modules, {
+  bool night = false,
+  List<Countdown>? countdowns,
+}) => [
+  familyModulesProvider.overrideWithValue(modules),
+  countdownsProvider.overrideWithValue(countdowns ?? _countdowns),
+  boardProvider.overrideWith(_FixedBoard.new),
+  nowProvider.overrideWithValue(DateTime(2026, 10, 14, 14, 5)),
+  nightProvider.overrideWith(() => _FixedNight(night)),
+];
+
+Future<void> _pumpBoard(
+  WidgetTester t,
+  List<FamilyModule> modules, {
+  bool night = false,
+  List<Countdown>? countdowns,
+}) async {
   t.view.physicalSize = const Size(1280, 800);
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.resetPhysicalSize);
   addTearDown(t.view.resetDevicePixelRatio);
   await t.pumpWidget(
     ProviderScope(
-      overrides: _overrides(modules),
+      overrides: _overrides(modules, night: night, countdowns: countdowns),
       child: MaterialApp(
         theme: AppTheme.build(UiRegister.kiosk, Shade.light),
         localizationsDelegates: localizationsDelegates,
@@ -284,7 +310,9 @@ void main() {
         expect(find.byType(BoardNextUp), findsOneWidget);
         expect(find.byType(PresenceRows), findsOneWidget);
         expect(find.byType(TermineRows), findsOneWidget);
+        // Nothing for the footer to show, and not night: no bar.
         expect(find.byType(BoardFooter), findsOneWidget);
+        expect(t.getSize(find.byType(BoardFooter)).height, 0);
         expect(find.text('Zahnarzt'), findsWidgets);
       });
     }
@@ -383,6 +411,93 @@ void main() {
         t.getRect(mark('zone')).top,
         greaterThan(t.getRect(find.byType(MealRow)).bottom),
       );
+    });
+  });
+
+  group('the footer without anything to show', () {
+    // A module with one footer entry, at the start; and one whose entry exists but
+    // has nothing to show, which counts as absent.
+    FamilyModule probe(String id, {required bool shows}) => FamilyModule(
+      id: id,
+      name: (_) => id,
+      description: (_) => id,
+      icon: Icons.extension,
+      contributions: [
+        boardFooterSlot.add((
+          place: BoardFooterPlace.start,
+          build: (context, ref, board) => shows
+              ? const SizedBox(
+                  key: ValueKey('marker-start'),
+                  width: 40,
+                  height: 40,
+                )
+              : null,
+        )),
+      ],
+    );
+    final night = find.descendant(
+      of: find.byType(BoardFooter),
+      matching: find.byIcon(Icons.nightlight_round),
+    );
+    // The board at 1280 x 800 as it has always been laid out with a bar: the footer
+    // is the bottom 56 px and the appointments end on top of it.
+    const bar = Rect.fromLTRB(0, 744, 1280, 800);
+    const presence = Rect.fromLTRB(0, 136, 1280, 248);
+    const appointments = Rect.fromLTRB(0, 306, 1280, 744);
+
+    for (final (name, modules) in [
+      ('no module', const <FamilyModule>[]),
+      ('an entry with nothing to show', [probe('empty', shows: false)]),
+    ]) {
+      testWidgets('$name: no bar, the appointments take its room', (t) async {
+        await _pumpBoard(t, modules);
+        expect(t.takeException(), isNull);
+        expect(t.getSize(find.byType(BoardFooter)).height, 0);
+        expect(night, findsNothing);
+        expect(t.getRect(find.byType(PresenceRows)), presence);
+        // The 56 px of the bar go to the appointments, down to the canvas's end.
+        expect(
+          t.getRect(find.byType(TermineRows)),
+          Rect.fromLTRB(0, 306, 1280, 744 + BoardFooter.height),
+        );
+      });
+    }
+
+    testWidgets('at night the bar stays, with the night sign', (t) async {
+      await _pumpBoard(t, const <FamilyModule>[], night: true);
+      expect(t.takeException(), isNull);
+      expect(night, findsOneWidget);
+      expect(t.getRect(find.byType(BoardFooter)), bar);
+      expect(t.getRect(find.byType(PresenceRows)), presence);
+      expect(t.getRect(find.byType(TermineRows)), appointments);
+    });
+
+    testWidgets('one entry: the bar and the layout as before', (t) async {
+      await _pumpBoard(t, [
+        probe('empty', shows: false),
+        probe('one', shows: true),
+      ]);
+      expect(t.takeException(), isNull);
+      expect(night, findsNothing);
+      expect(t.getRect(find.byType(BoardFooter)), bar);
+      expect(t.getRect(find.byType(PresenceRows)), presence);
+      expect(t.getRect(find.byType(TermineRows)), appointments);
+      // The entry stands where it always stood, after the bar's 16 px padding.
+      expect(
+        t.getRect(find.byKey(const ValueKey('marker-start'))).left,
+        bar.left + 16,
+      );
+    });
+
+    testWidgets('the rituals without a countdown: no bar', (t) async {
+      await _pumpBoard(
+        t,
+        _modules(off: {'tasks', 'shopping', 'meals', 'school'}),
+        countdowns: const [],
+      );
+      expect(t.takeException(), isNull);
+      expect(find.byType(BoardCountdowns), findsNothing);
+      expect(t.getSize(find.byType(BoardFooter)).height, 0);
     });
   });
 }

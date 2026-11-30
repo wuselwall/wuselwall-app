@@ -41,6 +41,7 @@ Widget? _weekReview(BuildContext context, WidgetRef ref, WeekBoard board) =>
     ? null
     : const BoardWeekReviewTile();
 
-/// Vorfreude: the nearest countdowns, as many as fit.
+/// Vorfreude: the nearest countdowns, as many as fit. Without any, nothing: the
+/// footer counts it as absent.
 Widget? _countdowns(BuildContext context, WidgetRef ref, WeekBoard board) =>
-    const BoardCountdowns();
+    ref.watch(countdownsProvider).isEmpty ? null : const BoardCountdowns();
