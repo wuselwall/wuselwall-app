@@ -4,7 +4,7 @@ import 'package:wuselwall/features/shopping/ui/wall_shopping.dart';
 
 /// What the shopping list adds to the wall (ADR-024): its count at the end of the
 /// footer, which opens the list.
-final shoppingBoardContributions = <Contribution<Object?>>[
+final List<Contribution<Object?>> shoppingBoardContributions = [
   boardFooterSlot.add((
     place: BoardFooterPlace.end,
     build: (context, ref, board) => BoardShoppingTile(board: board),

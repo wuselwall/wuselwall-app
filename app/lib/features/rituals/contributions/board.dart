@@ -11,7 +11,7 @@ import 'package:wuselwall/features/rituals/ui/week_review_widgets.dart';
 /// What the rituals add to the wall (ADR-024, specs/27): the table question in the
 /// header's middle during a meal, Sunday's look-back while it is open and the
 /// Vorfreude countdowns in the footer.
-final ritualsBoardContributions = <Contribution<Object?>>[
+final List<Contribution<Object?>> ritualsBoardContributions = [
   boardHeaderMiddleSlot.add(_tableQuestions),
   boardFooterSlot.add((
     place: BoardFooterPlace.start,

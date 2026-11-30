@@ -11,6 +11,7 @@ import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/ui/async_value_view.dart';
 import 'package:wuselwall/core/ui/emoji_picture.dart';
 import 'package:wuselwall/core/wusel/wusel.dart';
+import 'package:wuselwall/features/birthdays/application/birthday_providers.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
@@ -435,7 +436,9 @@ class _KidGreetingState extends ConsumerState<KidGreeting> {
     // The child's own birthday: Wusel cheers in the party hat (specs/25), where the
     // household keeps the birthday ambience on.
     final birthday =
-        kidBirthdayToday(member, today) &&
+        ref
+            .watch(birthdaysTodayMembersProvider)
+            .any((m) => m.id == member.id) &&
         ref.watch(ambienceProvider.select((a) => a.birthdays.isNotEmpty));
     // A quiet Wusel still comes for the special day, held still.
     final special = birthday && !night;

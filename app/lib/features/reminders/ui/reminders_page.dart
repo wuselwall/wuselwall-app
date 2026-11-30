@@ -129,14 +129,13 @@ class _Rows extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final actor = ref.watch(actingProfileProvider);
     if (actor == null) return const SizedBox.shrink();
-    // A module's reminder shows only while the module is on (ADR-024), as on the
-    // settings pages: the key's module comes from the settings' own tags.
+    // A module's reminder shows only while every module it needs is on (ADR-024), as
+    // on the settings pages: the key's modules come from the settings' own tags.
     final on = {for (final m in ref.watch(enabledModulesProvider)) m.id};
     return Column(
       children: [
         for (final key in RemindersPage._keys)
-          if (moduleOfSettingKey(key) case final module
-              when module == null || on.contains(module))
+          if (modulesOfSettingKey(key).every(on.contains))
             ..._row(context, ref, key, actor),
       ],
     );

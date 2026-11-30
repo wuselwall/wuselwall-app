@@ -22,10 +22,6 @@ import 'package:wuselwall/features/school/domain/school_models.dart';
 import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
 import 'package:wuselwall/features/wusel/application/wusel_settings.dart';
 
-// Moved to the birthdays (core); kept here for the files that still read it from here.
-export 'package:wuselwall/features/birthdays/application/birthday_providers.dart'
-    show birthdaysTodayMembersProvider;
-
 /// Whether the family has the rituals on (ADR-024). Off, the module's providers answer
 /// their empty value without asking the server: no countdown, no wish, no question, no
 /// look-back.

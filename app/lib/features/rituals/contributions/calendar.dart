@@ -8,7 +8,7 @@ import 'package:wuselwall/features/wusel/application/wusel_settings.dart';
 
 /// What this module adds to the `calendar` shell's slots (ADR-024): in the event editor,
 /// whether the appointment counts down and whether it is a tradition (specs/27).
-final ritualsCalendarContributions = <Contribution<Object?>>[
+final List<Contribution<Object?>> ritualsCalendarContributions = [
   eventEditorFieldsSlot.add((fields) => _RitualFields(fields: fields)),
 ];
 

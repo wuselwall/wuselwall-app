@@ -5,7 +5,7 @@ import 'package:wuselwall/features/today/domain/notice.dart';
 
 /// What this module adds to the adult Today tab (ADR-024): another adult's running trip
 /// among the notices, and the open items of the default list under the agenda.
-final shoppingTodayContributions = <Contribution<Object?>>[
+final List<Contribution<Object?>> shoppingTodayContributions = [
   todayNoticeSlot.add((kind: NoticeKind.shopping, look: shoppingNoticeLook)),
   todaySummarySlot.add(shoppingTodayBlock, order: 10),
   todayRefreshSlot.add(refreshShoppingToday),

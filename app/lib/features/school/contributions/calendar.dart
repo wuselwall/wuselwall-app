@@ -9,7 +9,7 @@ import 'package:wuselwall/features/school/ui/pack_item_sheet.dart';
 /// What this module adds to the `calendar` shell's slots (ADR-024): the school section of
 /// *Neuer Termin* (specs/28 "School"), for a family with a child: a thing to bring, then
 /// the six school templates.
-final schoolCalendarContributions = <Contribution<Object?>>[
+final List<Contribution<Object?>> schoolCalendarContributions = [
   newEventSectionSlot.add(
     NewEventSection(
       title: (l10n) => l10n.eventTemplatesSchool,

@@ -15,7 +15,7 @@ import 'package:wuselwall/features/trips/ui/trip_calendar_parts.dart';
 /// Reisen above the calendar's buttons, a trip's appointment that opens its trip, "Reise
 /// öffnen" in the editor, "Reise planen" beside the holiday tile of *Neuer Termin*, and a
 /// calendar file that goes into a trip.
-final tripsCalendarContributions = <Contribution<Object?>>[
+final List<Contribution<Object?>> tripsCalendarContributions = [
   calendarFabSlot.add(
     CalendarFabAction(
       id: 'trips',

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart' show TimeOfDay;
-import 'package:wuselwall/features/birthdays/domain/birthday_dates.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
-import 'package:wuselwall/features/identity/domain/models.dart';
 
 /// Pure rules of the kid register. Kept apart from the widgets so they can be read and
 /// tested without a tree. Nothing here compares children with each other.
@@ -202,10 +200,3 @@ KidFact? kidFirstFact<C extends Object>({
   if (countdown != null) return KidCountdownFact<C>(countdown);
   return null;
 }
-
-/// Whether today is [member]'s birthday (an active member's, as the birthday list
-/// counts it).
-bool kidBirthdayToday(Member member, DateTime today) =>
-    member.active &&
-    member.birthday != null &&
-    nextBirthday(member.birthday!, today) == today;
