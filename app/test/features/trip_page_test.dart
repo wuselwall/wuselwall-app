@@ -303,8 +303,10 @@ void main() {
       await t.pumpAndSettle();
       await t.pumpAndSettle();
       final saved = trips.savedTrips.single;
-      expect(saved.startsOn, DateTime(2026, 11, 20));
-      expect(saved.endsOn, DateTime(2026, 11, 25));
+      // The picker opens on the current month, whichever that is.
+      final now = DateTime.now();
+      expect(saved.startsOn, DateTime(now.year, now.month, 20));
+      expect(saved.endsOn, DateTime(now.year, now.month, 25));
       expect(saved.stage, TripStage.planned);
       // The page now shows the dates and the step that fits.
       expect(find.byKey(const ValueKey('trip-fix')), findsOneWidget);

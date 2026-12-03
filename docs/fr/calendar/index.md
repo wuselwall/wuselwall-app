@@ -64,7 +64,7 @@ Indiquez ensuite :
 - toute la journée, ou les heures de début et de fin. Partout dans l’application, une heure se règle avec deux roues, l’une pour l’heure, l’autre pour les minutes par pas de cinq ; **Chaque minute** les affiche toutes. Au clavier, tapez simplement l’heure, par exemple « 1430 » ;
 - juste en dessous, un **Rappel avant** pour ce rendez-vous (voir [plus bas](#event-reminder)) ;
 - les personnes concernées, ou personne pour toute la famille ;
-- juste en dessous, l’affichage sur l’écran de la cuisine : une ligne indique si l’événement y apparaîtra et change dès que vous choisissez des personnes. Par défaut, seuls les événements de toute la famille y apparaissent ;
+- juste en dessous, l’affichage sur l’écran de la cuisine : une ligne indique si l’événement y apparaîtra et change dès que vous choisissez des personnes. Par défaut, chaque nouvel événement y apparaît ; tous, seulement ceux de toute la famille ou aucun : vous le choisissez dans [Réglages → Calendrier et école](/fr/settings/household) ;
 - une éventuelle incertitude ;
 - une **image**, et si l’événement est attendu avec impatience (**On a hâte**) ou une **Tradition familiale** (voir [plus bas](#picture-countdown-tradition)).
 
