@@ -35,3 +35,9 @@ Une nouvelle liste montre déjà des [suggestions de départ](/fr/shopping/add#s
 ## Comment changer la langue ? {#language}
 
 Dans **Paramètres → Langue**, choisissez l’allemand, l’anglais, le français ou l’espagnol pour cet appareil ; les rappels du téléphone suivent aussi. Avec **Automatique**, l’app suit la langue de l’appareil, avec repli sur l’allemand. Le choix reste sur l’appareil, dans le navigateur pour l’app web : chaque téléphone, tablette ou navigateur de la famille peut afficher une autre langue. Le menu de langue de ce guide change seulement la documentation.
+
+## Pourquoi je ne reçois pas de notifications ? {#no-notifications}
+
+Ouvrez **Paramètres → Notifications**. En haut, sous **Cet appareil**, vous voyez si votre téléphone peut afficher les notifications de WuselWall. Si la ligne dit qu’il n’en affiche pas encore, touchez **Activer les notifications**. Si elle dit qu’elles sont désactivées, vous les avez désactivées dans les réglages du système ou refusé la première fois : touchez **Ouvrir les paramètres du système** et autorisez-les là. **Envoyer un essai** vérifie qu’une notification arrive. Si même l’essai n’arrive pas, vérifiez si **Ne pas déranger** est activé.
+
+Sur Android, un rappel peut arriver avec jusqu’à environ une heure de retard si WuselWall n’a pas le droit d’utiliser **Alarmes et rappels** ; la ligne propose pour cela **Rappeler à l’heure**. De plus, l’app ne planifie les rappels que pour les sept jours à venir, d’après ce qu’elle savait à sa dernière ouverture. Un rendez-vous nouveau ou modifié n’atteint donc un téléphone qu’à la prochaine ouverture de l’app dessus. Tout est expliqué sous [Notifications](/fr/settings/reminders).

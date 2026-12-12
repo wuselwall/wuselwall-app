@@ -26,6 +26,7 @@ Los cumpleaños de abuelos, padrinos y amigos van en la **lista de cumpleaños**
 - **Cambiar y quitar**: toca la entrada. Pueden hacerlo todos los adultos; los niños solo ven la lista.
 - **Dónde aparecen**: en el calendario, arriba del día en las vistas de día, 3 días y semana, y en el mes, siempre con una tarta, y en la pared bajo la fecha, igual que los cumpleaños de la familia. Los banderines, el gorro de fiesta y la celebración son solo para la familia.
 - **Cuenta atrás**: decidís para toda la lista si hay cuenta atrás hasta sus cumpleaños (**Ajustes → Rituales → Cuenta atrás para la lista de cumpleaños**, desactivada al principio), y de otra forma en cada entrada, en **Cuenta atrás**: **Siempre** o **Nunca** en lugar de **Como está ajustado para la familia**. Así la pared cuenta los días hasta el cumpleaños de la abuela sin que cuente toda la lista.
+- **Recordatorio**: si quieres una notificación propia, activa en tu móvil el **Recordatorio de cumpleaños** (ver [Notificaciones](/es/settings/reminders)). Por la mañana dice de quién es el cumpleaños hoy, lista incluida, y necesita un servidor actualizado.
 
 La lista necesita un servidor actualizado; con uno más antiguo, la aplicación no la muestra. Un cumpleaños que apuntasteis antes como evento anual sigue siendo un evento hasta que lo borréis y lo pongáis en la lista.
 

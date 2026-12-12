@@ -6368,12 +6368,6 @@ abstract class AppLocalizations {
   /// **'{name}, {date}'**
   String boardMemberDay(String name, String date);
 
-  /// No description provided for @reminderChannelName.
-  ///
-  /// In en, this message translates to:
-  /// **'Reminders'**
-  String get reminderChannelName;
-
   /// No description provided for @reminderStartLabel.
   ///
   /// In en, this message translates to:
@@ -6440,52 +6434,34 @@ abstract class AppLocalizations {
   /// **'{days, plural, =1{Tomorrow, all day} other{In {days} days, all day}}'**
   String reminderEventBodyAheadAllDay(int days);
 
-  /// No description provided for @reminderSettingsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Reminders'**
-  String get reminderSettingsTitle;
-
-  /// No description provided for @reminderSettingsSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'On this phone'**
-  String get reminderSettingsSubtitle;
-
-  /// No description provided for @reminderSettingsSection.
-  ///
-  /// In en, this message translates to:
-  /// **'What you want to be reminded of'**
-  String get reminderSettingsSection;
-
   /// No description provided for @reminderStatusOn.
   ///
   /// In en, this message translates to:
-  /// **'Reminders are on on this phone.'**
+  /// **'This phone shows notifications from WuselWall.'**
   String get reminderStatusOn;
 
   /// No description provided for @reminderStatusOff.
   ///
   /// In en, this message translates to:
-  /// **'Reminders are off on this phone.'**
+  /// **'This phone does not show notifications from WuselWall yet.'**
   String get reminderStatusOff;
 
   /// No description provided for @reminderStatusUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'This device cannot show reminders.'**
+  /// **'This device cannot show notifications.'**
   String get reminderStatusUnavailable;
 
   /// No description provided for @reminderEnableAction.
   ///
   /// In en, this message translates to:
-  /// **'Turn on reminders'**
+  /// **'Turn on notifications'**
   String get reminderEnableAction;
 
   /// No description provided for @reminderDeniedNote.
   ///
   /// In en, this message translates to:
-  /// **'Without permission there are no reminders. You can change the permission in the system settings.'**
+  /// **'Without permission this phone shows nothing. You can give it in the system settings.'**
   String get reminderDeniedNote;
 
   /// No description provided for @reminderLocalNote.
@@ -6493,12 +6469,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminders are created on this phone. Nothing is sent to a server or to anyone else.'**
   String get reminderLocalNote;
-
-  /// No description provided for @reminderOnlyPersonal.
-  ///
-  /// In en, this message translates to:
-  /// **'Reminders are only available on a member\'s personal device.'**
-  String get reminderOnlyPersonal;
 
   /// No description provided for @pairFrontDoorAction.
   ///
@@ -12219,7 +12189,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsGroupPersonalSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Wusel, sounds and reminders for you'**
+  /// **'Wusel and sounds for you'**
   String get settingsGroupPersonalSubtitle;
 
   /// No description provided for @settingsGroupFamilyTitle.
@@ -12437,6 +12407,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notifications'**
   String get settingsSectionNotifications;
+
+  /// No description provided for @settingsGroupNotificationsShortTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsGroupNotificationsShortTitle;
 
   /// No description provided for @settingsSectionTableQuestion.
   ///
@@ -17194,6 +17170,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This function is switched off for your family.'**
   String get errModuleOff;
+
+  /// No description provided for @settingsGroupNotificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What this phone reminds you of'**
+  String get settingsGroupNotificationsSubtitle;
+
+  /// No description provided for @notifySectionMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'In the morning'**
+  String get notifySectionMorning;
+
+  /// No description provided for @notifyKindEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get notifyKindEvents;
+
+  /// No description provided for @notifyKindBirthdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthdays'**
+  String get notifyKindBirthdays;
+
+  /// No description provided for @notifyKindSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'School'**
+  String get notifyKindSchool;
+
+  /// No description provided for @settingNotifyBirthdayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday reminder'**
+  String get settingNotifyBirthdayTitle;
+
+  /// No description provided for @settingNotifyBirthdayHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'At this time your phone tells you whose birthday it is today: the others in the family and everyone on the birthday list.'**
+  String get settingNotifyBirthdayHelp;
+
+  /// No description provided for @reminderBirthdayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s {name}’s birthday today'**
+  String reminderBirthdayTitle(String name);
+
+  /// No description provided for @reminderBirthdayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to say happy birthday.'**
+  String get reminderBirthdayBody;
+
+  /// No description provided for @notifyAccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications on this phone'**
+  String get notifyAccessTitle;
+
+  /// No description provided for @notifyAccessHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Whether this phone may show them, how to change that, and a test'**
+  String get notifyAccessHelp;
+
+  /// No description provided for @notifyStatusRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications from WuselWall are switched off on this phone.'**
+  String get notifyStatusRefused;
+
+  /// No description provided for @notifyStepsAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'To turn them on: the phone’s Settings › Apps › WuselWall › Notifications.'**
+  String get notifyStepsAndroid;
+
+  /// No description provided for @notifyStepsIos.
+  ///
+  /// In en, this message translates to:
+  /// **'To turn them on: the iPhone’s Settings › Notifications › WuselWall › Allow Notifications.'**
+  String get notifyStepsIos;
+
+  /// No description provided for @notifySystemSettingsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open system settings'**
+  String get notifySystemSettingsAction;
+
+  /// No description provided for @notifySystemSettingsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get notifySystemSettingsShort;
+
+  /// No description provided for @notifyExactOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Android may hold a reminder back for up to an hour. For reminders on time, allow WuselWall “Alarms & reminders”.'**
+  String get notifyExactOff;
+
+  /// No description provided for @notifyExactAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind on time'**
+  String get notifyExactAction;
+
+  /// No description provided for @notifyTestAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a test'**
+  String get notifyTestAction;
+
+  /// No description provided for @notifyTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This is how WuselWall gets in touch'**
+  String get notifyTestTitle;
+
+  /// No description provided for @notifyTestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All good: this phone shows notifications.'**
+  String get notifyTestBody;
+
+  /// No description provided for @notifyTestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'The test is on its way. If you do not see it, check Do Not Disturb and the system settings.'**
+  String get notifyTestSent;
+
+  /// No description provided for @notifyTestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The test could not be shown.'**
+  String get notifyTestFailed;
+
+  /// No description provided for @notifyPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'May WuselWall remind you?'**
+  String get notifyPromptTitle;
+
+  /// No description provided for @notifyPromptBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Of events, of birthdays and of what today holds. Your phone will ask next whether it may show that.'**
+  String get notifyPromptBody;
+
+  /// No description provided for @notifyPromptWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'The reminders are made on this phone; nothing goes to anyone else. You choose what you get under Settings › Notifications.'**
+  String get notifyPromptWhere;
+
+  /// No description provided for @notifyPromptLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notifyPromptLater;
+
+  /// No description provided for @notifyOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone shows no notifications, so it will not show this reminder either.'**
+  String get notifyOffHint;
 }
 
 class _AppLocalizationsDelegate

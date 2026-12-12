@@ -26,6 +26,7 @@ Die Geburtstage von Großeltern, Paten und Freunden gehören auf die **Geburtsta
 - **Ändern und entfernen**: Eintrag antippen. Das dürfen alle Erwachsenen; Kinder sehen die Liste nur.
 - **Wo sie stehen**: im Kalender in der Tages-, 3-Tage- und Wochenansicht oben beim Tag und im Monat, jeweils mit einem Kuchen, und an der Wand unter dem Datum, so wie die Geburtstage der Familie. Wimpel, Partyhut und Jubel gibt es nur für die Familie.
 - **Vorfreude**: Ob auf die Geburtstage der Liste heruntergezählt wird, stellt ihr für alle ein (**Einstellungen → Rituale → Countdown für die Geburtstagsliste**, anfangs aus) und bei jedem Eintrag unter **Countdown zur Vorfreude** anders: **Immer** oder **Nie** statt **Wie für die Familie eingestellt**. So zählt die Wand auf Omas Geburtstag herunter, ohne dass die ganze Liste mitzählt.
+- **Erinnerung**: Wer eine eigene Benachrichtigung möchte, schaltet auf dem Handy die **Erinnerung an Geburtstage** ein (siehe [Benachrichtigungen](/settings/reminders)). Sie nennt am Morgen, wer heute Geburtstag hat, auch von der Liste, und braucht einen aktuellen Server.
 
 Die Liste braucht einen aktuellen Server; mit einem älteren fehlt sie in der App. Ein Geburtstag, den ihr früher als jährlichen Termin eingetragen habt, bleibt ein Termin, bis ihr ihn löscht und auf die Liste setzt.
 

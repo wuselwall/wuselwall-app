@@ -1360,7 +1360,6 @@
       }
     }
   },
-  "reminderChannelName": "Erinnerungen",
   "reminderStartLabel": "Erinnerungen einschalten",
   "reminderMorningEventsAndTasks": "Heute: {events, plural, one{1 Termin} other{{events} Termine}}, {tasks, plural, one{1 Aufgabe} other{{tasks} Aufgaben}}",
   "@reminderMorningEventsAndTasks": {
@@ -1444,16 +1443,12 @@
       }
     }
   },
-  "reminderSettingsTitle": "Erinnerungen",
-  "reminderSettingsSubtitle": "Auf diesem Telefon",
-  "reminderSettingsSection": "Woran du erinnert werden willst",
-  "reminderStatusOn": "Erinnerungen sind auf diesem Telefon eingeschaltet.",
-  "reminderStatusOff": "Erinnerungen sind auf diesem Telefon aus.",
-  "reminderStatusUnavailable": "Auf diesem Gerät gibt es keine Erinnerungen.",
-  "reminderEnableAction": "Erinnerungen einschalten",
-  "reminderDeniedNote": "Ohne Erlaubnis gibt es keine Erinnerungen. Die Erlaubnis kannst du in den Systemeinstellungen ändern.",
+  "reminderStatusOn": "Dieses Handy zeigt Benachrichtigungen von WuselWall.",
+  "reminderStatusOff": "Dieses Handy zeigt noch keine Benachrichtigungen von WuselWall.",
+  "reminderStatusUnavailable": "Auf diesem Gerät gibt es keine Benachrichtigungen.",
+  "reminderEnableAction": "Benachrichtigungen einschalten",
+  "reminderDeniedNote": "Ohne Erlaubnis zeigt dieses Handy nichts. Du kannst sie in den Systemeinstellungen geben.",
   "reminderLocalNote": "Erinnerungen entstehen auf diesem Telefon. Nichts davon wird an einen Server oder an Dritte geschickt.",
-  "reminderOnlyPersonal": "Erinnerungen gibt es nur auf dem persönlichen Gerät eines Familienmitglieds.",
   "pairFrontDoorAction": "Familien-Tablet oder Wanddisplay verbinden",
   "pairTitle": "Dieses Gerät verbinden",
   "pairScanHint": "Öffne WuselWall auf deinem Handy und scanne diesen Code.",
@@ -2695,7 +2690,7 @@
   "weekHighlightHelped": "hat bei den Aufgaben mitgeholfen",
   "weekHighlightHere": "war diese Woche mit dabei",
   "settingsGroupPersonalTitle": "Persönlich",
-  "settingsGroupPersonalSubtitle": "Wusel, Töne und Erinnerungen für dich",
+  "settingsGroupPersonalSubtitle": "Wusel und Töne für dich",
   "settingsGroupFamilyTitle": "Familie",
   "settingsGroupFamilySubtitle": "Name, Region, Mitglieder und die übliche Woche",
   "settingsGroupTasksTitle": "Aufgaben & Belohnungen",
@@ -2732,6 +2727,7 @@
   "settingsSectionWusel": "Wusel",
   "settingsSectionSound": "Ton",
   "settingsSectionNotifications": "Benachrichtigungen",
+  "settingsGroupNotificationsShortTitle": "Mitteilungen",
   "settingsSectionTableQuestion": "Tischfrage",
   "settingsSectionWeekReview": "Wochenrückblick",
   "settingsSectionCountdowns": "Vorfreude",
@@ -3540,5 +3536,40 @@
   "errMoneyNotYours": "Das ist das Konto von jemand anderem.",
   "errMoneyRuleNotFound": "Es gibt keinen festen Betrag zum Pausieren.",
   "moduleOffNote": "Aus: verschwindet überall in der App. Gelöscht wird nichts.",
-  "errModuleOff": "Diese Funktion ist für eure Familie ausgeschaltet."
+  "errModuleOff": "Diese Funktion ist für eure Familie ausgeschaltet.",
+  "settingsGroupNotificationsSubtitle": "Woran dich dieses Handy erinnert",
+  "notifySectionMorning": "Am Morgen",
+  "notifyKindEvents": "Termine",
+  "notifyKindBirthdays": "Geburtstage",
+  "notifyKindSchool": "Schule",
+  "settingNotifyBirthdayTitle": "Erinnerung an Geburtstage",
+  "settingNotifyBirthdayHelp": "Um diese Uhrzeit sagt dein Handy, wer heute Geburtstag hat: die anderen aus der Familie und alle auf der Geburtstagsliste.",
+  "reminderBirthdayTitle": "{name} hat heute Geburtstag",
+  "@reminderBirthdayTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBirthdayBody": "Zeit zum Gratulieren.",
+  "notifyAccessTitle": "Benachrichtigungen auf diesem Handy",
+  "notifyAccessHelp": "Ob dieses Handy sie zeigen darf, wie du das änderst, und eine Probe",
+  "notifyStatusRefused": "Benachrichtigungen von WuselWall sind auf diesem Handy ausgeschaltet.",
+  "notifyStepsAndroid": "So schaltest du sie ein: Einstellungen des Handys › Apps › WuselWall › Benachrichtigungen.",
+  "notifyStepsIos": "So schaltest du sie ein: Einstellungen des iPhones › Mitteilungen › WuselWall › Mitteilungen erlauben.",
+  "notifySystemSettingsAction": "Systemeinstellungen öffnen",
+  "notifySystemSettingsShort": "Öffnen",
+  "notifyExactOff": "Android darf Erinnerungen um bis zu einer Stunde verschieben. Damit sie pünktlich kommen, erlaube WuselWall „Wecker und Erinnerungen“.",
+  "notifyExactAction": "Pünktlich erinnern",
+  "notifyTestAction": "Probe senden",
+  "notifyTestTitle": "So meldet sich WuselWall",
+  "notifyTestBody": "Alles in Ordnung: Dieses Handy zeigt Benachrichtigungen.",
+  "notifyTestSent": "Die Probe ist unterwegs. Siehst du sie nicht, prüfe „Nicht stören“ und die Systemeinstellungen.",
+  "notifyTestFailed": "Die Probe konnte nicht gezeigt werden.",
+  "notifyPromptTitle": "Darf WuselWall dich erinnern?",
+  "notifyPromptBody": "An Termine, an Geburtstage und an das, was heute ansteht. Dein Handy fragt gleich, ob es das zeigen darf.",
+  "notifyPromptWhere": "Die Erinnerungen entstehen auf diesem Handy, nichts geht an Dritte. Was du bekommst, wählst du unter Einstellungen › Benachrichtigungen.",
+  "notifyPromptLater": "Nicht jetzt",
+  "notifyOffHint": "Dieses Handy zeigt keine Benachrichtigungen, also auch diese Erinnerung nicht."
 }

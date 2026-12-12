@@ -37,7 +37,6 @@ import 'package:wuselwall/features/invitations/ui/invite_code_page.dart';
 import 'package:wuselwall/features/invitations/ui/invite_pending_page.dart';
 import 'package:wuselwall/features/invitations/ui/join_invite_page.dart';
 import 'package:wuselwall/features/region/ui/holidays_page.dart';
-import 'package:wuselwall/features/reminders/ui/reminders_page.dart';
 import 'package:wuselwall/features/search/ui/search_page.dart';
 import 'package:wuselwall/features/settings/application/settings_access.dart';
 import 'package:wuselwall/features/settings/application/settings_groups.dart';
@@ -94,6 +93,7 @@ abstract final class Routes {
 
   // The groups of Einstellungen (specs/21), each its own page under /settings.
   static const settingsPersonal = '/settings/personal';
+  static const settingsNotifications = '/settings/notifications';
   static const settingsFamily = '/settings/family';
   static const settingsTasks = '/settings/tasks';
   static const settingsCalendar = '/settings/calendar-school';
@@ -136,6 +136,8 @@ abstract final class Routes {
   static const externalCalendarEdit = '/settings/calendars/edit';
   static const baselines = '/settings/baselines';
   static const birthdayList = '/settings/birthdays';
+
+  /// The old page "Erinnerungen" (before the group): opens [settingsNotifications].
   static const reminders = '/settings/reminders';
 
   /// Ferien and free days of the family (core, specs/15 "Holidays"); a guardian's page.
@@ -327,6 +329,8 @@ final routerProvider = Provider<GoRouter>((ref) {
 
     // The one-page household settings became the groups of Einstellungen.
     if (path == Routes.householdSettings) return Routes.settings;
+    // The page "Erinnerungen" became the group Benachrichtigungen.
+    if (path == Routes.reminders) return Routes.settingsNotifications;
 
     // The System page is a developer tool and does not exist in release builds.
     if (path == Routes.system) return kDebugMode ? null : Routes.home;
@@ -547,10 +551,6 @@ final routerProvider = Provider<GoRouter>((ref) {
     materialRoute(
       path: Routes.birthdayList,
       builder: (_, _) => const BirthdayListPage(),
-    ),
-    materialRoute(
-      path: Routes.reminders,
-      builder: (_, _) => const RemindersPage(),
     ),
     materialRoute(
       path: Routes.holidays,

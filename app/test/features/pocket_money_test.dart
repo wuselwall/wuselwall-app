@@ -10,6 +10,7 @@ import 'package:wuselwall/app/theme/ui_register.dart';
 import 'package:wuselwall/core/config/app_config.dart';
 import 'package:wuselwall/core/error/failure.dart';
 import 'package:wuselwall/core/error/result.dart';
+import 'package:wuselwall/core/notifications/notification_scheduler.dart';
 import 'package:wuselwall/core/server/server_info.dart';
 import 'package:wuselwall/demo/demo_repositories.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
@@ -45,6 +46,7 @@ import '../support/fakes.dart';
 const _ben = 'p-ben'; // eight: the simple view
 final _de = lookupAppLocalizations(const Locale('de'));
 const _nb = ' ';
+const _channel = NotificationChannel(id: 'pocket_money', name: 'Taschengeld');
 
 final _members = [
   ...testMembers,
@@ -1162,6 +1164,7 @@ void main() {
         title: 'Sackgeld-Tag',
         body: (amount) => 'Heute $amount',
         locale: 'de_CH',
+        channel: _channel,
       );
       expect(reminders.map((r) => r.when), [DateTime(2026, 12, 12, 7, 30)]);
       expect(reminders.single.body, 'Heute CHF${_nb}5');
@@ -1181,6 +1184,7 @@ void main() {
           title: '',
           body: (a) => a,
           locale: 'de',
+          channel: _channel,
         ),
         isEmpty,
       );

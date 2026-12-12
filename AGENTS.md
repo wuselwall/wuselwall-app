@@ -183,6 +183,24 @@ The birthday list (2026-11-29, issue #338, FR-1.24, [specs/27](specs/27-family-r
 eintragen*. The day, three-day and week grids, the month view and the wall's day header name
 them with the age; `rituals.countdown_birthday_list` (off by default) and an entry's own
 `countdown` decide the Vorfreude. Not in the calendar feed, the search or Siri yet.
+Notifications that arrive (2026-12-12, issue #390, [specs/09](specs/09-clients-and-ux.md#asking-for-notifications)
+"Asking for notifications", specs/21 "Notifications"): Einstellungen has a group *Benachrichtigungen*
+on a personal phone (`SettingsGroup.notifications`; `/settings/reminders` leads there). Its first row
+(`NotificationAccessTile`) is the phone's state: allowed, not asked yet, or refused
+(`notificationAccessProvider`; a no is remembered in `ReminderPromptStore`, since neither system
+reports it), with the system prompt after a tap, the steps and the system settings after a no, a
+test notification and Android's access for reminders on time. Under it one section per subject. Every
+personal phone is offered notifications once in a sheet on arriving at home (`NotificationPrompt`, also
+on a child's own phone, not on the arrival that offers the colours), and the event editor says when a
+chosen reminder cannot come (`NotificationOffHint`). `notify.birthday_reminder` (migration
+`20261212100000_birthday_reminder.sql`, 08:00 by default) says the other members' and the birthday
+list's birthdays on their morning. `NotificationScheduler` schedules exactly where Android allows it
+(`SCHEDULE_EXACT_ALARM`, else inexactly), names one channel per kind (`NotificationChannel`; a module
+names its own beside its planner or host), shows the launcher icon's one-colour layer in the status
+bar, and a new plan cancels only what is still pending (`cancelPending`; a `Reminder` has a stable
+`id`). The demo takes `&notifications=ask|off|late`, and `--dart-define=DEMO_NOTIFICATIONS=device`
+uses a phone's own notifications. Not checked on an iPhone; the checks are N1–N8 of the release
+checklist.
 Web accessibility completion (#268/#261, 2026-11-16): refused calendar imports offer the
 existing localized Close action alongside any trip-import action; settings row actions
 are separate accessible controls. The original full Chromium capture passed all 2,693

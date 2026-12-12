@@ -5,11 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
-import 'package:wuselwall/core/ui/snackbars.dart';
 import 'package:wuselwall/features/reminders/application/reminder_providers.dart';
+import 'package:wuselwall/features/reminders/ui/notification_actions.dart';
 
 /// The client-side row of the getting-started card: "Erinnerungen einschalten". Its tap
-/// is the only place the system permission prompt appears (specs/20, specs/09).
+/// brings the system permission prompt (specs/20, specs/09 "Asking for notifications").
 class ReminderStartRow extends ConsumerWidget {
   const ReminderStartRow({this.done = false, super.key});
 
@@ -44,7 +44,9 @@ class ReminderStartRow extends ConsumerWidget {
           trailing: done
               ? Icon(Icons.check_circle, color: context.ww.success)
               : null,
-          onTap: done ? null : () => unawaited(_enable(context, ref)),
+          onTap: done
+              ? null
+              : () => unawaited(askForNotifications(context, ref)),
         );
         if (done) return tile;
         if (stacked) {
@@ -62,10 +64,4 @@ class ReminderStartRow extends ConsumerWidget {
       },
     );
   }
-}
-
-Future<void> _enable(BuildContext context, WidgetRef ref) async {
-  final granted = await enableReminders(ref);
-  if (!context.mounted || granted) return;
-  context.showMessage(context.l10n.reminderDeniedNote);
 }

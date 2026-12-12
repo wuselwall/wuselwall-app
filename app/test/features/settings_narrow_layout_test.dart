@@ -210,6 +210,36 @@ void main() {
       );
     });
 
+    testWidgets('a title that nearly fits keeps its word, a little smaller', (
+      t,
+    ) async {
+      await open(t, Routes.settingsNotifications, width: 390);
+      final title = find.descendant(
+        of: find.byType(AppBar),
+        matching: find.text(_de.settingsSectionNotifications),
+      );
+      expect(title, findsOneWidget);
+      expect(
+        find.ancestor(of: title, matching: find.byType(FittedBox)),
+        findsOneWidget,
+      );
+      expect(
+        (t.renderObject(title) as RenderParagraph).didExceedMaxLines,
+        isFalse,
+      );
+
+      // Narrower still, the short form takes over rather than a tiny title.
+      t.view.physicalSize = const Size(340, 844);
+      await t.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: find.byType(AppBar),
+          matching: find.text(_de.settingsGroupNotificationsShortTitle),
+        ),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('the family profile is titled as its row', (t) async {
       await open(t, Routes.familyProfile);
       expect(

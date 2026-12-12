@@ -40,6 +40,7 @@ import 'package:wuselwall/features/calendar/ui/share_event_sheet.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
+import 'package:wuselwall/features/reminders/ui/notification_off_hint.dart';
 import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
 import 'package:wuselwall/features/settings/domain/household_setting.dart';
 import 'package:wuselwall/features/wusel/application/wusel_settings.dart';
@@ -693,6 +694,8 @@ class _EventEditorFormState extends ConsumerState<_EventEditorForm> {
                 onChanged: (minutes) =>
                     setState(() => _draft.reminderMinutes = minutes),
               ),
+              // A reminder chosen on a phone that may not show any.
+              if (_draft.effectiveReminder != null) const NotificationOffHint(),
             ],
             const SizedBox(height: 16),
             Text(

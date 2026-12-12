@@ -26,6 +26,7 @@ Les anniversaires des grands-parents, des parrains et marraines et des amis vont
 - **Modifier et retirer** : touchez l’entrée. Tous les adultes le peuvent ; les enfants voient seulement la liste.
 - **Où ils s’affichent** : dans le calendrier, en haut du jour dans les vues Jour, 3 jours et Semaine, et dans le mois, chaque fois avec un gâteau, ainsi que sur le mur sous la date, comme les anniversaires de la famille. Les fanions, le chapeau de fête et les acclamations sont réservés à la famille.
 - **Compte à rebours** : vous réglez pour toute la liste si ses anniversaires sont décomptés (**Paramètres → Rituels → Compte à rebours pour la liste d’anniversaires**, désactivé au départ), et autrement pour chaque entrée sous **Compte à rebours** : **Toujours** ou **Jamais** au lieu de **Comme réglé pour la famille**. Le mur peut ainsi décompter les jours jusqu’à l’anniversaire de Mamie sans que toute la liste compte.
+- **Rappel** : pour recevoir votre propre notification, activez sur votre téléphone le **Rappel des anniversaires** (voir [Notifications](/fr/settings/reminders)). Le matin, il dit de qui c’est l’anniversaire aujourd’hui, liste comprise, et demande un serveur à jour.
 
 La liste demande un serveur à jour ; avec un serveur plus ancien, l’application ne l’affiche pas. Un anniversaire saisi auparavant comme événement annuel reste un événement tant que vous ne le supprimez pas pour le mettre sur la liste.
 

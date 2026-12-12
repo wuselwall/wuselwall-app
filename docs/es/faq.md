@@ -35,3 +35,9 @@ Una lista nueva ya muestra [sugerencias iniciales](/es/shopping/add#starter-sugg
 ## ¿Cómo cambio el idioma? {#language}
 
 En **Ajustes → Idioma** eliges alemán, inglés, francés o español para este dispositivo; los recordatorios del móvil también lo siguen. Con **Automático**, la app sigue el idioma del dispositivo, con alemán para otros idiomas. La elección se queda en el dispositivo, en el navegador en el caso de la app web: cada móvil, tableta o navegador de la familia puede mostrar otro idioma. El selector de esta guía cambia solo la documentación.
+
+## ¿Por qué no recibo notificaciones? {#no-notifications}
+
+Abre **Ajustes → Notificaciones**. Arriba, en **Este dispositivo**, se ve si tu teléfono puede mostrar las notificaciones de WuselWall. Si dice que todavía no muestra ninguna, toca **Activar notificaciones**. Si dice que están desactivadas, las desactivaste en los ajustes del sistema o dijiste que no la primera vez: toca **Abrir los ajustes del sistema** y permítelas allí. **Enviar una prueba** comprueba que llega una notificación. Si ni siquiera la prueba llega, mira si **No molestar** está activado.
+
+En Android, un recordatorio puede llegar con hasta una hora de retraso si WuselWall no puede usar **Alarmas y recordatorios**; la fila ofrece **Recordar a su hora** para eso. Además, la app solo planifica los recordatorios de los próximos siete días y según lo que sabía la última vez que la abriste. Por eso una cita nueva o cambiada solo llega a un teléfono cuando la app se vuelve a abrir en él. Todo está en [Notificaciones](/es/settings/reminders).

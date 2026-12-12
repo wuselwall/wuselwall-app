@@ -43,7 +43,7 @@ import 'package:wuselwall/features/meals/data/meals_repository.dart';
 import 'package:wuselwall/features/region/data/holidays_repository.dart';
 import 'package:wuselwall/features/region/data/region_repository.dart';
 import 'package:wuselwall/features/reminders/application/reminder_providers.dart';
-import 'package:wuselwall/features/reminders/data/reminder_dismissal_store.dart';
+import 'package:wuselwall/features/reminders/data/reminder_prompt_store.dart';
 import 'package:wuselwall/features/school/data/proposals_repository.dart';
 import 'package:wuselwall/features/school/data/scan_repository.dart';
 import 'package:wuselwall/features/school/data/school_repository.dart';
@@ -1135,6 +1135,7 @@ List<Override> baseOverrides({
   FakeShoppingRepository? shopping,
   FakeExternalCalendarsRepository? externalCalendars,
   FakeNotificationScheduler? notifications,
+  MemoryReminderPromptStore? prompts,
   FakePairingRepository? pairing,
   FakeHouseholdOnboardingRepository? household,
   FakeHouseholdLeaveRepository? leave,
@@ -1207,8 +1208,10 @@ List<Override> baseOverrides({
   notificationSchedulerProvider.overrideWithValue(
     notifications ?? FakeNotificationScheduler(),
   ),
-  reminderDismissalStoreProvider.overrideWithValue(
-    MemoryReminderDismissalStore(),
+  // The offer of the arrival at home counts as made, so it only opens in the tests that
+  // are about it.
+  reminderPromptStoreProvider.overrideWithValue(
+    prompts ?? MemoryReminderPromptStore(isOffered: true),
   ),
   reminderDebounceProvider.overrideWithValue(Duration.zero),
   appearanceStoreProvider.overrideWithValue(

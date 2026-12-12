@@ -3703,9 +3703,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get reminderChannelName => 'Erinnerungen';
-
-  @override
   String get reminderStartLabel => 'Erinnerungen einschalten';
 
   @override
@@ -3799,39 +3796,27 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get reminderSettingsTitle => 'Erinnerungen';
-
-  @override
-  String get reminderSettingsSubtitle => 'Auf diesem Telefon';
-
-  @override
-  String get reminderSettingsSection => 'Woran du erinnert werden willst';
-
-  @override
   String get reminderStatusOn =>
-      'Erinnerungen sind auf diesem Telefon eingeschaltet.';
+      'Dieses Handy zeigt Benachrichtigungen von WuselWall.';
 
   @override
-  String get reminderStatusOff => 'Erinnerungen sind auf diesem Telefon aus.';
+  String get reminderStatusOff =>
+      'Dieses Handy zeigt noch keine Benachrichtigungen von WuselWall.';
 
   @override
   String get reminderStatusUnavailable =>
-      'Auf diesem Gerät gibt es keine Erinnerungen.';
+      'Auf diesem Gerät gibt es keine Benachrichtigungen.';
 
   @override
-  String get reminderEnableAction => 'Erinnerungen einschalten';
+  String get reminderEnableAction => 'Benachrichtigungen einschalten';
 
   @override
   String get reminderDeniedNote =>
-      'Ohne Erlaubnis gibt es keine Erinnerungen. Die Erlaubnis kannst du in den Systemeinstellungen ändern.';
+      'Ohne Erlaubnis zeigt dieses Handy nichts. Du kannst sie in den Systemeinstellungen geben.';
 
   @override
   String get reminderLocalNote =>
       'Erinnerungen entstehen auf diesem Telefon. Nichts davon wird an einen Server oder an Dritte geschickt.';
-
-  @override
-  String get reminderOnlyPersonal =>
-      'Erinnerungen gibt es nur auf dem persönlichen Gerät eines Familienmitglieds.';
 
   @override
   String get pairFrontDoorAction =>
@@ -7231,8 +7216,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsGroupPersonalTitle => 'Persönlich';
 
   @override
-  String get settingsGroupPersonalSubtitle =>
-      'Wusel, Töne und Erinnerungen für dich';
+  String get settingsGroupPersonalSubtitle => 'Wusel und Töne für dich';
 
   @override
   String get settingsGroupFamilyTitle => 'Familie';
@@ -7353,6 +7337,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsSectionNotifications => 'Benachrichtigungen';
+
+  @override
+  String get settingsGroupNotificationsShortTitle => 'Mitteilungen';
 
   @override
   String get settingsSectionTableQuestion => 'Tischfrage';
@@ -10308,6 +10295,104 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get errModuleOff =>
       'Diese Funktion ist für eure Familie ausgeschaltet.';
+
+  @override
+  String get settingsGroupNotificationsSubtitle =>
+      'Woran dich dieses Handy erinnert';
+
+  @override
+  String get notifySectionMorning => 'Am Morgen';
+
+  @override
+  String get notifyKindEvents => 'Termine';
+
+  @override
+  String get notifyKindBirthdays => 'Geburtstage';
+
+  @override
+  String get notifyKindSchool => 'Schule';
+
+  @override
+  String get settingNotifyBirthdayTitle => 'Erinnerung an Geburtstage';
+
+  @override
+  String get settingNotifyBirthdayHelp =>
+      'Um diese Uhrzeit sagt dein Handy, wer heute Geburtstag hat: die anderen aus der Familie und alle auf der Geburtstagsliste.';
+
+  @override
+  String reminderBirthdayTitle(String name) {
+    return '$name hat heute Geburtstag';
+  }
+
+  @override
+  String get reminderBirthdayBody => 'Zeit zum Gratulieren.';
+
+  @override
+  String get notifyAccessTitle => 'Benachrichtigungen auf diesem Handy';
+
+  @override
+  String get notifyAccessHelp =>
+      'Ob dieses Handy sie zeigen darf, wie du das änderst, und eine Probe';
+
+  @override
+  String get notifyStatusRefused =>
+      'Benachrichtigungen von WuselWall sind auf diesem Handy ausgeschaltet.';
+
+  @override
+  String get notifyStepsAndroid =>
+      'So schaltest du sie ein: Einstellungen des Handys › Apps › WuselWall › Benachrichtigungen.';
+
+  @override
+  String get notifyStepsIos =>
+      'So schaltest du sie ein: Einstellungen des iPhones › Mitteilungen › WuselWall › Mitteilungen erlauben.';
+
+  @override
+  String get notifySystemSettingsAction => 'Systemeinstellungen öffnen';
+
+  @override
+  String get notifySystemSettingsShort => 'Öffnen';
+
+  @override
+  String get notifyExactOff =>
+      'Android darf Erinnerungen um bis zu einer Stunde verschieben. Damit sie pünktlich kommen, erlaube WuselWall „Wecker und Erinnerungen“.';
+
+  @override
+  String get notifyExactAction => 'Pünktlich erinnern';
+
+  @override
+  String get notifyTestAction => 'Probe senden';
+
+  @override
+  String get notifyTestTitle => 'So meldet sich WuselWall';
+
+  @override
+  String get notifyTestBody =>
+      'Alles in Ordnung: Dieses Handy zeigt Benachrichtigungen.';
+
+  @override
+  String get notifyTestSent =>
+      'Die Probe ist unterwegs. Siehst du sie nicht, prüfe „Nicht stören“ und die Systemeinstellungen.';
+
+  @override
+  String get notifyTestFailed => 'Die Probe konnte nicht gezeigt werden.';
+
+  @override
+  String get notifyPromptTitle => 'Darf WuselWall dich erinnern?';
+
+  @override
+  String get notifyPromptBody =>
+      'An Termine, an Geburtstage und an das, was heute ansteht. Dein Handy fragt gleich, ob es das zeigen darf.';
+
+  @override
+  String get notifyPromptWhere =>
+      'Die Erinnerungen entstehen auf diesem Handy, nichts geht an Dritte. Was du bekommst, wählst du unter Einstellungen › Benachrichtigungen.';
+
+  @override
+  String get notifyPromptLater => 'Nicht jetzt';
+
+  @override
+  String get notifyOffHint =>
+      'Dieses Handy zeigt keine Benachrichtigungen, also auch diese Erinnerung nicht.';
 }
 
 /// The translations for German, as used in Austria (`de_AT`).

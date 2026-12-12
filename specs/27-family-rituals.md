@@ -54,6 +54,11 @@ moved forward: **a field on the profile** (`profile.birthday DATE NULL`, already
   the age too, always: it is information, `ambience.birthdays` only governs the decoration.
 - On the day: [26's](26-colour-and-ambience.md#seasons-and-occasions) bunting in the member's
   ink, Wusel's Partyhut, and a one-time cheer on that child's own device.
+- *Since 2026-12-12 (issue #390)* a person's own phone says it on the morning of the day
+  (`notify.birthday_reminder`, 08:00 unless changed, [21](21-household-settings.md#notifications)):
+  "Paul hat heute Geburtstag", with "Paul wird 8" where the year is known. The other
+  members' birthdays and the birthday list's, never the person's own; planned on the phone
+  like every reminder, whatever `ambience.birthdays` says.
 - Grandparents and friends have the birthday list (below, since 2026-11-29). A yearly event
   made before stays an event and can be marked for Vorfreude like any other.
 
