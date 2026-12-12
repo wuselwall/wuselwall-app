@@ -961,7 +961,7 @@ const _catalogue = <_Definition>[
     key: 'calendar.key_default',
     scope: SettingScope.household,
     type: SettingType.enumeration,
-    defaultValue: 'whole_family',
+    defaultValue: 'all',
     constraints: {
       'values': ['whole_family', 'all', 'none'],
     },
