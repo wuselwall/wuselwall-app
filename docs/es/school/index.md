@@ -8,21 +8,70 @@ Si vuestra familia no necesita horario, una madre o un padre lo desactiva en [Aj
 
 ## Configurar el colegio {#setting-up}
 
-La primera vez toca **Configurar colegio**. El primer colegio solo necesita dos datos: el **nombre del colegio** y la **región**. Después toca **Crear colegio**.
+La primera vez toca **Configurar el horario escolar**: en la vista del horario, en la tarjeta de Hoy o en **Siguientes pasos** de la página del colegio. La configuración te guía en pasos pequeños, uno por pantalla. Arriba ves cómo vas (**Paso 2 de 5**), y **Atrás** y **Siguiente** quedan siempre en el mismo sitio, abajo. No se guarda nada hasta el final, con **Aplicar**. La cruz de arriba a la izquierda cierra la configuración; tras una pregunta, se pierde todo lo que has introducido y no se guarda nada.
 
-<Shot name="school-first" alt="El primer colegio: solo nombre y región, con Crear colegio debajo" />
+### 1. Quién y dónde
 
-No hace falta más. Se proponen horas de clase y una lista de asignaturas: clases de 45 minutos desde las 8:00, un descanso de 20 minutos después de la 2.ª y la 4.ª clase, y de 5 minutos en las demás. Si vuestro hogar aún no tiene región, toma la del primer colegio. Después, en **Siguientes pasos** aparece cada niño al que aún le falta el horario. Toca la fila para introducirlo, o **Importar…** para leerlo de la hoja.
+Primero eliges el **niño** y el **colegio o la escuela infantil**. Si vuestra familia aún no tiene colegio, solo escribes el **nombre**, por ejemplo «Escuela infantil Girasol». El colegio se crea únicamente cuando tocas **Aplicar** al final, con la región de vuestra familia y el curso en vigor. Aquí añades otro colegio con **Otro colegio o escuela infantil**.
+
+<Shot name="school-first" alt="Quién y dónde: el niño y el colegio nuevo, que aún necesita un nombre" />
+
+Cada colegio y cada escuela infantil tiene su propio horario. Si un niño va a la escuela infantil, añádela como un colegio aparte.
+
+### 2. ¿Cómo lo introduces?
+
+Eliges **A mano**, **Foto o PDF** o **Pegar como texto**. Con **A mano** fijas ahora los horarios y después rellenas las clases. Los otros dos caminos leen el horario de la hoja, ver [Importar un horario](#reading-in); la configuración llega entonces ya rellena con la hoja y se salta este paso. **Foto o PDF** aparece en gris mientras vuestro servidor aún no lee fotos.
+
+<Shot name="timetable-setup-how" alt="¿Cómo lo introduces? A mano, Foto o PDF, Pegar como texto" />
+
+### 3. Los horarios del día
+
+Los horarios son las partes del día escolar: **clases**, **recreos** y **franjas con nombre** como la **Llegada**, que no son clases. La configuración propone horarios y dice de dónde vienen: de la hoja, del colegio o unos horarios habituales para empezar (clases de 45 minutos desde las 8:00, un descanso de 20 minutos después de la 2.ª y la 4.ª clase, y de 5 minutos en las demás).
+
+<Shot name="timetable-setup-slots" alt="Los horarios del día: llegada, clases, un recreo y salida, leídos de la hoja" />
+
+Todos los niños de un colegio comparten estos horarios. Si los cambias, vale para cada niño de allí, y la configuración te dice cuántas clases de otros niños se mueven con su horario o lo pierden.
+
+- **Está bien** acepta la propuesta y muestra el día completo.
+- **Revisarlos uno por uno** muestra cada horario en su propia pantalla, de más temprano a más tarde.
+
+En cada horario, la configuración pregunta **¿Qué es este horario?**:
+
+- **Clase**: se cuenta, con asignatura. La primera clase del día es la **Clase 1**, y así sucesivamente.
+- **Recreo**: entre las clases.
+- **Franja con nombre**: como la llegada, ni clase ni asignatura. Le pones un **Nombre** (sugerencias: **Llegada**, **Salida**, **Entrada flexible**, **Comedor**) y eliges en **Se aplica el** los días de la semana en que ocurre. Así el miércoles puede no tener salida, o tener una propia.
+
+<Shot name="timetable-setup-slot-named" alt="Una franja con nombre en su propia pantalla: Llegada, los días de la semana, inicio y fin" />
+
+También fijas el **Inicio** y el **Fin**. **Quitar este horario** lo elimina y **Añadir otro horario** añade uno nuevo. Si dos horarios se solapan, quedan marcados, y en **El día completo** solo se puede seguir cuando está corregido (dos franjas con nombre sin ningún día en común pueden solaparse). Un colegio tiene como máximo 15 clases y franjas con nombre juntas, y 15 recreos.
+
+Por último, **El día completo** muestra cada horario ordenado por hora. Toca una fila para cambiarla.
+
+<Shot name="timetable-setup-day" alt="El día completo: todos los horarios ordenados por hora, con los días de las franjas con nombre" />
+
+Las franjas con nombre no son clases. En el horario llevan su nombre, no un número de clase, y en el horario de un niño las activas o desactivas para cada día de la semana.
+
+### 4. Asignaturas, Revisar y aplicar
+
+Cuando se lee una hoja, siguen las **asignaturas nuevas**, cada una en su propia pantalla, y al final **Revisar y aplicar**, ver [La vista previa](#preview). A mano vas directo a **Revisar y aplicar**, y tras **Aplicar** se abre el editor del horario para las clases.
+
+### La página del colegio
 
 Después, la página del colegio contiene:
 
 - nombre y **región** del colegio: país, luego cantón o estado, y si quieres distrito o municipio. La región decide los festivos, las vacaciones y las asignaturas propuestas, ver abajo;
-- horas de inicio y fin de **clases y descansos**;
+- horas de inicio y fin de **clases, recreos y franjas con nombre** (**Añadir clase**, **Añadir recreo**, **Añadir franja con nombre**);
 - **periodos**, con fechas; si el horario alterna cada semana, activa **Semanas A y B** e indica el **número de semana de una semana A**;
 - **asignaturas**, abreviatura, color, material necesario y visibilidad en la pared;
 - vacaciones y días sin clase.
 
-**Guardar**, arriba a la derecha, aparece cuando hay cambios en nombre, región u horas y los guarda juntos. Las clases siguen el orden cronológico, con descansos entre ellas.
+**Guardar**, arriba a la derecha, aparece cuando hay cambios en nombre, región u horas y los guarda juntos.
+
+Los horarios están siempre por orden de hora, de más temprano a más tarde. Las clases se cuentan en ese orden (**Clase 1**, **Clase 2** …), los recreos están entre ellas y las franjas con nombre como **Llegada** no cuentan. Un horario que mueves se desliza a su sitio en el día. Todos los niños del colegio comparten los horarios: si cambias una hora, las clases de todos los horarios del colegio se mueven con ella.
+
+#### ¿Estaban las clases desordenadas?
+
+Las versiones anteriores de la app contaban los horarios por su posición en la lista, no por la hora. Si se había añadido un horario después, la «Clase 1» podía estar a las 9:00 y la «Clase 2» a las 8:00. En ese caso, abre la página del colegio con **Editar colegio**: **Guardar** aparece enseguida. Tócalo y los horarios se cuentan por la hora y las clases de todos los horarios se mueven con su hora. Son varios guardados seguidos; si uno se interrumpe, el siguiente **Guardar** continúa. Las clases que importaste cuando los números estaban al revés conservan la hora que tenía su número entonces: importa el horario otra vez para esas.
 
 ### Las asignaturas propuestas {#proposed-subjects}
 
@@ -64,7 +113,7 @@ Los datos vienen de [OpenHolidays](https://www.openholidaysapi.org). Los consult
 
 ## Varios colegios {#several-schools}
 
-Añade otro colegio cuando haga falta y elige arriba cuál editar. Cada horario indica a qué colegio pertenece.
+Si vuestros hijos van a colegios distintos, o uno va a la escuela infantil, añade cada uno: en la configuración con **Otro colegio o escuela infantil**, en la página del colegio con **Otro colegio**. Cada uno tiene su propio horario. Cuando hay varios, elige arriba cuál editar. Cada horario indica a qué colegio pertenece.
 
 ## Introducir el horario {#entering-a-timetable}
 
@@ -78,11 +127,11 @@ Si aún no hay horario, la vista muestra un mensaje sobre el niño seleccionado 
 
 <Shot name="school-editor" alt="El editor con colegio, periodo y botón Guardar visible" />
 
-Elige ritmo semanal o semanas A/B, que se rellenan por separado. Añade cuidado extraescolar con días y horas. Copia de un hermano o del periodo anterior para ahorrar escritura. Guarda la cuadrícula.
+Elige ritmo semanal o semanas A/B, que se rellenan por separado. Añade cuidado extraescolar con días y horas. Copia de un hermano o del periodo anterior para ahorrar escritura. Las **franjas con nombre** como **Llegada** son filas propias de la cuadrícula, por orden de hora: tocar la casilla las activa o desactiva para ese día, sin asignatura. Guarda la cuadrícula.
 
 ## Importar un horario {#reading-in}
 
-En vez de teclear cada clase, puedes hacer que se lea la hoja. Hay dos caminos. Todos terminan en la misma [vista previa](#preview), y solo **Aplicar** escribe algo. En el móvil, los dos caminos están directamente en el menú de los tres puntos encima del horario.
+En vez de teclear cada clase, puedes hacer que se lea la hoja. Hay dos caminos, con **Importar…** encima del horario o, en la configuración, en **¿Cómo lo introduces?**. Todos llevan a la misma [configuración](#setting-up), ya rellena con la hoja, y solo **Aplicar** escribe algo. En el móvil, los dos caminos están directamente en el menú de los tres puntos encima del horario.
 
 ### Desde texto estructurado
 
@@ -117,7 +166,9 @@ Lo que el servidor lee de la hoja:
 - en cada casilla la asignatura, el aula y el profesor. Una palabra que la hoja parte al final de la línea se vuelve a unir;
 - la **leyenda** debajo o al lado de la tabla, es decir, abreviaturas con su nombre, por ejemplo «NMG Natur, Mensch, Gesellschaft»;
 - las **semanas A y B**, cuando una casilla lleva una «A» o una «B»;
-- las filas de **cuidado** con sus horas, como las imprimen las hojas alemanas, francesas o españolas (Hort, Mittagstisch, cantine, comedor). Se convierten en filas de cuidado, no en clases.
+- las filas de **cuidado** con sus horas, como las imprimen las hojas alemanas, francesas o españolas (Hort, Mittagstisch, cantine, comedor). Se convierten en filas de cuidado, no en clases;
+- las filas sin número de clase, por ejemplo **Llegada** o **Salida** con sus horas: se convierten en franjas con nombre. Una **X** en una fila así significa que vale ese día. Los **recreos** («recreo», «Znüni», «Mittag») se leen como recreos, no como clases;
+- una casilla que solo contiene una **X**: la hoja no nombra asignatura, y la configuración pregunta más tarde, ver [La vista previa](#preview).
 
 Lo que mejor funciona:
 
@@ -125,30 +176,37 @@ Lo que mejor funciona:
 - En una **foto**: recta, luminosa y la hoja entera. El servidor endereza por sí mismo una foto torcida o hecha de lado. Las fotos de iPhone (HEIC) también sirven.
 - El archivo puede tener como máximo 6 MB.
 
+El reconocimiento de texto solo ve texto: una casilla solo sombreada, que no contiene nada, queda invisible, y lo que la hoja muestra solo con una barra de color lo introduces tú después. Las hojas de escuela infantil son nuevas para él y hasta ahora solo se han probado con hojas de muestra: mira bien los horarios y las asignaturas en la configuración.
+
 El reconocimiento de texto apenas lee la **letra a mano**. De un horario escrito a mano solo llega una parte de las casillas; el resto lo completas después en el editor. Si el servidor no encuentra ningún horario, la app lo dice. Prueba entonces con una foto más recta y luminosa, o importa desde texto. Si vuestro servidor no tiene reconocimiento de texto, la app también lo dice y remite a importar desde texto.
 
 ### La vista previa {#preview}
 
-La vista previa muestra lo que se guardaría. Todavía no ha cambiado nada.
+La vista previa son los últimos pasos de la configuración: muestra lo que se guardaría. Todavía no ha cambiado nada.
 
-<Shot name="timetable-import" alt="La vista previa: niño, colegio, periodo y la tabla con el nombre de cada asignatura bajo su abreviatura" wide />
+Si la hoja tiene asignaturas que aún no tenéis, cada **asignatura nueva** tiene su propia pantalla («Asignatura 1 de 2»). Arriba está la palabra como figura en la hoja, y dónde. Eliges:
 
-- arriba el **niño** y, si hay varios, el **colegio**. Puedes cambiar ambos;
-- el número de clases, la clase, el ritmo semanal y el **periodo**. Si el periodo aún no existe, pone «(se creará)». Si el niño ya tiene un horario en ese periodo, indica que se sustituirá;
-- la **tabla**: cada clase con sus horas, en cada casilla la abreviatura y debajo el nombre de la asignatura. En un móvil no hay sitio: mantén pulsada una casilla para ver el nombre. Una clase solo en semanas A o B lleva una A o una B;
+- **Crear como asignatura nueva**: indicas abreviatura, nombre y **color**; se proponen la abreviatura y el nombre de la hoja;
+- **Es una asignatura existente**, si ya la tenéis con otra palabra, por ejemplo «CM» para vuestro Conocimiento del medio. WuselWall recuerda la palabra de la hoja para esa asignatura y la reconoce sola la próxima vez. Si el escaneo encuentra exactamente una asignatura que encaja, ya está elegida;
+- **Omitir**: las clases de esa asignatura no se incorporan.
+
+**Aceptar todas tal cual** salta directamente a **Revisar y aplicar** y toma las demás asignaturas como están propuestas.
+
+Algunas hojas, sobre todo de escuela infantil, marcan clases solo con una **X**, sin nombrar asignatura. Para ellas la configuración propone una asignatura **Clase**. Puedes cambiarle el nombre, asignarla a una asignatura existente (**Es una asignatura existente**) u omitirla.
+
+<Shot name="timetable-setup-subject-x" alt="Una asignatura nueva: la X de la hoja se propone como asignatura Clase, con nombre, abreviatura y color" />
+
+Al final viene **Revisar y aplicar**, cada parte con un **Cambiar** que vuelve a su paso:
+
+<Shot name="timetable-setup-overview" alt="Revisar y aplicar: niño, colegio, el día con todos los horarios en una tabla, las asignaturas y los avisos" wide />
+
+- el **niño**, el **colegio** (con «se creará» si es nuevo) y el **periodo**. Si el periodo aún no existe, pone «(se creará)». Si el niño ya tiene un horario en ese periodo, indica que se sustituirá;
+- **El día completo** como **tabla**: cada horario con su hora o su nombre, en cada casilla la abreviatura y debajo el nombre de la asignatura. En un móvil no hay sitio: mantén pulsada una casilla para ver el nombre. Las clases de las asignaturas omitidas no aparecen. Una clase solo en semanas A o B lleva una A o una B;
+- las **asignaturas nuevas**: lo que se crea, lo que es una asignatura existente y lo que se omite;
 - el **cuidado extraescolar**, si la hoja lo tiene;
-- cada **aviso**: una clase no encaja con ninguna hora, la hoja tiene más clases que vuestras horas (entonces se añaden), otras horas (entonces se quedan las vuestras) o nombra otro colegio. Después de un escaneo, la vista previa nombra también los fragmentos de texto que no encajan en ninguna casilla. Compáralos entonces con la hoja.
+- cada **aviso**: una clase no encaja con ninguna hora (entonces falta), la hoja nombra otro colegio o, si cambias horarios, cuántas clases de otros niños del colegio se mueven con su horario o lo pierden. Después de un escaneo, la vista previa nombra también los fragmentos de texto que no encajan en ninguna casilla. Compáralos entonces con la hoja.
 
-<Shot name="timetable-import-subjects" alt="Asignaturas nuevas en la vista previa: CM se toma como el Conocimiento del medio existente, Inglés se crea nueva" />
-
-En **Asignaturas nuevas** aparece cada asignatura de la hoja que aún no tenéis. Al lado eliges:
-
-- **Crear nueva**: la asignatura se crea con la abreviatura y el nombre de la hoja;
-- una **asignatura existente**, si ya la tenéis con otra palabra, por ejemplo «CM» para vuestro Conocimiento del medio. WuselWall recuerda la palabra de la hoja para esa asignatura y la reconoce sola la próxima vez. Si el escaneo encuentra exactamente una asignatura que encaja, ya está elegida.
-
-Si desactivas **Crear las asignaturas nuevas**, las clases con asignaturas nuevas se dejan fuera; la tabla las muestra tachadas.
-
-**Aplicar** crea el periodo si falta, amplía las horas de clase, crea las asignaturas nuevas y guarda el horario. La flecha de volver cierra la vista previa sin guardar.
+**Aplicar** crea el colegio y el periodo si faltan, guarda los horarios, adapta las clases de los otros niños, crea las asignaturas nuevas y guarda el horario. Si un paso falla, la app dice cuál; lo ya guardado se queda y **Volver a intentar** sigue desde ahí. La flecha de volver o la cruz cierra la configuración sin guardar.
 
 ## Editar días enteros {#editing-whole-days}
 
@@ -159,6 +217,8 @@ El menú del día permite **vaciarlo**, **copiarlo** a otros días o **intercamb
 La elección del niño, el regreso a esta semana y las acciones de edición comparten una barra. En el móvil todo cabe en una fila, para que el horario empiece arriba en la pantalla: **Esta semana** es un icono de calendario, y **Editar colegio**, **Editar horario**, **Pegar como texto** y **Escanear una foto** están en el menú de los tres puntos. Allí la barra inferior muestra la sección con su nombre corto, **Colegio**. El colegio usa un icono de escuela; el engranaje abre los ajustes generales.
 
 Las flechas están junto al lunes y el viernes; en el móvil o la tableta, deslizar a la izquierda o a la derecha también cambia de semana. En la tableta infantil, el niño pasa así de un día a otro de su semana, de lunes a viernes. El niño seleccionado tiene fondo teñido, borde y marca de verificación. Las vacaciones aparecen encima de la semana y los festivos en cada cabecera.
+
+La vista semanal sigue la hora; una franja con nombre como **Llegada** lleva su nombre en lugar de un número de clase.
 
 Toca una clase para marcarla **cancelada**, con **suplencia** (docente y nota) o en **otra aula**. Restablecer recupera la clase prevista.
 

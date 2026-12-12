@@ -72,7 +72,6 @@
   "schoolTimetableNeedsTerm": "Die angezeigte Woche gehört noch zu keinem Zeitraum. Lege den Zeitraum an, zu dem sie gehört, und trage danach die Lektionen ein.",
   "schoolImportLessons": "{count, plural, one{1 Lektion} other{{count} Lektionen}}",
   "schoolImportReplaces": "Ersetzt den bestehenden Stundenplan von {name} ({count} Lektionen).",
-  "schoolImportSkipNewSubjects": "Lektionen mit neuen Fächern werden weggelassen.",
   "schoolImportWarnUnmatchedTimes": "{count, plural, one{1 Lektion passt zu keiner Klingelzeit und wird weggelassen.} other{{count} Lektionen passen zu keiner Klingelzeit und werden weggelassen.}}",
   "schoolImportWarnPeriodsExtended": "{count, plural, one{Die Klingelzeiten bekommen 1 weitere Lektion.} other{Die Klingelzeiten bekommen {count} weitere Lektionen.}}",
   "schoolImportErrNoLessons": "Der Text enthält keine Lektionen.",

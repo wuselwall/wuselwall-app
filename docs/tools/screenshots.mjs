@@ -54,13 +54,13 @@ const T = {
   fr: { tomorrow: 'Demain', drugstore: 'Droguerie', startShopping: 'Aller faire les courses', addInStore: 'Ajouter', editList: 'Modifier la liste', grandma: "Mamie Ruth", newList: "Nouvelle liste", name: "Nom", save: "Enregistrer", search: "Rechercher ou ajouter", settings: "Paramètres", oldCode: "Créer un code pour un ancien appareil", deviceName: "Nom de l’appareil", createCode: "Créer un code", addMember: "Ajouter un membre", history: "Historique", trolley: "Dans le chariot", household: "Créer une nouvelle famille", signIn: "Se connecter ou créer un compte", papa: "Thomas", daughter: "Emma", wholemeal: /Complet/, kitchenTablet: "Tablette de cuisine", close: "Fermer", shopping: "Courses", kidShopping: "Courses", calendar: "Calendrier", week: "Semaine", newEvent: "Nouvel événement", schedule: "Emploi du temps", scheduleNav: 'École', showMenu: 'Afficher le menu', tasks: "Tâches", meals: "Repas", today: "Aujourd’hui", editSchool: "Modifier l’école", region: "Région", importHolidays: "Importer les vacances scolaires", addMeal: "Ajouter un repas", pairFront: "Connecter une tablette familiale ou un écran mural", pairConnect: "Connecter un appareil", pairCode: "Code du nouvel appareil", next: "Suivant", inviteAdult: "Inviter un adulte", inviteName: "Prénom", inviteCreate: "Créer l’invitation", reminders: "Rappels", advanced: "Avancés", setPassword: "Définir un mot de passe" , enrol: "Connecter avec un code", editTimetable: "Modifier l’emploi du temps", editorSchool: "École du parc", searchQuery: "lai", month: 'Mois' },
   es: { tomorrow: 'Mañana', drugstore: 'Droguería', startShopping: 'Ir a comprar', addInStore: 'Añadir', editList: 'Editar lista', grandma: "Abuela Ruth", newList: "Nueva lista", name: "Nombre", save: "Guardar", search: "Buscar o añadir", settings: "Ajustes", oldCode: "Crear un código para un dispositivo antiguo", deviceName: "Nombre del dispositivo", createCode: "Crear código", addMember: "Añadir miembro", history: "Historial", trolley: "En el carrito", household: "Crear una familia nueva", signIn: "Iniciar sesión o crear una cuenta", papa: "David", daughter: "Olivia", wholemeal: /Integral/, kitchenTablet: "Tableta de la cocina", close: "Cerrar", shopping: "Compra", kidShopping: "Compra", calendar: "Calendario", week: "Semana", newEvent: "Nuevo evento", schedule: "Horario escolar", scheduleNav: 'Colegio', showMenu: 'Mostrar menú', tasks: "Tareas", meals: "Comidas", today: "Hoy", editSchool: "Editar colegio", region: "Región", importHolidays: "Importar vacaciones escolares", addMeal: "Añadir comida", pairFront: "Conectar una tableta familiar o pantalla de pared", pairConnect: "Conectar un dispositivo", pairCode: "Código del nuevo dispositivo", next: "Siguiente", inviteAdult: "Invitar a un adulto", inviteName: "Nombre", inviteCreate: "Crear invitación", reminders: "Recordatorios", advanced: "Avanzados", setPassword: "Establecer contraseña" , enrol: "Conectar con un código", editTimetable: "Editar horario", editorSchool: "Colegio del parque", searchQuery: "lec", month: 'Mes' },
 };
-// The school setup and the timetable import (specs/24): the first school, the import menu,
-// the scan sheet and the structured-text import preview.
+// The timetable import (specs/24): the menu above the timetable and its scan sheet, and the
+// names of the demo's kindergarten (the one the demo's stand-in sheet names, demo_scan.dart).
 const SCHOOL_IMPORT = {
-  de: { setupSchool: 'Schule einrichten', schoolName: 'Name der Schule', firstSchool: 'Grundschule Lindenhof', importAction: 'Einlesen…', importFromPhoto: 'Foto scannen', newSubjects: 'Neue Fächer', country: 'Deutschland', state: 'Berlin' },
-  en: { setupSchool: 'Set up school', schoolName: 'Name of the school', firstSchool: 'Hollybrook Primary', importAction: 'Read in…', importFromPhoto: 'Scan a photo', newSubjects: 'New subjects', country: 'Germany', state: 'Berlin' },
-  fr: { setupSchool: 'Configurer l’école', schoolName: 'Nom de l’école', firstSchool: 'École primaire du Linde', importAction: 'Importer…', importFromPhoto: 'Scanner une photo', newSubjects: 'Nouvelles matières', country: 'Allemagne', state: 'Berlin' },
-  es: { setupSchool: 'Configurar colegio', schoolName: 'Nombre del colegio', firstSchool: 'Primaria del tilo', importAction: 'Importar…', importFromPhoto: 'Escanear una foto', newSubjects: 'Asignaturas nuevas', country: 'Alemania', state: 'Berlín' },
+  de: { firstSchool: 'Grundschule Lindenhof', kindergarten: 'Kindergarten Sonnenblume', importAction: 'Einlesen…', importFromPhoto: 'Foto scannen' },
+  en: { firstSchool: 'Hollybrook Primary', kindergarten: 'Sunflower Kindergarten', importAction: 'Read in…', importFromPhoto: 'Scan a photo' },
+  fr: { firstSchool: 'École primaire du Linde', kindergarten: 'Maternelle des Tournesols', importAction: 'Importer…', importFromPhoto: 'Scanner une photo' },
+  es: { firstSchool: 'Primaria del tilo', kindergarten: 'Escuela infantil Girasol', importAction: 'Importar…', importFromPhoto: 'Escanear una foto' },
 };
 for (const [lang, labels] of Object.entries(SCHOOL_IMPORT)) Object.assign(T[lang], labels);
 
@@ -263,24 +263,68 @@ const longPress = async (page, locator) => {
   await settle(page);
 };
 
+// The guided timetable setup (issue #388, specs/24 "The preview"): one step per screen. The demo's
+// stand-in sheet (demo_scan.dart) is a kindergarten's week: arrival and pick-up as named rows, a
+// snack break, two blocks marked "X", music (which the family has) and crafts (which it has not).
+// Labels come from the ARB files (the loop above `only`, below), so the steps read the same in every language.
+const SETUP_ROUTE = '/school/timetable-setup?child=p-son';
+const typeInto = async (page, locator, text) => {
+  // Focus the real editing element before inserting (see the setup-claim shot).
+  await locator.click();
+  await settle(page);
+  await page.keyboard.insertText(text);
+  await settle(page);
+};
+// Step 1 for a kindergarten: "another school", named; the child comes from the route.
+const setupWho = async (p, t) => {
+  await tapAny(p, t.setupOtherSchool);
+  await typeInto(p, p.getByRole('textbox', { name: t.setupNewSchoolName }), t.kindergarten);
+};
+// Step 2: the way in. Photo or PDF, then the sheet's file: the demo answers with its stand-in sheet.
+const setupHow = async (p, t) => {
+  await setupWho(p, t);
+  await tapAny(p, t.next, { exact: true });
+  await settle(p, 1000);
+};
+// Step 3: the proposed slots, read from the sheet.
+const setupSlots = async (p, t) => {
+  await setupHow(p, t);
+  await tapAny(p, t.setupHowPhoto);
+  await tapAny(p, t.scanFile);
+  await settle(p, 1500);
+};
+// The first slot of the day, one screen: the named time "Ankunft".
+const setupNamedSlot = async (p, t) => {
+  await setupSlots(p, t);
+  await tapAny(p, t.setupSlotsWalk);
+  await settle(p, 1000);
+};
+// "Passt so": the whole day, every slot with its times.
+const setupDay = async (p, t) => {
+  await setupSlots(p, t);
+  await tapAny(p, t.setupSlotsFine, { exact: true });
+  await settle(p, 1000);
+};
+// The new subjects, one per screen, until the sheet's "X".
+const setupSubjectX = async (p, t) => {
+  await setupDay(p, t);
+  for (let i = 0; i < 4 && !(await p.getByText(t.subjectWordX).count()); i++) {
+    await tapAny(p, t.next, { exact: true });
+    await settle(p, 800);
+  }
+};
+// "Alle übernehmen" skips the remaining subject screens: the overview, the last step.
+const setupOverview = async (p, t) => {
+  await setupSubjectX(p, t);
+  await tapAny(p, t.setupSubjectsAll);
+  await settle(p, 1200);
+};
+
 /**
  * name: file name · scenario · viewport · steps(page, t)
  * Steps that fail log a warning and the shot is still taken, so one fragile step does
  * not lose the others.
  */
-const openTimetablePreview = async (p, t) => {
-  await openSchedule(p, t);
-  await importVia(p, t, t.importFromText);
-  // Focus the real editing element before inserting: a fill on a newly created
-  // Flutter semantics field can precede its text-input connection.
-  await p.getByRole('textbox', { name: t.importPasteHint }).click();
-  await settle(p);
-  await p.keyboard.insertText(t.timetablePayload);
-  await settle(p);
-  await press(p, t.importRead, { exact: true });
-  await settle(p, 1200);
-};
-
 const shots = [
   { name: 'setup-server', scenario: 'server', viewport: PHONE },
   { name: 'setup-start', scenario: 'setup', viewport: PHONE },
@@ -336,24 +380,21 @@ const shots = [
   // The school page's settings icon opens the school form; the region field opens the picker.
   { name: 'region-picker', scenario: 'adult', viewport: PHONE, steps: async (p, t) => { await openSchedule(p, t); await schoolAction(p, t, t.editSchool); await tapAny(p, t.region, { exact: false }); } },
   { name: 'holiday-import', scenario: 'adult', viewport: PHONE, steps: async (p, t) => { await openSchedule(p, t); await schoolAction(p, t, t.editSchool); await scrollUntil(p, t.importHolidays); await tapNode(p, 'button', t.importHolidays); } },
-  // A family without a school (scenario noschool): the first school asks for name and region only.
-  { name: 'school-first', scenario: 'noschool', viewport: PHONE, steps: async (p, t) => { await openSchedule(p, t); await tapAny(p, t.setupSchool); await p.getByRole('textbox', { name: t.schoolName }).fill(t.firstSchool); await settle(p); await tapAny(p, t.region, { exact: false }); await tapAny(p, t.country, { exact: false }); await settle(p, 1200); await tapAny(p, t.state, { exact: false }); await settle(p, 1200); } },
+  // A family without a school (scenario noschool): the guided setup starts with the child and a school
+  // that is new and still to be named (a kindergarten is a school of its own).
+  { name: 'school-first', scenario: 'noschool', viewport: PHONE, route: SETUP_ROUTE, steps: async (p, t) => { await typeInto(p, p.getByRole('textbox', { name: t.setupNewSchoolName }), t.kindergarten); await p.mouse.move(2, 2); await settle(p); } },
+  // Step 2, the way in, for a kindergarten that is not among the household's schools.
+  { name: 'timetable-setup-how', scenario: 'adult', viewport: PHONE, route: SETUP_ROUTE, steps: setupHow },
   // "Read in…" above the timetable, then "Scan a photo": the sheet with its three choices.
   { name: 'timetable-scan', scenario: 'adult', viewport: PHONE, steps: async (p, t) => { await openSchedule(p, t); await importVia(p, t, t.importFromPhoto); } },
-  // Structured text opens the preview that the photo scan uses too.
-  // The tablet is wide enough for each subject's name under its short name.
-  { name: 'timetable-import', scenario: 'adult', viewport: TABLET, steps: openTimetablePreview },
-  // The same preview on a phone, scrolled to the new subjects and their take-as list.
-  { name: 'timetable-import-subjects', scenario: 'adult', viewport: PHONE, steps: async (p, t) => {
-    await openTimetablePreview(p, t);
-    const heading = p.getByText(t.newSubjects, { exact: true });
-    for (let i = 0; i < 10 && !(await heading.count()); i++) await scrollDown(p, 500);
-    for (let i = 0; i < 3; i++) {
-      const box = await heading.first().boundingBox();
-      if (!box || box.y < 120) break;
-      await scrollDown(p, box.y - 72);
-    }
-  } },
+  // The photo's way through the guided setup, with the demo's stand-in sheet: the proposed slots, one
+  // named time on its own screen, the whole day, a new subject (the sheet's "X"), the overview.
+  { name: 'timetable-setup-slots', scenario: 'adult', viewport: PHONE, route: SETUP_ROUTE, steps: setupSlots },
+  { name: 'timetable-setup-slot-named', scenario: 'adult', viewport: PHONE, route: SETUP_ROUTE, steps: setupNamedSlot },
+  { name: 'timetable-setup-day', scenario: 'adult', viewport: PHONE, route: SETUP_ROUTE, steps: setupDay },
+  { name: 'timetable-setup-subject-x', scenario: 'adult', viewport: PHONE, route: SETUP_ROUTE, steps: setupSubjectX },
+  // The tablet is wide enough for each subject's name under its short name in the grid.
+  { name: 'timetable-setup-overview', scenario: 'adult', viewport: TABLET, route: SETUP_ROUTE, steps: setupOverview },
   // The add action is a popup on each day: its name doubles the tooltip, so match it loosely,
   // then pick the first free warm meal, which opens the meal editor with the suggestions and
   // the country's dishes.
@@ -561,32 +602,23 @@ const RITUALS = {
 };
 for (const [lang, labels] of Object.entries(RITUALS)) Object.assign(T[lang], labels);
 
-// Preview fixtures enter through the same paste sheet as a family's structured text.
-const IMPORT_SAMPLES = {
-  de: { member: 'Paul', codes: ['D', 'Ma', 'Mu', 'Sp', 'Sw', 'Ku', 'SU'], other: ['HSU', 'Heimat- und Sachunterricht'], added: ['E', 'Englisch'], care: 'Hort' },
-  en: { member: 'Jack', codes: ['En', 'Ma', 'Mu', 'PE', 'Sw', 'Art', 'Top'], other: ['Geo', 'Geography'], added: ['Fr', 'French'], care: 'After-school club' },
-  fr: { member: 'Paul', codes: ['Al', 'Ma', 'Mus', 'EPS', 'Nat', 'Arts', 'Déc'], other: ['QLM', 'Questionner le monde'], added: ['Ang', 'Anglais'], care: 'Accueil périscolaire' },
-  es: { member: 'Pablo', codes: ['Ale', 'Mat', 'Mús', 'EF', 'Nat', 'Plás', 'Con'], other: ['CM', 'Conocimiento del Medio'], added: ['Ing', 'Inglés'], care: 'Cuidado extraescolar' },
-};
-for (const [lang, sample] of Object.entries(IMPORT_SAMPLES)) {
+// Labels the steps look up in the ARB files, per language: the guided timetable setup's buttons and
+// titles (no placeholders), and the one with a placeholder ("Auf dem Blatt: „X“") filled in.
+for (const lang of langs) {
   const l10n = JSON.parse(fs.readFileSync(`app/l10n/app_${lang}.arb`, 'utf8'));
-  const [d, ma, mu, sport, swim, art, topic] = sample.codes;
-  const other = { subject: sample.other[0], name: sample.other[1], like: topic };
-  const added = { subject: sample.added[0], name: sample.added[1] };
   Object.assign(T[lang], {
     claimKeyLabel: l10n.claimKeyLabel,
     fieldEmail: l10n.fieldEmail,
     mealsFillShopping: l10n.mealsFillShopping,
     mealsPreviewTitle: l10n.mealsPreviewTitle,
-    importFromText: l10n.schoolImportFromText,
-    importPasteHint: l10n.schoolImportPasteHint,
-    importRead: l10n.schoolImportRead,
-    timetablePayload: JSON.stringify({
-      format: 'wuselwall-timetable/1', member: sample.member, school: T[lang].firstSchool,
-      week_cycle: 'weekly',
-      grid: { 1: [d, ma, other, sport], 2: [ma, d, mu, added, other], 3: [swim, swim, d, ma], 4: [d, ma, other, mu, sport], 5: [ma, d, art, art, added] },
-      care: [{ title: sample.care, days: [1, 2, 4], starts: '12:45', ends: '15:00' }],
-    }),
+    setupOtherSchool: l10n.schoolSetupOtherSchool,
+    setupNewSchoolName: l10n.schoolSetupNewSchoolName,
+    setupHowPhoto: l10n.schoolSetupHowPhoto,
+    scanFile: l10n.schoolScanFile,
+    setupSlotsWalk: l10n.schoolSetupSlotsWalk,
+    setupSlotsFine: l10n.schoolSetupSlotsFine,
+    setupSubjectsAll: l10n.schoolSetupSubjectsAll,
+    subjectWordX: l10n.schoolSetupSubjectWord.replace('{word}', 'X'),
   });
 }
 

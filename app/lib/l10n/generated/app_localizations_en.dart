@@ -5203,20 +5203,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schoolImportNewSubjects => 'New subjects';
 
   @override
-  String get schoolImportCreateSubjects => 'Create the new subjects';
-
-  @override
-  String get schoolImportSkipNewSubjects =>
-      'Lessons with new subjects are left out.';
-
-  @override
-  String get schoolImportCreateNew => 'Create new';
-
-  @override
-  String get schoolImportMergeHint =>
-      'Already have this subject? Pick it, and WuselWall remembers the sheet\'s word.';
-
-  @override
   String schoolImportWarnUnmatchedTimes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

@@ -8833,30 +8833,6 @@ abstract class AppLocalizations {
   /// **'New subjects'**
   String get schoolImportNewSubjects;
 
-  /// No description provided for @schoolImportCreateSubjects.
-  ///
-  /// In en, this message translates to:
-  /// **'Create the new subjects'**
-  String get schoolImportCreateSubjects;
-
-  /// No description provided for @schoolImportSkipNewSubjects.
-  ///
-  /// In en, this message translates to:
-  /// **'Lessons with new subjects are left out.'**
-  String get schoolImportSkipNewSubjects;
-
-  /// No description provided for @schoolImportCreateNew.
-  ///
-  /// In en, this message translates to:
-  /// **'Create new'**
-  String get schoolImportCreateNew;
-
-  /// No description provided for @schoolImportMergeHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Already have this subject? Pick it, and WuselWall remembers the sheet\'s word.'**
-  String get schoolImportMergeHint;
-
   /// No description provided for @schoolImportWarnUnmatchedTimes.
   ///
   /// In en, this message translates to:

@@ -8,23 +8,70 @@ If your family has no use for a timetable, a parent switches it off under [Setti
 
 ## Setting up
 
-The first time, tap **Set up school**. The first school needs only two things: the **name of the school** and the **region**. Then tap **Add school**.
+The first time, tap **Set up a timetable**: in the timetable view, in the card on Today, or under **Next steps** on the school page. The setup takes you through small steps, one per screen. The top shows how far you are (**Step 2 of 5**), and **Back** and **Next** stay in the same place at the bottom. Nothing is saved until the very end, with **Apply**. The cross at the top left leaves the setup; after a question, everything you entered is lost and nothing is saved.
 
-<Shot name="school-first" alt="The first school: only name and region, with Add school below" />
+### 1. Who and where
 
-That is all it takes. Bell times and a subject list are proposed: 45-minute lessons from 8:00, a 20-minute break after the 2nd and the 4th lesson, 5 minutes otherwise. If your household has no region yet, it takes the region of the first school. **Next steps** then lists every child whose timetable is still missing. Tap the row to enter the timetable, or tap **Read in…** to take it from the sheet.
+First you choose the **child** and the **school or kindergarten**. If your family has no school yet, you only type the **name**, for example “Sunflower Kindergarten”. The school is created only when you tap **Apply** at the end, with your family's region and the current school year. Here you add another school with **Another school or kindergarten**.
+
+<Shot name="school-first" alt="Who and where: the child and the new school, which still needs a name" />
+
+Each school and each kindergarten has its own times. If a child goes to kindergarten, add it as a school of its own.
+
+### 2. How do you enter it?
+
+You choose **By hand**, **Photo or PDF** or **Paste as text**. With **By hand** you set the times now and fill in the lessons afterwards. The other two ways read the timetable from the sheet, see [Reading in a timetable](#reading-in-a-timetable); the setup then arrives already filled with the sheet and skips this step. **Photo or PDF** is greyed out while your server cannot read photos yet.
+
+<Shot name="timetable-setup-how" alt="How do you enter it? By hand, Photo or PDF, Paste as text" />
+
+### 3. The times of the day
+
+Times are the parts of the school day: **lessons**, **breaks** and **named times** such as **Arrival**, which are not lessons. The setup proposes times and says where they come from: the sheet, the school, or usual times to start from (45-minute lessons from 8:00, a 20-minute break after the 2nd and the 4th lesson, 5 minutes otherwise).
+
+<Shot name="timetable-setup-slots" alt="The times of the day: arrival, lessons, a break and pick-up, read from the sheet" />
+
+Every child at a school shares these times. If you change them, it applies to every child there, and the setup tells you how many lessons of other children move with their time or lose it.
+
+- **Looks right** takes the proposal and shows the whole day.
+- **Go through them one by one** shows each time on a screen of its own, from early to late.
+
+For each time the setup asks **What is this time?**:
+
+- **Lesson**: counted, with a subject. The first lesson of the day is **Period 1**, and so on.
+- **Break**: between lessons.
+- **Named time**: such as arrival, no lesson and no subject. You give it a **Name** (suggestions: **Arrival**, **Pick-up**, **Drop-off window**, **Lunch club**) and choose under **Applies on** the weekdays it happens on. That way Wednesday can have no pick-up row or a pick-up of its own.
+
+<Shot name="timetable-setup-slot-named" alt="A named time on its own screen: Arrival, the weekdays, and start and end" />
+
+You also set **Start** and **End**. **Remove this time** takes it away, **Add another time** adds a new one. If two times overlap, they are marked, and on **The whole day** you can only go on once it is right (two named times that share no weekday may overlap). A school has at most 15 lessons and named times together and 15 breaks.
+
+Finally **The whole day** shows every time sorted by clock time. Tap a row to change it.
+
+<Shot name="timetable-setup-day" alt="The whole day: all times sorted by clock time, with the weekdays of the named times" />
+
+Named times are not lessons. In the timetable they carry their name, not a period number, and in a child's timetable you switch them on or off for each weekday.
+
+### 4. Subjects, Check and apply
+
+When a sheet is read in, the **new subjects** follow, each on a screen of its own, and finally **Check and apply**, see [The preview](#preview). By hand you go straight to **Check and apply**, and after **Apply** the timetable editor opens for the lessons.
+
+### The school page
 
 Afterwards the school page holds:
 
 - the **school** with its name and **region**: country, then canton or state, and if you like district or municipality. The region decides the public and school holidays and the proposed subjects, see below
-- the **bell times**: lessons and breaks with start and end (**Add lesson**, **Add break**)
+- the **bell times**: lessons, breaks and named slots with start and end (**Add lesson**, **Add break**, **Add named slot**)
 - the **terms**, for example half-years, with **From** and **To**. If the timetable alternates between two weeks, switch on **A and B weeks** and enter the **calendar week of an A week**; every second week after it is a B week
 - the **subjects** with a short name and a colour. For each subject you can list **Things to bring**, for example sports kit, and decide whether it shows on the wall
 - the **holidays and free days**
 
 The **Save** action appears at the top right only when you have unsaved changes to the school name, region or bell times. It saves all changed sections together.
 
-Bell times run from earliest to latest, with the first lesson shown as **Period 1** and breaks between lessons.
+Bell times are always in clock order, from earliest to latest. Lessons are counted in that order (**Period 1**, **Period 2** …), breaks sit between them, and named slots such as **Arrival** are not counted. A time you move slides to its place in the day. Every child at the school shares the bell times: if you change a time, the lessons in all of the school's timetables move with it.
+
+#### Were the periods in a muddle?
+
+Earlier versions of the app counted the bell times by their place in the list, not by the clock. If a time had been added afterwards, “Period 1” could stand at 9:00 and “Period 2” at 8:00. If that happened, open the school page with **Edit school**: **Save** is offered at once. Tap it, and the times are counted by the clock and the lessons of all timetables move with their time. That is several saves in a row; if one stops, the next **Save** carries on. Lessons that you read in while the numbers were upside down keep the time their number had then: read the timetable in again for those.
 
 ### The proposed subjects {#proposed-subjects}
 
@@ -66,7 +113,7 @@ The data comes from [OpenHolidays](https://www.openholidaysapi.org). Your server
 
 ## Several schools
 
-If your children go to different schools, add each school: on the school page tap **Another school**. When there is more than one, choose the school you want to edit under **Choose school** at the top. The timetable asks which school it belongs to.
+If your children go to different schools, or one goes to kindergarten, add each one: in the setup with **Another school or kindergarten**, on the school page with **Another school**. Each has its own times. When there is more than one, choose the school you want to edit under **Choose school** at the top. The timetable asks which school it belongs to.
 
 ## Entering a timetable
 
@@ -83,11 +130,12 @@ When no timetable exists yet, the view shows a message about the selected child 
 - With **Week rhythm** choose **Every week** or **A/B weeks**. With A/B weeks you enter the A and the B week separately.
 - Under **After school care** add rows, for example the after-school club with its days and times.
 - **Copy from…** takes over a timetable from a sibling or from the last term. That saves a lot of typing.
+- **Named slots** such as **Arrival** are rows of their own in the grid, in clock order. A tap on the cell switches them on or off for that weekday; they need no subject.
 - Save with **Save timetable**.
 
 ## Reading in a timetable
 
-Instead of typing every lesson, you can have the sheet read in. There are two ways. All of them end on the same [preview](#preview), and only **Apply** writes anything. On a phone both ways are directly in the menu with the three dots above the timetable.
+Instead of typing every lesson, you can have the sheet read in. There are two ways, with **Read in…** above the timetable or in the setup under **How do you enter it?**. All of them lead into the same [setup](#setting-up), already filled with the sheet, and only **Apply** writes anything. On a phone both ways are directly in the menu with the three dots above the timetable.
 
 ### From structured text
 
@@ -123,6 +171,8 @@ What the server reads from the sheet:
 - the **legend** below or beside the grid, that is short names with their full names, for example “NMG Natur, Mensch, Gesellschaft”
 - **A and B weeks**, when a cell carries an “A” or a “B”
 - rows for **care** with their times, as German, French and Spanish sheets print them (Hort, Mittagstisch, cantine, comedor). They become care rows, not lessons
+- rows without a period number, for example **Arrival** or **Pick-up** with their times: they become named times. An **X** in such a row means it applies on that day. **Breaks** (“break”, “Znüni”, “Mittag”) are read as breaks, not as lessons
+- a cell that holds only an **X**: the sheet names no subject, and the setup asks about it later, see [The preview](#preview)
 
 What works best:
 
@@ -130,30 +180,37 @@ What works best:
 - For a **photo**: straight, bright and the whole sheet. A tilted photo, or one taken sideways, is straightened by the server. iPhone photos (HEIC) work too.
 - The file can be at most 6 MB.
 
+Text recognition sees only text: a cell that is only shaded and holds nothing stays invisible, and what the sheet shows only by a colour bar you enter yourself afterwards. Kindergarten sheets are new to it and have so far been tested only with sample sheets: look closely at times and subjects in the setup.
+
 Text recognition can hardly read **handwriting**. From a handwritten timetable only some of the cells come through; you add the rest in the editor afterwards. If the server finds no timetable at all, the app says so. Then try a straighter, brighter photo or read the timetable in from text. If your server has no text recognition, the app says that too and points to reading in from text.
 
 ### The preview {#preview}
 
-The preview shows what would be saved. Nothing has changed yet.
+The preview is the last steps of the setup: it shows what would be saved. Nothing has changed yet.
 
-<Shot name="timetable-import" alt="The preview: child, school, term and the grid with each subject's name under its short name" wide />
+If the sheet has subjects that you do not have yet, each **new subject** gets a screen of its own (“Subject 1 of 2”). At the top is the word as it stands on the sheet, and where. You choose:
 
-- at the top the **child** and, if there are several, the **school**. You can change both
-- the number of lessons, the class, the week rhythm and the **term**. If the term does not exist yet, it says “(will be created)”. If the child already has a timetable in this term, it says that it will be replaced
-- the **grid**: each period with its times, in each cell the short name and the subject's name below it. On a phone there is no room for that: press and hold a cell to see the name. A lesson only in A or B weeks carries an A or a B
+- **Create as a new subject**: you give a short name, a name and a **colour**; the short name and name from the sheet are proposed.
+- **Same as an existing subject**, if you already have it under another word, for example “Geo” for your Topic. WuselWall remembers the sheet's word for that subject and recognises it by itself the next time. If the scan finds exactly one matching subject, it is already selected.
+- **Leave out**: the lessons of this subject are not taken.
+
+**Take all as they are** jumps straight to **Check and apply** and takes the remaining subjects as proposed.
+
+Some sheets, above all in kindergarten, mark lessons only with an **X**, without naming a subject. For these the setup proposes a subject called **Lessons**. You can rename it, assign it to an existing subject (**Same as an existing subject**) or leave it out.
+
+<Shot name="timetable-setup-subject-x" alt="A new subject: the X from the sheet is proposed as a subject called Lessons, with name, short name and colour" />
+
+Last comes **Check and apply**, each part with a **Change** that leads back to its step:
+
+<Shot name="timetable-setup-overview" alt="Check and apply: child, school, the day with all times as a grid, the subjects and the notes" wide />
+
+- the **child**, the **school** (with “will be created” if it is new) and the **term**. If the term does not exist yet, it says “(will be created)”. If the child already has a timetable in this term, it says that it will be replaced
+- **The whole day** as a **grid**: each time with its clock time or its name, in each cell the short name and the subject's name below it. On a phone there is no room for that: press and hold a cell to see the name. The lessons of left-out subjects are not in it. A lesson only in A or B weeks carries an A or a B
+- the **new subjects**: what is created, what is an existing subject and what is left out
 - **After school care**, if the sheet has any
-- every **note**: a lesson matches no bell time, the sheet has more lessons than your bell times (then lessons are added), other bell times (then yours stay) or names another school. After a scan, the preview also names the pieces of text that fit no cell. Then compare with the sheet
+- every **note**: a lesson matches no time (then it is missing), the sheet names another school, or, when you change times, how many lessons of other children at this school move with their time or lose it. After a scan, the preview also names the pieces of text that fit no cell. Then compare with the sheet
 
-<Shot name="timetable-import-subjects" alt="New subjects in the preview: Geo is taken as the existing Topic, French is created" />
-
-Under **New subjects** you see every subject on the sheet that you do not have yet. Next to it you choose:
-
-- **Create new**: the subject is created with the short name and name from the sheet.
-- an **existing subject**, if you already have it under another word, for example “Geo” for your Topic. WuselWall remembers the sheet's word for that subject and recognises it by itself the next time. If the scan finds exactly one matching subject, it is already selected.
-
-If you switch off **Create the new subjects**, the lessons with new subjects are left out; the grid shows them struck through.
-
-**Apply** creates the term if it is missing, extends the bell times, creates the new subjects and saves the timetable. Use the back arrow to leave the preview without saving.
+**Apply** creates the school and the term if they are missing, saves the times, adjusts the other children's lessons, creates the new subjects and saves the timetable. If a step goes wrong, the app says which; what is saved stays, and **Try again** carries on there. The back arrow or the cross leaves the setup without saving.
 
 ## Editing whole days
 
@@ -171,7 +228,7 @@ The child selector, **This week**, **Edit school** and **Edit timetable** share 
 
 Choose a child at the top to see their timetable. The selected child has a tinted background, a strong border and a checkmark beside their name.
 
-The week view shows lesson by lesson. Move with **Previous week**, **Next week** and **This week**; on a phone or tablet, a swipe left or right does the same. On the children’s tablet a child swipes through the days of their week this way, Monday to Friday. Holidays appear as a band above the week, and public holidays in the day's header.
+The week view shows lesson by lesson, in clock order; a named time such as **Arrival** carries its name instead of a period number. Move with **Previous week**, **Next week** and **This week**; on a phone or tablet, a swipe left or right does the same. On the children’s tablet a child swipes through the days of their week this way, Monday to Friday. Holidays appear as a band above the week, and public holidays in the day's header.
 
 Tap a lesson when something changes:
 

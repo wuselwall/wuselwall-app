@@ -89,6 +89,28 @@ wall's pack strip, in `notify.packing_reminder` and in Siri's school answer, als
 timetable; `school.equipment_hint` switches off only the subjects' equipment. Three entry points: the
 *Mitbringen* tile in *Neuer Termin* → *Schule*, the chips in the Stundenplan section, and the chips in
 the wall's child detail while someone is acting (`pack_item_sheet.dart`).
+The guided timetable setup (2026-12-12, issue #388, [specs/24](specs/24-school-import.md) "The preview",
+[specs/15](specs/15-module-school-timetable.md) "The pieces", FR-7.16): *Stundenplan einrichten*
+(`TimetableSetupPage`, route `/school/timetable-setup`, `features/school/ui/timetable_setup_*.dart`,
+state in `application/timetable_setup_controller.dart`, the write in `timetable_setup_writer.dart`,
+the draft and plan in `domain/timetable_setup.dart`) takes a child and a school or kindergarten (an
+existing one, or a new one named there and created only by *Übernehmen*), the way in (by hand, photo
+or PDF, pasted text), the day's slots (an intro with *Passt so* / *Einzeln durchgehen*, one slot per
+screen, the whole day), each new subject of an import on its own screen (a sheet's "X" is proposed as
+"Unterricht") and an overview with the grid; it replaces the one-page `TimetableImportPage`, and the
+school page's first-school form is no longer the first stop. Named slots (`domain/slots.dart`: a
+slot like "Ankunft" is a `school_period` of kind `lesson` with a `label`, a cell of it a lesson with
+a `title` and no subject, on the weekdays it applies to): real lessons are numbered 1..n by start
+time, named slots take the indexes from 15 downward, screens order by time, never by index; the
+bell-time list on the school page numbers by time too, moves every timetable's lessons and dated
+exceptions with their slot when saved, and offers *Speichern* on opening for a school whose numbers
+did not follow its times (the repair is several client writes, not one transaction; lessons imported
+by number onto such a table need a re-import). The scan returns `slots` (named rows, breaks) and a
+lesson `title` only when the request says `"slots": true` (an older app would extend the bell times
+to 15), and a cell with only X is the subject "X" (`_shared/timetable_ocr.ts`; synthetic fixtures
+only, no real kindergarten sheet run). A kindergarten is its own school entry with its own slots
+(several slot sets per school were not built). No migration, `api_version` unchanged; the guide's
+Stundenplan page and its shots `school-first` and `timetable-setup-*` cover the steps.
 Trips (2026-11-15, issue #265, [specs/30](specs/30-trips.md), FR-9): adults plan a vacation in one
 place. A trip is an idea, planned or fixed (`app.trip`, `trip_member`); what the family finds are
 entries (`trip_entry`: transport, stay, rental, activity, note; option, chosen or booked; prices

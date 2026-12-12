@@ -5237,20 +5237,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get schoolImportNewSubjects => 'Neue Fächer';
 
   @override
-  String get schoolImportCreateSubjects => 'Neue Fächer anlegen';
-
-  @override
-  String get schoolImportSkipNewSubjects =>
-      'Stunden mit neuen Fächern werden weggelassen.';
-
-  @override
-  String get schoolImportCreateNew => 'Neu anlegen';
-
-  @override
-  String get schoolImportMergeHint =>
-      'Gibt es das Fach schon? Wähle es aus, dann merkt sich WuselWall das Wort vom Blatt.';
-
-  @override
   String schoolImportWarnUnmatchedTimes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -11022,10 +11008,6 @@ class AppLocalizationsDeCh extends AppLocalizationsDe {
   String schoolImportReplaces(String name, int count) {
     return 'Ersetzt den bestehenden Stundenplan von $name ($count Lektionen).';
   }
-
-  @override
-  String get schoolImportSkipNewSubjects =>
-      'Lektionen mit neuen Fächern werden weggelassen.';
 
   @override
   String schoolImportWarnUnmatchedTimes(int count) {

@@ -8,21 +8,70 @@ Si votre famille n’a pas besoin d’emploi du temps, un parent le désactive s
 
 ## Configurer l’école {#setting-up}
 
-La première fois, touche **Configurer l’école**. La première école ne demande que deux choses : le **nom de l’école** et la **région**. Touche ensuite **Créer l’école**.
+La première fois, touche **Configurer l’emploi du temps** : dans la vue de l’emploi du temps, dans la carte d’Aujourd’hui ou sous **Prochaines étapes** sur la page de l’école. La configuration te guide par petites étapes, une par écran. En haut, tu vois où tu en es (**Étape 2 sur 5**), et **Retour** et **Suivant** restent toujours au même endroit, en bas. Rien n’est enregistré avant la toute fin, avec **Appliquer**. La croix en haut à gauche quitte la configuration ; après une question, tout ce que tu as saisi est perdu et rien n’est enregistré.
 
-<Shot name="school-first" alt="La première école : seulement le nom et la région, avec Créer l’école en dessous" />
+### 1. Qui et où
 
-C’est tout. Des horaires et une liste de matières sont proposés : des cours de 45 minutes dès 8h00, une pause de 20 minutes après le 2e et le 4e cours, 5 minutes sinon. Si votre foyer n’a pas encore de région, il prend celle de la première école. **Prochaines étapes** liste ensuite chaque enfant dont l’emploi du temps manque. Touche la ligne pour le saisir, ou **Importer…** pour le lire sur la feuille.
+Tu choisis d’abord l’**enfant** et l’**école ou la maternelle**. Si votre famille n’a pas encore d’école, tu tapes seulement le **nom**, par exemple « Maternelle des Tournesols ». L’école n’est créée que quand tu touches **Appliquer** à la fin, avec la région de votre famille et l’année scolaire en cours. Une autre école s’ajoute ici avec **Autre école ou maternelle**.
+
+<Shot name="school-first" alt="Qui et où : l’enfant et la nouvelle école, qui attend encore son nom" />
+
+Chaque école et chaque maternelle a ses propres horaires. Si un enfant va à la maternelle, ajoute-la donc comme une école à part.
+
+### 2. Comment le saisir ?
+
+Tu choisis **À la main**, **Photo ou PDF** ou **Coller du texte**. Avec **À la main**, tu définis maintenant les horaires, puis tu remplis les cours. Les deux autres façons lisent l’emploi du temps sur la feuille, voir [Importer un emploi du temps](#reading-in) ; la configuration arrive alors déjà remplie avec la feuille et saute cette étape. **Photo ou PDF** est grisé tant que votre serveur ne lit pas encore les photos.
+
+<Shot name="timetable-setup-how" alt="Comment le saisir ? À la main, Photo ou PDF, Coller du texte" />
+
+### 3. Les horaires de la journée
+
+Les horaires sont les parties de la journée d’école : **cours**, **pauses** et **créneaux nommés** comme l’**Accueil**, qui ne sont pas des cours. La configuration propose des horaires et dit d’où ils viennent : de la feuille, de l’école, ou des horaires habituels pour commencer (des cours de 45 minutes dès 8h00, une pause de 20 minutes après le 2e et le 4e cours, 5 minutes sinon).
+
+<Shot name="timetable-setup-slots" alt="Les horaires de la journée : accueil, cours, une pause et sortie, lus sur la feuille" />
+
+Tous les enfants d’une école partagent ces horaires. Si tu les changes, cela vaut pour chaque enfant de l’école, et la configuration te dit combien de cours d’autres enfants suivent leur horaire ou le perdent.
+
+- **C’est bon** reprend la proposition et montre toute la journée.
+- **Les passer en revue un par un** montre chaque horaire sur son propre écran, du plus tôt au plus tard.
+
+Pour chaque horaire, la configuration demande **Qu’est-ce que cet horaire ?** :
+
+- **Cours** : compté, avec une matière. Le premier cours de la journée est le **Cours 1**, et ainsi de suite.
+- **Pause** : entre les cours.
+- **Créneau nommé** : comme l’accueil, ni cours ni matière. Tu lui donnes un **Nom** (suggestions : **Accueil**, **Sortie**, **Accueil échelonné**, **Cantine**) et tu choisis sous **S’applique le** les jours de la semaine où il a lieu. Le mercredi peut ainsi n’avoir pas de sortie, ou en avoir une à lui.
+
+<Shot name="timetable-setup-slot-named" alt="Un créneau nommé sur son propre écran : Accueil, les jours de la semaine, début et fin" />
+
+Tu règles aussi **Début** et **Fin**. **Supprimer cet horaire** l’enlève, **Ajouter un autre horaire** en ajoute un. Si deux horaires se chevauchent, ils sont signalés, et sur **Toute la journée** on ne peut continuer qu’une fois que c’est corrigé (deux créneaux nommés sans jour commun peuvent se chevaucher). Une école compte au plus 15 cours et créneaux nommés ensemble, et 15 pauses.
+
+Enfin, **Toute la journée** montre chaque horaire trié par heure. Touche une ligne pour la modifier.
+
+<Shot name="timetable-setup-day" alt="Toute la journée : tous les horaires triés par heure, avec les jours des créneaux nommés" />
+
+Les créneaux nommés ne sont pas des cours. Dans l’emploi du temps, ils portent leur nom, pas un numéro de cours, et dans l’emploi du temps d’un enfant tu les actives ou désactives pour chaque jour de la semaine.
+
+### 4. Matières, Vérifier et appliquer
+
+Quand une feuille est lue, les **nouvelles matières** suivent, chacune sur son propre écran, puis **Vérifier et appliquer**, voir [L’aperçu](#preview). À la main, tu vas directement à **Vérifier et appliquer**, et après **Appliquer** l’éditeur de l’emploi du temps s’ouvre pour les cours.
+
+### La page de l’école
 
 La page de l’école contient ensuite :
 
 - le **nom de l’école** et sa **région** : pays, puis canton ou État, et si tu veux district ou commune. La région décide des jours fériés, des vacances et des matières proposées, voir plus bas ;
-- les **horaires des cours et des pauses**, avec début et fin ;
+- les **horaires des cours et des pauses**, avec début et fin, et les créneaux nommés (**Ajouter un cours**, **Ajouter une pause**, **Ajouter un créneau nommé**) ;
 - les **périodes**, avec leurs dates ; si l’emploi du temps alterne d’une semaine à l’autre, active **Semaines A et B** et indique le **numéro d’une semaine A** ;
 - les **matières**, leur abréviation, couleur, matériel à apporter et affichage sur le mur ;
 - les **vacances et jours sans cours**.
 
-**Enregistrer**, en haut à droite, apparaît quand le nom, la région ou les horaires ont changé et enregistre ces sections ensemble. Les cours suivent l’ordre chronologique, avec les pauses entre eux.
+**Enregistrer**, en haut à droite, apparaît quand le nom, la région ou les horaires ont changé et enregistre ces sections ensemble.
+
+Les horaires suivent toujours l’heure, du plus tôt au plus tard. Les cours sont comptés dans cet ordre (**Cours 1**, **Cours 2** …), les pauses se trouvent entre eux, et les créneaux nommés comme **Accueil** ne comptent pas. Un horaire que tu déplaces glisse à sa place dans la journée. Tous les enfants de l’école partagent les horaires : si tu changes une heure, les cours de tous les emplois du temps de l’école la suivent.
+
+#### Les cours étaient-ils dans le désordre ?
+
+Les versions précédentes de l’app comptaient les horaires selon leur place dans la liste, pas selon l’heure. Si un horaire avait été ajouté après coup, le « Cours 1 » pouvait se trouver à 9h00 et le « Cours 2 » à 8h00. Dans ce cas, ouvre la page de l’école avec **Modifier l’école** : **Enregistrer** est proposé tout de suite. Touche-le : les horaires sont comptés selon l’heure et les cours de tous les emplois du temps suivent leur horaire. Ce sont plusieurs enregistrements à la suite ; si l’un s’arrête, le **Enregistrer** suivant continue. Les cours que tu avais importés quand les numéros étaient à l’envers gardent l’heure que leur numéro avait alors : importe l’emploi du temps une nouvelle fois pour ceux-là.
 
 ### Les matières proposées {#proposed-subjects}
 
@@ -64,7 +113,7 @@ Les données viennent d’[OpenHolidays](https://www.openholidaysapi.org), consu
 
 ## Plusieurs écoles {#several-schools}
 
-Ajoutez une autre école si nécessaire, puis choisissez en haut celle à modifier. Lors de la saisie d’un emploi du temps, indiquez son école.
+Si vos enfants vont dans des écoles différentes, ou si l’un va à la maternelle, ajoutez chaque école : dans la configuration avec **Autre école ou maternelle**, sur la page de l’école avec **Une autre école**. Chacune a ses propres horaires. Quand il y en a plusieurs, choisissez en haut celle à modifier. Lors de la saisie d’un emploi du temps, indiquez son école.
 
 ## Saisir un emploi du temps {#entering-a-timetable}
 
@@ -78,11 +127,11 @@ Si aucun emploi du temps n’existe encore, la vue affiche un message concernant
 
 <Shot name="school-editor" alt="L’éditeur avec l’école, la période et le bouton d’enregistrement visible" />
 
-Choisissez un rythme hebdomadaire ou des semaines A/B, saisies séparément. Ajoutez la garde après l’école avec les jours et horaires. Copiez un emploi du temps d’un frère, d’une sœur ou de la période précédente pour éviter de tout ressaisir. Enregistrez la grille.
+Choisissez un rythme hebdomadaire ou des semaines A/B, saisies séparément. Ajoutez la garde après l’école avec les jours et horaires. Copiez un emploi du temps d’un frère, d’une sœur ou de la période précédente pour éviter de tout ressaisir. Les **créneaux nommés** comme **Accueil** forment des lignes à part dans la grille, triées par heure : un geste sur la case les active ou les désactive pour ce jour, sans matière. Enregistrez la grille.
 
 ## Importer un emploi du temps {#reading-in}
 
-Au lieu de taper chaque cours, tu peux faire lire la feuille. Il y a deux façons. Toutes aboutissent au même [aperçu](#preview), et seul **Appliquer** écrit quelque chose. Sur un téléphone, les deux façons sont directement dans le menu aux trois points au-dessus de l’emploi du temps.
+Au lieu de taper chaque cours, tu peux faire lire la feuille. Il y a deux façons, avec **Importer…** au-dessus de l’emploi du temps ou, dans la configuration, sous **Comment le saisir ?**. Toutes mènent à la même [configuration](#setting-up), déjà remplie avec la feuille, et seul **Appliquer** écrit quelque chose. Sur un téléphone, les deux façons sont directement dans le menu aux trois points au-dessus de l’emploi du temps.
 
 ### Depuis du texte structuré
 
@@ -117,7 +166,9 @@ Ce que le serveur lit sur la feuille :
 - dans chaque case la matière, la salle et l’enseignant. Un mot que la feuille coupe en fin de ligne est recollé ;
 - la **légende** sous ou à côté de la grille, c’est-à-dire les abréviations avec leur nom, par exemple « NMG Natur, Mensch, Gesellschaft » ;
 - les **semaines A et B**, quand une case porte un « A » ou un « B » ;
-- les lignes d’**accueil** avec leurs horaires, comme les imprime une feuille allemande, française ou espagnole (Hort, Mittagstisch, cantine, comedor). Elles deviennent des lignes d’accueil, pas des cours.
+- les lignes d’**accueil** avec leurs horaires, comme les imprime une feuille allemande, française ou espagnole (Hort, Mittagstisch, cantine, comedor). Elles deviennent des lignes d’accueil, pas des cours ;
+- les lignes sans numéro de cours, par exemple **Accueil** ou **Sortie** avec leurs horaires : elles deviennent des créneaux nommés. Un **X** dans une telle ligne signifie qu’elle vaut ce jour-là. Les **pauses** (« pause », « Znüni », « Mittag ») sont lues comme des pauses, pas comme des cours ;
+- une case qui ne contient qu’un **X** : la feuille ne nomme pas de matière, et la configuration pose la question plus tard, voir [L’aperçu](#preview).
 
 Ce qui marche le mieux :
 
@@ -125,30 +176,37 @@ Ce qui marche le mieux :
 - Pour une **photo** : droite, lumineuse, la feuille entière. Le serveur redresse lui-même une photo penchée ou prise de travers. Les photos d’iPhone (HEIC) fonctionnent aussi.
 - Le fichier fait au plus 6 Mo.
 
+La reconnaissance de texte ne voit que du texte : une case seulement colorée, qui ne contient rien, reste invisible, et ce que la feuille montre seulement par une barre de couleur, tu le saisis toi-même ensuite. Les feuilles de maternelle sont nouvelles pour elle et n’ont été testées jusqu’ici que sur des feuilles d’essai : regarde bien les horaires et les matières dans la configuration.
+
 La reconnaissance de texte lit mal l’**écriture manuscrite**. D’un emploi du temps écrit à la main, seule une partie des cases arrive ; tu complètes le reste ensuite dans l’éditeur. Si le serveur ne trouve aucun emploi du temps, l’app le dit. Essaie alors une photo plus droite et plus lumineuse, ou importe le texte. Si votre serveur n’a pas de reconnaissance de texte, l’app le dit aussi et renvoie à l’import de texte.
 
 ### L’aperçu {#preview}
 
-L’aperçu montre ce qui serait enregistré. Rien n’a encore changé.
+L’aperçu, ce sont les dernières étapes de la configuration : il montre ce qui serait enregistré. Rien n’a encore changé.
 
-<Shot name="timetable-import" alt="L’aperçu : l’enfant, l’école, la période et la grille avec le nom de chaque matière sous son abréviation" wide />
+Si la feuille contient des matières que vous n’avez pas encore, chaque **nouvelle matière** a son propre écran (« Matière 1 sur 2 »). En haut figure le mot tel qu’il est sur la feuille, et où. Tu choisis :
 
-- en haut l’**enfant** et, s’il y en a plusieurs, l’**école**. Tu peux changer les deux ;
-- le nombre de cours, la classe, le rythme et la **période**. Si elle n’existe pas encore, « (sera créée) » est indiqué. Si l’enfant a déjà un emploi du temps dans cette période, l’aperçu dit qu’il sera remplacé ;
-- la **grille** : chaque cours avec ses horaires, dans chaque case l’abréviation et en dessous le nom de la matière. Sur un téléphone, il n’y a pas la place : appuie longuement sur une case pour voir le nom. Un cours seulement en semaine A ou B porte un A ou un B ;
+- **Créer une nouvelle matière** : tu donnes une abréviation, un nom et une **couleur** ; l’abréviation et le nom de la feuille sont proposés ;
+- **C’est une matière existante**, si vous l’avez déjà sous un autre mot, par exemple « QLM » pour votre Découverte du monde. WuselWall retient le mot de la feuille pour cette matière et le reconnaît tout seul la prochaine fois. Si le scan trouve exactement une matière qui correspond, elle est déjà choisie ;
+- **Ignorer** : les cours de cette matière ne sont pas repris.
+
+**Tout reprendre tel quel** saute directement à **Vérifier et appliquer** et reprend les autres matières comme proposé.
+
+Certaines feuilles, surtout à la maternelle, marquent des cours seulement d’un **X**, sans nommer de matière. La configuration propose alors une matière **Cours**. Tu peux la renommer, l’associer à une matière existante (**C’est une matière existante**) ou l’ignorer.
+
+<Shot name="timetable-setup-subject-x" alt="Une nouvelle matière : le X de la feuille est proposé comme matière Cours, avec nom, abréviation et couleur" />
+
+Vient enfin **Vérifier et appliquer**, chaque partie avec un **Modifier** qui ramène à son étape :
+
+<Shot name="timetable-setup-overview" alt="Vérifier et appliquer : l’enfant, l’école, la journée avec tous les horaires en grille, les matières et les remarques" wide />
+
+- l’**enfant**, l’**école** (avec « sera créée » si elle est nouvelle) et la **période**. Si elle n’existe pas encore, « (sera créée) » est indiqué. Si l’enfant a déjà un emploi du temps dans cette période, l’aperçu dit qu’il sera remplacé ;
+- **Toute la journée** en **grille** : chaque horaire avec son heure ou son nom, dans chaque case l’abréviation et en dessous le nom de la matière. Sur un téléphone, il n’y a pas la place : appuie longuement sur une case pour voir le nom. Les cours des matières ignorées n’y figurent pas. Un cours seulement en semaine A ou B porte un A ou un B ;
+- les **nouvelles matières** : ce qui est créé, ce qui est une matière existante et ce qui est ignoré ;
 - l’**accueil périscolaire**, si la feuille en a ;
-- chaque **remarque** : un cours ne correspond à aucun horaire, la feuille a plus de cours que vos horaires (des cours sont alors ajoutés), d’autres horaires (les vôtres restent) ou nomme une autre école. Après un scan, l’aperçu nomme aussi les fragments de texte qui ne vont dans aucune case. Compare alors avec la feuille.
+- chaque **remarque** : un cours ne correspond à aucun horaire (il manque alors), la feuille nomme une autre école ou, quand tu changes des horaires, combien de cours d’autres enfants de l’école suivent leur horaire ou le perdent. Après un scan, l’aperçu nomme aussi les fragments de texte qui ne vont dans aucune case. Compare alors avec la feuille.
 
-<Shot name="timetable-import-subjects" alt="Nouvelles matières dans l’aperçu : QLM est reprise comme Découverte du monde existante, Anglais est créée" />
-
-Sous **Nouvelles matières** figure chaque matière de la feuille que vous n’avez pas encore. À côté, tu choisis :
-
-- **Créer** : la matière est créée avec l’abréviation et le nom de la feuille ;
-- une **matière existante**, si vous l’avez déjà sous un autre mot, par exemple « QLM » pour votre Découverte du monde. WuselWall retient le mot de la feuille pour cette matière et le reconnaît tout seul la prochaine fois. Si le scan trouve exactement une matière qui correspond, elle est déjà choisie.
-
-Si tu désactives **Créer les nouvelles matières**, les cours avec de nouvelles matières sont laissés de côté ; la grille les montre barrés.
-
-**Appliquer** crée la période si elle manque, complète les horaires, crée les nouvelles matières et enregistre l’emploi du temps. La flèche de retour quitte l’aperçu sans enregistrer.
+**Appliquer** crée l’école et la période si elles manquent, enregistre les horaires, adapte les cours des autres enfants, crée les nouvelles matières et enregistre l’emploi du temps. Si une étape échoue, l’app dit laquelle ; ce qui est déjà enregistré reste, et **Réessayer** continue à cet endroit. La flèche de retour ou la croix quitte la configuration sans enregistrer.
 
 ## Modifier des journées entières {#editing-whole-days}
 
@@ -159,6 +217,8 @@ Le menu d’un jour permet de **vider la journée**, de la **copier** sur d’au
 Le choix de l’enfant, le retour à cette semaine et les actions de modification partagent une barre. Sur un téléphone, tout tient sur une ligne pour que l’emploi du temps commence en haut de l’écran : **Cette semaine** est une icône de calendrier, et **Modifier l’école**, **Modifier l’emploi du temps**, **Coller du texte** et **Scanner une photo** sont dans le menu aux trois points. La barre du bas y affiche aussi la rubrique sous son nom court, **École**. L’action de l’école utilise une icône d’école ; l’engrenage ouvre les paramètres généraux.
 
 Les flèches de semaine se trouvent près du lundi et du vendredi ; sur téléphone ou tablette, un balayage vers la gauche ou la droite change aussi de semaine. Sur la tablette des enfants, l’enfant passe ainsi d’un jour à l’autre de sa semaine, du lundi au vendredi. L’enfant choisi a un fond teinté, une bordure et une coche. Les vacances sont affichées au-dessus de la semaine ; les jours fériés, dans l’en-tête du jour.
+
+La vue de la semaine suit l’heure ; un créneau nommé comme **Accueil** porte son nom au lieu d’un numéro de cours.
 
 Touchez un cours pour le signaler **annulé**, **remplacé** (enseignant et note) ou dans une **autre salle**. Réinitialiser remet le cours prévu.
 
