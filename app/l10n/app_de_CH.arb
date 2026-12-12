@@ -137,5 +137,18 @@
   "settingNotifyPocketMoneyBookedHelp": "Für Kinder: eine Nachricht auf deinem Handy am Morgen, wenn dein Sackgeld kommt, und wenn ein Elternteil auf deine Anfrage antwortet.",
   "amountPadDecimal": "Punkt",
   "errMoneyNotChild": "Sackgeld gibt es nur für die Kinder der Familie.",
-  "settingsGroupPocketMoneyShortTitle": "Sackgeld"
+  "settingsGroupPocketMoneyShortTitle": "Sackgeld",
+  "schoolSetupHowHandHelp": "Du legst jetzt die Zeiten fest und trägst danach die Lektionen ein.",
+  "schoolSetupSlotsIntro": "Zeiten sind die Abschnitte des Schultags: Lektionen, Pausen und benannte Zeiten wie die Ankunft, die keine Lektion sind.",
+  "schoolSetupKindLesson": "Lektion",
+  "schoolSetupKindBreakHelp": "Zwischen den Lektionen",
+  "schoolSetupKindNamedHelp": "Wie die Ankunft: keine Lektion, kein Fach",
+  "schoolSetupImpactMoved": "{count, plural, one{1 Lektion von {name} wandert mit ihrer Zeit.} other{{count} Lektionen von {name} wandern mit ihrer Zeit.}}",
+  "schoolSetupImpactLost": "{count, plural, one{1 Lektion von {name} verliert ihre Zeit.} other{{count} Lektionen von {name} verlieren ihre Zeit.}}",
+  "schoolSetupSubjectWord": "Auf dem Blatt: «{word}»",
+  "schoolSetupSubjectGenericHelp": "Das Blatt markiert Lektionen mit «{word}», ohne ein Fach zu nennen. Gib ihnen einen Namen.",
+  "schoolSetupSubjectSkipHelp": "Seine Lektionen werden nicht übernommen.",
+  "schoolSetupSubjectMapped": "«{word}» ist {subject}",
+  "schoolSetupByHandNext": "Nach dem Übernehmen trägst du die Lektionen im Stundenplan ein.",
+  "schoolSetupFailedLessons": "Die Lektionen konnten nicht gespeichert werden."
 }

@@ -1,35 +1,42 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
-import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/features/identity/ui/guardian_gate.dart';
 import 'package:wuselwall/features/school/domain/timetable_import.dart';
-import 'package:wuselwall/features/school/ui/timetable_import_page.dart';
+import 'package:wuselwall/features/school/ui/open_timetable_setup.dart';
 
-/// Opens the paste sheet for [profileId]. Structured timetable text opens the preview.
+/// Opens the paste sheet for [profileId]. Structured timetable text opens the guided
+/// setup with it (issue #388).
 Future<void> showTimetablePasteSheet(
   BuildContext context,
   WidgetRef ref, {
   String? profileId,
 }) async {
   if (!await ensureGuardian(context, ref) || !context.mounted) return;
-  await showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    showDragHandle: true,
-    builder: (_) => TimetablePasteSheet(profileId: profileId),
+  final import = await pasteTimetable(context);
+  if (import == null || !context.mounted) return;
+  await openTimetableSetup(
+    context,
+    ref,
+    childId: profileId,
+    import: import,
+    checked: true,
   );
 }
 
-class TimetablePasteSheet extends StatefulWidget {
-  const TimetablePasteSheet({this.profileId, super.key});
+/// The paste sheet: the timetable read from the text, or null when it was closed.
+Future<TimetableImport?> pasteTimetable(BuildContext context) =>
+    showModalBottomSheet<TimetableImport>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (_) => const TimetablePasteSheet(),
+    );
 
-  final String? profileId;
+class TimetablePasteSheet extends StatefulWidget {
+  const TimetablePasteSheet({super.key});
 
   @override
   State<TimetablePasteSheet> createState() => _TimetablePasteSheetState();
@@ -63,13 +70,7 @@ class _TimetablePasteSheetState extends State<TimetablePasteSheet> {
       );
       return;
     }
-    Navigator.of(context).pop();
-    unawaited(
-      context.push(
-        Routes.timetableImport,
-        extra: TimetableImportArgs(import: import, profileId: widget.profileId),
-      ),
-    );
+    Navigator.of(context).pop(import);
   }
 
   @override

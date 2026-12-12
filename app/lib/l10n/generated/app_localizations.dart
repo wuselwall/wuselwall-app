@@ -17224,6 +17224,504 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This function is switched off for your family.'**
   String get errModuleOff;
+
+  /// No description provided for @schoolSetupWizardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up a timetable'**
+  String get schoolSetupWizardTitle;
+
+  /// No description provided for @schoolSetupWizardCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the school or kindergarten with its times and the first timetable in one go, by hand or from a photo.'**
+  String get schoolSetupWizardCardBody;
+
+  /// No description provided for @schoolSetupStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String schoolSetupStep(int current, int total);
+
+  /// No description provided for @schoolSetupBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get schoolSetupBack;
+
+  /// No description provided for @schoolSetupNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get schoolSetupNext;
+
+  /// No description provided for @schoolSetupLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the setup'**
+  String get schoolSetupLeave;
+
+  /// No description provided for @schoolSetupLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard the setup?'**
+  String get schoolSetupLeaveTitle;
+
+  /// No description provided for @schoolSetupLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is saved yet. What you entered here will be lost.'**
+  String get schoolSetupLeaveBody;
+
+  /// No description provided for @schoolSetupLeaveStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get schoolSetupLeaveStay;
+
+  /// No description provided for @schoolSetupWhoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who and where'**
+  String get schoolSetupWhoTitle;
+
+  /// No description provided for @schoolSetupWhichSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'School or kindergarten'**
+  String get schoolSetupWhichSchool;
+
+  /// No description provided for @schoolSetupOwnTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Each school and each kindergarten has its own times.'**
+  String get schoolSetupOwnTimes;
+
+  /// No description provided for @schoolSetupOtherSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Another school or kindergarten'**
+  String get schoolSetupOtherSchool;
+
+  /// No description provided for @schoolSetupNewSchoolName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get schoolSetupNewSchoolName;
+
+  /// No description provided for @schoolSetupNewSchoolHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Sunflower Kindergarten'**
+  String get schoolSetupNewSchoolHint;
+
+  /// No description provided for @schoolSetupNewSchoolNote.
+  ///
+  /// In en, this message translates to:
+  /// **'It is created when you apply the timetable.'**
+  String get schoolSetupNewSchoolNote;
+
+  /// No description provided for @schoolSetupHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you enter it?'**
+  String get schoolSetupHowTitle;
+
+  /// No description provided for @schoolSetupHowHand.
+  ///
+  /// In en, this message translates to:
+  /// **'By hand'**
+  String get schoolSetupHowHand;
+
+  /// No description provided for @schoolSetupHowHandHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'You set the times now and fill in the lessons afterwards.'**
+  String get schoolSetupHowHandHelp;
+
+  /// No description provided for @schoolSetupHowPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo or PDF'**
+  String get schoolSetupHowPhoto;
+
+  /// No description provided for @schoolSetupHowPhotoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your server reads the sheet. You check every time and subject before anything is saved.'**
+  String get schoolSetupHowPhotoHelp;
+
+  /// No description provided for @schoolSetupHowTextHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A timetable as text in the WuselWall format, for example from an assistant.'**
+  String get schoolSetupHowTextHelp;
+
+  /// No description provided for @schoolSetupSlotsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The times of the day'**
+  String get schoolSetupSlotsTitle;
+
+  /// No description provided for @schoolSetupSlotsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Times are the parts of the school day: lessons, breaks and named times such as arrival, which are not lessons.'**
+  String get schoolSetupSlotsIntro;
+
+  /// No description provided for @schoolSetupSlotsFromSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'These times come from the sheet.'**
+  String get schoolSetupSlotsFromSheet;
+
+  /// No description provided for @schoolSetupSlotsFromSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'These are the times of {school}.'**
+  String schoolSetupSlotsFromSchool(String school);
+
+  /// No description provided for @schoolSetupSlotsFromTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'These are usual times to start from.'**
+  String get schoolSetupSlotsFromTemplate;
+
+  /// No description provided for @schoolSetupSlotsShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes apply to every child at {school}.'**
+  String schoolSetupSlotsShared(String school);
+
+  /// No description provided for @schoolSetupSlotsFine.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks right'**
+  String get schoolSetupSlotsFine;
+
+  /// No description provided for @schoolSetupSlotsWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Go through them one by one'**
+  String get schoolSetupSlotsWalk;
+
+  /// No description provided for @schoolSetupSlotPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Time {current} of {total}'**
+  String schoolSetupSlotPosition(int current, int total);
+
+  /// No description provided for @schoolSetupKindLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson'**
+  String get schoolSetupKindLesson;
+
+  /// No description provided for @schoolSetupKindLessonHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted, with a subject'**
+  String get schoolSetupKindLessonHelp;
+
+  /// No description provided for @schoolSetupKindBreakHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Between lessons'**
+  String get schoolSetupKindBreakHelp;
+
+  /// No description provided for @schoolSetupKindNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Named time'**
+  String get schoolSetupKindNamed;
+
+  /// No description provided for @schoolSetupKindNamedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Such as arrival: no lesson, no subject'**
+  String get schoolSetupKindNamedHelp;
+
+  /// No description provided for @schoolSetupKind.
+  ///
+  /// In en, this message translates to:
+  /// **'What is this time?'**
+  String get schoolSetupKind;
+
+  /// No description provided for @schoolSlotArrival.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrival'**
+  String get schoolSlotArrival;
+
+  /// No description provided for @schoolSlotPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick-up'**
+  String get schoolSlotPickup;
+
+  /// No description provided for @schoolSlotDropOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop-off window'**
+  String get schoolSlotDropOff;
+
+  /// No description provided for @schoolSlotLunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunch club'**
+  String get schoolSlotLunch;
+
+  /// No description provided for @schoolSetupSlotDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies on'**
+  String get schoolSetupSlotDays;
+
+  /// No description provided for @schoolSetupSlotRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this time'**
+  String get schoolSetupSlotRemove;
+
+  /// No description provided for @schoolSetupSlotAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another time'**
+  String get schoolSetupSlotAdd;
+
+  /// No description provided for @schoolSetupSlotOverlap.
+  ///
+  /// In en, this message translates to:
+  /// **'Overlaps with {slot}.'**
+  String schoolSetupSlotOverlap(String slot);
+
+  /// No description provided for @schoolSetupSlotNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this time a name.'**
+  String get schoolSetupSlotNoName;
+
+  /// No description provided for @schoolSetupSlotUnnamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Named time without a name'**
+  String get schoolSetupSlotUnnamed;
+
+  /// No description provided for @schoolSetupSlotOverviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole day'**
+  String get schoolSetupSlotOverviewTitle;
+
+  /// No description provided for @schoolSetupSlotOverviewHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a time to change it.'**
+  String get schoolSetupSlotOverviewHelp;
+
+  /// No description provided for @schoolSetupFixSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the marked times right first.'**
+  String get schoolSetupFixSlots;
+
+  /// No description provided for @schoolSetupImpactMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 lesson of {name} moves with its time.} other{{count} lessons of {name} move with their time.}}'**
+  String schoolSetupImpactMoved(int count, String name);
+
+  /// No description provided for @schoolSetupImpactLost.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 lesson of {name} loses its time.} other{{count} lessons of {name} lose their time.}}'**
+  String schoolSetupImpactLost(int count, String name);
+
+  /// No description provided for @schoolSetupSubjectPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject {current} of {total}'**
+  String schoolSetupSubjectPosition(int current, int total);
+
+  /// No description provided for @schoolSetupSubjectsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New subjects'**
+  String get schoolSetupSubjectsTitle;
+
+  /// No description provided for @schoolSetupSubjectWord.
+  ///
+  /// In en, this message translates to:
+  /// **'On the sheet: “{word}”'**
+  String schoolSetupSubjectWord(String word);
+
+  /// No description provided for @schoolSetupSubjectPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} {period}'**
+  String schoolSetupSubjectPlace(String day, int period);
+
+  /// No description provided for @schoolSetupSubjectCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Once on the sheet} other{{count} times on the sheet}}'**
+  String schoolSetupSubjectCount(int count);
+
+  /// No description provided for @schoolSetupSubjectGenericHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The sheet marks lessons with “{word}” without naming a subject. Give them a name.'**
+  String schoolSetupSubjectGenericHelp(String word);
+
+  /// No description provided for @schoolSetupGenericSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons'**
+  String get schoolSetupGenericSubject;
+
+  /// No description provided for @schoolSetupSubjectCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create as a new subject'**
+  String get schoolSetupSubjectCreate;
+
+  /// No description provided for @schoolSetupSubjectSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as an existing subject'**
+  String get schoolSetupSubjectSame;
+
+  /// No description provided for @schoolSetupSubjectSameHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'WuselWall remembers the sheet’s word for it.'**
+  String get schoolSetupSubjectSameHelp;
+
+  /// No description provided for @schoolSetupSubjectSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave out'**
+  String get schoolSetupSubjectSkip;
+
+  /// No description provided for @schoolSetupSubjectSkipHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Its lessons are not taken.'**
+  String get schoolSetupSubjectSkipHelp;
+
+  /// No description provided for @schoolSetupSubjectsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Take all as they are'**
+  String get schoolSetupSubjectsAll;
+
+  /// No description provided for @schoolSetupOverviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and apply'**
+  String get schoolSetupOverviewTitle;
+
+  /// No description provided for @schoolSetupChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Child: {name}'**
+  String schoolSetupChild(String name);
+
+  /// No description provided for @schoolSetupSchoolNew.
+  ///
+  /// In en, this message translates to:
+  /// **'School: {name} (will be created)'**
+  String schoolSetupSchoolNew(String name);
+
+  /// No description provided for @schoolSetupEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get schoolSetupEdit;
+
+  /// No description provided for @schoolSetupEditSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Change: {section}'**
+  String schoolSetupEditSection(String section);
+
+  /// No description provided for @schoolSetupSubjectMapped.
+  ///
+  /// In en, this message translates to:
+  /// **'“{word}” is {subject}'**
+  String schoolSetupSubjectMapped(String word, String subject);
+
+  /// No description provided for @schoolSetupSubjectsLeftOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Left out: {names}'**
+  String schoolSetupSubjectsLeftOut(String names);
+
+  /// No description provided for @schoolSetupNothingToApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Every subject is left out, so there is nothing to apply.'**
+  String get schoolSetupNothingToApply;
+
+  /// No description provided for @schoolSetupByHandNext.
+  ///
+  /// In en, this message translates to:
+  /// **'After applying, you fill in the lessons in the timetable.'**
+  String get schoolSetupByHandNext;
+
+  /// No description provided for @schoolSetupWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get schoolSetupWriting;
+
+  /// No description provided for @schoolSetupFailedSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'The school could not be created.'**
+  String get schoolSetupFailedSchool;
+
+  /// No description provided for @schoolSetupFailedTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'The school year could not be created.'**
+  String get schoolSetupFailedTerm;
+
+  /// No description provided for @schoolSetupFailedSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'The times could not be saved.'**
+  String get schoolSetupFailedSlots;
+
+  /// No description provided for @schoolSetupFailedOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'The other timetables at this school could not be updated.'**
+  String get schoolSetupFailedOthers;
+
+  /// No description provided for @schoolSetupFailedSubjects.
+  ///
+  /// In en, this message translates to:
+  /// **'The subjects could not be saved.'**
+  String get schoolSetupFailedSubjects;
+
+  /// No description provided for @schoolSetupFailedTimetable.
+  ///
+  /// In en, this message translates to:
+  /// **'The timetable could not be created.'**
+  String get schoolSetupFailedTimetable;
+
+  /// No description provided for @schoolSetupFailedLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'The lessons could not be saved.'**
+  String get schoolSetupFailedLessons;
+
+  /// No description provided for @schoolSetupFailedKept.
+  ///
+  /// In en, this message translates to:
+  /// **'What was saved stays. Try again to finish.'**
+  String get schoolSetupFailedKept;
 }
 
 class _AppLocalizationsDelegate

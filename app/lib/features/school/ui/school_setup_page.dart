@@ -24,7 +24,7 @@ import 'package:wuselwall/features/school/application/school_providers.dart';
 import 'package:wuselwall/features/school/data/school_repository.dart';
 import 'package:wuselwall/features/school/domain/school_models.dart';
 import 'package:wuselwall/features/school/domain/slots.dart';
-import 'package:wuselwall/features/school/ui/open_timetable_editor.dart';
+import 'package:wuselwall/features/school/ui/open_timetable_setup.dart';
 import 'package:wuselwall/features/school/ui/school_icons.dart';
 import 'package:wuselwall/features/school/ui/timetable_import_menu.dart';
 import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
@@ -254,12 +254,13 @@ class _NextSteps extends ConsumerWidget {
                       key: ValueKey('next-step-${k.id}'),
                       leading: const Icon(Icons.edit_calendar_outlined),
                       title: Text(l10n.schoolNextStepEnter(k.displayName)),
-                      onTap: () => openTimetableEditor(
+                      // The guided setup, at this school: the times, then the
+                      // editor for the lessons (issue #388).
+                      onTap: () => openTimetableSetup(
                         context,
                         ref,
-                        data: data,
-                        profileId: k.id,
-                        monday: today,
+                        childId: k.id,
+                        schoolId: school.id,
                       ),
                     ),
                   ),

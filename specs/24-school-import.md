@@ -108,29 +108,48 @@ extend bell times, pick a tint), `app.proposal_check` (shape on the server),
 
 ## The preview
 
-`TimetableImportPage`, reached from the paste sheet, a proposal card or the scan, guardian
-only (the server refuses the writes of anyone else):
+Since issue #388 the preview is the last step of a guided setup, `TimetableSetupPage`
+(`/school/timetable-setup`, guardian only; the server refuses the writes of anyone else). It
+is opened by the paste sheet and the scan with their result, by the setup page's next steps,
+the Stundenplan section and Today's getting-started card, and by the editor's school question
+("Andere Schule oder Kindergarten"). Its state is `TimetableSetupDraft`, held by
+`timetableSetupProvider`; nothing is written before *Übernehmen*. One step per screen, with
+Back and Next in the same place:
 
-- the child (preselected when the payload names one, else the first) and the school (when
-  there are several, matched by name first);
-- the term the import lands in: the one covering the week on screen, else the proposed
-  school year, marked "(wird angelegt)";
-- the count, the class, the cycle, and a line when an existing timetable will be replaced;
-- the grid as it will be saved: each period with its clock span, each subject's short name
-  with its name underneath (on a phone the cells are too narrow, a long press shows it), new
-  subjects in bold, dropped ones struck through;
-- the subjects that will be created, with a switch to leave them (and their lessons) out;
-- the care rows;
-- every warning: lessons whose time matched no bell time (dropped), periods beyond the bell
-  times (the bell times are extended, 45 minutes after a 5-minute break, or from the sheet's
-  own times), a sheet whose bell times differ from the school's (the school's stay), a sheet
-  naming another school, and from a scan the text pieces that fit no cell.
+1. **Who and where**: the child (preselected when the entry point or the payload names one)
+   and the school, one of the household's or a new one named here (each school or
+   kindergarten has its own times; the school is created only by the write).
+2. **How**: by hand, photo or PDF (the scan, where the server offers it), or pasted text.
+   Skipped when the setup was opened with a sheet.
+3. **Times**: where the proposed slots came from (the sheet, the school, or a usual day),
+   shown compactly with *Passt so*; *Einzeln durchgehen* walks one slot per screen in time
+   order: a lesson, a break or a named time (arrival, pick-up; not counted, no subject, on
+   chosen weekdays), its times on the time wheel, its computed title and its problem.
+4. **The day**: every slot in time order; a problem holds Next. For an existing school it
+   says that the times apply to every child there, and which other children's lessons move
+   or are lost.
+5. **New subjects**, one per screen (imports only): the word as the sheet has it and where,
+   short name, name and colour, and *create*, *the same as* an existing subject (preselected
+   from the like-word; the word is remembered as an alias) or *leave out* (its lessons are
+   dropped). A sheet's "X" (lessons without a named subject) is proposed as "Unterricht".
+6. **Overview**, each part with a way back to its step:
+   - the child, the school ("wird angelegt"), and the term the import lands in (the one
+     covering the week on screen, else the proposed school year, marked "(wird angelegt)");
+   - the count, the class, the cycle, and a line when an existing timetable will be replaced;
+   - the grid as it will be saved, rows in time order: each slot with its clock span or its
+     name, each subject's short name with its name underneath (on a phone the cells are too
+     narrow, a long press shows it), new subjects in bold, dropped ones struck through;
+   - the subjects created, taken as existing ones and left out; the care rows;
+   - every warning: lessons whose time matched no slot (dropped), a sheet naming another
+     school, from a scan the text pieces that fit no cell, and the other children's lessons
+     the new times move or lose.
 
-*Übernehmen* then writes, in this order and each through the existing school functions with
-the guardian's own actor: the term when missing, the extended bell times, the new subjects,
-the timetable's metadata, the whole grid, and the proposal's verdict when there was one. A
-failure stops at that step and says so; what was written (a subject, a term) is ordinary data.
-*Verwerfen* rejects a proposal without a look.
+*Übernehmen* then writes through `TimetableSetupWriter`, each step through the existing
+school functions with the guardian's own actor: the new school, the term when missing, the
+slots, the other children's lessons where the slots moved, the new subjects, the timetable's
+metadata and the whole grid. A failure stops at that step, names it, and *Erneut versuchen*
+continues from what was already written. By hand, the editor opens for the lessons; an
+import returns to where the setup was opened.
 
 ## Paste: the assistant the family already has
 

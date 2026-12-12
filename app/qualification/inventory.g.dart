@@ -31,7 +31,7 @@ import 'package:wuselwall/features/reminders/ui/reminders_page.dart';
 import 'package:wuselwall/features/school/ui/schedule_section.dart';
 import 'package:wuselwall/features/school/ui/school_setup_page.dart';
 import 'package:wuselwall/features/school/ui/timetable_editor_page.dart';
-import 'package:wuselwall/features/school/ui/timetable_import_page.dart';
+import 'package:wuselwall/features/school/ui/timetable_setup_page.dart';
 import 'package:wuselwall/features/search/ui/search_page.dart';
 import 'package:wuselwall/features/services/ui/services_page.dart';
 import 'package:wuselwall/features/settings/ui/family_members_page.dart';
@@ -125,7 +125,7 @@ bool isQualificationDestination(Widget widget, String name) => switch (name) {
   'SplashPage' => widget is SplashPage,
   'TasksBody' => widget is TasksBody,
   'TimetableEditorPage' => widget is TimetableEditorPage,
-  'TimetableImportPage' => widget is TimetableImportPage,
+  'TimetableSetupPage' => widget is TimetableSetupPage,
   'TodayPage' => widget is TodayPage,
   'TripComparePage' => widget is TripComparePage,
   'TripDiscoverPage' => widget is TripDiscoverPage,
@@ -180,7 +180,7 @@ const qualificationFixtureRoutes = <String, String>{
   'recipe-view': '/meals/recipes/view',
   'school-setup': '/school/setup',
   'timetable-edit': '/school/timetable',
-  'timetable-import': '/school/import',
+  'timetable-setup': '/school/timetable-setup',
   'feed-tokens': '/settings/feeds',
   'external-calendars': '/settings/calendars',
   'external-calendar-create': '/settings/calendars/new',

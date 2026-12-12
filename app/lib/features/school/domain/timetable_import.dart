@@ -599,15 +599,16 @@ String? _hmOrNull(TimeOfDay? t) => t == null ? null : _hm(t);
 // ── resolution against the household ─────────────────────────────────────────────
 
 /// The marks a sheet uses for "general teaching" instead of a subject's name: a cross, a
-/// tick, a dot. The preview proposes a name of its own for such a subject.
+/// tick (U+2713, U+2714, U+2715, U+2717, U+2718 escaped below), a dot. The preview proposes
+/// a name of its own for such a subject.
 bool isGenericSubjectMark(String word) => const {
   'x',
   '×',
-  '✗',
-  '✕',
-  '✘',
-  '✓',
-  '✔',
+  '\u2717',
+  '\u2715',
+  '\u2718',
+  '\u2713',
+  '\u2714',
   '•',
 }.contains(word.trim().toLowerCase());
 
