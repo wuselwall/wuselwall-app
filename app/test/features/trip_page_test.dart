@@ -217,6 +217,7 @@ Future<ProviderContainer> _open(
   FakeServicesRepository? services,
   Size size = const Size(360, 800),
   List<Override> extra = const [],
+  DateTime? now,
 }) async {
   final container = await pumpApp(
     t,
@@ -226,7 +227,7 @@ Future<ProviderContainer> _open(
         identity: FakeIdentityRepository(current: device()),
         trips: trips,
         services: services,
-        now: _now,
+        now: now ?? _now,
       ),
       ...extra,
     ],
@@ -240,6 +241,42 @@ Future<void> _tap(WidgetTester t, Finder finder) async {
   await t.ensureVisible(finder);
   await t.pumpAndSettle();
   await t.tap(finder);
+  await t.pumpAndSettle();
+}
+
+/// Opens an idea and its date picker with the app clock set to [now]; returns the fake repo.
+Future<FakeTripsRepository> _openIdeaDatePicker(
+  WidgetTester t,
+  DateTime now,
+) async {
+  final trips = FakeTripsRepository(trips: [_idea]);
+  await _open(t, 'idea', trips: trips, size: const Size(1000, 800), now: now);
+  await _tap(t, find.byKey(const ValueKey('trip-enter-dates')));
+  await t.pumpAndSettle();
+  final dialog = t.widget<DateRangePickerDialog>(
+    find.byType(DateRangePickerDialog),
+  );
+  expect(dialog.currentDate, DateTime(now.year, now.month, now.day));
+  return trips;
+}
+
+Future<void> _pickDay(WidgetTester t, int day, {int occurrence = 0}) async {
+  final finder = find
+      .descendant(
+        of: find.byType(DateRangePickerDialog),
+        matching: find.text('$day'),
+      )
+      .at(occurrence);
+  await t.ensureVisible(finder);
+  await t.tap(finder);
+  await t.pumpAndSettle();
+}
+
+Future<void> _saveDates(WidgetTester t) async {
+  final save = MaterialLocalizations.of(t.element(find.byType(Scaffold).last))
+      .saveButtonLabel;
+  await t.tap(find.text(save));
+  await t.pumpAndSettle();
   await t.pumpAndSettle();
 }
 
@@ -308,6 +345,50 @@ void main() {
       expect(saved.stage, TripStage.planned);
       // The page now shows the dates and the step that fits.
       expect(find.byKey(const ValueKey('trip-fix')), findsOneWidget);
+    });
+
+    // The picker opens on the app clock, not the test machine's month.
+    testWidgets('the date picker opens on November of the app clock', (
+      t,
+    ) async {
+      final trips = await _openIdeaDatePicker(
+        t,
+        DateTime(2026, 11, 15, 10, 30),
+      );
+      await _pickDay(t, 20);
+      await _pickDay(t, 25);
+      await _saveDates(t);
+      expect(trips.savedTrips.single.startsOn, DateTime(2026, 11, 20));
+      expect(trips.savedTrips.single.endsOn, DateTime(2026, 11, 25));
+      expect(trips.savedTrips.single.stage, TripStage.planned);
+    });
+
+    testWidgets('the date picker opens on December of the app clock', (
+      t,
+    ) async {
+      final trips = await _openIdeaDatePicker(t, DateTime(2026, 12, 12, 9));
+      await _pickDay(t, 20);
+      await _pickDay(t, 25);
+      await _saveDates(t);
+      expect(trips.savedTrips.single.startsOn, DateTime(2026, 12, 20));
+      expect(trips.savedTrips.single.endsOn, DateTime(2026, 12, 25));
+      expect(trips.savedTrips.single.stage, TripStage.planned);
+    });
+
+    testWidgets('the date picker stays on December at the year boundary', (
+      t,
+    ) async {
+      final trips = await _openIdeaDatePicker(
+        t,
+        DateTime(2026, 12, 31, 23, 30),
+      );
+      // The picker lists the months in one scroll: 31 December, then 2 January (the second "2").
+      await _pickDay(t, 31);
+      await _pickDay(t, 2, occurrence: 1);
+      await _saveDates(t);
+      expect(trips.savedTrips.single.startsOn, DateTime(2026, 12, 31));
+      expect(trips.savedTrips.single.endsOn, DateTime(2027, 1, 2));
+      expect(trips.savedTrips.single.stage, TripStage.planned);
     });
 
     testWidgets('a planned trip is decided with "Das machen wir"', (t) async {
