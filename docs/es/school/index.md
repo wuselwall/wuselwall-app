@@ -8,7 +8,7 @@ Si vuestra familia no necesita horario, una madre o un padre lo desactiva en [Aj
 
 ## Configurar el colegio {#setting-up}
 
-La primera vez toca **Configurar el horario escolar**: en la vista del horario, en la tarjeta de Hoy o en **Siguientes pasos** de la página del colegio. La configuración te guía en pasos pequeños, uno por pantalla. Arriba ves cómo vas (**Paso 2 de 5**), y **Atrás** y **Siguiente** quedan siempre en el mismo sitio, abajo. No se guarda nada hasta el final, con **Aplicar**. La cruz de arriba a la izquierda cierra la configuración; tras una pregunta, se pierde todo lo que has introducido y no se guarda nada.
+La primera vez toca **Configurar el horario escolar**: en la vista del horario, en la tarjeta de Hoy o en **Siguientes pasos** de la página del colegio. La configuración te guía en pasos pequeños, uno por pantalla. Arriba ves cómo vas (**Paso 3 de 5**; mientras no se sabe si hay asignaturas nuevas, solo pone **Paso 2**), y **Atrás** y **Siguiente** quedan siempre en el mismo sitio, abajo. No se guarda nada hasta el final, con **Aplicar**. La cruz de arriba a la izquierda cierra la configuración; tras una pregunta, se pierde todo lo que has introducido y no se guarda nada.
 
 ### 1. Quién y dónde
 
@@ -18,11 +18,11 @@ Primero eliges el **niño** y el **colegio o la escuela infantil**. Si vuestra f
 
 Cada colegio y cada escuela infantil tiene su propio horario. Si un niño va a la escuela infantil, añádela como un colegio aparte.
 
-### 2. ¿Cómo lo introduces?
+### 2. ¿Cómo introduces el horario?
 
 Eliges **A mano**, **Foto o PDF** o **Pegar como texto**. Con **A mano** fijas ahora los horarios y después rellenas las clases. Los otros dos caminos leen el horario de la hoja, ver [Importar un horario](#reading-in); la configuración llega entonces ya rellena con la hoja y se salta este paso. **Foto o PDF** aparece en gris mientras vuestro servidor aún no lee fotos.
 
-<Shot name="timetable-setup-how" alt="¿Cómo lo introduces? A mano, Foto o PDF, Pegar como texto" />
+<Shot name="timetable-setup-how" alt="¿Cómo introduces el horario? A mano, Foto o PDF, Pegar como texto" />
 
 ### 3. Los horarios del día
 
@@ -35,15 +35,15 @@ Todos los niños de un colegio comparten estos horarios. Si los cambias, vale pa
 - **Está bien** acepta la propuesta y muestra el día completo.
 - **Revisarlos uno por uno** muestra cada horario en su propia pantalla, de más temprano a más tarde.
 
-En cada horario, la configuración pregunta **¿Qué es este horario?**:
+En cada horario fijas primero el **Inicio** y el **Fin**, y luego la configuración pregunta **¿Qué es este horario?**:
 
 - **Clase**: se cuenta, con asignatura. La primera clase del día es la **Clase 1**, y así sucesivamente.
-- **Recreo**: entre las clases.
+- **Recreo**: entre las clases. Puede llevar un **Nombre**, por ejemplo «Almuerzo»; sin nombre se llama «Recreo».
 - **Franja con nombre**: como la llegada, ni clase ni asignatura. Le pones un **Nombre** (sugerencias: **Llegada**, **Salida**, **Entrada flexible**, **Comedor**) y eliges en **Se aplica el** los días de la semana en que ocurre. Así el miércoles puede no tener salida, o tener una propia.
 
 <Shot name="timetable-setup-slot-named" alt="Una franja con nombre en su propia pantalla: Llegada, los días de la semana, inicio y fin" />
 
-También fijas el **Inicio** y el **Fin**. **Quitar este horario** lo elimina y **Añadir otro horario** añade uno nuevo. Si dos horarios se solapan, quedan marcados, y en **El día completo** solo se puede seguir cuando está corregido (dos franjas con nombre sin ningún día en común pueden solaparse). Un colegio tiene como máximo 15 clases y franjas con nombre juntas, y 15 recreos.
+**Quitar este horario** lo elimina y **Añadir otro horario** añade uno nuevo. Si dos horarios se solapan, quedan marcados, y en **El día completo** solo se puede seguir cuando está corregido (dos franjas con nombre sin ningún día en común pueden solaparse). Un colegio tiene como máximo 15 clases y franjas con nombre juntas, y 15 recreos.
 
 Por último, **El día completo** muestra cada horario ordenado por hora. Toca una fila para cambiarla.
 
@@ -131,7 +131,7 @@ Elige ritmo semanal o semanas A/B, que se rellenan por separado. Añade cuidado 
 
 ## Importar un horario {#reading-in}
 
-En vez de teclear cada clase, puedes hacer que se lea la hoja. Hay dos caminos, con **Importar…** encima del horario o, en la configuración, en **¿Cómo lo introduces?**. Todos llevan a la misma [configuración](#setting-up), ya rellena con la hoja, y solo **Aplicar** escribe algo. En el móvil, los dos caminos están directamente en el menú de los tres puntos encima del horario.
+En vez de teclear cada clase, puedes hacer que se lea la hoja. Hay dos caminos, con **Importar…** encima del horario o, en la configuración, en **¿Cómo introduces el horario?**. Todos llevan a la misma [configuración](#setting-up), ya rellena con la hoja, y solo **Aplicar** escribe algo. En el móvil, los dos caminos están directamente en el menú de los tres puntos encima del horario.
 
 ### Desde texto estructurado
 

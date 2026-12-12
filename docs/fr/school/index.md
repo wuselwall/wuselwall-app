@@ -8,7 +8,7 @@ Si votre famille n’a pas besoin d’emploi du temps, un parent le désactive s
 
 ## Configurer l’école {#setting-up}
 
-La première fois, touche **Configurer l’emploi du temps** : dans la vue de l’emploi du temps, dans la carte d’Aujourd’hui ou sous **Prochaines étapes** sur la page de l’école. La configuration te guide par petites étapes, une par écran. En haut, tu vois où tu en es (**Étape 2 sur 5**), et **Retour** et **Suivant** restent toujours au même endroit, en bas. Rien n’est enregistré avant la toute fin, avec **Appliquer**. La croix en haut à gauche quitte la configuration ; après une question, tout ce que tu as saisi est perdu et rien n’est enregistré.
+La première fois, touche **Configurer l’emploi du temps** : dans la vue de l’emploi du temps, dans la carte d’Aujourd’hui ou sous **Prochaines étapes** sur la page de l’école. La configuration te guide par petites étapes, une par écran. En haut, tu vois où tu en es (**Étape 3 sur 5** ; tant qu’on ne sait pas s’il y a de nouvelles matières, seul **Étape 2** s’affiche), et **Retour** et **Suivant** restent toujours au même endroit, en bas. Rien n’est enregistré avant la toute fin, avec **Appliquer**. La croix en haut à gauche quitte la configuration ; après une question, tout ce que tu as saisi est perdu et rien n’est enregistré.
 
 ### 1. Qui et où
 
@@ -18,11 +18,11 @@ Tu choisis d’abord l’**enfant** et l’**école ou la maternelle**. Si votre
 
 Chaque école et chaque maternelle a ses propres horaires. Si un enfant va à la maternelle, ajoute-la donc comme une école à part.
 
-### 2. Comment le saisir ?
+### 2. Comment saisis-tu l’emploi du temps ?
 
 Tu choisis **À la main**, **Photo ou PDF** ou **Coller du texte**. Avec **À la main**, tu définis maintenant les horaires, puis tu remplis les cours. Les deux autres façons lisent l’emploi du temps sur la feuille, voir [Importer un emploi du temps](#reading-in) ; la configuration arrive alors déjà remplie avec la feuille et saute cette étape. **Photo ou PDF** est grisé tant que votre serveur ne lit pas encore les photos.
 
-<Shot name="timetable-setup-how" alt="Comment le saisir ? À la main, Photo ou PDF, Coller du texte" />
+<Shot name="timetable-setup-how" alt="Comment saisis-tu l’emploi du temps ? À la main, Photo ou PDF, Coller du texte" />
 
 ### 3. Les horaires de la journée
 
@@ -35,15 +35,15 @@ Tous les enfants d’une école partagent ces horaires. Si tu les changes, cela 
 - **C’est bon** reprend la proposition et montre toute la journée.
 - **Les passer en revue un par un** montre chaque horaire sur son propre écran, du plus tôt au plus tard.
 
-Pour chaque horaire, la configuration demande **Qu’est-ce que cet horaire ?** :
+Pour chaque horaire, tu règles d’abord **Début** et **Fin**, puis la configuration demande **Qu’est-ce que cet horaire ?** :
 
 - **Cours** : compté, avec une matière. Le premier cours de la journée est le **Cours 1**, et ainsi de suite.
-- **Pause** : entre les cours.
+- **Pause** : entre les cours. Elle peut avoir un **nom**, par exemple « Collation » ; sans nom, elle s’appelle « Pause ».
 - **Créneau nommé** : comme l’accueil, ni cours ni matière. Tu lui donnes un **Nom** (suggestions : **Accueil**, **Sortie**, **Accueil échelonné**, **Cantine**) et tu choisis sous **S’applique le** les jours de la semaine où il a lieu. Le mercredi peut ainsi n’avoir pas de sortie, ou en avoir une à lui.
 
 <Shot name="timetable-setup-slot-named" alt="Un créneau nommé sur son propre écran : Accueil, les jours de la semaine, début et fin" />
 
-Tu règles aussi **Début** et **Fin**. **Supprimer cet horaire** l’enlève, **Ajouter un autre horaire** en ajoute un. Si deux horaires se chevauchent, ils sont signalés, et sur **Toute la journée** on ne peut continuer qu’une fois que c’est corrigé (deux créneaux nommés sans jour commun peuvent se chevaucher). Une école compte au plus 15 cours et créneaux nommés ensemble, et 15 pauses.
+**Supprimer cet horaire** l’enlève, **Ajouter un autre horaire** en ajoute un. Si deux horaires se chevauchent, ils sont signalés, et sur **Toute la journée** on ne peut continuer qu’une fois que c’est corrigé (deux créneaux nommés sans jour commun peuvent se chevaucher). Une école compte au plus 15 cours et créneaux nommés ensemble, et 15 pauses.
 
 Enfin, **Toute la journée** montre chaque horaire trié par heure. Touche une ligne pour la modifier.
 
@@ -131,7 +131,7 @@ Choisissez un rythme hebdomadaire ou des semaines A/B, saisies séparément. Ajo
 
 ## Importer un emploi du temps {#reading-in}
 
-Au lieu de taper chaque cours, tu peux faire lire la feuille. Il y a deux façons, avec **Importer…** au-dessus de l’emploi du temps ou, dans la configuration, sous **Comment le saisir ?**. Toutes mènent à la même [configuration](#setting-up), déjà remplie avec la feuille, et seul **Appliquer** écrit quelque chose. Sur un téléphone, les deux façons sont directement dans le menu aux trois points au-dessus de l’emploi du temps.
+Au lieu de taper chaque cours, tu peux faire lire la feuille. Il y a deux façons, avec **Importer…** au-dessus de l’emploi du temps ou, dans la configuration, sous **Comment saisis-tu l’emploi du temps ?**. Toutes mènent à la même [configuration](#setting-up), déjà remplie avec la feuille, et seul **Appliquer** écrit quelque chose. Sur un téléphone, les deux façons sont directement dans le menu aux trois points au-dessus de l’emploi du temps.
 
 ### Depuis du texte structuré
 

@@ -6593,7 +6593,7 @@
   "schoolSetupNewSchoolName": "Name",
   "schoolSetupNewSchoolHint": "e.g. Sunflower Kindergarten",
   "schoolSetupNewSchoolNote": "It is created when you apply the timetable.",
-  "schoolSetupHowTitle": "How do you enter it?",
+  "schoolSetupHowTitle": "How do you enter the timetable?",
   "schoolSetupHowHand": "By hand",
   "schoolSetupHowHandHelp": "You set the times now and fill in the lessons afterwards.",
   "schoolSetupHowPhoto": "Photo or PDF",
@@ -6789,5 +6789,52 @@
   "schoolSetupFailedSubjects": "The subjects could not be saved.",
   "schoolSetupFailedTimetable": "The timetable could not be created.",
   "schoolSetupFailedLessons": "The lessons could not be saved.",
-  "schoolSetupFailedKept": "What was saved stays. Try again to finish."
+  "schoolSetupFailedKept": "What was saved stays. Try again to finish.",
+  "schoolSetupStepOpen": "Step {current}",
+  "@schoolSetupStepOpen": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "schoolSetupSheetChild": "The sheet names {sheet}, but you are setting up the timetable for {chosen}.",
+  "@schoolSetupSheetChild": {
+    "placeholders": {
+      "sheet": {
+        "type": "String"
+      },
+      "chosen": {
+        "type": "String"
+      }
+    }
+  },
+  "schoolSetupSheetSchool": "The sheet names the school {sheet}, but you are setting up the timetable for {chosen}.",
+  "@schoolSetupSheetSchool": {
+    "placeholders": {
+      "sheet": {
+        "type": "String"
+      },
+      "chosen": {
+        "type": "String"
+      }
+    }
+  },
+  "schoolSetupBreakName": "Name (optional)",
+  "schoolSetupSubjectPick": "Choose a subject for “{word}” or decide otherwise.",
+  "@schoolSetupSubjectPick": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "schoolSetupSubjectsKnown": "Already known: {names}",
+  "@schoolSetupSubjectsKnown": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -4,7 +4,9 @@ import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/school/application/timetable_setup_controller.dart';
 import 'package:wuselwall/features/school/application/timetable_setup_writer.dart';
+import 'package:wuselwall/features/school/domain/school_models.dart';
 import 'package:wuselwall/features/school/domain/timetable_import.dart';
+import 'package:wuselwall/features/school/domain/timetable_setup.dart';
 import 'package:wuselwall/features/school/ui/timetable_preview_grid.dart';
 import 'package:wuselwall/features/school/ui/timetable_setup_parts.dart';
 import 'package:wuselwall/features/school/ui/timetable_setup_slots.dart';
@@ -14,6 +16,7 @@ import 'package:wuselwall/features/school/ui/timetable_setup_slots.dart';
 bool canApply(SetupView v) {
   if (!v.plan.canWrite) return false;
   if (!v.draft.isImport) return true;
+  if (v.plan.resolved.newSubjects.any((x) => x.pending)) return false;
   return v.plan.resolved.lessons.isNotEmpty || v.plan.resolved.care.isNotEmpty;
 }
 
@@ -74,6 +77,9 @@ class OverviewStep extends StatelessWidget {
         if (x.skip) x,
     ];
     final byId = {for (final x in v.data.subjects) x.id: x};
+    final known = import == null
+        ? const <({String word, SubjectRecord subject})>[]
+        : recognisedSubjects(resolved, import, v.data.subjects);
     // By hand the grid keeps the lessons the child already has.
     final cells = [
       ...resolved.lessons,
@@ -139,6 +145,23 @@ class OverviewStep extends StatelessWidget {
               subjects: v.data.subjects,
               newSubjects: subjects,
             ),
+            if (known.isNotEmpty) ...[
+              const SizedBox(height: Tokens.space2),
+              SetupNote(
+                key: const ValueKey('setup-overview-known'),
+                icon: Icons.link,
+                text: l10n.schoolSetupSubjectsKnown(
+                  known
+                      .map(
+                        (k) => l10n.schoolSetupSubjectMapped(
+                          k.word,
+                          k.subject.name,
+                        ),
+                      )
+                      .join('; '),
+                ),
+              ),
+            ],
           ],
         ),
         if (subjects.isNotEmpty)
@@ -228,12 +251,20 @@ class OverviewStep extends StatelessWidget {
             plan.replacedLessons,
           ),
         ),
+      ...sheetNotes(context, v),
+      // The school the sheet names is said by the notice above, in the same words.
       for (final w in plan.resolved.warnings)
-        SetupNote(text: _warning(l10n, w)),
+        if (w.kind != ImportWarningKind.schoolDiffers)
+          SetupNote(text: _warning(l10n, w)),
       if (v.draft.unplaced > 0)
         SetupNote(text: l10n.schoolScanWarnUnplaced(v.draft.unplaced)),
       if (v.draft.schoolId != null) ...impactNotes(context, v),
-      if (v.draft.isImport && !canApply(v))
+      for (final x in plan.resolved.newSubjects)
+        if (x.pending)
+          SetupNote(text: l10n.schoolSetupSubjectPick(x.word), error: true),
+      if (v.draft.isImport &&
+          !canApply(v) &&
+          !plan.resolved.newSubjects.any((x) => x.pending))
         SetupNote(text: l10n.schoolSetupNothingToApply, error: true),
     ];
     return notes;

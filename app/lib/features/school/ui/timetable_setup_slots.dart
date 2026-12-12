@@ -50,11 +50,13 @@ class SlotsIntroStep extends StatelessWidget {
             icon: Icons.groups_outlined,
           ),
         const SizedBox(height: Tokens.space2),
+        ...sheetNotes(context, v),
         Card(
           margin: EdgeInsets.zero,
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: Tokens.space2),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (final p in slotOrder(slots))
                   _SlotLine(
@@ -79,7 +81,9 @@ class SlotsIntroStep extends StatelessWidget {
   }
 }
 
-/// One read-only line of the day: the title, the times, and a named slot's days.
+/// One read-only line of the day, in columns that line up from one line to the next: the
+/// times (a fixed width, figures of one width), the title in bold, and under it a named
+/// slot's days. At enlarged text the times sit over the title instead of beside it.
 class _SlotLine extends StatelessWidget {
   const _SlotLine({required this.title, required this.slot, super.key});
 
@@ -89,32 +93,48 @@ class _SlotLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ink2 = context.ww.ink2;
+    final scale = MediaQuery.textScalerOf(context).scale(1);
+    final times = Text(
+      context.span(slot.starts, slot.ends),
+      style: TextStyle(
+        color: ink2,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      ),
+    );
+    final what = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: slot.isBreak
+              ? TextStyle(color: ink2)
+              : const TextStyle(fontWeight: FontWeight.w600),
+        ),
+        if (slot.isNamed)
+          Text(
+            weekdayList(context, slot.weekdays),
+            style: TextStyle(color: ink2),
+          ),
+      ],
+    );
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: Tokens.space4,
         vertical: Tokens.space1,
       ),
-      child: Wrap(
-        spacing: Tokens.space3,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          Text(
-            context.span(slot.starts, slot.ends),
-            style: TextStyle(color: ink2),
-          ),
-          Text(
-            title,
-            style: slot.isBreak
-                ? TextStyle(color: ink2)
-                : const TextStyle(fontWeight: FontWeight.w600),
-          ),
-          if (slot.isNamed)
-            Text(
-              weekdayList(context, slot.weekdays),
-              style: TextStyle(color: ink2),
+      child: scale > 1.3
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [times, what],
+            )
+          : Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(width: 104 * scale, child: times),
+                const SizedBox(width: Tokens.space3),
+                Expanded(child: what),
+              ],
             ),
-        ],
-      ),
     );
   }
 }
@@ -205,6 +225,34 @@ class _SlotStepState extends State<SlotStep> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // The times first: on a phone they are what a family comes to change, and
+        // the kind and the name follow below.
+        Row(
+          children: [
+            Expanded(
+              child: _TimeButton(
+                key: const ValueKey('setup-slot-start'),
+                label: l10n.schoolStart,
+                time: slot.starts,
+                onTap: () => _time(start: true),
+              ),
+            ),
+            const SizedBox(width: Tokens.space3),
+            Expanded(
+              child: _TimeButton(
+                key: const ValueKey('setup-slot-end'),
+                label: l10n.schoolEnd,
+                time: slot.ends,
+                onTap: () => _time(start: false),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: Tokens.space3),
+        for (final text in problems) SetupNote(text: text, error: true),
+        if (tooMany)
+          SetupNote(text: l10n.schoolSlotsTooMany(maxSlotIndex), error: true),
+        const SizedBox(height: Tokens.space2),
         Text(l10n.schoolSetupKind, style: theme.textTheme.titleMedium),
         const SizedBox(height: Tokens.space2),
         SetupChoiceTile(
@@ -231,6 +279,18 @@ class _SlotStepState extends State<SlotStep> {
           selected: slot.isNamed,
           onTap: () => _kind(SlotKind.named),
         ),
+        if (slot.isBreak) ...[
+          const SizedBox(height: Tokens.space3),
+          // A break may carry a name of its own ("Znüni"); without one it is "Pause".
+          TextField(
+            key: const ValueKey('setup-slot-name'),
+            controller: _name,
+            textCapitalization: TextCapitalization.sentences,
+            inputFormatters: [LengthLimitingTextInputFormatter(maxSlotLabel)],
+            onChanged: _label,
+            decoration: InputDecoration(labelText: l10n.schoolSetupBreakName),
+          ),
+        ],
         if (slot.isNamed) ...[
           const SizedBox(height: Tokens.space3),
           TextField(
@@ -291,29 +351,6 @@ class _SlotStepState extends State<SlotStep> {
         ],
         const SizedBox(height: Tokens.space4),
         Wrap(
-          spacing: Tokens.space3,
-          runSpacing: Tokens.space3,
-          children: [
-            _TimeButton(
-              key: const ValueKey('setup-slot-start'),
-              label: l10n.schoolStart,
-              time: slot.starts,
-              onTap: () => _time(start: true),
-            ),
-            _TimeButton(
-              key: const ValueKey('setup-slot-end'),
-              label: l10n.schoolEnd,
-              time: slot.ends,
-              onTap: () => _time(start: false),
-            ),
-          ],
-        ),
-        const SizedBox(height: Tokens.space3),
-        for (final text in problems) SetupNote(text: text, error: true),
-        if (tooMany)
-          SetupNote(text: l10n.schoolSlotsTooMany(maxSlotIndex), error: true),
-        const SizedBox(height: Tokens.space2),
-        Wrap(
           spacing: Tokens.space2,
           runSpacing: Tokens.space2,
           children: [
@@ -360,14 +397,17 @@ class _TimeButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // The button's own meaning is replaced by one sentence ("Beginn 8:15"), so the tap
+    // is given again to it.
     return Semantics(
       button: true,
       label: '$label ${context.time(time)}',
       excludeSemantics: true,
+      onTap: onTap,
       child: OutlinedButton(
         onPressed: onTap,
         style: OutlinedButton.styleFrom(
-          minimumSize: const Size(120, 64),
+          minimumSize: const Size(120, 72),
           padding: const EdgeInsets.symmetric(
             horizontal: Tokens.space4,
             vertical: Tokens.space2,

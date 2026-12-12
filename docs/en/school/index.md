@@ -8,7 +8,7 @@ If your family has no use for a timetable, a parent switches it off under [Setti
 
 ## Setting up
 
-The first time, tap **Set up a timetable**: in the timetable view, in the card on Today, or under **Next steps** on the school page. The setup takes you through small steps, one per screen. The top shows how far you are (**Step 2 of 5**), and **Back** and **Next** stay in the same place at the bottom. Nothing is saved until the very end, with **Apply**. The cross at the top left leaves the setup; after a question, everything you entered is lost and nothing is saved.
+The first time, tap **Set up a timetable**: in the timetable view, in the card on Today, or under **Next steps** on the school page. The setup takes you through small steps, one per screen. The top shows how far you are (**Step 3 of 5**; while it is still open whether there are new subjects, it says only **Step 2**), and **Back** and **Next** stay in the same place at the bottom. Nothing is saved until the very end, with **Apply**. The cross at the top left leaves the setup; after a question, everything you entered is lost and nothing is saved.
 
 ### 1. Who and where
 
@@ -18,11 +18,11 @@ First you choose the **child** and the **school or kindergarten**. If your famil
 
 Each school and each kindergarten has its own times. If a child goes to kindergarten, add it as a school of its own.
 
-### 2. How do you enter it?
+### 2. How do you enter the timetable?
 
 You choose **By hand**, **Photo or PDF** or **Paste as text**. With **By hand** you set the times now and fill in the lessons afterwards. The other two ways read the timetable from the sheet, see [Reading in a timetable](#reading-in-a-timetable); the setup then arrives already filled with the sheet and skips this step. **Photo or PDF** is greyed out while your server cannot read photos yet.
 
-<Shot name="timetable-setup-how" alt="How do you enter it? By hand, Photo or PDF, Paste as text" />
+<Shot name="timetable-setup-how" alt="How do you enter the timetable? By hand, Photo or PDF, Paste as text" />
 
 ### 3. The times of the day
 
@@ -35,15 +35,15 @@ Every child at a school shares these times. If you change them, it applies to ev
 - **Looks right** takes the proposal and shows the whole day.
 - **Go through them one by one** shows each time on a screen of its own, from early to late.
 
-For each time the setup asks **What is this time?**:
+For each time you first set **Start** and **End**, then the setup asks **What is this time?**:
 
 - **Lesson**: counted, with a subject. The first lesson of the day is **Period 1**, and so on.
-- **Break**: between lessons.
+- **Break**: between lessons. It can carry a **name**, such as “Snack”; without one it is called “Break”.
 - **Named time**: such as arrival, no lesson and no subject. You give it a **Name** (suggestions: **Arrival**, **Pick-up**, **Drop-off window**, **Lunch club**) and choose under **Applies on** the weekdays it happens on. That way Wednesday can have no pick-up row or a pick-up of its own.
 
 <Shot name="timetable-setup-slot-named" alt="A named time on its own screen: Arrival, the weekdays, and start and end" />
 
-You also set **Start** and **End**. **Remove this time** takes it away, **Add another time** adds a new one. If two times overlap, they are marked, and on **The whole day** you can only go on once it is right (two named times that share no weekday may overlap). A school has at most 15 lessons and named times together and 15 breaks.
+**Remove this time** takes it away, **Add another time** adds a new one. If two times overlap, they are marked, and on **The whole day** you can only go on once it is right (two named times that share no weekday may overlap). A school has at most 15 lessons and named times together and 15 breaks.
 
 Finally **The whole day** shows every time sorted by clock time. Tap a row to change it.
 
@@ -135,7 +135,7 @@ When no timetable exists yet, the view shows a message about the selected child 
 
 ## Reading in a timetable
 
-Instead of typing every lesson, you can have the sheet read in. There are two ways, with **Read in…** above the timetable or in the setup under **How do you enter it?**. All of them lead into the same [setup](#setting-up), already filled with the sheet, and only **Apply** writes anything. On a phone both ways are directly in the menu with the three dots above the timetable.
+Instead of typing every lesson, you can have the sheet read in. There are two ways, with **Read in…** above the timetable or in the setup under **How do you enter the timetable?**. All of them lead into the same [setup](#setting-up), already filled with the sheet, and only **Apply** writes anything. On a phone both ways are directly in the menu with the three dots above the timetable.
 
 ### From structured text
 

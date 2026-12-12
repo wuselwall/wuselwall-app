@@ -3558,7 +3558,7 @@
   "schoolSetupNewSchoolName": "Name",
   "schoolSetupNewSchoolHint": "z. B. Kindergarten Sonnenblume",
   "schoolSetupNewSchoolNote": "Sie wird angelegt, wenn du den Stundenplan übernimmst.",
-  "schoolSetupHowTitle": "Wie trägst du ihn ein?",
+  "schoolSetupHowTitle": "Wie trägst du den Stundenplan ein?",
   "schoolSetupHowHand": "Von Hand",
   "schoolSetupHowHandHelp": "Du legst jetzt die Zeiten fest und trägst danach die Stunden ein.",
   "schoolSetupHowPhoto": "Foto oder PDF",
@@ -3624,5 +3624,11 @@
   "schoolSetupFailedSubjects": "Die Fächer konnten nicht gespeichert werden.",
   "schoolSetupFailedTimetable": "Der Stundenplan konnte nicht angelegt werden.",
   "schoolSetupFailedLessons": "Die Stunden konnten nicht gespeichert werden.",
-  "schoolSetupFailedKept": "Was schon gespeichert ist, bleibt. Versuche es noch einmal, um fertig zu werden."
+  "schoolSetupFailedKept": "Was schon gespeichert ist, bleibt. Versuche es noch einmal, um fertig zu werden.",
+  "schoolSetupStepOpen": "Schritt {current}",
+  "schoolSetupSheetChild": "Das Blatt nennt {sheet}, du richtest den Plan für {chosen} ein.",
+  "schoolSetupSheetSchool": "Das Blatt nennt die Schule {sheet}, du richtest den Plan für {chosen} ein.",
+  "schoolSetupBreakName": "Name (freiwillig)",
+  "schoolSetupSubjectPick": "Wähle ein Fach für „{word}“ oder entscheide anders.",
+  "schoolSetupSubjectsKnown": "Schon bekannt: {names}"
 }

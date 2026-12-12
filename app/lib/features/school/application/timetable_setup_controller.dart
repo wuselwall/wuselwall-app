@@ -72,6 +72,8 @@ class SetupWizardState {
     required this.place,
     this.history = const [],
     this.schoolChosen = false,
+    this.childExplicit = false,
+    this.schoolExplicit = false,
     this.howChosen = false,
     this.way,
     this.importGiven = false,
@@ -92,6 +94,12 @@ class SetupWizardState {
   /// Whether a school (or "another school") was chosen; with [TimetableSetupDraft.schoolId]
   /// null it is the new one.
   final bool schoolChosen;
+
+  /// Whether the child (the school) was asked for when the wizard opened or chosen by a
+  /// person on step 1: a sheet that names another one is then ignored (with a notice),
+  /// otherwise the sheet's choice is taken ([TimetableSetupNotifier.chooseImport]).
+  final bool childExplicit;
+  final bool schoolExplicit;
 
   /// Whether the way in was chosen on [SetupStage.how].
   final bool howChosen;
@@ -134,6 +142,8 @@ class SetupWizardState {
     SetupPlace? place,
     List<SetupPlace>? history,
     bool? schoolChosen,
+    bool? childExplicit,
+    bool? schoolExplicit,
     bool? howChosen,
     SetupWay? way,
     bool? dirty,
@@ -147,6 +157,8 @@ class SetupWizardState {
     place: place ?? this.place,
     history: history ?? this.history,
     schoolChosen: schoolChosen ?? this.schoolChosen,
+    childExplicit: childExplicit ?? this.childExplicit,
+    schoolExplicit: schoolExplicit ?? this.schoolExplicit,
     howChosen: howChosen ?? this.howChosen,
     way: way ?? this.way,
     importGiven: importGiven,
@@ -233,6 +245,51 @@ String? preselectSchool({
   return null;
 }
 
+/// The household's child [name] names, by the same folded comparison the setup has
+/// always used; null when none does.
+String? childNamed(List<({String id, String name})> children, String? name) {
+  if (name == null) return null;
+  final key = foldText(name);
+  return children.where((c) => foldText(c.name) == key).firstOrNull?.id;
+}
+
+/// The household's school [name] names; null when none does.
+String? schoolNamed(SchoolData data, String? name) {
+  if (name == null) return null;
+  final key = foldText(name);
+  return data.schools.where((s) => foldText(s.name) == key).firstOrNull?.id;
+}
+
+/// What a sheet names that the wizard did not take (issue #388): the child of the
+/// household the sheet names while the timetable is set up for another one, and the
+/// school the sheet names while another existing school is chosen. Each is the sheet's own
+/// word; null when the sheet agrees, names nobody of the household, or names nothing.
+({String? child, String? school}) sheetDisagreement(
+  TimetableSetupDraft draft,
+  SchoolData data,
+  List<({String id, String name})> children,
+) {
+  final import = draft.import;
+  if (import == null) return (child: null, school: null);
+  final member = import.member?.trim();
+  final namedChild = childNamed(children, member);
+  final school = import.school?.trim();
+  final chosen = data.schools
+      .where((s) => s.id == draft.schoolId)
+      .firstOrNull
+      ?.name;
+  return (
+    child: namedChild != null && namedChild != draft.childId ? member : null,
+    school:
+        school != null &&
+            school.isNotEmpty &&
+            chosen != null &&
+            foldText(school) != foldText(chosen)
+        ? school
+        : null,
+  );
+}
+
 /// The wizard. Null until [begin] ran with the household's data.
 class TimetableSetupNotifier extends Notifier<SetupWizardState?> {
   /// The name a sheet's "X" gets ("Unterricht"), in the app's language.
@@ -240,6 +297,9 @@ class TimetableSetupNotifier extends Notifier<SetupWizardState?> {
 
   /// The school a sheet names, proposed as the new school's name.
   String? _sheetSchool;
+
+  /// The household's children, for what a sheet names.
+  List<({String id, String name})> _children = const [];
 
   @override
   SetupWizardState? build() => null;
@@ -254,8 +314,13 @@ class TimetableSetupNotifier extends Notifier<SetupWizardState?> {
     required String genericSubjectName,
   }) {
     _genericName = genericSubjectName;
+    _children = children;
     final import = args.import;
-    _sheetSchool = import?.school;
+    final askedChild =
+        args.childId != null && children.any((c) => c.id == args.childId);
+    final askedSchool =
+        args.schoolId != null && data.schools.any((s) => s.id == args.schoolId);
+    _sheetSchool = askedSchool ? null : import?.school;
     final childId = preselectChild(
       children: children,
       data: data,
@@ -283,6 +348,8 @@ class TimetableSetupNotifier extends Notifier<SetupWizardState?> {
       draft: draft,
       place: _at(SetupStage.who),
       schoolChosen: schoolId != null || newSchool,
+      childExplicit: askedChild,
+      schoolExplicit: askedSchool,
       howChosen: import != null,
       importGiven: import != null,
       dirty: import != null,
@@ -308,15 +375,23 @@ class TimetableSetupNotifier extends Notifier<SetupWizardState?> {
   // ── step 1 ──────────────────────────────────────────────────────────────────────────
 
   void chooseChild(String childId, SchoolData data) {
-    if (_s.draft.childId == childId) return;
+    if (_s.draft.childId == childId) {
+      state = _s.copyWith(childExplicit: true);
+      return;
+    }
     _edit(_s.draft.withChild(childId, data), otherChild: true);
+    state = _s.copyWith(childExplicit: true);
   }
 
   void chooseSchool(String schoolId, SchoolData data) {
-    if (_s.draft.schoolId == schoolId && _s.schoolChosen) return;
+    if (_s.draft.schoolId == schoolId && _s.schoolChosen) {
+      state = _s.copyWith(schoolExplicit: true);
+      return;
+    }
     state = _s.copyWith(
       draft: _s.draft.withSchool(schoolId, data),
       schoolChosen: true,
+      schoolExplicit: true,
       dirty: true,
       resume: const SetupProgress(),
     );
@@ -324,19 +399,25 @@ class TimetableSetupNotifier extends Notifier<SetupWizardState?> {
 
   /// The new school; answers its name so far (the one the sheet names, when it does).
   String chooseNewSchool(SchoolData data) {
-    if (_s.newSchoolChosen) return _s.draft.newSchoolName ?? '';
+    if (_s.newSchoolChosen) {
+      state = _s.copyWith(schoolExplicit: true);
+      return _s.draft.newSchoolName ?? '';
+    }
     final name = _s.draft.newSchoolName ?? _sheetSchool ?? '';
     state = _s.copyWith(
       draft: _s.draft.withNewSchool(name, data),
       schoolChosen: true,
+      schoolExplicit: true,
       dirty: true,
       resume: const SetupProgress(),
     );
     return name;
   }
 
-  void nameNewSchool(String name, SchoolData data) =>
-      _edit(_s.draft.withNewSchool(name, data));
+  void nameNewSchool(String name, SchoolData data) {
+    _edit(_s.draft.withNewSchool(name, data));
+    state = _s.copyWith(schoolExplicit: true);
+  }
 
   // ── step 2 ──────────────────────────────────────────────────────────────────────────
 
@@ -352,15 +433,41 @@ class TimetableSetupNotifier extends Notifier<SetupWizardState?> {
 
   /// A sheet that was read: its slots and subjects replace what was there. Then on to
   /// the slots.
+  ///
+  /// A sheet that names a child of the household, or a school of it, decides who and
+  /// where when nobody did: not asked for when the wizard opened, not chosen on step 1.
+  /// Where someone did, the choice stays and the screens say what the sheet names
+  /// ([sheetDisagreement]). A school the household does not have is proposed as the name
+  /// of another school, again only while no school was chosen.
   void chooseImport(
     TimetableImport import,
     SchoolData data, {
     required SetupWay way,
     int unplaced = 0,
   }) {
-    _sheetSchool = import.school ?? _sheetSchool;
-    _edit(_s.draft.withImport(import, data, unplaced: unplaced));
-    state = _s.copyWith(howChosen: true, way: way);
+    var draft = _s.draft;
+    var schoolChosen = _s.schoolChosen;
+    final child = childNamed(_children, import.member);
+    if (child != null && !_s.childExplicit && child != draft.childId) {
+      draft = draft.withChild(child, data);
+    }
+    if (!_s.schoolExplicit) {
+      final school = schoolNamed(data, import.school);
+      final named = import.school?.trim();
+      if (school != null) {
+        if (school != draft.schoolId || !schoolChosen) {
+          draft = draft.withSchool(school, data);
+          schoolChosen = true;
+        }
+      } else if (named != null && named.isNotEmpty) {
+        _sheetSchool = named;
+        if (draft.schoolId == null && schoolChosen) {
+          draft = draft.withNewSchool(named, data);
+        }
+      }
+    }
+    _edit(draft.withImport(import, data, unplaced: unplaced));
+    state = _s.copyWith(howChosen: true, way: way, schoolChosen: schoolChosen);
     _go(_at(SetupStage.slotsIntro));
   }
 
@@ -438,6 +545,12 @@ class TimetableSetupNotifier extends Notifier<SetupWizardState?> {
     if (place.stage == SetupStage.subject ||
         place.stage == SetupStage.overview) {
       _nameGenericSubjects(plan);
+    }
+    // A subject that is to be an existing one but is not chosen yet stops the way to the
+    // overview.
+    if (place.stage == SetupStage.overview) {
+      final waiting = plan.resolved.newSubjects.indexWhere((x) => x.pending);
+      if (waiting >= 0) place = _at(SetupStage.subject, subject: waiting);
     }
     _go(place);
   }

@@ -441,3 +441,31 @@ SetupPlan planSetup(
     replacedLessons: draft.isImport ? currentLessons.length : 0,
   );
 }
+
+/// The words of the sheet that the app took for one of the household's subjects without
+/// asking (short name, name, remembered word), each with that subject: "Mu" for Musik. Only
+/// subjects some lesson of [resolved] is on; each pair once, in the sheet's order. The
+/// overview lists them so the parent sees what was matched by itself.
+List<({String word, SubjectRecord subject})> recognisedSubjects(
+  ResolvedImport resolved,
+  TimetableImport import,
+  List<SubjectRecord> subjects,
+) {
+  final used = {
+    for (final l in resolved.lessons)
+      if (l.subjectId != null && l.newSubjectKey == null) l.subjectId!,
+  };
+  final seen = <String>{};
+  final out = <({String word, SubjectRecord subject})>[];
+  for (final l in import.lessons) {
+    if (l.isSlotMark) continue;
+    final found =
+        findSubject(subjects, l.subject) ??
+        findSubject(subjects, l.subjectName);
+    if (found == null || !used.contains(found.id)) continue;
+    if (seen.add('${foldText(l.subject)}|${found.id}')) {
+      out.add((word: l.subject, subject: found));
+    }
+  }
+  return out;
+}

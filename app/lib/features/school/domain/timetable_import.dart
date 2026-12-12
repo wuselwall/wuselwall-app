@@ -624,6 +624,7 @@ class SubjectDecision {
     this.iconKey,
     this.skip = false,
     this.mapToSubjectId,
+    this.choosingExisting = false,
   });
 
   /// Leave the subject and its lessons out.
@@ -644,6 +645,10 @@ class SubjectDecision {
   final bool skip;
   final String? mapToSubjectId;
 
+  /// "Is an existing subject" was chosen, and with a null [mapToSubjectId] the subject is
+  /// not chosen yet: the import waits for it ([NewSubject.pending]).
+  final bool choosingExisting;
+
   SubjectDecision renamed({String? shortName, String? name}) => SubjectDecision(
     shortName: shortName ?? this.shortName,
     name: name ?? this.name,
@@ -651,6 +656,7 @@ class SubjectDecision {
     iconKey: iconKey,
     skip: skip,
     mapToSubjectId: mapToSubjectId,
+    choosingExisting: choosingExisting,
   );
 
   SubjectDecision withLook({String? tint, String? iconKey}) => SubjectDecision(
@@ -660,6 +666,7 @@ class SubjectDecision {
     iconKey: iconKey ?? this.iconKey,
     skip: skip,
     mapToSubjectId: mapToSubjectId,
+    choosingExisting: choosingExisting,
   );
 
   /// Left out, or back in.
@@ -670,6 +677,7 @@ class SubjectDecision {
     iconKey: iconKey,
     skip: skip,
     mapToSubjectId: mapToSubjectId,
+    choosingExisting: choosingExisting,
   );
 
   /// Taken as existing subject [subjectId]; null creates a new subject after all.
@@ -695,6 +703,7 @@ class NewSubject {
     this.iconKey,
     this.skip = false,
     this.mapToSubjectId,
+    this.pending = false,
     this.isGeneric = false,
   });
 
@@ -721,12 +730,16 @@ class NewSubject {
   /// The existing subject its lessons were given to; they carry that id already.
   final String? mapToSubjectId;
 
+  /// "Is an existing subject" was chosen but no subject yet: the import cannot be
+  /// applied until one is chosen or the subject is decided otherwise.
+  final bool pending;
+
   /// The sheet only marked the cell ("X"): general teaching, for which the preview
   /// proposes a name ([isGenericSubjectMark]).
   final bool isGeneric;
 
   /// Whether applying the import creates this subject.
-  bool get willCreate => !skip && mapToSubjectId == null;
+  bool get willCreate => !skip && mapToSubjectId == null && !pending;
 }
 
 /// One cell ready for the grid: a period, and a subject that exists ([subjectId]) or is
@@ -1083,6 +1096,7 @@ ResolvedImport applySubjectDecisions(
       iconKey: text(d.iconKey, 40) ?? s.iconKey,
       skip: d.skip,
       mapToSubjectId: d.skip ? null : d.mapToSubjectId,
+      pending: !d.skip && d.choosingExisting && d.mapToSubjectId == null,
       isGeneric: s.isGeneric,
     );
   }

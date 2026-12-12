@@ -10368,7 +10368,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie wird angelegt, wenn du den Stundenplan übernimmst.';
 
   @override
-  String get schoolSetupHowTitle => 'Wie trägst du ihn ein?';
+  String get schoolSetupHowTitle => 'Wie trägst du den Stundenplan ein?';
 
   @override
   String get schoolSetupHowHand => 'Von Hand';
@@ -10636,6 +10636,34 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get schoolSetupFailedKept =>
       'Was schon gespeichert ist, bleibt. Versuche es noch einmal, um fertig zu werden.';
+
+  @override
+  String schoolSetupStepOpen(int current) {
+    return 'Schritt $current';
+  }
+
+  @override
+  String schoolSetupSheetChild(String sheet, String chosen) {
+    return 'Das Blatt nennt $sheet, du richtest den Plan für $chosen ein.';
+  }
+
+  @override
+  String schoolSetupSheetSchool(String sheet, String chosen) {
+    return 'Das Blatt nennt die Schule $sheet, du richtest den Plan für $chosen ein.';
+  }
+
+  @override
+  String get schoolSetupBreakName => 'Name (freiwillig)';
+
+  @override
+  String schoolSetupSubjectPick(String word) {
+    return 'Wähle ein Fach für „$word“ oder entscheide anders.';
+  }
+
+  @override
+  String schoolSetupSubjectsKnown(String names) {
+    return 'Schon bekannt: $names';
+  }
 }
 
 /// The translations for German, as used in Austria (`de_AT`).
@@ -11320,4 +11348,9 @@ class AppLocalizationsDeCh extends AppLocalizationsDe {
   @override
   String get schoolSetupFailedLessons =>
       'Die Lektionen konnten nicht gespeichert werden.';
+
+  @override
+  String schoolSetupSubjectPick(String word) {
+    return 'Wähle ein Fach für «$word» oder entscheide anders.';
+  }
 }

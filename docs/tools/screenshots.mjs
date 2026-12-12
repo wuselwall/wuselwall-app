@@ -275,6 +275,11 @@ const typeInto = async (page, locator, text) => {
   await page.keyboard.insertText(text);
   await settle(page);
 };
+// The pointer off the buttons, so none of them is drawn as hovered.
+const calm = async (page) => {
+  await page.mouse.move(2, 2);
+  await settle(page, 500);
+};
 // Step 1 for a kindergarten: "another school", named; the child comes from the route.
 const setupWho = async (p, t) => {
   await tapAny(p, t.setupOtherSchool);
@@ -304,20 +309,21 @@ const setupDay = async (p, t) => {
   await setupSlots(p, t);
   await tapAny(p, t.setupSlotsFine, { exact: true });
   await settle(p, 1000);
+  await calm(p);
 };
-// The new subjects, one per screen, until the sheet's "X".
+// The new subjects, one per screen: the sheet's "X" comes first.
 const setupSubjectX = async (p, t) => {
   await setupDay(p, t);
-  for (let i = 0; i < 4 && !(await p.getByText(t.subjectWordX).count()); i++) {
-    await tapAny(p, t.next, { exact: true });
-    await settle(p, 800);
-  }
+  await tapAny(p, t.next, { exact: true });
+  await settle(p, 1000);
+  await calm(p);
 };
 // "Alle übernehmen" skips the remaining subject screens: the overview, the last step.
 const setupOverview = async (p, t) => {
   await setupSubjectX(p, t);
   await tapAny(p, t.setupSubjectsAll);
   await settle(p, 1200);
+  await calm(p);
 };
 
 /**
@@ -618,7 +624,6 @@ for (const lang of langs) {
     setupSlotsWalk: l10n.schoolSetupSlotsWalk,
     setupSlotsFine: l10n.schoolSetupSlotsFine,
     setupSubjectsAll: l10n.schoolSetupSubjectsAll,
-    subjectWordX: l10n.schoolSetupSubjectWord.replace('{word}', 'X'),
   });
 }
 

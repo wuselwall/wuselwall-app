@@ -149,5 +149,6 @@
   "schoolSetupSubjectSkipHelp": "Seine Lektionen werden nicht übernommen.",
   "schoolSetupSubjectMapped": "«{word}» ist {subject}",
   "schoolSetupByHandNext": "Nach dem Übernehmen trägst du die Lektionen im Stundenplan ein.",
-  "schoolSetupFailedLessons": "Die Lektionen konnten nicht gespeichert werden."
+  "schoolSetupFailedLessons": "Die Lektionen konnten nicht gespeichert werden.",
+  "schoolSetupSubjectPick": "Wähle ein Fach für «{word}» oder entscheide anders."
 }

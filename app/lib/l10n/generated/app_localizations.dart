@@ -17300,7 +17300,7 @@ abstract class AppLocalizations {
   /// No description provided for @schoolSetupHowTitle.
   ///
   /// In en, this message translates to:
-  /// **'How do you enter it?'**
+  /// **'How do you enter the timetable?'**
   String get schoolSetupHowTitle;
 
   /// No description provided for @schoolSetupHowHand.
@@ -17698,6 +17698,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What was saved stays. Try again to finish.'**
   String get schoolSetupFailedKept;
+
+  /// No description provided for @schoolSetupStepOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current}'**
+  String schoolSetupStepOpen(int current);
+
+  /// No description provided for @schoolSetupSheetChild.
+  ///
+  /// In en, this message translates to:
+  /// **'The sheet names {sheet}, but you are setting up the timetable for {chosen}.'**
+  String schoolSetupSheetChild(String sheet, String chosen);
+
+  /// No description provided for @schoolSetupSheetSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'The sheet names the school {sheet}, but you are setting up the timetable for {chosen}.'**
+  String schoolSetupSheetSchool(String sheet, String chosen);
+
+  /// No description provided for @schoolSetupBreakName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (optional)'**
+  String get schoolSetupBreakName;
+
+  /// No description provided for @schoolSetupSubjectPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a subject for “{word}” or decide otherwise.'**
+  String schoolSetupSubjectPick(String word);
+
+  /// No description provided for @schoolSetupSubjectsKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Already known: {names}'**
+  String schoolSetupSubjectsKnown(String names);
 }
 
 class _AppLocalizationsDelegate

@@ -4287,7 +4287,7 @@
   "schoolSetupNewSchoolName": "Nom",
   "schoolSetupNewSchoolHint": "p. ex. Maternelle des Tournesols",
   "schoolSetupNewSchoolNote": "Elle est créée quand tu appliques l’emploi du temps.",
-  "schoolSetupHowTitle": "Comment le saisir ?",
+  "schoolSetupHowTitle": "Comment saisis-tu l’emploi du temps ?",
   "schoolSetupHowHand": "À la main",
   "schoolSetupHowHandHelp": "Tu définis maintenant les horaires, puis tu remplis les cours.",
   "schoolSetupHowPhoto": "Photo ou PDF",
@@ -4353,5 +4353,11 @@
   "schoolSetupFailedSubjects": "Les matières n’ont pas pu être enregistrées.",
   "schoolSetupFailedTimetable": "L’emploi du temps n’a pas pu être créé.",
   "schoolSetupFailedLessons": "Les cours n’ont pas pu être enregistrés.",
-  "schoolSetupFailedKept": "Ce qui est déjà enregistré reste. Réessaie pour terminer."
+  "schoolSetupFailedKept": "Ce qui est déjà enregistré reste. Réessaie pour terminer.",
+  "schoolSetupStepOpen": "Étape {current}",
+  "schoolSetupSheetChild": "La feuille indique {sheet}, mais tu configures l’emploi du temps de {chosen}.",
+  "schoolSetupSheetSchool": "La feuille indique l’école {sheet}, mais tu configures l’emploi du temps de {chosen}.",
+  "schoolSetupBreakName": "Nom (facultatif)",
+  "schoolSetupSubjectPick": "Choisis une matière pour « {word} » ou décide autrement.",
+  "schoolSetupSubjectsKnown": "Déjà connues : {names}"
 }

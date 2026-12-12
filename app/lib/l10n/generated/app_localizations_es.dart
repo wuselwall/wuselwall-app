@@ -10370,7 +10370,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get schoolSetupNewSchoolNote => 'Se crea cuando aplicas el horario.';
 
   @override
-  String get schoolSetupHowTitle => '¿Cómo lo introduces?';
+  String get schoolSetupHowTitle => '¿Cómo introduces el horario?';
 
   @override
   String get schoolSetupHowHand => 'A mano';
@@ -10631,4 +10631,32 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get schoolSetupFailedKept =>
       'Lo que ya se guardó se mantiene. Vuelve a intentarlo para terminar.';
+
+  @override
+  String schoolSetupStepOpen(int current) {
+    return 'Paso $current';
+  }
+
+  @override
+  String schoolSetupSheetChild(String sheet, String chosen) {
+    return 'La hoja nombra a $sheet, pero estás configurando el horario de $chosen.';
+  }
+
+  @override
+  String schoolSetupSheetSchool(String sheet, String chosen) {
+    return 'La hoja nombra el colegio $sheet, pero estás configurando el horario de $chosen.';
+  }
+
+  @override
+  String get schoolSetupBreakName => 'Nombre (opcional)';
+
+  @override
+  String schoolSetupSubjectPick(String word) {
+    return 'Elige una asignatura para «$word» o decide otra cosa.';
+  }
+
+  @override
+  String schoolSetupSubjectsKnown(String names) {
+    return 'Ya conocidas: $names';
+  }
 }

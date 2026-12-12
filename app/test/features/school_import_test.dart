@@ -226,6 +226,14 @@ void main() {
       findsOneWidget,
       reason: 'the short name stays visible',
     );
+    // Five days fit a phone's width; at large text they no longer do, and the grid
+    // scrolls sideways instead of squeezing the days.
+    t.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byType(Table));
+    await t.pumpAndSettle();
+
     // The grid is also reachable without a pointer; arrow keys reveal the
     // clipped weekdays without moving the page's vertical scroll position.
     Focus.of(t.element(find.byType(Table))).requestFocus();

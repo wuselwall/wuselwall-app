@@ -10304,7 +10304,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'It is created when you apply the timetable.';
 
   @override
-  String get schoolSetupHowTitle => 'How do you enter it?';
+  String get schoolSetupHowTitle => 'How do you enter the timetable?';
 
   @override
   String get schoolSetupHowHand => 'By hand';
@@ -10565,4 +10565,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get schoolSetupFailedKept =>
       'What was saved stays. Try again to finish.';
+
+  @override
+  String schoolSetupStepOpen(int current) {
+    return 'Step $current';
+  }
+
+  @override
+  String schoolSetupSheetChild(String sheet, String chosen) {
+    return 'The sheet names $sheet, but you are setting up the timetable for $chosen.';
+  }
+
+  @override
+  String schoolSetupSheetSchool(String sheet, String chosen) {
+    return 'The sheet names the school $sheet, but you are setting up the timetable for $chosen.';
+  }
+
+  @override
+  String get schoolSetupBreakName => 'Name (optional)';
+
+  @override
+  String schoolSetupSubjectPick(String word) {
+    return 'Choose a subject for “$word” or decide otherwise.';
+  }
+
+  @override
+  String schoolSetupSubjectsKnown(String names) {
+    return 'Already known: $names';
+  }
 }

@@ -8,7 +8,7 @@ Braucht eure Familie keinen Stundenplan, schaltet ihn ein Elternteil unter [Eins
 
 ## Einrichten
 
-Beim ersten Mal tippst du auf **Stundenplan einrichten**: in der Stundenplan-Ansicht, in der Karte auf Heute oder bei den **Nächsten Schritten** der Schulseite. Die Einrichtung führt dich durch kleine Schritte, einen pro Bildschirm. Oben steht, wie weit du bist (**Schritt 2 von 5**), unten bleiben **Zurück** und **Weiter** immer an derselben Stelle. Gespeichert wird erst ganz am Ende mit **Übernehmen**. Mit dem Kreuz oben links verlässt du die Einrichtung; nach einer Rückfrage geht dann alles verloren, was du eingegeben hast, und nichts ist gespeichert.
+Beim ersten Mal tippst du auf **Stundenplan einrichten**: in der Stundenplan-Ansicht, in der Karte auf Heute oder bei den **Nächsten Schritten** der Schulseite. Die Einrichtung führt dich durch kleine Schritte, einen pro Bildschirm. Oben steht, wie weit du bist (**Schritt 3 von 5**; solange noch offen ist, ob es neue Fächer gibt, steht nur **Schritt 2**), unten bleiben **Zurück** und **Weiter** immer an derselben Stelle. Gespeichert wird erst ganz am Ende mit **Übernehmen**. Mit dem Kreuz oben links verlässt du die Einrichtung; nach einer Rückfrage geht dann alles verloren, was du eingegeben hast, und nichts ist gespeichert.
 
 ### 1. Wer und wo
 
@@ -18,11 +18,11 @@ Zuerst wählst du das **Kind** und die **Schule oder den Kindergarten**. Hat eur
 
 Jede Schule und jeder Kindergarten hat eigene Zeiten. Geht ein Kind in den Kindergarten, legst du ihn deshalb als eigene Schule an.
 
-### 2. Wie trägst du ihn ein?
+### 2. Wie trägst du den Stundenplan ein?
 
 Du wählst **Von Hand**, **Foto oder PDF** oder **Aus Text einfügen**. Bei **Von Hand** legst du jetzt die Zeiten fest und trägst danach die Stunden ein. Die beiden anderen Wege lesen den Plan vom Blatt ein, siehe [Stundenplan einlesen](#stundenplan-einlesen); dort ist die Einrichtung schon mit dem gelesenen Blatt gefüllt, und diesen Schritt überspringt sie. **Foto oder PDF** ist ausgegraut, solange euer Server noch keine Fotos liest.
 
-<Shot name="timetable-setup-how" alt="Wie trägst du ihn ein? Von Hand, Foto oder PDF, Aus Text einfügen" />
+<Shot name="timetable-setup-how" alt="Wie trägst du den Stundenplan ein? Von Hand, Foto oder PDF, Aus Text einfügen" />
 
 ### 3. Die Zeiten des Tages
 
@@ -35,15 +35,15 @@ Alle Kinder an einer Schule teilen diese Zeiten. Ändert ihr sie, gilt das für 
 - **Passt so** übernimmt den Vorschlag und zeigt den ganzen Tag.
 - **Einzeln durchgehen** zeigt jede Zeit auf einem eigenen Bildschirm, von früh nach spät.
 
-Bei einer Zeit fragt die Einrichtung **Was ist diese Zeit?**:
+Bei einer Zeit stellst du zuerst **Beginn** und **Ende** ein, dann fragt die Einrichtung **Was ist diese Zeit?**:
 
 - **Stunde**: wird gezählt, mit Fach. Die erste Stunde des Tages ist die **1. Stunde**, und so weiter.
-- **Pause**: zwischen den Stunden.
+- **Pause**: zwischen den Stunden. Sie kann einen **Namen** tragen, zum Beispiel „Znüni“; ohne Namen heißt sie „Pause“.
 - **Benannte Zeit**: wie die Ankunft, keine Stunde und kein Fach. Du gibst ihr einen **Namen** (Vorschläge: **Ankunft**, **Verabschiedung**, **Auffangzeit**, **Mittagstisch**) und wählst bei **Gilt am**, an welchen Wochentagen sie vorkommt. So kann die Verabschiedung am Mittwoch fehlen, und es gibt am Mittwoch eine eigene.
 
 <Shot name="timetable-setup-slot-named" alt="Eine benannte Zeit auf einem eigenen Bildschirm: Ankunft, Wochentage und Beginn und Ende" />
 
-Dazu stellst du **Beginn** und **Ende** ein. Mit **Diese Zeit entfernen** nimmst du sie weg, mit **Weitere Zeit hinzufügen** kommt eine neue dazu. Überschneiden sich zwei Zeiten, sind sie markiert, und bei **Der ganze Tag** geht es erst weiter, wenn es stimmt (zwei benannte Zeiten ohne gemeinsamen Wochentag dürfen sich überschneiden). Eine Schule hat höchstens 15 Stunden und benannte Zeiten zusammen und 15 Pausen.
+Mit **Diese Zeit entfernen** nimmst du sie weg, mit **Weitere Zeit hinzufügen** kommt eine neue dazu. Überschneiden sich zwei Zeiten, sind sie markiert, und bei **Der ganze Tag** geht es erst weiter, wenn es stimmt (zwei benannte Zeiten ohne gemeinsamen Wochentag dürfen sich überschneiden). Eine Schule hat höchstens 15 Stunden und benannte Zeiten zusammen und 15 Pausen.
 
 Zuletzt zeigt **Der ganze Tag** jede Zeit nach der Uhrzeit sortiert. Ein Tipp auf eine Zeile öffnet sie zum Ändern.
 
@@ -135,7 +135,7 @@ Wenn noch kein Plan vorliegt, zeigt die Ansicht einen Hinweis zum gewählten Kin
 
 ## Stundenplan einlesen
 
-Statt jede Stunde zu tippen, kannst du den Plan vom Blatt einlesen lassen. Es gibt zwei Wege, mit **Einlesen…** über dem Stundenplan oder in der Einrichtung bei **Wie trägst du ihn ein?**. Alle führen in dieselbe [Einrichtung](#einrichten), schon mit dem gelesenen Blatt gefüllt, und erst **Übernehmen** schreibt etwas. Auf dem Handy stehen beide Wege direkt im Menü mit den drei Punkten über dem Stundenplan.
+Statt jede Stunde zu tippen, kannst du den Plan vom Blatt einlesen lassen. Es gibt zwei Wege, mit **Einlesen…** über dem Stundenplan oder in der Einrichtung bei **Wie trägst du den Stundenplan ein?**. Alle führen in dieselbe [Einrichtung](#einrichten), schon mit dem gelesenen Blatt gefüllt, und erst **Übernehmen** schreibt etwas. Auf dem Handy stehen beide Wege direkt im Menü mit den drei Punkten über dem Stundenplan.
 
 ### Aus strukturiertem Text
 

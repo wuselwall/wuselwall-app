@@ -83,24 +83,33 @@ class _TimetableSetupPageState extends ConsumerState<TimetableSetupPage> {
         builder: (dialogContext) => AlertDialog(
           title: Text(l10n.schoolSetupLeaveTitle),
           content: Text(l10n.schoolSetupLeaveBody),
+          // Going on is the main action; throwing the work away is a plain word in the
+          // colour of a warning.
           actions: [
             TextButton(
+              key: const ValueKey('setup-leave-discard'),
+              style: TextButton.styleFrom(
+                foregroundColor: Theme.of(dialogContext).colorScheme.error,
+              ),
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: Text(l10n.schoolImportDiscard),
+            ),
+            FilledButton(
               key: const ValueKey('setup-leave-stay'),
               onPressed: () => Navigator.of(dialogContext).pop(false),
               child: Text(l10n.schoolSetupLeaveStay),
-            ),
-            FilledButton(
-              key: const ValueKey('setup-leave-discard'),
-              onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: Text(l10n.schoolImportDiscard),
             ),
           ],
         ),
       );
       if (discard != true || !mounted) return;
     }
-    if (mounted) Navigator.of(context).pop();
+    if (mounted) _close();
   }
+
+  /// Back to where the setup was opened, or home when nothing is below it (opened by
+  /// its address, or after a reload of the web app).
+  void _close() => context.canPop() ? context.pop() : context.go(Routes.home);
 
   void _back() {
     if (!ref.read(timetableSetupProvider.notifier).back()) unawaited(_leave());
@@ -145,7 +154,7 @@ class _TimetableSetupPageState extends ConsumerState<TimetableSetupPage> {
     ref.read(selectedChildIdProvider.notifier).select(childId);
     if (state.draft.isImport) {
       context.showMessage(context.l10n.schoolImportApplied);
-      Navigator.of(context).pop(true);
+      _close();
       return;
     }
     context.pushReplacement(
@@ -286,6 +295,14 @@ class _Frame extends StatelessWidget {
     final steps = _steps(v);
     final stage = s.stage == SetupStage.slot ? SetupStage.slotsIntro : s.stage;
     final step = steps.indexOf(stage) + 1;
+    // Whether this timetable has a step of new subjects is known only once its way in
+    // is: until then the line says where we are, not how many there will be.
+    final known =
+        s.importGiven ||
+        (s.stage != SetupStage.who && s.stage != SetupStage.how);
+    final stepText = known
+        ? l10n.schoolSetupStep(step, steps.length)
+        : l10n.schoolSetupStepOpen(step);
     final (title, subtitle, body) = _content(context, v);
 
     final VoidCallback? next;
@@ -298,8 +315,14 @@ class _Frame extends StatelessWidget {
       case SetupStage.slotsIntro:
         nextLabel = l10n.schoolSetupSlotsFine;
         next = () => v.wizard.next(v.plan);
-      case SetupStage.slot || SetupStage.subject:
+      case SetupStage.slot:
         next = () => v.wizard.next(v.plan);
+      case SetupStage.subject:
+        // An existing subject has to be chosen first.
+        final subjects = v.plan.resolved.newSubjects;
+        final waiting =
+            s.subjectAt < subjects.length && subjects[s.subjectAt].pending;
+        next = waiting ? null : () => v.wizard.next(v.plan);
       case SetupStage.slotOverview:
         next = v.plan.slotIssues.isEmpty ? () => v.wizard.next(v.plan) : null;
       case SetupStage.overview:
@@ -316,7 +339,7 @@ class _Frame extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Semantics(
-              label: l10n.schoolSetupStep(step, steps.length),
+              label: stepText,
               child: LinearProgressIndicator(
                 key: const ValueKey('setup-progress'),
                 value: step / steps.length,
@@ -328,7 +351,7 @@ class _Frame extends StatelessWidget {
                 padding: const EdgeInsets.all(Tokens.space4),
                 children: [
                   Text(
-                    l10n.schoolSetupStep(step, steps.length),
+                    stepText,
                     style: theme.textTheme.labelLarge?.copyWith(
                       color: context.ww.ink2,
                     ),

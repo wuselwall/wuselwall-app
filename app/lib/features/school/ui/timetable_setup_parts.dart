@@ -54,6 +54,35 @@ class SetupView {
 
   bool get hasSubjectStep =>
       draft.isImport && plan.resolved.newSubjects.isNotEmpty;
+
+  /// What the sheet names that the wizard did not take (the child, the school).
+  ({String? child, String? school}) get sheetNames => sheetDisagreement(
+    draft,
+    data,
+    [for (final c in children) (id: c.id, name: c.displayName)],
+  );
+}
+
+/// "The sheet names Paul, you are setting up the timetable for Emma." for a sheet that
+/// names another child or school than the one chosen.
+List<Widget> sheetNotes(BuildContext context, SetupView v) {
+  final l10n = context.l10n;
+  final names = v.sheetNames;
+  final child = v.draft.childId == null ? '' : v.nameOf(v.draft.childId);
+  return [
+    if (names.child != null && child.isNotEmpty)
+      SetupNote(
+        key: const ValueKey('setup-sheet-child'),
+        text: l10n.schoolSetupSheetChild(names.child!, child),
+        icon: Icons.person_search_outlined,
+      ),
+    if (names.school != null)
+      SetupNote(
+        key: const ValueKey('setup-sheet-school'),
+        text: l10n.schoolSetupSheetSchool(names.school!, v.schoolName),
+        icon: Icons.school_outlined,
+      ),
+  ];
 }
 
 /// A slot's title as a family reads it: "3. Stunde" (by time among the lessons), "Pause"

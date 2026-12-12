@@ -397,6 +397,41 @@ void main() {
       expect(find.text(de.save), findsNothing);
     });
 
+    testWidgets('a new row starts where the day ends and has its kind\'s '
+        'length', (t) async {
+      final school = FakeSchoolRepository(
+        data: _with([
+          _period(1, '07:30', '08:15'),
+          _period(15, '14:30', '14:55', label: 'Mittagstisch'),
+        ]),
+      );
+      await _pump(t, school);
+      await _openSchedule(t);
+      await t.tap(find.byTooltip(de.schoolEditSchool));
+      await t.pumpAndSettle();
+
+      String text(String key) => t
+          .widget<Text>(
+            find.descendant(
+              of: find.byKey(ValueKey(key)),
+              matching: find.byType(Text),
+            ),
+          )
+          .data!;
+      Future<void> add(String key) async {
+        await t.ensureVisible(find.byKey(ValueKey(key)));
+        await t.tap(find.byKey(ValueKey(key)));
+        await t.pumpAndSettle();
+      }
+
+      await add('bell-add-named');
+      expect([text('bell-start-2'), text('bell-end-2')], ['14:55', '15:25']);
+      await add('bell-add-break');
+      expect([text('bell-start-3'), text('bell-end-3')], ['15:25', '15:45']);
+      await add('bell-add-lesson');
+      expect([text('bell-start-4'), text('bell-end-4')], ['15:45', '16:30']);
+    });
+
     testWidgets('a break before the first lesson saves with a valid number', (
       t,
     ) async {

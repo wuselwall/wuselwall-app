@@ -44,7 +44,7 @@ class _SubjectStepState extends State<SubjectStep> {
 
   _Choice get _choice => _s.skip
       ? _Choice.skip
-      : _s.mapToSubjectId != null
+      : _s.mapToSubjectId != null || _s.pending
       ? _Choice.same
       : _Choice.create;
 
@@ -52,6 +52,7 @@ class _SubjectStepState extends State<SubjectStep> {
   SubjectDecision _decision({
     String? tint,
     bool? skip,
+    bool? choosing,
     String? Function()? mapTo,
   }) => SubjectDecision(
     shortName: _short.text,
@@ -60,20 +61,22 @@ class _SubjectStepState extends State<SubjectStep> {
     iconKey: _s.iconKey,
     skip: skip ?? _s.skip,
     mapToSubjectId: mapTo == null ? _s.mapToSubjectId : mapTo(),
+    choosingExisting: choosing ?? _s.pending,
   );
 
   void _decide(SubjectDecision d) => widget.view.wizard.decide(_s.key, d);
 
   void _choose(_Choice choice) {
-    final subjects = widget.view.data.subjects;
     switch (choice) {
       case _Choice.create:
-        _decide(_decision(skip: false, mapTo: () => null));
+        _decide(_decision(skip: false, choosing: false, mapTo: () => null));
       case _Choice.same:
-        final target = _s.mapToSubjectId ?? _s.suggestedId ?? subjects.first.id;
-        _decide(_decision(skip: false, mapTo: () => target));
+        // Nothing is chosen until the parent chooses, but for what the scan took the
+        // word for.
+        final target = _s.mapToSubjectId ?? _s.suggestedId;
+        _decide(_decision(skip: false, choosing: true, mapTo: () => target));
       case _Choice.skip:
-        _decide(_decision(skip: true, mapTo: () => null));
+        _decide(_decision(skip: true, choosing: false, mapTo: () => null));
     }
   }
 
@@ -176,14 +179,16 @@ class _SubjectStepState extends State<SubjectStep> {
           ),
           const SizedBox(height: Tokens.space4),
         ],
-        SetupChoiceTile(
-          key: const ValueKey('setup-subject-same'),
-          icon: Icons.link,
-          title: l10n.schoolSetupSubjectSame,
-          subtitle: l10n.schoolSetupSubjectSameHelp,
-          selected: choice == _Choice.same,
-          onTap: subjects.isEmpty ? null : () => _choose(_Choice.same),
-        ),
+        // A household without subjects has none to take: the choice is not shown.
+        if (subjects.isNotEmpty)
+          SetupChoiceTile(
+            key: const ValueKey('setup-subject-same'),
+            icon: Icons.link,
+            title: l10n.schoolSetupSubjectSame,
+            subtitle: l10n.schoolSetupSubjectSameHelp,
+            selected: choice == _Choice.same,
+            onTap: () => _choose(_Choice.same),
+          ),
         if (choice == _Choice.same) ...[
           const SizedBox(height: Tokens.space2),
           DropdownButtonFormField<String>(
@@ -258,6 +263,7 @@ class _TintDot extends StatelessWidget {
       inMutuallyExclusiveGroup: true,
       label: label,
       excludeSemantics: true,
+      onTap: onTap,
       child: InkResponse(
         onTap: onTap,
         radius: 24,

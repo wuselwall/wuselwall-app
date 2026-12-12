@@ -10394,7 +10394,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Elle est créée quand tu appliques l’emploi du temps.';
 
   @override
-  String get schoolSetupHowTitle => 'Comment le saisir ?';
+  String get schoolSetupHowTitle => 'Comment saisis-tu l’emploi du temps ?';
 
   @override
   String get schoolSetupHowHand => 'À la main';
@@ -10660,4 +10660,32 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get schoolSetupFailedKept =>
       'Ce qui est déjà enregistré reste. Réessaie pour terminer.';
+
+  @override
+  String schoolSetupStepOpen(int current) {
+    return 'Étape $current';
+  }
+
+  @override
+  String schoolSetupSheetChild(String sheet, String chosen) {
+    return 'La feuille indique $sheet, mais tu configures l’emploi du temps de $chosen.';
+  }
+
+  @override
+  String schoolSetupSheetSchool(String sheet, String chosen) {
+    return 'La feuille indique l’école $sheet, mais tu configures l’emploi du temps de $chosen.';
+  }
+
+  @override
+  String get schoolSetupBreakName => 'Nom (facultatif)';
+
+  @override
+  String schoolSetupSubjectPick(String word) {
+    return 'Choisis une matière pour « $word » ou décide autrement.';
+  }
+
+  @override
+  String schoolSetupSubjectsKnown(String names) {
+    return 'Déjà connues : $names';
+  }
 }
