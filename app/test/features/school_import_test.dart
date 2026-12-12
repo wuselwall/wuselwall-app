@@ -25,12 +25,38 @@ Future<void> _openSchedule(WidgetTester t) async {
   await t.pumpAndSettle();
 }
 
-/// A text inside the preview's grid (the closed merge list prints subject names too).
+/// The Stundenplan, its child without a timetable, the import menu's paste way and
+/// [text] read: the guided setup opens.
+Future<void> _paste(WidgetTester t, String text) async {
+  await _openSchedule(t);
+  await t.tap(find.widgetWithText(OutlinedButton, de.schoolImportAction));
+  await t.pumpAndSettle();
+  await t.tap(find.byKey(const ValueKey('import-way-text')));
+  await t.pumpAndSettle();
+  expect(find.text(de.schoolImportPasteTitle), findsOneWidget);
+  expect(find.text(de.schoolImportCopyPrompt), findsNothing);
+  expect(find.text(de.schoolImportPasteIntro), findsOneWidget);
+  await t.enterText(find.byKey(const ValueKey('import-paste')), text);
+  await t.pumpAndSettle();
+  await t.tap(find.byKey(const ValueKey('import-read')));
+  await t.pumpAndSettle();
+}
+
+/// The setup's Next (Übernehmen on its overview).
+Future<void> _next(WidgetTester t) async {
+  final next = find.byKey(const ValueKey('setup-next'));
+  await t.ensureVisible(next);
+  await t.pumpAndSettle();
+  await t.tap(next);
+  await t.pumpAndSettle();
+}
+
+/// A text inside the overview's grid (the subject lists print subject names too).
 Finder _inGrid(String text) =>
     find.descendant(of: find.byType(Table), matching: find.text(text));
 
 void main() {
-  testWidgets('paste import: preview, then one tap writes everything', (
+  testWidgets('paste import: the guided setup, then one tap writes everything', (
     t,
   ) async {
     final school = FakeSchoolRepository(
@@ -43,22 +69,25 @@ void main() {
       ),
       school: school,
     );
-    await _openSchedule(t);
-    // The child without a timetable offers the import next to the entry.
-    await t.tap(find.widgetWithText(OutlinedButton, de.schoolImportAction));
-    await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('import-way-text')));
-    await t.pumpAndSettle();
-    expect(find.text(de.schoolImportPasteTitle), findsOneWidget);
-    expect(find.text(de.schoolImportCopyPrompt), findsNothing);
-    expect(find.text(de.schoolImportPasteIntro), findsOneWidget);
-    await t.enterText(find.byKey(const ValueKey('import-paste')), _payload);
-    await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('import-read')));
-    await t.pumpAndSettle();
+    await _paste(t, _payload);
 
-    // The preview: the child, the count, the term, the new subject.
-    expect(find.text(de.schoolImportTitle), findsOneWidget);
+    // The child and the one school are chosen: one tap. The way is known.
+    expect(find.text(de.schoolSetupWhoTitle), findsOneWidget);
+    await _next(t);
+    expect(find.text(de.schoolSetupHowTitle), findsNothing);
+    expect(
+      find.text(de.schoolSetupSlotsFromSchool('Grundschule Lindenhof')),
+      findsOneWidget,
+    );
+    await _next(t);
+    await _next(t);
+    // The one new subject, on its own screen.
+    expect(find.text(de.schoolSetupSubjectPosition(1, 1)), findsOneWidget);
+    expect(find.text(de.schoolSetupSubjectWord('En')), findsOneWidget);
+    await _next(t);
+
+    // The overview: the child, the count, the term, the new subject.
+    expect(find.text(de.schoolSetupOverviewTitle), findsOneWidget);
     expect(
       find.text(
         '${de.schoolImportLessons(3)} · ${de.schoolEditorClass} 3b · ${de.schoolCycleWeekly}',
@@ -80,8 +109,7 @@ void main() {
     expect(_inGrid('8–8:45'), findsOneWidget);
     expect(school.subjectSaves, isEmpty, reason: 'nothing before Übernehmen');
 
-    await t.tap(find.byKey(const ValueKey('import-apply')));
-    await t.pumpAndSettle();
+    await _next(t);
 
     expect(school.subjectSaves.single.name, 'Englisch');
     expect(school.subjectSaves.single.shortName, 'En');
@@ -90,6 +118,7 @@ void main() {
       isEmpty,
       reason: 'the reference term covers today',
     );
+    expect(school.periodSets, isEmpty, reason: "the school's times stay");
     expect(school.timetableSaves.single.profileId, kidId);
     expect(school.timetableSaves.single.classLabel, '3b');
     final sent = school.lessonSets.single.lessons;
@@ -115,44 +144,45 @@ void main() {
       ),
       school: school,
     );
-    await _openSchedule(t);
-    await t.tap(find.widgetWithText(OutlinedButton, de.schoolImportAction));
-    await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('import-way-text')));
-    await t.pumpAndSettle();
     // "Mathe" is new to the household; the scan's like-word points at Mathematik, the
     // parent takes "Rechnen" as Deutsch by hand.
-    await t.enterText(find.byKey(const ValueKey('import-paste')), '''
+    await _paste(t, '''
 {"format": "wuselwall-timetable/1", "lessons": [
   {"day": "Mo", "period": 1, "subject": "Mathe", "like": "Ma"},
   {"day": "Di", "period": 1, "subject": "Rechnen"}
 ]}''');
-    await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('import-read')));
-    await t.pumpAndSettle();
-    expect(find.text(de.schoolImportMergeHint), findsOneWidget);
+    await _next(t);
+    await _next(t);
+    await _next(t);
     // The suggestion is preselected; the other one is new until chosen.
+    expect(find.text(de.schoolSetupSubjectWord('Mathe')), findsOneWidget);
     expect(
       t
           .widget<DropdownButton<String>>(
-            find.byKey(const ValueKey('import-merge-mathe')),
+            find.descendant(
+              of: find.byKey(const ValueKey('setup-subject-target')),
+              matching: find.byType(DropdownButton<String>),
+            ),
           )
           .value,
       'sub-ma',
     );
-    await t.tap(find.byKey(const ValueKey('import-merge-rechnen')));
+    await _next(t);
+    expect(find.text(de.schoolSetupSubjectWord('Rechnen')), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('setup-subject-same')));
     await t.pumpAndSettle();
-    await t.tap(find.text('Deutsch').last);
+    await t.tap(find.byKey(const ValueKey('setup-subject-target')));
     await t.pumpAndSettle();
-    expect(find.text(de.schoolImportCreateSubjects), findsNothing);
+    await t.tap(find.text('Deutsch (D)').last);
+    await t.pumpAndSettle();
+    await _next(t);
     expect(
       _inGrid('Deutsch'),
       findsOneWidget,
       reason: 'Di/1 shows the subject taken',
     );
 
-    await t.tap(find.byKey(const ValueKey('import-apply')));
-    await t.pumpAndSettle();
+    await _next(t);
     // Both existing subjects remember the sheet's word; nothing was created.
     expect(school.subjectSaves.map((s) => s.id), ['sub-ma', 'sub-d']);
     expect(school.subjectSaves[0].aliases, ['Mathe']);
@@ -174,17 +204,16 @@ void main() {
       ),
       school: school,
     );
-    await _openSchedule(t);
-    await t.tap(find.widgetWithText(OutlinedButton, de.schoolImportAction));
-    await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('import-way-text')));
-    await t.pumpAndSettle();
-    await t.enterText(find.byKey(const ValueKey('import-paste')), _payload);
-    await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('import-read')));
-    await t.pumpAndSettle();
-    // Phone width only for the preview: the tab bar needs the default size.
+    await _paste(t, _payload);
+    await _next(t);
+    await _next(t);
+    await _next(t);
+    await _next(t);
+    expect(find.text(de.schoolSetupOverviewTitle), findsOneWidget);
+    // Phone width only for the overview: the tab bar needs the default size.
     t.view.physicalSize = const Size(390, 844);
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byType(Table));
     await t.pumpAndSettle();
 
     // Five columns leave no room for a name or a room: the cell shows the short name
@@ -197,7 +226,15 @@ void main() {
       findsOneWidget,
       reason: 'the short name stays visible',
     );
-    // The preview is also reachable without a pointer; arrow keys reveal the
+    // Five days fit a phone's width; at large text they no longer do, and the grid
+    // scrolls sideways instead of squeezing the days.
+    t.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byType(Table));
+    await t.pumpAndSettle();
+
+    // The grid is also reachable without a pointer; arrow keys reveal the
     // clipped weekdays without moving the page's vertical scroll position.
     Focus.of(t.element(find.byType(Table))).requestFocus();
     await t.pump();
@@ -247,7 +284,7 @@ void main() {
     await t.tap(find.byKey(const ValueKey('import-read')));
     await t.pumpAndSettle();
     expect(find.text(de.schoolImportErrNotJson), findsOneWidget);
-    expect(find.text(de.schoolImportTitle), findsNothing);
+    expect(find.text(de.schoolSetupWhoTitle), findsNothing);
     expect(school.timetableSaves, isEmpty);
   });
 
@@ -305,7 +342,7 @@ void main() {
   });
 
   testWidgets(
-    'the first school: name, region, one button, then the next steps',
+    'the first school on its page, then the next step opens the setup',
     (t) async {
       final school = FakeSchoolRepository(
         data: referenceSchoolData(withSchool: false, withTimetable: false),
@@ -318,8 +355,9 @@ void main() {
         school: school,
       );
       await _openSchedule(t);
-      expect(find.text(de.schoolSetupCardBody), findsOneWidget);
-      await t.tap(find.widgetWithText(FilledButton, de.schoolSetupAction));
+      // The card leads to the guided setup; the school page stays one tap away.
+      expect(find.text(de.schoolSetupWizardCardBody), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('school-setup-page')));
       await t.pumpAndSettle();
       expect(find.text(de.schoolSetupFirstHint), findsOneWidget);
       expect(find.text(de.schoolBellTimes), findsNothing);
@@ -337,11 +375,18 @@ void main() {
       expect(find.text(de.schoolBellTimes), findsOneWidget);
       await t.tap(find.byKey(const ValueKey('next-step-$kidId')));
       await t.pumpAndSettle();
-      // No term yet: the school year is proposed, one tap continues to the editor.
-      expect(find.text(de.schoolTermProposedHint), findsOneWidget);
-      await t.tap(find.widgetWithText(FilledButton, de.schoolTermContinue));
+      // The guided setup with the child and the school chosen; by hand, the school's
+      // times as they are, and the school year is proposed and written with it.
+      expect(find.text(de.schoolSetupWhoTitle), findsOneWidget);
+      await _next(t);
+      await t.tap(find.byKey(const ValueKey('setup-how-hand')));
       await t.pumpAndSettle();
+      await _next(t);
+      await _next(t);
+      expect(find.text(de.schoolSetupOverviewTitle), findsOneWidget);
+      await _next(t);
       final year = schoolYearAround(DateTime.now());
+      expect(school.schoolSaves, hasLength(1));
       expect(school.termSaves.single.startsOn, year.from);
       expect(school.termSaves.single.isCurrent, isTrue);
       expect(find.text(de.schoolSaveTimetable), findsOneWidget);

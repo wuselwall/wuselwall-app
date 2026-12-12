@@ -1942,6 +1942,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String get schoolAddBreak => 'Pause hinzufügen';
 
   @override
+  String get schoolBellTimesHelp =>
+      'Die Zeiten eines Schultags: Stunden, Pausen und benannte Zeiten wie „Ankunft“, die keine Stunde sind. Sie gelten für alle Kinder an dieser Schule.';
+
+  @override
+  String get schoolAddNamedSlot => 'Benannte Zeit hinzufügen';
+
+  @override
+  String get schoolSlotName => 'Name';
+
+  @override
+  String get schoolSlotNameHint => 'z. B. Ankunft';
+
+  @override
+  String schoolSlotsTooMany(int count) {
+    return 'Eine Schule hat höchstens $count Stunden und benannte Zeiten und $count Pausen.';
+  }
+
+  @override
   String get schoolRemove => 'Entfernen';
 
   @override
@@ -5217,20 +5235,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get schoolImportNewSubjects => 'Neue Fächer';
-
-  @override
-  String get schoolImportCreateSubjects => 'Neue Fächer anlegen';
-
-  @override
-  String get schoolImportSkipNewSubjects =>
-      'Stunden mit neuen Fächern werden weggelassen.';
-
-  @override
-  String get schoolImportCreateNew => 'Neu anlegen';
-
-  @override
-  String get schoolImportMergeHint =>
-      'Gibt es das Fach schon? Wähle es aus, dann merkt sich WuselWall das Wort vom Blatt.';
 
   @override
   String schoolImportWarnUnmatchedTimes(int count) {
@@ -10308,6 +10312,358 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get errModuleOff =>
       'Diese Funktion ist für eure Familie ausgeschaltet.';
+
+  @override
+  String get schoolSetupWizardTitle => 'Stundenplan einrichten';
+
+  @override
+  String get schoolSetupWizardCardBody =>
+      'Lege Schule oder Kindergarten mit ihren Zeiten und dem ersten Stundenplan in einem Zug an, von Hand oder von einem Foto.';
+
+  @override
+  String schoolSetupStep(int current, int total) {
+    return 'Schritt $current von $total';
+  }
+
+  @override
+  String get schoolSetupBack => 'Zurück';
+
+  @override
+  String get schoolSetupNext => 'Weiter';
+
+  @override
+  String get schoolSetupLeave => 'Einrichtung verlassen';
+
+  @override
+  String get schoolSetupLeaveTitle => 'Einrichtung verwerfen?';
+
+  @override
+  String get schoolSetupLeaveBody =>
+      'Es ist noch nichts gespeichert. Was du hier eingegeben hast, geht verloren.';
+
+  @override
+  String get schoolSetupLeaveStay => 'Weitermachen';
+
+  @override
+  String get schoolSetupWhoTitle => 'Wer und wo';
+
+  @override
+  String get schoolSetupWhichSchool => 'Schule oder Kindergarten';
+
+  @override
+  String get schoolSetupOwnTimes =>
+      'Jede Schule und jeder Kindergarten hat eigene Zeiten.';
+
+  @override
+  String get schoolSetupOtherSchool => 'Andere Schule oder Kindergarten';
+
+  @override
+  String get schoolSetupNewSchoolName => 'Name';
+
+  @override
+  String get schoolSetupNewSchoolHint => 'z. B. Kindergarten Sonnenblume';
+
+  @override
+  String get schoolSetupNewSchoolNote =>
+      'Sie wird angelegt, wenn du den Stundenplan übernimmst.';
+
+  @override
+  String get schoolSetupHowTitle => 'Wie trägst du den Stundenplan ein?';
+
+  @override
+  String get schoolSetupHowHand => 'Von Hand';
+
+  @override
+  String get schoolSetupHowHandHelp =>
+      'Du legst jetzt die Zeiten fest und trägst danach die Stunden ein.';
+
+  @override
+  String get schoolSetupHowPhoto => 'Foto oder PDF';
+
+  @override
+  String get schoolSetupHowPhotoHelp =>
+      'Dein Server liest das Blatt. Du prüfst jede Zeit und jedes Fach, bevor etwas gespeichert wird.';
+
+  @override
+  String get schoolSetupHowTextHelp =>
+      'Ein Stundenplan als Text im WuselWall-Format, etwa von einem Assistenten.';
+
+  @override
+  String get schoolSetupSlotsTitle => 'Die Zeiten des Tages';
+
+  @override
+  String get schoolSetupSlotsIntro =>
+      'Zeiten sind die Abschnitte des Schultags: Stunden, Pausen und benannte Zeiten wie die Ankunft, die keine Stunde sind.';
+
+  @override
+  String get schoolSetupSlotsFromSheet => 'Diese Zeiten stammen vom Blatt.';
+
+  @override
+  String schoolSetupSlotsFromSchool(String school) {
+    return 'Das sind die Zeiten von $school.';
+  }
+
+  @override
+  String get schoolSetupSlotsFromTemplate =>
+      'Das sind übliche Zeiten zum Anfangen.';
+
+  @override
+  String schoolSetupSlotsShared(String school) {
+    return 'Änderungen gelten für alle Kinder an $school.';
+  }
+
+  @override
+  String get schoolSetupSlotsFine => 'Passt so';
+
+  @override
+  String get schoolSetupSlotsWalk => 'Einzeln durchgehen';
+
+  @override
+  String schoolSetupSlotPosition(int current, int total) {
+    return 'Zeit $current von $total';
+  }
+
+  @override
+  String get schoolSetupKindLesson => 'Stunde';
+
+  @override
+  String get schoolSetupKindLessonHelp => 'Wird gezählt, mit Fach';
+
+  @override
+  String get schoolSetupKindBreakHelp => 'Zwischen den Stunden';
+
+  @override
+  String get schoolSetupKindNamed => 'Benannte Zeit';
+
+  @override
+  String get schoolSetupKindNamedHelp =>
+      'Wie die Ankunft: keine Stunde, kein Fach';
+
+  @override
+  String get schoolSetupKind => 'Was ist diese Zeit?';
+
+  @override
+  String get schoolSlotArrival => 'Ankunft';
+
+  @override
+  String get schoolSlotPickup => 'Verabschiedung';
+
+  @override
+  String get schoolSlotDropOff => 'Auffangzeit';
+
+  @override
+  String get schoolSlotLunch => 'Mittagstisch';
+
+  @override
+  String get schoolSetupSlotDays => 'Gilt am';
+
+  @override
+  String get schoolSetupSlotRemove => 'Diese Zeit entfernen';
+
+  @override
+  String get schoolSetupSlotAdd => 'Weitere Zeit hinzufügen';
+
+  @override
+  String schoolSetupSlotOverlap(String slot) {
+    return 'Überschneidet sich mit $slot.';
+  }
+
+  @override
+  String get schoolSetupSlotNoName => 'Gib dieser Zeit einen Namen.';
+
+  @override
+  String get schoolSetupSlotUnnamed => 'Benannte Zeit ohne Namen';
+
+  @override
+  String get schoolSetupSlotOverviewTitle => 'Der ganze Tag';
+
+  @override
+  String get schoolSetupSlotOverviewHelp =>
+      'Tippe auf eine Zeit, um sie zu ändern.';
+
+  @override
+  String get schoolSetupFixSlots => 'Korrigiere zuerst die markierten Zeiten.';
+
+  @override
+  String schoolSetupImpactMoved(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Stunden von $name wandern mit ihrer Zeit.',
+      one: '1 Stunde von $name wandert mit ihrer Zeit.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String schoolSetupImpactLost(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Stunden von $name verlieren ihre Zeit.',
+      one: '1 Stunde von $name verliert ihre Zeit.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String schoolSetupSubjectPosition(int current, int total) {
+    return 'Fach $current von $total';
+  }
+
+  @override
+  String get schoolSetupSubjectsTitle => 'Neue Fächer';
+
+  @override
+  String schoolSetupSubjectWord(String word) {
+    return 'Auf dem Blatt: „$word“';
+  }
+
+  @override
+  String schoolSetupSubjectPlace(String day, int period) {
+    return '$day $period.';
+  }
+
+  @override
+  String schoolSetupSubjectCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count-mal auf dem Blatt',
+      one: 'Einmal auf dem Blatt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String schoolSetupSubjectGenericHelp(String word) {
+    return 'Das Blatt markiert Stunden mit „$word“, ohne ein Fach zu nennen. Gib ihnen einen Namen.';
+  }
+
+  @override
+  String get schoolSetupGenericSubject => 'Unterricht';
+
+  @override
+  String get schoolSetupSubjectCreate => 'Als neues Fach anlegen';
+
+  @override
+  String get schoolSetupSubjectSame => 'Ist ein bestehendes Fach';
+
+  @override
+  String get schoolSetupSubjectSameHelp =>
+      'WuselWall merkt sich dafür das Wort vom Blatt.';
+
+  @override
+  String get schoolSetupSubjectSkip => 'Weglassen';
+
+  @override
+  String get schoolSetupSubjectSkipHelp =>
+      'Seine Stunden werden nicht übernommen.';
+
+  @override
+  String get schoolSetupSubjectsAll => 'Alle übernehmen';
+
+  @override
+  String get schoolSetupOverviewTitle => 'Prüfen und übernehmen';
+
+  @override
+  String schoolSetupChild(String name) {
+    return 'Kind: $name';
+  }
+
+  @override
+  String schoolSetupSchoolNew(String name) {
+    return 'Schule: $name (wird angelegt)';
+  }
+
+  @override
+  String get schoolSetupEdit => 'Ändern';
+
+  @override
+  String schoolSetupEditSection(String section) {
+    return 'Ändern: $section';
+  }
+
+  @override
+  String schoolSetupSubjectMapped(String word, String subject) {
+    return '„$word“ ist $subject';
+  }
+
+  @override
+  String schoolSetupSubjectsLeftOut(String names) {
+    return 'Weggelassen: $names';
+  }
+
+  @override
+  String get schoolSetupNothingToApply =>
+      'Alle Fächer sind weggelassen, es gibt nichts zu übernehmen.';
+
+  @override
+  String get schoolSetupByHandNext =>
+      'Nach dem Übernehmen trägst du die Stunden im Stundenplan ein.';
+
+  @override
+  String get schoolSetupWriting => 'Wird gespeichert…';
+
+  @override
+  String get schoolSetupFailedSchool =>
+      'Die Schule konnte nicht angelegt werden.';
+
+  @override
+  String get schoolSetupFailedTerm =>
+      'Das Schuljahr konnte nicht angelegt werden.';
+
+  @override
+  String get schoolSetupFailedSlots =>
+      'Die Zeiten konnten nicht gespeichert werden.';
+
+  @override
+  String get schoolSetupFailedOthers =>
+      'Die anderen Stundenpläne dieser Schule konnten nicht angepasst werden.';
+
+  @override
+  String get schoolSetupFailedSubjects =>
+      'Die Fächer konnten nicht gespeichert werden.';
+
+  @override
+  String get schoolSetupFailedTimetable =>
+      'Der Stundenplan konnte nicht angelegt werden.';
+
+  @override
+  String get schoolSetupFailedLessons =>
+      'Die Stunden konnten nicht gespeichert werden.';
+
+  @override
+  String get schoolSetupFailedKept =>
+      'Was schon gespeichert ist, bleibt. Versuche es noch einmal, um fertig zu werden.';
+
+  @override
+  String schoolSetupStepOpen(int current) {
+    return 'Schritt $current';
+  }
+
+  @override
+  String schoolSetupSheetChild(String sheet, String chosen) {
+    return 'Das Blatt nennt $sheet, du richtest den Plan für $chosen ein.';
+  }
+
+  @override
+  String schoolSetupSheetSchool(String sheet, String chosen) {
+    return 'Das Blatt nennt die Schule $sheet, du richtest den Plan für $chosen ein.';
+  }
+
+  @override
+  String get schoolSetupBreakName => 'Name (freiwillig)';
+
+  @override
+  String schoolSetupSubjectPick(String word) {
+    return 'Wähle ein Fach für „$word“ oder entscheide anders.';
+  }
+
+  @override
+  String schoolSetupSubjectsKnown(String names) {
+    return 'Schon bekannt: $names';
+  }
 }
 
 /// The translations for German, as used in Austria (`de_AT`).
@@ -10487,6 +10843,15 @@ class AppLocalizationsDeCh extends AppLocalizationsDe {
 
   @override
   String get schoolAddLesson => 'Lektion hinzufügen';
+
+  @override
+  String get schoolBellTimesHelp =>
+      'Die Zeiten eines Schultags: Lektionen, Pausen und benannte Zeiten wie «Ankunft», die keine Lektion sind. Sie gelten für alle Kinder an dieser Schule.';
+
+  @override
+  String schoolSlotsTooMany(int count) {
+    return 'Eine Schule hat höchstens $count Lektionen und benannte Zeiten und $count Pausen.';
+  }
 
   @override
   String get feedSummarySchoolLessons => 'Lektionen';
@@ -10671,10 +11036,6 @@ class AppLocalizationsDeCh extends AppLocalizationsDe {
   String schoolImportReplaces(String name, int count) {
     return 'Ersetzt den bestehenden Stundenplan von $name ($count Lektionen).';
   }
-
-  @override
-  String get schoolImportSkipNewSubjects =>
-      'Lektionen mit neuen Fächern werden weggelassen.';
 
   @override
   String schoolImportWarnUnmatchedTimes(int count) {
@@ -10920,4 +11281,76 @@ class AppLocalizationsDeCh extends AppLocalizationsDe {
   @override
   String get errMoneyNotChild =>
       'Sackgeld gibt es nur für die Kinder der Familie.';
+
+  @override
+  String get schoolSetupHowHandHelp =>
+      'Du legst jetzt die Zeiten fest und trägst danach die Lektionen ein.';
+
+  @override
+  String get schoolSetupSlotsIntro =>
+      'Zeiten sind die Abschnitte des Schultags: Lektionen, Pausen und benannte Zeiten wie die Ankunft, die keine Lektion sind.';
+
+  @override
+  String get schoolSetupKindLesson => 'Lektion';
+
+  @override
+  String get schoolSetupKindBreakHelp => 'Zwischen den Lektionen';
+
+  @override
+  String get schoolSetupKindNamedHelp =>
+      'Wie die Ankunft: keine Lektion, kein Fach';
+
+  @override
+  String schoolSetupImpactMoved(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Lektionen von $name wandern mit ihrer Zeit.',
+      one: '1 Lektion von $name wandert mit ihrer Zeit.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String schoolSetupImpactLost(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Lektionen von $name verlieren ihre Zeit.',
+      one: '1 Lektion von $name verliert ihre Zeit.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String schoolSetupSubjectWord(String word) {
+    return 'Auf dem Blatt: «$word»';
+  }
+
+  @override
+  String schoolSetupSubjectGenericHelp(String word) {
+    return 'Das Blatt markiert Lektionen mit «$word», ohne ein Fach zu nennen. Gib ihnen einen Namen.';
+  }
+
+  @override
+  String get schoolSetupSubjectSkipHelp =>
+      'Seine Lektionen werden nicht übernommen.';
+
+  @override
+  String schoolSetupSubjectMapped(String word, String subject) {
+    return '«$word» ist $subject';
+  }
+
+  @override
+  String get schoolSetupByHandNext =>
+      'Nach dem Übernehmen trägst du die Lektionen im Stundenplan ein.';
+
+  @override
+  String get schoolSetupFailedLessons =>
+      'Die Lektionen konnten nicht gespeichert werden.';
+
+  @override
+  String schoolSetupSubjectPick(String word) {
+    return 'Wähle ein Fach für «$word» oder entscheide anders.';
+  }
 }

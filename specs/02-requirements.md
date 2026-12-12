@@ -149,6 +149,7 @@ Added 2026-08-30. Specified in [15](15-module-school-timetable.md); decision con
 | FR-7.13 | The ICS feed carries the school day collapsed to one block per child per day, configurable per token and off by default | S | late |
 | FR-7.14 | Automatic import from a school portal (WebUntis, IServ, Schulmanager) | W | — |
 | FR-7.15 | A person notes a one-off thing for one child on one day ("Turnbeutel", "Zettel unterschrieben"); it joins that day's packing list after the subjects' equipment (child's Today, Stundenplan section, wall, evening reminder, Siri), also for a child without a timetable. *Built 2026-11-17, issue #289* | C | late |
+| FR-7.16 | A guided timetable setup: a child and a school or kindergarten (new if need be), by hand, from a photo or PDF or from pasted text, the day's slots one per screen (lesson, break, or a named time such as *Ankunft* that is no lesson), the sheet's new subjects one per screen, an overview, and nothing written before *Übernehmen*; slots are ordered by time and a school's lessons keep their time when its slots change. *Built 2026-12-12, issue #388* | M | late |
 
 ## FR-8 Wall Display — the week board (B2)
 

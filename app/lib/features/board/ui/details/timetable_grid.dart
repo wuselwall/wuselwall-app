@@ -46,8 +46,11 @@ class TimetableGrid extends StatelessWidget {
       for (var i = 0; i < _days; i++)
         board.days[i].school[timetable.memberId]?.lessons ?? const <Lesson>[],
     ];
+    // In the order of the day, whatever order the server sent or stored them in.
+    final periods = [...timetable.periods]
+      ..sort((a, b) => minutesOf(a.starts).compareTo(minutesOf(b.starts)));
     final periodIndexes = {
-      for (final p in timetable.periods)
+      for (final p in periods)
         if (p.kind == PeriodKind.lesson) p.index,
     };
     bool onGrid(Lesson l) =>
@@ -95,7 +98,7 @@ class TimetableGrid extends StatelessWidget {
               ),
           ],
         ),
-        for (final p in timetable.periods)
+        for (final p in periods)
           if (p.kind == PeriodKind.breakTime)
             _breakRow(context, raised)
           else
@@ -105,7 +108,9 @@ class TimetableGrid extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    l10n.boardPeriod(p.index),
+                    p.name ?? l10n.boardPeriod(p.index),
+                    maxLines: p.name == null ? null : 2,
+                    overflow: p.name == null ? null : TextOverflow.ellipsis,
                     style: detailUi(
                       24,
                       context.ink,

@@ -1929,6 +1929,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schoolAddBreak => 'Add break';
 
   @override
+  String get schoolBellTimesHelp =>
+      'The times of a school day: lessons, breaks, and named slots such as “Arrival” that are not lessons. Every child at this school shares them.';
+
+  @override
+  String get schoolAddNamedSlot => 'Add named slot';
+
+  @override
+  String get schoolSlotName => 'Name';
+
+  @override
+  String get schoolSlotNameHint => 'e.g. Arrival';
+
+  @override
+  String schoolSlotsTooMany(int count) {
+    return 'A school has at most $count lessons and named slots, and $count breaks.';
+  }
+
+  @override
   String get schoolRemove => 'Remove';
 
   @override
@@ -5183,20 +5201,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get schoolImportNewSubjects => 'New subjects';
-
-  @override
-  String get schoolImportCreateSubjects => 'Create the new subjects';
-
-  @override
-  String get schoolImportSkipNewSubjects =>
-      'Lessons with new subjects are left out.';
-
-  @override
-  String get schoolImportCreateNew => 'Create new';
-
-  @override
-  String get schoolImportMergeHint =>
-      'Already have this subject? Pick it, and WuselWall remembers the sheet\'s word.';
 
   @override
   String schoolImportWarnUnmatchedTimes(int count) {
@@ -10244,4 +10248,349 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errModuleOff => 'This function is switched off for your family.';
+
+  @override
+  String get schoolSetupWizardTitle => 'Set up a timetable';
+
+  @override
+  String get schoolSetupWizardCardBody =>
+      'Add the school or kindergarten with its times and the first timetable in one go, by hand or from a photo.';
+
+  @override
+  String schoolSetupStep(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get schoolSetupBack => 'Back';
+
+  @override
+  String get schoolSetupNext => 'Next';
+
+  @override
+  String get schoolSetupLeave => 'Leave the setup';
+
+  @override
+  String get schoolSetupLeaveTitle => 'Discard the setup?';
+
+  @override
+  String get schoolSetupLeaveBody =>
+      'Nothing is saved yet. What you entered here will be lost.';
+
+  @override
+  String get schoolSetupLeaveStay => 'Keep going';
+
+  @override
+  String get schoolSetupWhoTitle => 'Who and where';
+
+  @override
+  String get schoolSetupWhichSchool => 'School or kindergarten';
+
+  @override
+  String get schoolSetupOwnTimes =>
+      'Each school and each kindergarten has its own times.';
+
+  @override
+  String get schoolSetupOtherSchool => 'Another school or kindergarten';
+
+  @override
+  String get schoolSetupNewSchoolName => 'Name';
+
+  @override
+  String get schoolSetupNewSchoolHint => 'e.g. Sunflower Kindergarten';
+
+  @override
+  String get schoolSetupNewSchoolNote =>
+      'It is created when you apply the timetable.';
+
+  @override
+  String get schoolSetupHowTitle => 'How do you enter the timetable?';
+
+  @override
+  String get schoolSetupHowHand => 'By hand';
+
+  @override
+  String get schoolSetupHowHandHelp =>
+      'You set the times now and fill in the lessons afterwards.';
+
+  @override
+  String get schoolSetupHowPhoto => 'Photo or PDF';
+
+  @override
+  String get schoolSetupHowPhotoHelp =>
+      'Your server reads the sheet. You check every time and subject before anything is saved.';
+
+  @override
+  String get schoolSetupHowTextHelp =>
+      'A timetable as text in the WuselWall format, for example from an assistant.';
+
+  @override
+  String get schoolSetupSlotsTitle => 'The times of the day';
+
+  @override
+  String get schoolSetupSlotsIntro =>
+      'Times are the parts of the school day: lessons, breaks and named times such as arrival, which are not lessons.';
+
+  @override
+  String get schoolSetupSlotsFromSheet => 'These times come from the sheet.';
+
+  @override
+  String schoolSetupSlotsFromSchool(String school) {
+    return 'These are the times of $school.';
+  }
+
+  @override
+  String get schoolSetupSlotsFromTemplate =>
+      'These are usual times to start from.';
+
+  @override
+  String schoolSetupSlotsShared(String school) {
+    return 'Changes apply to every child at $school.';
+  }
+
+  @override
+  String get schoolSetupSlotsFine => 'Looks right';
+
+  @override
+  String get schoolSetupSlotsWalk => 'Go through them one by one';
+
+  @override
+  String schoolSetupSlotPosition(int current, int total) {
+    return 'Time $current of $total';
+  }
+
+  @override
+  String get schoolSetupKindLesson => 'Lesson';
+
+  @override
+  String get schoolSetupKindLessonHelp => 'Counted, with a subject';
+
+  @override
+  String get schoolSetupKindBreakHelp => 'Between lessons';
+
+  @override
+  String get schoolSetupKindNamed => 'Named time';
+
+  @override
+  String get schoolSetupKindNamedHelp =>
+      'Such as arrival: no lesson, no subject';
+
+  @override
+  String get schoolSetupKind => 'What is this time?';
+
+  @override
+  String get schoolSlotArrival => 'Arrival';
+
+  @override
+  String get schoolSlotPickup => 'Pick-up';
+
+  @override
+  String get schoolSlotDropOff => 'Drop-off window';
+
+  @override
+  String get schoolSlotLunch => 'Lunch club';
+
+  @override
+  String get schoolSetupSlotDays => 'Applies on';
+
+  @override
+  String get schoolSetupSlotRemove => 'Remove this time';
+
+  @override
+  String get schoolSetupSlotAdd => 'Add another time';
+
+  @override
+  String schoolSetupSlotOverlap(String slot) {
+    return 'Overlaps with $slot.';
+  }
+
+  @override
+  String get schoolSetupSlotNoName => 'Give this time a name.';
+
+  @override
+  String get schoolSetupSlotUnnamed => 'Named time without a name';
+
+  @override
+  String get schoolSetupSlotOverviewTitle => 'The whole day';
+
+  @override
+  String get schoolSetupSlotOverviewHelp => 'Tap a time to change it.';
+
+  @override
+  String get schoolSetupFixSlots => 'Put the marked times right first.';
+
+  @override
+  String schoolSetupImpactMoved(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lessons of $name move with their time.',
+      one: '1 lesson of $name moves with its time.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String schoolSetupImpactLost(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lessons of $name lose their time.',
+      one: '1 lesson of $name loses its time.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String schoolSetupSubjectPosition(int current, int total) {
+    return 'Subject $current of $total';
+  }
+
+  @override
+  String get schoolSetupSubjectsTitle => 'New subjects';
+
+  @override
+  String schoolSetupSubjectWord(String word) {
+    return 'On the sheet: “$word”';
+  }
+
+  @override
+  String schoolSetupSubjectPlace(String day, int period) {
+    return '$day $period';
+  }
+
+  @override
+  String schoolSetupSubjectCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times on the sheet',
+      one: 'Once on the sheet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String schoolSetupSubjectGenericHelp(String word) {
+    return 'The sheet marks lessons with “$word” without naming a subject. Give them a name.';
+  }
+
+  @override
+  String get schoolSetupGenericSubject => 'Lessons';
+
+  @override
+  String get schoolSetupSubjectCreate => 'Create as a new subject';
+
+  @override
+  String get schoolSetupSubjectSame => 'Same as an existing subject';
+
+  @override
+  String get schoolSetupSubjectSameHelp =>
+      'WuselWall remembers the sheet’s word for it.';
+
+  @override
+  String get schoolSetupSubjectSkip => 'Leave out';
+
+  @override
+  String get schoolSetupSubjectSkipHelp => 'Its lessons are not taken.';
+
+  @override
+  String get schoolSetupSubjectsAll => 'Take all as they are';
+
+  @override
+  String get schoolSetupOverviewTitle => 'Check and apply';
+
+  @override
+  String schoolSetupChild(String name) {
+    return 'Child: $name';
+  }
+
+  @override
+  String schoolSetupSchoolNew(String name) {
+    return 'School: $name (will be created)';
+  }
+
+  @override
+  String get schoolSetupEdit => 'Change';
+
+  @override
+  String schoolSetupEditSection(String section) {
+    return 'Change: $section';
+  }
+
+  @override
+  String schoolSetupSubjectMapped(String word, String subject) {
+    return '“$word” is $subject';
+  }
+
+  @override
+  String schoolSetupSubjectsLeftOut(String names) {
+    return 'Left out: $names';
+  }
+
+  @override
+  String get schoolSetupNothingToApply =>
+      'Every subject is left out, so there is nothing to apply.';
+
+  @override
+  String get schoolSetupByHandNext =>
+      'After applying, you fill in the lessons in the timetable.';
+
+  @override
+  String get schoolSetupWriting => 'Saving…';
+
+  @override
+  String get schoolSetupFailedSchool => 'The school could not be created.';
+
+  @override
+  String get schoolSetupFailedTerm => 'The school year could not be created.';
+
+  @override
+  String get schoolSetupFailedSlots => 'The times could not be saved.';
+
+  @override
+  String get schoolSetupFailedOthers =>
+      'The other timetables at this school could not be updated.';
+
+  @override
+  String get schoolSetupFailedSubjects => 'The subjects could not be saved.';
+
+  @override
+  String get schoolSetupFailedTimetable =>
+      'The timetable could not be created.';
+
+  @override
+  String get schoolSetupFailedLessons => 'The lessons could not be saved.';
+
+  @override
+  String get schoolSetupFailedKept =>
+      'What was saved stays. Try again to finish.';
+
+  @override
+  String schoolSetupStepOpen(int current) {
+    return 'Step $current';
+  }
+
+  @override
+  String schoolSetupSheetChild(String sheet, String chosen) {
+    return 'The sheet names $sheet, but you are setting up the timetable for $chosen.';
+  }
+
+  @override
+  String schoolSetupSheetSchool(String sheet, String chosen) {
+    return 'The sheet names the school $sheet, but you are setting up the timetable for $chosen.';
+  }
+
+  @override
+  String get schoolSetupBreakName => 'Name (optional)';
+
+  @override
+  String schoolSetupSubjectPick(String word) {
+    return 'Choose a subject for “$word” or decide otherwise.';
+  }
+
+  @override
+  String schoolSetupSubjectsKnown(String names) {
+    return 'Already known: $names';
+  }
 }

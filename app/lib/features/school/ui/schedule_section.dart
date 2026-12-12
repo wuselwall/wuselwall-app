@@ -24,6 +24,7 @@ import 'package:wuselwall/features/school/application/school_providers.dart';
 import 'package:wuselwall/features/school/domain/school_models.dart';
 import 'package:wuselwall/features/school/ui/lesson_sheet.dart';
 import 'package:wuselwall/features/school/ui/open_timetable_editor.dart';
+import 'package:wuselwall/features/school/ui/open_timetable_setup.dart';
 import 'package:wuselwall/features/school/ui/pack_item_sheet.dart';
 import 'package:wuselwall/features/school/ui/school_week_grid.dart';
 import 'package:wuselwall/features/school/ui/timetable_import_menu.dart';
@@ -128,6 +129,9 @@ class _Children extends ConsumerWidget {
         Future<void> editTimetable() async =>
             openTimetableEditor(context, ref, data: data, profileId: child.id);
 
+        Future<void> setUp() async =>
+            openTimetableSetup(context, ref, childId: child.id);
+
         final actions = <Widget>[
           Tooltip(
             message: l10n.schoolEditSchool,
@@ -146,6 +150,15 @@ class _Children extends ConsumerWidget {
             ),
           ),
           TimetableImportMenu(profileId: child.id),
+          Tooltip(
+            message: l10n.schoolSetupWizardTitle,
+            child: TextButton.icon(
+              key: const ValueKey('school-setup-wizard'),
+              icon: const Icon(Icons.auto_fix_high_outlined),
+              label: Text(l10n.schoolSetupWizardTitle),
+              onPressed: () => unawaited(setUp()),
+            ),
+          ),
         ];
         return ListView(
           padding: const EdgeInsets.all(16),
@@ -214,6 +227,7 @@ class _Children extends ConsumerWidget {
                           TimetableImportWay.photo,
                           profileId: child.id,
                         ),
+                        _SchoolAction.setUp => setUp(),
                       }),
                       itemBuilder: (_) => [
                         for (final (action, icon, label) in [
@@ -236,6 +250,11 @@ class _Children extends ConsumerWidget {
                             _SchoolAction.importPhoto,
                             Icons.document_scanner_outlined,
                             l10n.schoolImportFromPhoto,
+                          ),
+                          (
+                            _SchoolAction.setUp,
+                            Icons.auto_fix_high_outlined,
+                            l10n.schoolSetupWizardTitle,
                           ),
                         ])
                           PopupMenuItem(
@@ -265,7 +284,7 @@ class _Children extends ConsumerWidget {
 const _arrowGutter = kMinInteractiveDimension;
 
 /// What the phone's menu on the Stundenplan offers.
-enum _SchoolAction { school, timetable, importText, importPhoto }
+enum _SchoolAction { school, timetable, importText, importPhoto, setUp }
 
 /// The identity member as the board's member (for its avatar): a child by definition
 /// here, since only children are shown.
@@ -541,19 +560,26 @@ class _HolidayBand extends StatelessWidget {
       : '${a.day}.${a.month}.–${b.day}.${b.month}.';
 }
 
+/// No school yet: the guided setup creates the school (or kindergarten) with the first
+/// timetable (issue #388); the school page stays one tap away for holidays and terms.
 class _SetupCard extends ConsumerWidget {
   const _SetupCard();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => _Card(
-    title: context.l10n.schoolSetupCardTitle,
-    body: context.l10n.schoolSetupCardBody,
-    action: context.l10n.schoolSetupAction,
-    onPressed: () async {
-      if (await ensureGuardian(context, ref) && context.mounted) {
-        unawaited(context.push(Routes.schoolSetup));
-      }
-    },
+    title: context.l10n.schoolSetupWizardTitle,
+    body: context.l10n.schoolSetupWizardCardBody,
+    action: context.l10n.schoolSetupWizardTitle,
+    onPressed: () => unawaited(openTimetableSetup(context, ref)),
+    secondary: TextButton(
+      key: const ValueKey('school-setup-page'),
+      onPressed: () async {
+        if (await ensureGuardian(context, ref) && context.mounted) {
+          unawaited(context.push(Routes.schoolSetup));
+        }
+      },
+      child: Text(context.l10n.schoolSetupAction),
+    ),
   );
 }
 

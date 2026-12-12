@@ -120,6 +120,24 @@ class _LessonSheetState extends ConsumerState<_LessonSheet> {
     Navigator.of(context).pop();
   }
 
+  /// Where the lesson sits: its number, or a named slot's name ("Ankunft"); the times
+  /// when the lesson is called what the slot is.
+  String _slotLabel(BuildContext context, Lesson lesson) {
+    final name = widget.data.periods
+        .where(
+          (p) =>
+              p.schoolId == widget.timetable.schoolId &&
+              !p.isBreak &&
+              p.index == lesson.period,
+        )
+        .firstOrNull
+        ?.name;
+    if (name == null) return context.l10n.boardPeriod(lesson.period ?? 0);
+    return name == lesson.subject
+        ? context.span(lesson.starts, lesson.ends)
+        : name;
+  }
+
   ExceptionRecord _draft(String kind) => ExceptionRecord(
     id: _existing?.id ?? '',
     timetableId: widget.timetable.id,
@@ -159,7 +177,7 @@ class _LessonSheetState extends ConsumerState<_LessonSheet> {
                       l10n.schoolLessonActions(
                         lesson.subject,
                         day,
-                        l10n.boardPeriod(lesson.period ?? 0),
+                        _slotLabel(context, lesson),
                       ),
                       style: Theme.of(context).textTheme.titleMedium,
                     ),

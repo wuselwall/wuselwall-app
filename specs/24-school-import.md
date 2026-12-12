@@ -67,6 +67,14 @@ What stays deliberately: the holiday import (one tap, region-based, already buil
 bell-time editor (most schools match the template; the rest edit once), and the grid itself
 (cell by cell is fine for a sheet with twenty-five cells; the import exists for the rest).
 
+*Built 2026-12-12 (issue #388):* the school page is no longer the first stop. Today's
+getting-started card, the Stundenplan section's *Stundenplan einrichten*, the setup card of a
+household without a school and the next steps all open the guided setup
+([The preview](#the-preview)), which asks for a child and a school (or kindergarten, named
+there) and creates the school, its term and its slots only when *Übernehmen* writes. The school
+page stays one tap away for holidays, terms and the region; the new school takes the household's
+region. "The first school asks for name and region only" above is the older route.
+
 ## The payload
 
 The format every way in produces and every way out reads, `wuselwall-timetable/1`.
@@ -97,40 +105,100 @@ subjects and bell times happens in the app, at preview time.
   time that starts within five minutes.
 - `week`: `a` or `b` for A/B weeks; `week_cycle` is derived when absent.
 - `periods`: the sheet's bell times, used when the school's own need extending.
+- `slots` (*2026-12-12, issue #388*): the rows of the sheet that are no numbered lesson, in
+  reading order. A **named row** ("Ankunft", "Verabschiedung", "Mittagstisch") has `label`
+  (40 characters), `index` (15, 14, … in reading order: the `period` of the lessons found in its
+  cells) and `starts`/`ends` where the sheet prints them (`starts` alone when it prints one
+  clock); a **break row** has `kind: "break"`, a `label` ("Pause", "Znüni", "récréation") and no
+  `index`, and its cells are no lessons. `after` is the `index` of the lesson or named row
+  directly above, absent for the first row. At most 15 entries; a row without a label is
+  skipped; a time that cannot be read is simply absent.
+- A lesson takes an optional `title` (40 characters), read only when it has no subject of its
+  own: in a named row the label of that row, on a cell that holds a mark (see below). The
+  app reads it as the name of a named slot's cell.
+- **Opt-in.** The scan returns `slots` only when the request says `"slots": true`; the app
+  always does. Reason: a lesson in period 15 would make an older app extend the school's bell
+  times to fifteen lessons, so an older client keeps getting the payload it knows. A pasted payload may carry `slots`
+  too; the paste has no flag, the parser is tolerant.
+- A cell that holds only `X`, `x`, `×` or another mark is the subject `"X"`: a lesson the sheet
+  does not name (general teaching). In the guided setup it is proposed as a subject called
+  "Unterricht" (in the app's language); in a named row it only says that the slot applies that
+  day (no subject, the slot's weekdays).
 - Everything else is optional. The parser is tolerant about the wrapping (a code fence, a
   sentence around the JSON) and strict about the shape.
-- Bounds, the same in the app and the server: 200 lessons, 15 periods, 10 care rows,
-  strings of 60 (names), 40 (room) or 120 (school) characters, 64 KB in all.
+- Bounds, the same in the app and the server: 200 lessons, 15 periods, 15 slots, 10 care rows,
+  strings of 60 (names), 40 (room, slot label, lesson title) or 120 (school) characters, 64 KB
+  in all.
 
 Where it lives: `app/lib/features/school/domain/timetable_import.dart` (parse, resolve,
 extend bell times, pick a tint), `app.proposal_check` (shape on the server),
-`_shared/timetable_ocr.ts` (the scan's output).
+`_shared/timetable_ocr.ts` (the scan's output, `ScanSlot`).
 
 ## The preview
 
-`TimetableImportPage`, reached from the paste sheet, a proposal card or the scan, guardian
-only (the server refuses the writes of anyone else):
+Since issue #388 the preview is the last step of a guided setup, `TimetableSetupPage`
+(`/school/timetable-setup`, guardian only; the server refuses the writes of anyone else). It
+is opened by the paste sheet and the scan with their result, by the setup page's next steps,
+the Stundenplan section (*Stundenplan einrichten*, also in the phone's menu and on the card of a
+household without a school) and Today's getting-started card, and by the editor's school
+question ("Andere Schule oder Kindergarten", and the only way when the household has no school).
+It replaces the one-page `TimetableImportPage` of 2026-10-22 (*Built 2026-12-12, issue #388*);
+`TimetablePreviewGrid` is the grid it shared. Its state is `TimetableSetupDraft`, held by
+`timetableSetupProvider`; nothing is written before *Übernehmen*. One step per screen, with
+Back and Next in the same place:
 
-- the child (preselected when the payload names one, else the first) and the school (when
-  there are several, matched by name first);
-- the term the import lands in: the one covering the week on screen, else the proposed
-  school year, marked "(wird angelegt)";
-- the count, the class, the cycle, and a line when an existing timetable will be replaced;
-- the grid as it will be saved: each period with its clock span, each subject's short name
-  with its name underneath (on a phone the cells are too narrow, a long press shows it), new
-  subjects in bold, dropped ones struck through;
-- the subjects that will be created, with a switch to leave them (and their lessons) out;
-- the care rows;
-- every warning: lessons whose time matched no bell time (dropped), periods beyond the bell
-  times (the bell times are extended, 45 minutes after a 5-minute break, or from the sheet's
-  own times), a sheet whose bell times differ from the school's (the school's stay), a sheet
-  naming another school, and from a scan the text pieces that fit no cell.
+1. **Who and where**: the child (preselected when the entry point or the payload names one)
+   and the school, one of the household's or a new one named here (each school or
+   kindergarten has its own times; the school is created only by the write).
+2. **How**: by hand, photo or PDF (the scan, where the server offers it), or pasted text.
+   Skipped when the setup was opened with a sheet.
+3. **Times**: where the proposed slots came from (the sheet, the school, or a usual day),
+   shown compactly with *Passt so*; *Einzeln durchgehen* walks one slot per screen in time
+   order: a lesson, a break or a named time (arrival, pick-up; not counted, no subject, on
+   chosen weekdays), its times on the time wheel, its computed title and its problem.
+4. **The day**: every slot in time order; a problem holds Next. For an existing school it
+   says that the times apply to every child there, and which other children's lessons move
+   or are lost.
+5. **New subjects**, one per screen (imports only): the word as the sheet has it and where,
+   short name, name and colour, and *create*, *the same as* an existing subject (preselected
+   from the like-word; the word is remembered as an alias) or *leave out* (its lessons are
+   dropped). A sheet's "X" (lessons without a named subject) is proposed as "Unterricht".
+6. **Overview**, each part with a way back to its step:
+   - the child, the school ("wird angelegt"), and the term the import lands in (the one
+     covering the week on screen, else the proposed school year, marked "(wird angelegt)");
+   - the count, the class, the cycle, and a line when an existing timetable will be replaced;
+   - the grid as it will be saved, rows in time order: each slot with its clock span or its
+     name, each subject's short name in bold with its name underneath (on a phone the cells are
+     too narrow, a long press shows it), a named slot's cell with its name in grey; the lessons
+     of a subject that is left out are not in it (the subjects part lists the word as left out);
+   - the subjects created, taken as existing ones and left out; the care rows;
+   - every warning: lessons whose time matched no slot (dropped), a sheet naming another
+     school, from a scan the text pieces that fit no cell, and the other children's lessons
+     the new times move or lose. The older "the sheet has more lessons than your bell times"
+     and "other bell times" notes are gone: the slots step shows the sheet's times laid over the
+     school's, and the family decides there.
 
-*Übernehmen* then writes, in this order and each through the existing school functions with
-the guardian's own actor: the term when missing, the extended bell times, the new subjects,
-the timetable's metadata, the whole grid, and the proposal's verdict when there was one. A
-failure stops at that step and says so; what was written (a subject, a term) is ordinary data.
-*Verwerfen* rejects a proposal without a look.
+*Übernehmen* then writes through `TimetableSetupWriter`, each step through the existing
+school functions with the guardian's own actor: the new school, the term when missing, the
+slots, the other children's lessons where the slots moved, the new subjects, the timetable's
+metadata and the whole grid. A failure stops at that step, names it, and *Erneut versuchen*
+continues from what was already written (`SetupProgress`: the school, the term, the slots, the
+timetables already rewritten, the subjects). The writes are several client calls, not one
+transaction: a failure leaves ordinary data, never a half-written record. By hand, the editor
+opens for the lessons; an import returns to where the setup was opened.
+
+**Named slots in the data** ([15](15-module-school-timetable.md#the-pieces)): a named slot is a
+`school_period` of kind `lesson` with a `label`, a cell of it a `timetable_lesson` with a `title`
+and no subject, one per weekday the slot applies to. No migration, `api_version` unchanged.
+Real lessons are numbered 1..n by time and named slots take the indexes from 15 downward
+(`numberSlots` in `features/school/domain/slots.dart`), so an import places a sheet's lessons
+by the sheet's number and a sheet's named rows by their `index`, and an older app shows such a
+slot as "15." with the cell's title. A kindergarten is **its own school entry** with its own
+slots (the owner's decision of 2026-12-12; several slot sets for one school were considered and
+not built). The bell-time list on the school page numbers by time as well, and its save moves
+every timetable's lessons and dated exceptions with their slot, which also repairs a school whose
+stored numbers did not follow its times (lessons imported *by number* onto such a table keep the
+time of their number and need a re-import).
 
 ## Paste: the assistant the family already has
 
@@ -255,6 +323,18 @@ their own, `import:propose`, granted separately from `shopping:write`.
   2400 px and re-encoded, so an iPhone's HEIC arrives as a JPEG), or *Datei wählen* through
   `file_picker` for the school's PDF or a picture kept elsewhere, a busy dialog, then the
   preview. A server without OCR gets the message pointing at the guide.
+- **Named rows and breaks** (*added 2026-12-12, issue #388*): with `"slots": true` in the request
+  (the app always sends it) `timetable_ocr.ts` reads the rows that are no numbered lesson
+  (`slotRows`): a clock row whose label carries words ("Ankunft 08:00–08:20", or the word in a
+  box of its own on the line) is a named row, or a break when the words are a break word
+  ("Pause", "Znüni", "Mittag", "récré", "recreo", "break"); a clock row without words whose cells
+  hold nothing but a break word is a break; on a numbered sheet a row with times and words but no
+  number is one too; a label of words alone is a break when it is a break word, and a named row
+  when text stands in its cells. Lesson rows keep their printed number (or count up from 1,
+  breaks not counted), named rows count down from 15 in reading order, and the rows reach the
+  payload as `slots` with `after`. A cell holding only X/x/× is read as the subject `"X"`, and in a
+  named row it gets the row's label as `title`. Without the flag the payload is the one older
+  apps know. Tested on synthetic sheets (`timetable_ocr_test.ts`).
 - **PDF** (*added 2026-10-23*): the function accepts `application/pdf` and `image/heic`; the
   service reads a PDF's **text layer** with positions through `pypdfium2` (no OCR at all,
   exact), joining the per-character rectangles into words along their baselines, and renders
@@ -385,9 +465,19 @@ a grid, with the cells readable and the bell times taken from the labels; the ni
 Kindergarten plan whose handwritten header defeats the OCR itself. The corpus stands at 89
 files: 59 grids, 30 "no grid", and every look-alike and poor photograph on the right side.
 
-What remains is handwriting the OCR cannot read, and the Swiss sheets' "×" marks, which the
-preview shows as subjects named "×" until the parent clears them. The preview's warnings exist
-so that a parent sees what the parser missed. The
+What remains is handwriting the OCR cannot read. The Swiss sheets' "×" marks, which the preview
+used to show as subjects named "×", are now read as the subject "X" and proposed as "Unterricht"
+(since 2026-12-12; a family can rename, merge or leave it out). The preview's warnings exist
+so that a parent sees what the parser missed.
+
+*2026-12-12, named rows (issue #388), not verified on real sheets:* the named-row and break
+reading was built and tested on synthetic fixtures only; **no real kindergarten sheet has been
+run through it**. Known limits: the OCR sees text only, so a shaded cell without text is not
+seen and a day that the sheet shows only by colour is missing; rows such as "Znüni" or "Mittag"
+are read as breaks, never as named rows, so a sheet that means them as a named time needs the
+kind changed in the setup; a label of words alone outside the grid's height is left unplaced;
+when the numbered lessons leave no index free below 15, the extra named row is left out and its text counts as unplaced.
+The preview's warnings and the slots step are where a parent sees what was missed. The
 RapidOCR language switch is used when the installed version has it, with the default models
 as fallback, so an API change in `rapidocr` degrades to "reads Latin letters without
 accents" rather than to a failed build.
@@ -508,3 +598,4 @@ thresholds and the warnings, not into new screens.
 | 6 | The recognition roadmap, steps 1 to 7: legend, aliases, suggestions, markers, wrapped words, care rows, the corpus in CI | Built |
 | 7 | Roadmap steps 8 to 10: the second research round and the regional lists, the accent check, the names in the grid | Built, 8 in part |
 | 8 | The pilot's measurements, the regions still unseen, iOS Vision if the server path is not enough | Open |
+| 9 | The guided timetable setup (issue #388): slots one per screen, named slots, subjects one per screen, the overview; slots ordered by time; named rows in the scan | Built 2026-12-12, named rows unverified on real sheets |

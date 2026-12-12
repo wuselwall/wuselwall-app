@@ -238,9 +238,10 @@ List<Override> _overrides(
     DemoHolidaysRepository(DemoSchoolRepository(empty: scenario == 'noschool')),
   ),
   scanRepositoryProvider.overrideWithValue(const DemoScanRepository()),
-  // No camera and no files in the demo: picking gives none.
-  imagePickerProvider.overrideWithValue((_) async => null),
-  filePickerProvider.overrideWithValue(() async => null),
+  // No camera and no files in the demo: picking a timetable gives a stand-in sheet,
+  // which the demo's scan reads as a kindergarten's week (demo_scan.dart).
+  imagePickerProvider.overrideWithValue(demoPickImage),
+  filePickerProvider.overrideWithValue(demoPickFile),
   calendarFilePickerProvider.overrideWithValue(() async => null),
   regionRepositoryProvider.overrideWithValue(DemoRegionRepository()),
   mealsRepositoryProvider.overrideWithValue(DemoMealsRepository()),

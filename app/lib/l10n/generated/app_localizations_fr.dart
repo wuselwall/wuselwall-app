@@ -1950,6 +1950,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get schoolAddBreak => 'Ajouter une pause';
 
   @override
+  String get schoolBellTimesHelp =>
+      'Les horaires d’une journée d’école : cours, pauses et créneaux nommés comme « Accueil », qui ne sont pas des cours. Ils valent pour tous les enfants de cette école.';
+
+  @override
+  String get schoolAddNamedSlot => 'Ajouter un créneau nommé';
+
+  @override
+  String get schoolSlotName => 'Nom';
+
+  @override
+  String get schoolSlotNameHint => 'p. ex. Accueil';
+
+  @override
+  String schoolSlotsTooMany(int count) {
+    return 'Une école a au plus $count cours et créneaux nommés, et $count pauses.';
+  }
+
+  @override
   String get schoolRemove => 'Retirer';
 
   @override
@@ -5246,20 +5264,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get schoolImportNewSubjects => 'Nouvelles matières';
-
-  @override
-  String get schoolImportCreateSubjects => 'Créer les nouvelles matières';
-
-  @override
-  String get schoolImportSkipNewSubjects =>
-      'Les cours avec de nouvelles matières sont omis.';
-
-  @override
-  String get schoolImportCreateNew => 'Créer';
-
-  @override
-  String get schoolImportMergeHint =>
-      'La matière existe déjà ? Choisis-la, et WuselWall retient le mot de la feuille.';
 
   @override
   String schoolImportWarnUnmatchedTimes(int count) {
@@ -10334,4 +10338,354 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get errModuleOff =>
       'Cette fonction est désactivée pour votre famille.';
+
+  @override
+  String get schoolSetupWizardTitle => 'Configurer l’emploi du temps';
+
+  @override
+  String get schoolSetupWizardCardBody =>
+      'Ajoute l’école ou la maternelle avec ses horaires et le premier emploi du temps en une fois, à la main ou à partir d’une photo.';
+
+  @override
+  String schoolSetupStep(int current, int total) {
+    return 'Étape $current sur $total';
+  }
+
+  @override
+  String get schoolSetupBack => 'Retour';
+
+  @override
+  String get schoolSetupNext => 'Suivant';
+
+  @override
+  String get schoolSetupLeave => 'Quitter la configuration';
+
+  @override
+  String get schoolSetupLeaveTitle => 'Abandonner la configuration ?';
+
+  @override
+  String get schoolSetupLeaveBody =>
+      'Rien n’est encore enregistré. Ce que tu as saisi ici sera perdu.';
+
+  @override
+  String get schoolSetupLeaveStay => 'Continuer';
+
+  @override
+  String get schoolSetupWhoTitle => 'Qui et où';
+
+  @override
+  String get schoolSetupWhichSchool => 'École ou maternelle';
+
+  @override
+  String get schoolSetupOwnTimes =>
+      'Chaque école et chaque maternelle a ses propres horaires.';
+
+  @override
+  String get schoolSetupOtherSchool => 'Autre école ou maternelle';
+
+  @override
+  String get schoolSetupNewSchoolName => 'Nom';
+
+  @override
+  String get schoolSetupNewSchoolHint => 'p. ex. Maternelle des Tournesols';
+
+  @override
+  String get schoolSetupNewSchoolNote =>
+      'Elle est créée quand tu appliques l’emploi du temps.';
+
+  @override
+  String get schoolSetupHowTitle => 'Comment saisis-tu l’emploi du temps ?';
+
+  @override
+  String get schoolSetupHowHand => 'À la main';
+
+  @override
+  String get schoolSetupHowHandHelp =>
+      'Tu définis maintenant les horaires, puis tu remplis les cours.';
+
+  @override
+  String get schoolSetupHowPhoto => 'Photo ou PDF';
+
+  @override
+  String get schoolSetupHowPhotoHelp =>
+      'Ton serveur lit la feuille. Tu vérifies chaque horaire et chaque matière avant tout enregistrement.';
+
+  @override
+  String get schoolSetupHowTextHelp =>
+      'Un emploi du temps en texte au format WuselWall, par exemple d’un assistant.';
+
+  @override
+  String get schoolSetupSlotsTitle => 'Les horaires de la journée';
+
+  @override
+  String get schoolSetupSlotsIntro =>
+      'Les horaires sont les parties de la journée d’école : cours, pauses et créneaux nommés comme l’accueil, qui ne sont pas des cours.';
+
+  @override
+  String get schoolSetupSlotsFromSheet =>
+      'Ces horaires viennent de la feuille.';
+
+  @override
+  String schoolSetupSlotsFromSchool(String school) {
+    return 'Ce sont les horaires de $school.';
+  }
+
+  @override
+  String get schoolSetupSlotsFromTemplate =>
+      'Ce sont des horaires habituels pour commencer.';
+
+  @override
+  String schoolSetupSlotsShared(String school) {
+    return 'Les changements valent pour tous les enfants de $school.';
+  }
+
+  @override
+  String get schoolSetupSlotsFine => 'C’est bon';
+
+  @override
+  String get schoolSetupSlotsWalk => 'Les passer en revue un par un';
+
+  @override
+  String schoolSetupSlotPosition(int current, int total) {
+    return 'Horaire $current sur $total';
+  }
+
+  @override
+  String get schoolSetupKindLesson => 'Cours';
+
+  @override
+  String get schoolSetupKindLessonHelp => 'Compté, avec une matière';
+
+  @override
+  String get schoolSetupKindBreakHelp => 'Entre les cours';
+
+  @override
+  String get schoolSetupKindNamed => 'Créneau nommé';
+
+  @override
+  String get schoolSetupKindNamedHelp =>
+      'Comme l’accueil : ni cours, ni matière';
+
+  @override
+  String get schoolSetupKind => 'Qu’est-ce que cet horaire ?';
+
+  @override
+  String get schoolSlotArrival => 'Accueil';
+
+  @override
+  String get schoolSlotPickup => 'Sortie';
+
+  @override
+  String get schoolSlotDropOff => 'Accueil échelonné';
+
+  @override
+  String get schoolSlotLunch => 'Cantine';
+
+  @override
+  String get schoolSetupSlotDays => 'S’applique le';
+
+  @override
+  String get schoolSetupSlotRemove => 'Supprimer cet horaire';
+
+  @override
+  String get schoolSetupSlotAdd => 'Ajouter un autre horaire';
+
+  @override
+  String schoolSetupSlotOverlap(String slot) {
+    return 'Chevauche $slot.';
+  }
+
+  @override
+  String get schoolSetupSlotNoName => 'Donne un nom à cet horaire.';
+
+  @override
+  String get schoolSetupSlotUnnamed => 'Créneau nommé sans nom';
+
+  @override
+  String get schoolSetupSlotOverviewTitle => 'Toute la journée';
+
+  @override
+  String get schoolSetupSlotOverviewHelp =>
+      'Touche un horaire pour le modifier.';
+
+  @override
+  String get schoolSetupFixSlots => 'Corrige d’abord les horaires signalés.';
+
+  @override
+  String schoolSetupImpactMoved(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours de $name suivent leur horaire.',
+      one: '1 cours de $name suit son horaire.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String schoolSetupImpactLost(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours de $name perdent leur horaire.',
+      one: '1 cours de $name perd son horaire.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String schoolSetupSubjectPosition(int current, int total) {
+    return 'Matière $current sur $total';
+  }
+
+  @override
+  String get schoolSetupSubjectsTitle => 'Nouvelles matières';
+
+  @override
+  String schoolSetupSubjectWord(String word) {
+    return 'Sur la feuille : « $word »';
+  }
+
+  @override
+  String schoolSetupSubjectPlace(String day, int period) {
+    return '$day ($period)';
+  }
+
+  @override
+  String schoolSetupSubjectCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fois sur la feuille',
+      one: 'Une fois sur la feuille',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String schoolSetupSubjectGenericHelp(String word) {
+    return 'La feuille marque des cours avec « $word » sans nommer de matière. Donne-leur un nom.';
+  }
+
+  @override
+  String get schoolSetupGenericSubject => 'Cours';
+
+  @override
+  String get schoolSetupSubjectCreate => 'Créer une nouvelle matière';
+
+  @override
+  String get schoolSetupSubjectSame => 'C’est une matière existante';
+
+  @override
+  String get schoolSetupSubjectSameHelp =>
+      'WuselWall retient le mot de la feuille pour elle.';
+
+  @override
+  String get schoolSetupSubjectSkip => 'Ignorer';
+
+  @override
+  String get schoolSetupSubjectSkipHelp => 'Ses cours ne sont pas repris.';
+
+  @override
+  String get schoolSetupSubjectsAll => 'Tout reprendre tel quel';
+
+  @override
+  String get schoolSetupOverviewTitle => 'Vérifier et appliquer';
+
+  @override
+  String schoolSetupChild(String name) {
+    return 'Enfant : $name';
+  }
+
+  @override
+  String schoolSetupSchoolNew(String name) {
+    return 'École : $name (sera créée)';
+  }
+
+  @override
+  String get schoolSetupEdit => 'Modifier';
+
+  @override
+  String schoolSetupEditSection(String section) {
+    return 'Modifier : $section';
+  }
+
+  @override
+  String schoolSetupSubjectMapped(String word, String subject) {
+    return '« $word » est $subject';
+  }
+
+  @override
+  String schoolSetupSubjectsLeftOut(String names) {
+    return 'Ignorées : $names';
+  }
+
+  @override
+  String get schoolSetupNothingToApply =>
+      'Toutes les matières sont ignorées : il n’y a rien à appliquer.';
+
+  @override
+  String get schoolSetupByHandNext =>
+      'Après l’application, tu remplis les cours dans l’emploi du temps.';
+
+  @override
+  String get schoolSetupWriting => 'Enregistrement…';
+
+  @override
+  String get schoolSetupFailedSchool => 'L’école n’a pas pu être créée.';
+
+  @override
+  String get schoolSetupFailedTerm => 'L’année scolaire n’a pas pu être créée.';
+
+  @override
+  String get schoolSetupFailedSlots =>
+      'Les horaires n’ont pas pu être enregistrés.';
+
+  @override
+  String get schoolSetupFailedOthers =>
+      'Les autres emplois du temps de cette école n’ont pas pu être mis à jour.';
+
+  @override
+  String get schoolSetupFailedSubjects =>
+      'Les matières n’ont pas pu être enregistrées.';
+
+  @override
+  String get schoolSetupFailedTimetable =>
+      'L’emploi du temps n’a pas pu être créé.';
+
+  @override
+  String get schoolSetupFailedLessons =>
+      'Les cours n’ont pas pu être enregistrés.';
+
+  @override
+  String get schoolSetupFailedKept =>
+      'Ce qui est déjà enregistré reste. Réessaie pour terminer.';
+
+  @override
+  String schoolSetupStepOpen(int current) {
+    return 'Étape $current';
+  }
+
+  @override
+  String schoolSetupSheetChild(String sheet, String chosen) {
+    return 'La feuille indique $sheet, mais tu configures l’emploi du temps de $chosen.';
+  }
+
+  @override
+  String schoolSetupSheetSchool(String sheet, String chosen) {
+    return 'La feuille indique l’école $sheet, mais tu configures l’emploi du temps de $chosen.';
+  }
+
+  @override
+  String get schoolSetupBreakName => 'Nom (facultatif)';
+
+  @override
+  String schoolSetupSubjectPick(String word) {
+    return 'Choisis une matière pour « $word » ou décide autrement.';
+  }
+
+  @override
+  String schoolSetupSubjectsKnown(String names) {
+    return 'Déjà connues : $names';
+  }
 }

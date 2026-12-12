@@ -1,7 +1,7 @@
 # 15 — Module: School Timetable & Presence (A5)
 
 *Added 2026-08-30, after the original four modules were specified. Implements
-FR-7.1 – FR-7.13, FR-7.15 and the presence half of FR-1.11 – FR-1.17. Decision context:
+FR-7.1 – FR-7.13, FR-7.15, FR-7.16 and the presence half of FR-1.11 – FR-1.17. Decision context:
 [ADR-008](adr/ADR-008-school-timetable-model.md) and
 [ADR-009](adr/ADR-009-event-kinds-and-presence.md).*
 
@@ -58,6 +58,33 @@ Columns are in [04 — Data Model](04-data-model.md#school-stundenplan).
 **Bell times are shared, not repeated per lesson.** A lesson stores a period index, not a
 clock time. When the school moves first period from 08:00 to 07:55 — which happens — you
 change one row and every child's timetable at that school moves with it.
+
+**Named slots** (*built 2026-12-12, issue #388*). A day has parts that are no lesson: the
+*Ankunft* before the first lesson, the *Verabschiedung* after the last, the *Mittagstisch*, the
+*Auffangzeit* of a kindergarten. A school keeps them as a `school_period` of kind `lesson` that
+has a `label` ("Ankunft"); a period without a label is a counted lesson. No migration and no
+new column: `api_version` stays as it is, and the server's index bounds (1–15, unique per
+kind) are unchanged. A child's timetable has a cell in it as in any lesson row: a
+`timetable_lesson` of kind `lesson` with a `title` and **no subject**, one per weekday the slot
+applies to ("Ankunft" on Monday to Friday, "Verabschiedung" only on Wednesday). In the
+editor's grid such a cell is a switch, one tap per weekday (a long tap still opens the subject
+dialog); the cell's title follows the slot's name when it is renamed.
+
+**Numbering.** Real lessons are numbered **1..n by start time**, so the number a family reads
+("3. Stunde") is the stored index. Named slots take the indexes **from 15 downward**, in time
+order, and keep the index they already have while it is free (found by the same label, else
+by the same start). A break takes the number of the real lesson before it, or the next free
+one (the first break of the day that comes before any lesson takes 1). One school therefore
+has at most 15 lessons and named slots together and 15 breaks. A named slot is never counted:
+the wall's detail, the week grid, the ICS feed's lesson summary and Siri say its name, not "15.", and the
+packing list is not affected (a cell without a subject carries no equipment). An app of
+before 2026-12-12 knows none of this and shows such a slot as "15." with the cell's title: it
+is harmless, and never wrong about the time.
+
+**Order.** The order on screen is **always by start time** (then end, a lesson before a break,
+then the index), in the bell-time list, the timetable editor, the week grid, the wall's
+detail and the preview. The index is only an identity that lessons and dated exceptions
+point at.
 
 **A/B weeks.** Many German schools alternate a Doppelwoche. `timetable.week_cycle` is
 `'weekly'` or `'ab'`, and each lesson carries `week_parity` of `all`, `a` or `b`. The
@@ -248,6 +275,28 @@ Realistically this is done twice a year, in a hurry, on a laptop, from a sheet o
   can open it later). Children read their timetable; they do not maintain it.
 - **Starter content** when a school is added: a bell-time template and a German subject
   list with colours and icons ([21](21-household-settings.md#calendar-presence-and-school-m13)).
+- **The guided setup** (*built 2026-12-12, issue #388*, [24](24-school-import.md#the-preview)):
+  *Stundenplan einrichten* takes a child and a school (or kindergarten, new if need be)
+  through the way in, the day's slots one per screen with their overview, and the new
+  subjects one per screen, to an overview and *Übernehmen*; it is the way to a first
+  timetable from Today's card, the Stundenplan section, the next steps and the editor's school
+  question. Every child at a school shares its slots, so a change says what it does to the
+  other children's lessons; a kindergarten is **its own school entry** with its own slots
+  (several slot sets for one school were weighed and not built).
+- **Editing the slots later** is the bell-time list on the school page: lessons, breaks and
+  named slots, by time. Saving **numbers the rows by time and moves every timetable's lessons
+  (and the changes entered for single dates) with their slot**, so a lesson keeps its time
+  when a slot is added before it or its times change.
+- **The repair.** Before 2026-12-12 the list numbered by position, so a row added or moved
+  out of order left numbers that did not follow the times (a "1. Stunde" at 09:00 and a
+  "2. Stunde" at 08:00). A school whose stored numbers do not follow its times is **dirty on
+  opening its page**: *Speichern* is offered at once, and saving renumbers by time and moves
+  the lessons that stand on the old numbers with their slots. What it cannot repair: lessons
+  that were imported *by number* onto an upside-down table keep the time their number had
+  and need a re-import (the sheet's own order is the only truth about them). The repair is
+  several writes from the app (the slots, then each timetable's lessons, then each dated
+  change), not one transaction: a save that stops half way is finished by the next one, and
+  between the writes a lesson may show at a wrong time for a moment.
 
 *Built 2026-10-22 ([24](24-school-import.md)):* the term is proposed (the school year around
 the week, one tap), a subject typed into a cell is created on the spot, the first school asks
@@ -475,6 +524,8 @@ once, in the i18n catalogue, before any of these strings reaches a component:
 |---|---|
 | timetable | Stundenplan |
 | period / lesson | Stunde |
+| named slot (arrival, pick-up) | Benannte Zeit (Ankunft, Verabschiedung) |
+| slot | Zeit |
 | subject | Fach |
 | term | Halbjahr / Schuljahr |
 | cancelled lesson | Entfall |
