@@ -111,7 +111,7 @@ Por defecto, la pantalla de pared **no muestra nada** de la paga. Si activáis *
 
 ## Avisos {#notifications}
 
-Cada persona lo ajusta para sí misma, en **Ajustes → Personal → Notificaciones**:
+Cada persona lo ajusta para sí misma, en **Ajustes → Notificaciones**:
 
 - **Cuando un niño pide dinero** (para los padres): la tarjeta en **Hoy** y, mientras la app está abierta, un aviso en el móvil.
 - **Cuando llega mi paga** (para los niños): un aviso en su propio móvil la mañana en que llega la cantidad fija, y cuando uno de los padres responde al pedido.

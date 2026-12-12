@@ -103,6 +103,10 @@ SettingText settingText(AppLocalizations l10n, String key) => switch (key) {
     title: l10n.settingNotifyEventReminderTitle,
     help: l10n.settingNotifyEventReminderHelp,
   ),
+  'notify.birthday_reminder' => (
+    title: l10n.settingNotifyBirthdayTitle,
+    help: l10n.settingNotifyBirthdayHelp,
+  ),
   'notify.packing_reminder' => (
     title: l10n.settingNotifyPackingTitle,
     help: l10n.settingNotifyPackingHelp,
@@ -356,9 +360,9 @@ SettingText settingsTileText(AppLocalizations l10n, SettingsTile tile) =>
         title: l10n.birthdayListTitle,
         help: l10n.birthdayListSubtitle,
       ),
-      SettingsTile.reminders => (
-        title: l10n.reminderSettingsTitle,
-        help: l10n.reminderSettingsSubtitle,
+      SettingsTile.notificationAccess => (
+        title: l10n.notifyAccessTitle,
+        help: l10n.notifyAccessHelp,
       ),
       SettingsTile.familyQuestions => (
         title: l10n.tableQuestionsManage,

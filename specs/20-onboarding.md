@@ -632,8 +632,11 @@ calendar, and the card says so in the adult's words.
   of the household and of that guardian.
 - Items appear only when their feature exists, so the card grows with the roadmap.
 - Only a guardian on a personal or shared device sees the card; members and kiosks get none.
-- The push-permission rule from [09](09-clients-and-ux.md) holds: the system prompt
-  appears only after a tap on *Erinnerungen einschalten*, never at first launch.
+- The push-permission rule from [09](09-clients-and-ux.md#asking-for-notifications)
+  holds: the system prompt appears only after a tap, never at first launch. The row
+  *Erinnerungen einschalten* is one place for that tap; since 2026-12-12 a personal phone
+  is also offered it once in a sheet on a later arrival at home, so a person who never
+  sees this card is asked too.
 
 ## Empty states
 

@@ -248,7 +248,7 @@ Die Wand zeigt die Woche der ganzen Familie in großer Schrift. Auf dem Tablet t
 - [Ein Artikel steht doppelt auf der Liste](/faq#duplicate-item)
 - [Wo sind meine Kacheln?](/faq#tiles)
 - [Wie ändere ich die Sprache?](/faq#language)
-- [Erinnerungen einstellen](/settings/reminders)
+- [Benachrichtigungen einstellen](/settings/reminders)
 
 </div>
 <div>

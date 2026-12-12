@@ -7,6 +7,7 @@ import 'package:wuselwall/features/settings/application/settings_groups.dart';
 extension SettingsGroupPresentation on SettingsGroup {
   String get route => switch (this) {
     SettingsGroup.personal => Routes.settingsPersonal,
+    SettingsGroup.notifications => Routes.settingsNotifications,
     SettingsGroup.family => Routes.settingsFamily,
     SettingsGroup.tasks => Routes.settingsTasks,
     SettingsGroup.calendar => Routes.settingsCalendar,
@@ -24,6 +25,7 @@ extension SettingsGroupPresentation on SettingsGroup {
 
   IconData get icon => switch (this) {
     SettingsGroup.personal => Icons.person_outline,
+    SettingsGroup.notifications => Icons.notifications_outlined,
     SettingsGroup.family => Icons.family_restroom_outlined,
     SettingsGroup.tasks => Icons.task_alt,
     SettingsGroup.calendar => Icons.calendar_month_outlined,
@@ -41,6 +43,7 @@ extension SettingsGroupPresentation on SettingsGroup {
 
   String title(AppLocalizations l10n) => switch (this) {
     SettingsGroup.personal => l10n.settingsGroupPersonalTitle,
+    SettingsGroup.notifications => l10n.settingsSectionNotifications,
     SettingsGroup.family => l10n.settingsGroupFamilyTitle,
     SettingsGroup.tasks => l10n.settingsGroupTasksTitle,
     SettingsGroup.calendar => l10n.settingsGroupCalendarTitle,
@@ -66,6 +69,7 @@ extension SettingsGroupPresentation on SettingsGroup {
     SettingsGroup.account => l10n.settingsGroupAccountShortTitle,
     SettingsGroup.help => l10n.settingsGroupHelpShortTitle,
     SettingsGroup.pocketMoney => l10n.settingsGroupPocketMoneyShortTitle,
+    SettingsGroup.notifications => l10n.settingsGroupNotificationsShortTitle,
     _ => title(l10n),
   };
 
@@ -85,6 +89,7 @@ extension SettingsGroupPresentation on SettingsGroup {
 
   String _subtitleAdvanced(AppLocalizations l10n) => switch (this) {
     SettingsGroup.personal => l10n.settingsGroupPersonalSubtitle,
+    SettingsGroup.notifications => l10n.settingsGroupNotificationsSubtitle,
     SettingsGroup.family => l10n.settingsGroupFamilySubtitle,
     SettingsGroup.tasks => l10n.settingsGroupTasksSubtitle,
     SettingsGroup.calendar => l10n.settingsGroupCalendarSubtitle,
@@ -107,7 +112,12 @@ String? settingsSectionTitle(AppLocalizations l10n, SettingsSectionId id) =>
       SettingsSectionId.none => null,
       SettingsSectionId.wusel => l10n.settingsSectionWusel,
       SettingsSectionId.sound => l10n.settingsSectionSound,
-      SettingsSectionId.notifications => l10n.settingsSectionNotifications,
+      SettingsSectionId.notifyDay => l10n.notifySectionMorning,
+      SettingsSectionId.notifyEvents => l10n.notifyKindEvents,
+      SettingsSectionId.notifyBirthdays => l10n.notifyKindBirthdays,
+      SettingsSectionId.notifyShopping => l10n.settingsGroupShoppingTitle,
+      SettingsSectionId.notifySchool => l10n.notifyKindSchool,
+      SettingsSectionId.notifyPocketMoney => l10n.modulePocketMoneyName,
       SettingsSectionId.tableQuestion => l10n.settingsSectionTableQuestion,
       SettingsSectionId.weekReview => l10n.settingsSectionWeekReview,
       SettingsSectionId.countdowns => l10n.settingsSectionCountdowns,

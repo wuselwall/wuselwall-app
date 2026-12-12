@@ -390,11 +390,11 @@
       ]
     },
     {
-      "id": "reminders",
-      "widget": "RemindersPage",
-      "titleKey": "reminderSettingsTitle",
+      "id": "settings-notifications",
+      "widget": "SettingsGroupPage",
+      "titleKey": "settingsSectionNotifications",
       "scenario": "adult",
-      "route": "/settings/reminders",
+      "route": "/settings/notifications",
       "widths": [
         360,
         390,
@@ -1550,6 +1550,12 @@
       "kind": "redirect",
       "destination": "/settings",
       "reason": "Compatibility alias for the settings landing page; no distinct screen. Redirect behavior is covered by router tests."
+    },
+    "reminders": {
+      "route": "/settings/reminders",
+      "kind": "redirect",
+      "destination": "/settings/notifications",
+      "reason": "The former reminders page; links kept from older guide pages and notes lead to the notifications group. Redirect behavior is covered by router tests."
     },
     "system": {
       "route": "/system",

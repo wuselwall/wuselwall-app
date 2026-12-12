@@ -4,10 +4,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wuselwall/app/modules.dart';
 import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/core/modules/family_module.dart';
+import 'package:wuselwall/core/notifications/notification_scheduler.dart';
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/reminders/application/reminder_slots.dart';
 import 'package:wuselwall/features/reminders/domain/reminder_plan.dart';
-import 'package:wuselwall/features/reminders/ui/reminders_page.dart';
+import 'package:wuselwall/features/settings/application/settings_groups.dart';
+import 'package:wuselwall/features/settings/ui/settings_group_page.dart';
 import 'package:wuselwall/l10n/generated/app_localizations_de.dart';
 
 import '../support/fake_notifications.dart';
@@ -106,6 +108,7 @@ FamilyModule _marker() => FamilyModule(
           when: DateTime(_day(3).year, _day(3).month, _day(3).day, 12),
           title: 'Marker',
           body: request.actor,
+          channel: const NotificationChannel(id: 'marker', name: 'Marker'),
         ),
       ],
     ),
@@ -232,11 +235,11 @@ void main() {
     final (container, n) = await _pump(t);
     expect(_has(n, _de.reminderPackTitle, _packingAt()), isTrue);
     expect(_hasSummary(n), isTrue);
-    final cancels = n.cancelAllCalls;
+    final cancels = n.cancelPendingCalls;
 
     container.read(_switches.notifier).set({'school': false});
     await t.pumpAndSettle();
-    expect(n.cancelAllCalls, greaterThan(cancels));
+    expect(n.cancelPendingCalls, greaterThan(cancels));
     expect(n.active.any((r) => r.title == _de.reminderPackTitle), isFalse);
     expect(_hasSummary(n), isTrue);
 
@@ -269,15 +272,22 @@ void main() {
     await unmountApp(t, container);
   });
 
-  group('Einstellungen → Erinnerungen', () {
+  group('Einstellungen → Benachrichtigungen', () {
     Future<ProviderContainer> page(
       WidgetTester t,
       List<FamilyModule> modules,
     ) async {
       final (container, _) = await _pump(t, modules: modules);
+      // The old address of the page leads to the group.
       container.read(routerProvider).go(Routes.reminders);
       await t.pumpAndSettle();
-      expect(find.byType(RemindersPage), findsOneWidget);
+      expect(
+        find.byWidgetPredicate(
+          (w) =>
+              w is SettingsGroupPage && w.group == SettingsGroup.notifications,
+        ),
+        findsOneWidget,
+      );
       return container;
     }
 

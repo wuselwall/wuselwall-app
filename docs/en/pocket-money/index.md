@@ -111,7 +111,7 @@ By default the wall display shows **nothing** about pocket money. If you switch 
 
 ## Notifications {#notifications}
 
-Each person sets this for themselves, under **Settings → Personal → Notifications**:
+Each person sets this for themselves, under **Settings → Notifications**:
 
 - **When a child asks for a payout** (for parents): the card on **Today** and, while the app is running, a message on the phone.
 - **When my pocket money comes** (for children): a message on their own phone on the morning the regular amount comes, and when a parent answers the request.

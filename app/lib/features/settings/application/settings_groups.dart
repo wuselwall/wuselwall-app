@@ -19,6 +19,7 @@ import 'package:wuselwall/features/wusel/application/ambience.dart';
 /// The pages only draw what this says, so a group with nothing to show has no tile.
 enum SettingsGroup {
   personal,
+  notifications,
   family,
   tasks,
   calendar,
@@ -40,7 +41,12 @@ enum SettingsSectionId {
   functions,
   wusel,
   sound,
-  notifications,
+  notifyDay,
+  notifyEvents,
+  notifyBirthdays,
+  notifyShopping,
+  notifySchool,
+  notifyPocketMoney,
   tableQuestion,
   weekReview,
   countdowns,
@@ -65,7 +71,7 @@ enum SettingsTile {
   tripHome,
   baselines,
   birthdayList,
-  reminders,
+  notificationAccess,
   shortcutKeys,
   familyQuestions,
   language,
@@ -113,7 +119,7 @@ enum SettingsTile {
   };
 
   bool visible(SettingsEnv env) => switch (this) {
-    reminders => env.personalPhone && env.notificationsAvailable,
+    notificationAccess => env.personalPhone && env.notificationsAvailable,
     // The way to the family's own questions belongs to the question setting.
     familyQuestions => env.resolve('rituals.table_question') != null,
     signInMethods ||
@@ -186,20 +192,38 @@ const settingsGroupSections = <SettingsGroup, List<SettingsSection>>{
     SettingsSection(SettingsSectionId.sound, [
       SettingKey('member.completion_sound'),
     ]),
-    SettingsSection(SettingsSectionId.notifications, [
-      SettingTileItem(SettingsTile.reminders),
-      SettingKey('notify.morning_summary'),
-      SettingKey('notify.event_reminder'),
-      SettingKey('notify.packing_reminder'),
-      SettingKey('notify.shopping_start'),
-      SettingKey('notify.pocket_money_request'),
-      SettingKey('notify.pocket_money_booked'),
-      SettingKey('calendar.tentative_nudge'),
-    ], gate: _personalPhone),
     // A key belongs to one person: whoever is acting makes their own (specs/12).
     SettingsSection(SettingsSectionId.assistants, [
       SettingTileItem(SettingsTile.shortcutKeys),
     ]),
+  ],
+  // What a person's own phone tells them (specs/21 "Notifications"): first whether it
+  // may, then one section per subject, a module's only while the module is on. All of
+  // it is the acting person's own, and none of it exists on a shared device or the wall.
+  SettingsGroup.notifications: [
+    SettingsSection(_device, [
+      SettingTileItem(SettingsTile.notificationAccess),
+    ], gate: _personalPhone),
+    SettingsSection(SettingsSectionId.notifyDay, [
+      SettingKey('notify.morning_summary'),
+    ], gate: _personalPhone),
+    SettingsSection(SettingsSectionId.notifyEvents, [
+      SettingKey('notify.event_reminder'),
+      SettingKey('calendar.tentative_nudge'),
+    ], gate: _personalPhone),
+    SettingsSection(SettingsSectionId.notifyBirthdays, [
+      SettingKey('notify.birthday_reminder'),
+    ], gate: _personalPhone),
+    SettingsSection(SettingsSectionId.notifyShopping, [
+      SettingKey('notify.shopping_start'),
+    ], gate: _personalPhone),
+    SettingsSection(SettingsSectionId.notifySchool, [
+      SettingKey('notify.packing_reminder'),
+    ], gate: _personalPhone),
+    SettingsSection(SettingsSectionId.notifyPocketMoney, [
+      SettingKey('notify.pocket_money_request'),
+      SettingKey('notify.pocket_money_booked'),
+    ], gate: _personalPhone),
   ],
   SettingsGroup.family: [
     SettingsSection(SettingsSectionId.none, [
@@ -394,6 +418,8 @@ const basicSettingKeys = {
   'member.completion_sound',
   'notify.morning_summary',
   'notify.event_reminder',
+  'notify.birthday_reminder',
+  'notify.packing_reminder',
   'notify.shopping_start',
   'notify.pocket_money_request',
   'notify.pocket_money_booked',
@@ -428,7 +454,8 @@ Iterable<String> get placedSettingKeys sync* {
 SettingsGroup? groupForUnknownKey(String key) {
   final prefix = key.split('.').first;
   return switch (prefix) {
-    'member' || 'notify' => SettingsGroup.personal,
+    'member' => SettingsGroup.personal,
+    'notify' => SettingsGroup.notifications,
     'household' || 'module' => SettingsGroup.family,
     'tasks' => SettingsGroup.tasks,
     'calendar' || 'school' => SettingsGroup.calendar,
@@ -620,7 +647,12 @@ class VisibleSection {
 /// of a newer server join the end of the group their prefix names (Advanced only), or
 /// Help and about's "Other".
 List<VisibleSection> visibleSections(SettingsGroup group, SettingsEnv env) {
-  if (group == SettingsGroup.personal && env.acting == null) return const [];
+  // Both hold only what belongs to one person.
+  if ((group == SettingsGroup.personal ||
+          group == SettingsGroup.notifications) &&
+      env.acting == null) {
+    return const [];
+  }
   final result = <VisibleSection>[];
   for (final section in settingsGroupSections[group]!) {
     if (section.gate case final gate? when !gate(env)) continue;

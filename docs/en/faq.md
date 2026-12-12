@@ -26,3 +26,9 @@ A new list already shows [starter suggestions](/en/shopping/add#starter-suggesti
 
 ## How do I change the language? {#language}
 Under **Settings → Language** you choose German, English, French or Spanish for this device; the phone's reminders follow it too. With **Automatic** WuselWall follows your device's language (other languages show the German version). The choice stays on the device, in the browser for the web app: every phone, tablet and browser in the family can show a different language.
+
+## Why am I not getting notifications? {#no-notifications}
+
+Open **Settings → Notifications**. At the top, under **This device**, it says whether your phone may show WuselWall's notifications. If it says the phone does not show any yet, tap **Turn on notifications**. If it says they are switched off, you switched them off in the system settings or said no the first time: tap **Open system settings** and allow them there. **Send a test** checks that a notification arrives. If even the test does not arrive, check whether **Do Not Disturb** is on.
+
+On Android, a reminder can come up to about an hour late unless WuselWall may use **Alarms & reminders**; the row offers **Remind on time** for that. Also, the app plans reminders only for the next seven days and from what it knew when you last opened it. A new or changed appointment therefore reaches a phone only once the app is opened there again. Everything about this is under [Notifications](/en/settings/reminders).

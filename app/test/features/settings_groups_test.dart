@@ -290,10 +290,7 @@ void main() {
     test('Account and Notifications are for a personal phone only', () {
       final shared = _env(catalogue, deviceClass: DeviceClass.shared);
       expect(visibleItemCount(SettingsGroup.account, shared), 0);
-      expect(
-        visibleSections(SettingsGroup.personal, shared).map((s) => s.id),
-        isNot(contains(SettingsSectionId.notifications)),
-      );
+      expect(visibleItemCount(SettingsGroup.notifications, shared), 0);
     });
 
     test('Personal needs someone acting', () {
@@ -340,6 +337,7 @@ void main() {
     test('before the catalogue arrives only the groups of tiles show', () {
       expect(visibleGroups(_env(const [])), [
         SettingsGroup.personal,
+        SettingsGroup.notifications,
         SettingsGroup.family,
         SettingsGroup.calendar,
         SettingsGroup.devices,
@@ -590,9 +588,7 @@ void main() {
       expect(find.text(_en.settingsSectionAllDevices), findsOneWidget);
     });
 
-    testWidgets('Personal holds Wusel, sound and the notifications', (
-      tester,
-    ) async {
+    testWidgets('Personal holds Wusel and sound', (tester) async {
       await pumpRoute(tester, Routes.settingsPersonal);
       expect(
         find.byKey(const ValueKey('setting-member.wusel')),
@@ -602,8 +598,32 @@ void main() {
         find.byKey(const ValueKey('setting-member.completion_sound')),
         findsOneWidget,
       );
+      expect(
+        find.byKey(const ValueKey('setting-notify.morning_summary')),
+        findsNothing,
+      );
+    });
+
+    testWidgets('Notifications holds the phone, then one section per subject', (
+      tester,
+    ) async {
+      await pumpRoute(tester, Routes.settingsNotifications);
+      expect(find.byKey(const ValueKey('notification-access')), findsOneWidget);
+      for (final heading in [
+        _en.settingsSectionThisDevice,
+        _en.notifySectionMorning,
+        _en.notifyKindEvents,
+        _en.notifyKindBirthdays,
+        _en.settingsGroupShoppingTitle,
+      ]) {
+        await tester.scrollUntilVisible(
+          find.text(heading),
+          300,
+          scrollable: find.byType(Scrollable).last,
+        );
+      }
       await tester.scrollUntilVisible(
-        find.byKey(const ValueKey('settings-reminders')),
+        find.byKey(const ValueKey('setting-notify.birthday_reminder')),
         300,
         scrollable: find.byType(Scrollable).last,
       );

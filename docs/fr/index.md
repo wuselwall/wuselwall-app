@@ -248,7 +248,7 @@ L’écran mural affiche la semaine de toute la famille en grands caractères. S
 - [Un produit apparaît deux fois](/fr/faq#duplicate-item)
 - [Où sont les tuiles ?](/fr/faq#tiles)
 - [Comment changer la langue ?](/fr/faq#language)
-- [Régler les rappels](/fr/settings/reminders)
+- [Régler les notifications](/fr/settings/reminders)
 
 </div>
 <div>

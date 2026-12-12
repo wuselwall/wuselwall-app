@@ -11,6 +11,9 @@
 //   ?scenario=server   the store app's first question: which server (ADR-018)
 //   &still=1           nothing moves and Wusel's words are fixed, for screenshots
 //   &light=sonnig&dark=kakao   the device's colour themes (specs/17 "Themes")
+//   &notifications=ask | off | late   the phone's notifications: not asked yet, refused,
+//                      or allowed but held back by Android (default: allowed)
+// On a device: --dart-define=DEMO_NOTIFICATIONS=device uses the phone's own notifications.
 //   &firstlook=1       the themes are still to be offered: the sheet of the first arrival
 //   &functions=1       the family was just created here: the choice of its functions first
 // On a device (no URL): flutter run -t lib/main_demo.dart --dart-define=DEMO_SCENARIO=kid
@@ -18,6 +21,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:wuselwall/app/app.dart';
 import 'package:wuselwall/app/bootstrap.dart';
 import 'package:wuselwall/app/licenses.dart';
@@ -26,14 +30,17 @@ import 'package:wuselwall/app/theme/appearance.dart';
 import 'package:wuselwall/app/theme/palette.dart';
 import 'package:wuselwall/core/files/opened_file.dart';
 import 'package:wuselwall/core/notifications/notification_scheduler_provider.dart';
+import 'package:wuselwall/core/notifications/plugin_notification_scheduler.dart';
 import 'package:wuselwall/core/ui/motion.dart';
 import 'package:wuselwall/core/wusel/wusel_tilt.dart';
 import 'package:wuselwall/demo/demo_data.dart';
 import 'package:wuselwall/demo/demo_notifications.dart';
 import 'package:wuselwall/demo/demo_overrides.dart';
+import 'package:wuselwall/features/reminders/data/reminder_prompt_store.dart';
 import 'package:wuselwall/features/setup/ui/server_choice_page.dart';
 
 const _scenarioDefine = String.fromEnvironment('DEMO_SCENARIO');
+const _notificationsDefine = String.fromEnvironment('DEMO_NOTIFICATIONS');
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -84,13 +91,43 @@ void main() {
           functionsOwed: Uri.base.queryParameters['functions'] == '1',
           appearance: _appearance(),
         ),
-        notificationSchedulerProvider.overrideWithValue(
-          const DemoNotificationScheduler(),
-        ),
+        ..._notifications(),
       ],
       child: const WuselWallApp(),
     ),
   );
+}
+
+/// The demo's phone and its notifications (`&notifications=`): allowed unless the
+/// address says `ask` (not asked yet: the offer comes on arrival), `off` (refused: the
+/// way leads through the system settings) or `late` (allowed, but Android holds
+/// reminders back).
+List<Override> _notifications() {
+  // On a phone or an emulator the demo can use the system's own notifications, to try
+  // the permission, the system settings and a reminder that really arrives without a
+  // server: `--dart-define=DEMO_NOTIFICATIONS=device`.
+  if (_notificationsDefine == 'device' && !kIsWeb) {
+    return [
+      notificationSchedulerProvider.overrideWithValue(
+        PluginNotificationScheduler(),
+      ),
+      reminderPromptStoreProvider.overrideWithValue(
+        MemoryReminderPromptStore(),
+      ),
+    ];
+  }
+  final state = Uri.base.queryParameters['notifications'];
+  return [
+    notificationSchedulerProvider.overrideWithValue(
+      DemoNotificationScheduler(
+        granted: state != 'ask' && state != 'off',
+        exact: state != 'late',
+      ),
+    ),
+    reminderPromptStoreProvider.overrideWithValue(
+      MemoryReminderPromptStore(isRefused: state == 'off'),
+    ),
+  ];
 }
 
 /// The demo's appearance: the standard themes, already offered, unless the URL says

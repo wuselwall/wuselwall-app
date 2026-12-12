@@ -224,11 +224,14 @@ Personal phones only. Pushes are not built ([14](14-open-questions.md), Q38 and 
 
 | ID | Check | Mode | Pass when | Result | Evidence |
 |---|---|---|---|---|---|
-| N1 | The OS permission prompt does not appear at first launch. It appears after a tap on "Erinnerungen einschalten" (iOS and Android) | Manual | Prompt only after the tap | NOT RUN | screenshots |
+| N1 | The OS permission prompt does not appear at first launch. It appears after a tap on "Benachrichtigungen einschalten": in the sheet of the arrival at home, on the getting-started row, in Einstellungen → Benachrichtigungen (iOS and Android) | Manual | Prompt only after the tap; the sheet comes once | NOT RUN | screenshots |
 | N2 | The morning summary arrives at the household's configured time (default 07:00, Q13), and an event reminder arrives before a timed event | Manual | Both arrive within a minute of the scheduled time | NOT RUN | time sent and received |
 | N3 | After an event's time is changed, the old reminder is gone and a new one is set | Manual | Only the new reminder fires | NOT RUN | notification list |
-| N4 | With permission denied, the app still works, and the settings explain how to turn reminders on | Manual | No crash, no repeated prompt | NOT RUN | screenshot |
+| N4 | With permission denied, the app still works; Einstellungen → Benachrichtigungen names the steps for this system and "Systemeinstellungen öffnen" opens the app's notification page there; switched on there, the row says so on return (iOS and Android) | Manual | No crash, no repeated prompt, the system page opens | NOT RUN | screenshot |
 | N5 | After a device reboot, check whether reminders still fire. Record what happens; do not assume | Manual | Recorded either way | NOT RUN | observed result |
+| N6 | "Probe senden" shows a notification at once, with the app's own mark in the status bar (Android) and a banner while the app is in front (iOS) | Manual | Shown within a second | NOT RUN | screenshot |
+| N7 | Android 14 or later, freshly installed: the row says reminders may be late; "Pünktlich erinnern" opens "Wecker und Erinnerungen"; allowed, an event reminder set a few minutes ahead arrives within its minute with the screen off | Manual | Hint gone on return; reminder on time | NOT RUN | time planned and received |
+| N8 | A birthday of the birthday list tomorrow: the phone says it at the chosen time; a notification already shown is still in the shade after the app is opened and closed again | Manual | Both hold | NOT RUN | screenshot |
 
 ## 10. Accessibility and languages
 

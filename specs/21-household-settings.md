@@ -294,11 +294,25 @@ order can be changed by dragging.
 | `notify.event_reminder` | member, self | off | off · 5–120 min | A push before an event starts. An event with a reminder of its own uses that instead, for everyone it concerns ([05](05-module-calendar.md#a-reminder-for-one-event)) | Q13 |
 | `notify.packing_reminder` | member, self | on, 19:00 | off · time | *Added 2026-10-16.* "Für morgen einpacken" the evening before a school day with equipment, a local notification: every child's things on an adult's phone, a child's own on theirs. Off with `school.equipment_hint`, except the one-off things noted for the day (FR-7.15), which it still names, also for a child without a timetable | FR-7.12 |
 | `notify.shopping_start` | member, self | on | on · off | *Added 2026-11-14 (issue #242).* A notice on Heute and, while the app runs, a banner or a local notification when another adult taps *Einkaufen gehen* ("Sabine kauft gerade ein (Supermarkt). Brauchst du noch etwas?"). Adults only, never the shopper, children or the wall. Off: neither, and the shopper's count is one lower. A closed app is not reached (Q47). [07, "Telling the others"](07-module-meals-shopping.md#telling-the-others-added-2026-11-14-issue-242) | #242 |
+| `notify.birthday_reminder` | member, self | on, 08:00 | off · time | *Added 2026-12-12 (issue #390).* On the morning of a birthday the phone says whose it is ("Oma hat heute Geburtstag", "Oma wird 70"), a local notification: the other members' and the birthday list's ([27](27-family-rituals.md#the-birthday-list)), never the person's own. A server without the row shows none and plans none | #390 |
 | `notify.task_verified` | member, self | off | on · off | A push when a guardian verifies a chore and points are credited *(Not offered in the app since 2026-10-24: nothing reads it yet, so the default applies.)* | Q13 |
 | `notify.redemption_request` | member, self (guardians) | off | on · off | An immediate push when a child requests a reward *(Not offered in the app since 2026-10-24: nothing reads it yet, so the default applies.)* | Q13 |
 
-Over-notifying in week one trains a family to ignore the app, so everything except the
-morning summary is opt-in.
+Over-notifying in week one trains a family to ignore the app, so the defaults stay few:
+the morning summary, and what is rare or asked for by what the family set up (a
+birthday, the packing list, somebody leaving for the shop, pocket money). The reminder
+before every appointment is opt-in.
+
+**The group Benachrichtigungen** *(2026-12-12, issue #390)*. These settings have a group
+of their own on a person's phone, because "why does my phone say nothing" is asked there
+and not under Personal. Its first row is the phone itself: whether the system lets the
+app show notifications, with the one action that changes it
+([09, "Asking for notifications"](09-clients-and-ux.md#asking-for-notifications)), a test
+notification, and on Android the access that makes a reminder come at its minute. Under
+it one section per subject, in the order a day meets them (the morning, appointments,
+birthdays, shopping, school, pocket money), a module's only while the module is on. The
+sections are also the categories Android lists for the app in its own settings (one
+notification channel each), where a person sets the sound or silences one kind.
 
 ### A lighter day
 
@@ -340,7 +354,8 @@ a test checks that every key with a title is placed in exactly one group.
 
 | Group | Holds |
 |---|---|
-| Personal (someone must be acting) | Wusel: `member.wusel`, `member.wusel_outfit` · `member.completion_sound` · Notifications (personal phone only): Reminders on this phone, `notify.morning_summary`, `notify.event_reminder`, `notify.packing_reminder`, `notify.shopping_start`, `notify.pocket_money_request` and `notify.pocket_money_booked` (while `pocket_money` is on), `calendar.tentative_nudge` · Siri and assistants (Advanced, not on the wall, while `assistants` is on): Apps and automations, the keys of [12](12-mcp-and-assistants.md) |
+| Personal (someone must be acting) | Wusel: `member.wusel`, `member.wusel_outfit` · `member.completion_sound` · Siri and assistants (Advanced, not on the wall, while `assistants` is on): Apps and automations, the keys of [12](12-mcp-and-assistants.md) |
+| Notifications (personal phone only, someone must be acting; *2026-12-12*) | this device: whether the phone may show them, the way to allow it, a test · the morning: `notify.morning_summary` · appointments: `notify.event_reminder`, `calendar.tentative_nudge` (Advanced) · birthdays: `notify.birthday_reminder` · shopping: `notify.shopping_start` · school: `notify.packing_reminder` · pocket money: `notify.pocket_money_request`, `notify.pocket_money_booked` (each module's section while the module is on) |
 | Family | family profile (name, time zone, export, delete) · `household.region` · home for trips (while `trips` is on; the editor of [30](30-trips.md), also without Wetter und Karten) · Members (reorder, add, invite) · usual week · `household.kid_shopping` · `household.kid_calendar` |
 | Tasks and rewards | `tasks.*` |
 | Calendar and school | `calendar.members_edit_own_events`, `calendar.key_default`, `school.*` · Ferien and free days (Advanced, core: the family's holidays page `/settings/holidays`, whatever is switched off) · Connections (Advanced): calendar feeds, subscribed calendars, Wetter und Karten (while `services` is on) |
@@ -375,8 +390,10 @@ such as Orthodox Easter in Switzerland or Silvester anywhere, wait under Advance
 two-factor, PIN, leaving, deleting: a parent looking for the password should not need Advanced).
 A group's subtitle on the top page names only what its page shows in the current view. The
 "Erweitert" chip in the app bar is the one switch; a Basic page that hides rows ends with one
-quiet line that names it. On a bar too narrow for a group's title beside the chip, the page
-shows the group's short title ("Aufgaben" for "Aufgaben & Belohnungen"). A group with
+quiet line that names it. On a bar too narrow for a group's title beside the chip, a title
+that nearly fits is drawn a little smaller (down to four fifths: "Benachrichtigungen" keeps
+its word on most phones); narrower than that, the page shows the group's short title
+("Aufgaben" for "Aufgaben & Belohnungen", "Mitteilungen" for "Benachrichtigungen"). A group with
 nothing to show in the current view, on an older server or on this kind of device has no tile.
 A setting the app does not know follows its key's prefix into the matching group, or lands in
 "Other settings" under Help and about; both only under Advanced. Keys the app does not read

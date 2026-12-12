@@ -166,10 +166,7 @@ class _ReminderHostState extends ConsumerState<_ReminderHost>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) return;
-    ref
-      ..invalidate(reminderPlanProvider)
-      ..invalidate(notificationPermissionProvider)
-      ..invalidate(reminderSetupProvider);
+    refreshNotificationAccess(ref);
   }
 
   @override

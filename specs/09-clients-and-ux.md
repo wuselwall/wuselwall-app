@@ -577,7 +577,7 @@ These still constrain the design:
 | Constraint | Consequence for WuselWall |
 |---|---|
 | iOS gives apps **no reliable background execution**; background fetch is opportunistic and often skipped | A reminder is handed to the OS ahead of time as a local notification, planned from data the app already holds and replaced whenever it changes (Q47), or pushed by a server; never a timer inside the app. Whatever needs a server event to happen first (a reward request) is a notice on Today instead, until a relay exists. The shopping outbox drains when the app resumes or connectivity returns, so pending state is still shown honestly. |
-| Notifications need **permission**, asked once; a refusal is hard to undo | Ask from an explicit "Erinnerungen einschalten" button (an item on the getting-started card, [20](20-onboarding.md#the-getting-started-card)), never at first launch. |
+| Notifications need **permission**, asked once; a refusal is hard to undo | Never at first launch: the system's prompt follows a tap on an explicit button, offered once in a sheet on arriving at home, on the getting-started card ([20](20-onboarding.md#the-getting-started-card)), where a reminder is chosen and in Einstellungen. After a refusal the same button opens the system settings ([Asking for notifications](#asking-for-notifications)). |
 | Push would travel through **Apple (APNs)** and, on Android, **Google (FCM)**, with the project's credentials (ADR-018) | Not in v1 (Q47). If a relay is built: payloads carry as little as the notification needs, nothing that would not be fine on a lock screen; provider choice [Q38](14-open-questions.md). |
 | **TestFlight builds expire** after 90 days | Release at least quarterly; the pipeline makes that a tag. |
 | The **web build** is a Flutter canvas, not HTML: a larger first download, no browser find-in-page, weaker screen-reader support than native | Acceptable for one adult on a laptop. The web build is the adult register only; it is never the kiosk and never a child's device. |
@@ -622,7 +622,7 @@ ordering, not the marketing diagonal — cheap 10" tablets in this price range a
 
 ## Realtime and notifications
 
-> **Built 2026-10-15.** Notifications are local only (Q47): on personal phones the app schedules a morning summary (default 07:00, the day's appointments and tasks, and the first appointment) and, if switched on, a reminder before each appointment. Settings are per person (Einstellungen → Erinnerungen). *Since 2026-11-14* an appointment can carry a reminder of its own, saved with the event and planned on the phone of everyone it concerns in place of that person's lead time ([05](05-module-calendar.md#a-reminder-for-one-event)). Nothing is sent to a server or a third party. Kiosk and kids' devices have no reminders.
+> **Built 2026-10-15.** Notifications are local only (Q47): on personal phones the app schedules a morning summary (default 07:00, the day's appointments and tasks, and the first appointment) and, if switched on, a reminder before each appointment. Settings are per person (Einstellungen → Benachrichtigungen; until 2026-12-12 Persönlich → Erinnerungen). *Since 2026-11-14* an appointment can carry a reminder of its own, saved with the event and planned on the phone of everyone it concerns in place of that person's lead time ([05](05-module-calendar.md#a-reminder-for-one-event)). Nothing is sent to a server or a third party. Shared devices and the wall have no reminders; a child's own phone has (the allowance, a birthday). *Since 2026-12-12* every personal phone is offered them once, a refused permission leads to the system settings, Android schedules exactly where it may, and a birthday reminds on its morning ([Asking for notifications](#asking-for-notifications), Einstellungen → Benachrichtigungen).
 
 - **Supabase Realtime** delivers live updates while the app is open: database triggers
   broadcast small invalidation messages (`board:changed`, `shopping:changed`) on a
@@ -646,8 +646,51 @@ ordering, not the marketing diagonal — cheap 10" tablets in this price range a
   train a family to ignore an app is to notify them about everything in week one. The
   defaults — morning summary at 07:00 on, everything else off — are in
   [21](21-household-settings.md#notifications).
-- **Local reminders** (built 2026-10-14, [14 Q47](14-open-questions.md)): Android and iOS schedule the morning summary and the event reminders on the phone itself, for the acting member on a personal device only, never on shared or kiosk devices. They are planned seven days ahead from data the app already has and replaced whenever it changes. Nothing leaves the device, and the system prompt appears only after a tap on *Erinnerungen einschalten*.
+- **Local reminders** (built 2026-10-14, [14 Q47](14-open-questions.md)): Android and iOS schedule the morning summary and the event reminders on the phone itself, for the acting member on a personal device only, never on shared or kiosk devices. They are planned seven days ahead from data the app already has and replaced whenever it changes. Nothing leaves the device, and the system prompt appears only after a tap (see [Asking for notifications](#asking-for-notifications)).
 - The web build gets realtime but no push; the laptop has Outlook for that.
+
+### Asking for notifications
+
+*Added 2026-12-12 (issue #390).* A reminder that the system may not show is lost without a
+word, so the app makes sure a person knows where their phone stands and reaches the switch
+in one tap. Until this the prompt hung on one row of the getting-started card, which only a
+guardian sees and many dismiss; whoever joined later was never asked.
+
+- **Three states**, read from the system each time the app comes to the front: *allowed*;
+  *not asked yet* (one tap brings the system's prompt); *refused* (the system said no, or
+  the person switched notifications off there). Neither Android nor iOS asks a second time
+  by itself, so after a no the same button opens the app's notification page in the system
+  settings, and the app names the path in that system's own words (Android: Settings ›
+  Apps › WuselWall › Notifications; iOS: Settings › Notifications › WuselWall › Allow
+  Notifications). The phone remembers the no; neither system reports it.
+- **The prompt still comes only after a tap**, never at launch. What changed is where the
+  tap is offered:
+  - **once, on arriving at home**, on every personal phone that was not asked yet, a child's
+    own phone included: a sheet that says what would come (appointments, birthdays, the
+    day), *Benachrichtigungen einschalten* and *Nicht jetzt*. Shown once, also to phones
+    that already ran the app; not on the arrival that offers the colours
+    ([20, "The first look"](20-onboarding.md)), and not after *Brauchen wir nicht*;
+  - the getting-started row *Erinnerungen einschalten* for guardians, as before;
+  - **where a reminder is chosen**: an event's *Erinnerung vorher* says under the field
+    when this phone will not show it, with the same button;
+  - Einstellungen → Benachrichtigungen, whose first row is this state
+    ([21](21-household-settings.md#notifications)).
+- **A test.** While allowed, *Probe senden* shows one notification at once: the proof that
+  the phone shows them, and what they look and sound like.
+- **On time (Android).** Android delivers an inexactly scheduled notification within a
+  window of up to about an hour, which makes "15 minutes before" useless. The app schedules
+  exactly wherever the system allows it (`SCHEDULE_EXACT_ALARM`). Android 14 and later leave
+  that access off for a newly installed app: the row then says so and *Pünktlich erinnern*
+  opens the system's switch ("alarms and reminders"). Without it reminders are scheduled
+  inexactly, as before. `USE_EXACT_ALARM`, which needs no consent, was not chosen: Google
+  Play keeps it for alarm clocks and calendar apps and asks for a declaration.
+- **Kinds.** Each subject is a notification channel on Android (morning summary,
+  appointments, birthdays, shopping, school, pocket money): appointments and a shopping
+  trip are shown over what the person is doing, the others arrive quietly. The status bar
+  shows the app's own one-colour mark.
+- **A new plan replaces only what is still to come.** What the phone has already shown
+  stays until the person has seen it; a reminder keeps its number from plan to plan, so it
+  is never shown twice.
 
 ## Design system
 

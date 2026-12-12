@@ -4,6 +4,11 @@
     <!-- Local reminders (features/reminders): the plugin reschedules them after a reboot. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- A reminder at its minute: without this Android may deliver one up to about an
+         hour late. Android 14 and later leave it off until the person allows "alarms and
+         reminders" (Einstellungen → Benachrichtigungen leads there); until then the
+         reminders are scheduled inexactly, as before. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <application
         android:label="WuselWall"

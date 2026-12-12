@@ -26,6 +26,7 @@ import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/ui/acting_profile_bar.dart';
 import 'package:wuselwall/features/kid/ui/kid_home.dart';
 import 'package:wuselwall/features/kid/ui/kid_simple_home.dart';
+import 'package:wuselwall/features/reminders/ui/notification_prompt.dart';
 import 'package:wuselwall/features/settings/application/settings_access.dart';
 import 'package:wuselwall/features/settings/ui/look_chooser.dart';
 import 'package:wuselwall/features/settings/ui/open_settings.dart';
@@ -81,10 +82,19 @@ class RegisterHomePage extends ConsumerWidget {
     // `device.pixel_shift` may be on for any device (specs/26); PixelShift does
     // nothing while it is off.
     if (register == UiRegister.kid) {
-      return PixelShift(
-        child: young != null
-            ? KidSimpleHome(key: ValueKey('simple-${young.id}'), member: young)
-            : const KidHome(),
+      // A child's own phone has notifications too (the allowance, a birthday), so it
+      // is offered them; the colours are not offered in this register, so nothing
+      // is waited for.
+      return NotificationPrompt(
+        afterLooks: false,
+        child: PixelShift(
+          child: young != null
+              ? KidSimpleHome(
+                  key: ValueKey('simple-${young.id}'),
+                  member: young,
+                )
+              : const KidHome(),
+        ),
       );
     }
 
@@ -232,8 +242,11 @@ class RegisterHomePage extends ConsumerWidget {
             : null,
       ),
     );
-    // A personal device is offered its colours once, here (specs/20).
-    return FirstLookPrompt(child: PixelShift(child: home));
+    // A personal device is offered its colours once, here (specs/20), and on a later
+    // start its notifications (specs/09 "Asking for notifications").
+    return FirstLookPrompt(
+      child: NotificationPrompt(child: PixelShift(child: home)),
+    );
   }
 }
 

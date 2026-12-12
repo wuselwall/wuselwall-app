@@ -2044,7 +2044,6 @@
       }
     }
   },
-  "reminderChannelName": "Rappels",
   "reminderStartLabel": "Activer les rappels",
   "reminderMorningEventsAndTasks": "Aujourd’hui : {events, plural, one{1 rendez-vous} other{{events} rendez-vous}}, {tasks, plural, one{1 tâche} other{{tasks} tâches}}",
   "@reminderMorningEventsAndTasks": {
@@ -2128,16 +2127,12 @@
       }
     }
   },
-  "reminderSettingsTitle": "Rappels",
-  "reminderSettingsSubtitle": "Sur ce téléphone",
-  "reminderSettingsSection": "Ce que tu souhaites te faire rappeler",
-  "reminderStatusOn": "Les rappels sont activés sur ce téléphone.",
-  "reminderStatusOff": "Les rappels sont désactivés sur ce téléphone.",
-  "reminderStatusUnavailable": "Cet appareil ne peut pas afficher de rappels.",
-  "reminderEnableAction": "Activer les rappels",
-  "reminderDeniedNote": "Sans autorisation, les rappels ne sont pas possibles. Tu peux modifier l’autorisation dans les paramètres du système.",
+  "reminderStatusOn": "Ce téléphone affiche les notifications de WuselWall.",
+  "reminderStatusOff": "Ce téléphone n’affiche pas encore les notifications de WuselWall.",
+  "reminderStatusUnavailable": "Cet appareil ne peut pas afficher de notifications.",
+  "reminderEnableAction": "Activer les notifications",
+  "reminderDeniedNote": "Sans autorisation, ce téléphone n’affiche rien. Tu peux la donner dans les paramètres du système.",
   "reminderLocalNote": "Les rappels sont créés sur ce téléphone. Rien n’est envoyé à un serveur ni à qui que ce soit.",
-  "reminderOnlyPersonal": "Les rappels sont disponibles uniquement sur l’appareil personnel d’un membre de la famille.",
   "pairFrontDoorAction": "Connecter une tablette familiale ou un écran mural",
   "pairTitle": "Connecter cet appareil",
   "pairScanHint": "Ouvre WuselWall sur ton téléphone et scanne ce code.",
@@ -3424,7 +3419,7 @@
   "weekHighlightHelped": "a aidé aux tâches",
   "weekHighlightHere": "était de la partie cette semaine",
   "settingsGroupPersonalTitle": "Personnel",
-  "settingsGroupPersonalSubtitle": "Wusel, sons et rappels pour toi",
+  "settingsGroupPersonalSubtitle": "Wusel et sons pour toi",
   "settingsGroupFamilyTitle": "Famille",
   "settingsGroupFamilySubtitle": "Nom, région, membres et semaine habituelle",
   "settingsGroupTasksTitle": "Tâches et récompenses",
@@ -3461,6 +3456,7 @@
   "settingsSectionWusel": "Wusel",
   "settingsSectionSound": "Son",
   "settingsSectionNotifications": "Notifications",
+  "settingsGroupNotificationsShortTitle": "Notifications",
   "settingsSectionTableQuestion": "Question à table",
   "settingsSectionWeekReview": "Bilan de la semaine",
   "settingsSectionCountdowns": "Comptes à rebours",
@@ -4269,5 +4265,40 @@
   "errMoneyNotYours": "C’est le compte de quelqu’un d’autre.",
   "errMoneyRuleNotFound": "Il n’y a pas de montant régulier à mettre en pause.",
   "moduleOffNote": "Désactivé : disparaît de tous les écrans. Rien n’est supprimé.",
-  "errModuleOff": "Cette fonction est désactivée pour votre famille."
+  "errModuleOff": "Cette fonction est désactivée pour votre famille.",
+  "settingsGroupNotificationsSubtitle": "Ce que ce téléphone te rappelle",
+  "notifySectionMorning": "Le matin",
+  "notifyKindEvents": "Événements",
+  "notifyKindBirthdays": "Anniversaires",
+  "notifyKindSchool": "École",
+  "settingNotifyBirthdayTitle": "Rappel des anniversaires",
+  "settingNotifyBirthdayHelp": "À cette heure, ton téléphone te dit qui fête son anniversaire aujourd’hui : les autres membres de la famille et toutes les personnes de la liste d’anniversaires.",
+  "reminderBirthdayTitle": "C’est l’anniversaire de {name} aujourd’hui",
+  "@reminderBirthdayTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBirthdayBody": "C’est le moment de lui souhaiter un joyeux anniversaire.",
+  "notifyAccessTitle": "Notifications sur ce téléphone",
+  "notifyAccessHelp": "Si ce téléphone peut les afficher, comment le changer, et un essai",
+  "notifyStatusRefused": "Les notifications de WuselWall sont désactivées sur ce téléphone.",
+  "notifyStepsAndroid": "Pour les activer : Paramètres du téléphone › Applications › WuselWall › Notifications.",
+  "notifyStepsIos": "Pour les activer : Réglages de l’iPhone › Notifications › WuselWall › Autoriser les notifications.",
+  "notifySystemSettingsAction": "Ouvrir les paramètres du système",
+  "notifySystemSettingsShort": "Ouvrir",
+  "notifyExactOff": "Android peut retarder un rappel jusqu’à une heure. Pour des rappels à l’heure, autorise « Alarmes et rappels » pour WuselWall.",
+  "notifyExactAction": "Rappeler à l’heure",
+  "notifyTestAction": "Envoyer un essai",
+  "notifyTestTitle": "Voici comment WuselWall te prévient",
+  "notifyTestBody": "Tout va bien : ce téléphone affiche les notifications.",
+  "notifyTestSent": "L’essai est en route. Si tu ne le vois pas, vérifie « Ne pas déranger » et les paramètres du système.",
+  "notifyTestFailed": "L’essai n’a pas pu être affiché.",
+  "notifyPromptTitle": "WuselWall peut-il te faire des rappels ?",
+  "notifyPromptBody": "Pour les événements, les anniversaires et ce qui t’attend aujourd’hui. Ton téléphone va te demander s’il peut les afficher.",
+  "notifyPromptWhere": "Les rappels sont créés sur ce téléphone ; rien n’est envoyé à qui que ce soit. Tu choisis ce que tu reçois dans Paramètres › Notifications.",
+  "notifyPromptLater": "Pas maintenant",
+  "notifyOffHint": "Ce téléphone n’affiche aucune notification, donc pas ce rappel non plus."
 }

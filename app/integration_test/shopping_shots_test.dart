@@ -56,7 +56,7 @@ void main() {
         overrides: [
           ...demoOverrides(scenario: scenario),
           notificationSchedulerProvider.overrideWithValue(
-            const DemoNotificationScheduler(),
+            DemoNotificationScheduler(),
           ),
         ],
         child: const WuselWallApp(),

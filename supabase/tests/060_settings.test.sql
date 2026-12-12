@@ -1,5 +1,5 @@
 begin;
-select plan(51);
+select plan(52);
 
 -- Start from an empty system, whatever the database already holds (all rolled back).
 delete from app.household;
@@ -14,7 +14,7 @@ begin
 end $$;
 
 -- ---- the catalogue, as the owner ---------------------------------------------------------
-select is((select count(*)::int from app.setting_definition), 71, 'the catalogue holds the 71 settings (the nine module switches, specs/21, household.region, notify.packing_reminder, the 22 of a lighter day, three holidays, household.kid_shopping, the table question age limit, notify.shopping_start, household.kid_calendar, rituals.countdown_birthday_list, the five of pocket money)');
+select is((select count(*)::int from app.setting_definition), 72, 'the catalogue holds the 72 settings (the nine module switches, specs/21, household.region, notify.packing_reminder, the 22 of a lighter day, three holidays, household.kid_shopping, the table question age limit, notify.shopping_start, household.kid_calendar, rituals.countdown_birthday_list, the five of pocket money, notify.birthday_reminder)');
 select ok((select app.setting_valid(d, '"both"'::jsonb) and app.setting_valid(d, '"none"'::jsonb)
              from app.setting_definition d where d.key = 'meals.warm_meal.school_day'),
   'a school day may have two warm meals or none');
@@ -28,6 +28,8 @@ select ok(not (select app.setting_valid(d, 'null'::jsonb) from app.setting_defin
   'JSON null is invalid where the constraints do not allow it');
 select is((select default_value from app.setting_definition where key = 'notify.packing_reminder'), '"19:00"'::jsonb,
   'the packing reminder is on at 19:00 by default, and each member sets their own');
+select is((select default_value::text || ' ' || scope || ' ' || self_service from app.setting_definition where key = 'notify.birthday_reminder'),
+  '"08:00" member true', 'the birthday reminder is on at 08:00 by default, and each member sets their own');
 select ok((select app.setting_valid(d, 'null'::jsonb) from app.setting_definition d where d.key = 'notify.event_reminder'),
   'JSON null switches a nullable setting off');
 select ok(not (select app.setting_valid(d, '1.5'::jsonb) from app.setting_definition d where d.key = 'device.idle_revert_seconds'),
@@ -82,7 +84,7 @@ insert into app.device (household_id, auth_user_id, label, class, register, prof
 select pg_temp.act_as((select guser from ids), jsonb_build_object(
   'household_id', (select hh from ids), 'device_id', (select phone from ids), 'device_class', 'personal'));
 
-select is((select count(*)::int from api.settings), 71, 'api.settings lists every definition for a fresh household');
+select is((select count(*)::int from api.settings), 72, 'api.settings lists every definition for a fresh household');
 select is((select bool_and(is_default) from api.settings), true, 'a fresh household is on every default');
 select is((select value from api.settings where key = 'household.kid_shopping'), 'false'::jsonb,
   'a new family starts without the shopping list for children');
@@ -167,7 +169,7 @@ select is((select count(*)::int from api.settings where profile_id is not null o
   'another household sees none of the overrides (RLS)');
 select is((select value from api.settings where key = 'board.day_parts'), '["12:00","17:00"]'::jsonb,
   'another household keeps its own defaults');
-select is((select count(*)::int from api.settings), 71, 'another household sees every definition');
+select is((select count(*)::int from api.settings), 72, 'another household sees every definition');
 select throws_ok(format($$ select api.set_setting(null, 'member.completion_sound', 'false', %L) $$, (select kid from ids)),
   '22023', 'WW-SET-003 setting target invalid', 'a profile of another household cannot be changed');
 select throws_ok(format($$ select api.reset_setting(null, 'device.idle_revert_seconds', null, %L) $$, (select ipad from ids)),

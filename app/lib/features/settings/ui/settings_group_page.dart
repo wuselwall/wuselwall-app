@@ -17,6 +17,7 @@ import 'package:wuselwall/features/account/ui/delete_account_tile.dart';
 import 'package:wuselwall/features/household/ui/leave_family_tiles.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/ui/guardian_gate.dart';
+import 'package:wuselwall/features/reminders/ui/notification_access_tile.dart';
 import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
 import 'package:wuselwall/features/settings/application/settings_groups.dart';
 import 'package:wuselwall/features/settings/application/settings_slots.dart';
@@ -290,12 +291,7 @@ Widget _tileWidget(SettingsTile tile) => switch (tile) {
     icon: Icons.cake_outlined,
     route: Routes.birthdayList,
   ),
-  SettingsTile.reminders => const SettingsNavTile(
-    tile: SettingsTile.reminders,
-    tileKey: 'settings-reminders',
-    icon: Icons.notifications_outlined,
-    route: Routes.reminders,
-  ),
+  SettingsTile.notificationAccess => const NotificationAccessTile(),
   SettingsTile.feedTokens => const SettingsNavTile(
     tile: SettingsTile.feedTokens,
     tileKey: 'settings-feeds',

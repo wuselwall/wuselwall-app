@@ -66,10 +66,10 @@ for (const [lang, labels] of Object.entries(SCHOOL_IMPORT)) Object.assign(T[lang
 
 // The groups of Einstellungen (the top page) and the rows inside them.
 const SETTINGS_GROUPS = {
-  de: { gPersonal: 'Persönlich', gFamily: 'Familie', gTasks: 'Aufgaben & Belohnungen', gRituals: 'Rituale', gDevices: 'Geräte', gAccount: 'Konto & Sicherheit', gHelp: 'Hilfe & Info', members: 'Mitglieder', familyProfile: 'Familienprofil', functions: 'Funktionen' },
-  en: { gPersonal: 'Personal', gFamily: 'Family', gTasks: 'Tasks & rewards', gRituals: 'Rituals', gDevices: 'Devices', gAccount: 'Account & security', gHelp: 'Help & about', members: 'Members', familyProfile: 'Family profile', functions: 'Functions' },
-  fr: { gPersonal: 'Personnel', gFamily: 'Famille', gTasks: 'Tâches et récompenses', gRituals: 'Rituels', gDevices: 'Appareils', gAccount: 'Compte et sécurité', gHelp: 'Aide et infos', members: 'Membres', familyProfile: 'Profil de la famille', functions: 'Fonctions' },
-  es: { gPersonal: 'Personal', gFamily: 'Familia', gTasks: 'Tareas y recompensas', gRituals: 'Rituales', gDevices: 'Dispositivos', gAccount: 'Cuenta y seguridad', gHelp: 'Ayuda e información', members: 'Miembros', familyProfile: 'Perfil de la familia', functions: 'Funciones' },
+  de: { gPersonal: 'Persönlich', gNotifications: 'Benachrichtigungen', gFamily: 'Familie', gTasks: 'Aufgaben & Belohnungen', gRituals: 'Rituale', gDevices: 'Geräte', gAccount: 'Konto & Sicherheit', gHelp: 'Hilfe & Info', members: 'Mitglieder', familyProfile: 'Familienprofil', functions: 'Funktionen' },
+  en: { gPersonal: 'Personal', gNotifications: 'Notifications', gFamily: 'Family', gTasks: 'Tasks & rewards', gRituals: 'Rituals', gDevices: 'Devices', gAccount: 'Account & security', gHelp: 'Help & about', members: 'Members', familyProfile: 'Family profile', functions: 'Functions' },
+  fr: { gPersonal: 'Personnel', gNotifications: 'Notifications', gFamily: 'Famille', gTasks: 'Tâches et récompenses', gRituals: 'Rituels', gDevices: 'Appareils', gAccount: 'Compte et sécurité', gHelp: 'Aide et infos', members: 'Membres', familyProfile: 'Profil de la famille', functions: 'Fonctions' },
+  es: { gPersonal: 'Personal', gNotifications: 'Notificaciones', gFamily: 'Familia', gTasks: 'Tareas y recompensas', gRituals: 'Rituales', gDevices: 'Dispositivos', gAccount: 'Cuenta y seguridad', gHelp: 'Ayuda e información', members: 'Miembros', familyProfile: 'Perfil de la familia', functions: 'Funciones' },
 };
 for (const [lang, labels] of Object.entries(SETTINGS_GROUPS)) Object.assign(T[lang], labels);
 // The calendar bar's view menu (its tooltip), where the bar has no room for the view buttons.
@@ -426,8 +426,11 @@ const shots = [
   { name: 'pair-approve', scenario: 'adult', viewport: PHONE, route: '/settings/devices/pair', steps: async (p, t) => { await p.getByRole('textbox', { name: t.pairCode }).fill('K7QM3XRP'); await press(p, t.next); } },
   // Inviting an adult: the name, then the result sheet with the code, QR code and share action.
   { name: 'invite-sheet', scenario: 'adult', viewport: PHONE, steps: async (p, t) => { await press(p, t.settings); await openGroup(p, t.gFamily); await tapAny(p, t.members, { exact: false }); await scrollUntil(p, t.inviteAdult); await tapAny(p, t.inviteAdult, { exact: false }); await p.getByRole('textbox', { name: t.inviteName }).fill(t.grandma); await press(p, t.inviteCreate); } },
-  // Reminders sit in the Personal group, under Notifications.
-  { name: 'reminders', scenario: 'adult', viewport: PHONE, steps: async (p, t) => { await press(p, t.settings); await openGroup(p, t.gPersonal); await scrollUntil(p, t.reminders, { any: true }); await tapAny(p, t.reminders, { exact: false }); } },
+  // Notifications have a group of their own on a person's phone (issue #390): this device's status row,
+  // then one section per subject.
+  { name: 'reminders', scenario: 'adult', viewport: PHONE, steps: async (p, t) => { await press(p, t.settings); await openGroup(p, t.gNotifications); } },
+  // The offer a personal phone gets once on arrival at home while it has not been asked (&notifications=ask).
+  { name: 'notifications-ask', scenario: 'adult', viewport: PHONE, query: 'notifications=ask', reopenForDark: true },
   // Siri and Shortcuts: the keys of the family, one in use and one not yet.
   { name: 'shortcuts', scenario: 'adult', viewport: PHONE, route: '/settings/shortcuts' },
   // A lighter day (specs/25–27). still=1 fixes Wusel's words. The Tischfrage and the

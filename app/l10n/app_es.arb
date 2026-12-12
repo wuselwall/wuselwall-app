@@ -2044,7 +2044,6 @@
       }
     }
   },
-  "reminderChannelName": "Recordatorios",
   "reminderStartLabel": "Activar recordatorios",
   "reminderMorningEventsAndTasks": "Hoy: {events, plural, one{1 cita} other{{events} citas}}, {tasks, plural, one{1 tarea} other{{tasks} tareas}}",
   "@reminderMorningEventsAndTasks": {
@@ -2128,16 +2127,12 @@
       }
     }
   },
-  "reminderSettingsTitle": "Recordatorios",
-  "reminderSettingsSubtitle": "En este teléfono",
-  "reminderSettingsSection": "Qué quieres que te recordemos",
-  "reminderStatusOn": "Los recordatorios están activados en este teléfono.",
-  "reminderStatusOff": "Los recordatorios están desactivados en este teléfono.",
-  "reminderStatusUnavailable": "Este dispositivo no puede mostrar recordatorios.",
-  "reminderEnableAction": "Activar recordatorios",
-  "reminderDeniedNote": "Sin permiso no hay recordatorios. Puedes cambiar el permiso en los ajustes del sistema.",
+  "reminderStatusOn": "Este teléfono muestra las notificaciones de WuselWall.",
+  "reminderStatusOff": "Este teléfono todavía no muestra las notificaciones de WuselWall.",
+  "reminderStatusUnavailable": "Este dispositivo no puede mostrar notificaciones.",
+  "reminderEnableAction": "Activar notificaciones",
+  "reminderDeniedNote": "Sin permiso, este teléfono no muestra nada. Puedes darlo en los ajustes del sistema.",
   "reminderLocalNote": "Los recordatorios se crean en este teléfono. No se envía nada a ningún servidor ni a otras personas.",
-  "reminderOnlyPersonal": "Los recordatorios solo están disponibles en el dispositivo personal de cada persona.",
   "pairFrontDoorAction": "Conectar una tableta familiar o pantalla de pared",
   "pairTitle": "Conectar este dispositivo",
   "pairScanHint": "Abre WuselWall en tu teléfono y escanea este código.",
@@ -3424,7 +3419,7 @@
   "weekHighlightHelped": "ayudó con las tareas",
   "weekHighlightHere": "formó parte de nuestra semana",
   "settingsGroupPersonalTitle": "Personal",
-  "settingsGroupPersonalSubtitle": "Wusel, sonidos y recordatorios para ti",
+  "settingsGroupPersonalSubtitle": "Wusel y sonidos para ti",
   "settingsGroupFamilyTitle": "Familia",
   "settingsGroupFamilySubtitle": "Nombre, región, miembros y semana habitual",
   "settingsGroupTasksTitle": "Tareas y recompensas",
@@ -3461,6 +3456,7 @@
   "settingsSectionWusel": "Wusel",
   "settingsSectionSound": "Sonido",
   "settingsSectionNotifications": "Notificaciones",
+  "settingsGroupNotificationsShortTitle": "Avisos",
   "settingsSectionTableQuestion": "Pregunta en la mesa",
   "settingsSectionWeekReview": "Repaso de la semana",
   "settingsSectionCountdowns": "Cuentas atrás",
@@ -4269,5 +4265,40 @@
   "errMoneyNotYours": "Esta es la cuenta de otra persona.",
   "errMoneyRuleNotFound": "No hay ninguna cantidad fija que pausar.",
   "moduleOffNote": "Desactivado: desaparece de todas las pantallas. No se borra nada.",
-  "errModuleOff": "Esta función está desactivada para vuestra familia."
+  "errModuleOff": "Esta función está desactivada para vuestra familia.",
+  "settingsGroupNotificationsSubtitle": "Lo que este teléfono te recuerda",
+  "notifySectionMorning": "Por la mañana",
+  "notifyKindEvents": "Eventos",
+  "notifyKindBirthdays": "Cumpleaños",
+  "notifyKindSchool": "Colegio",
+  "settingNotifyBirthdayTitle": "Recordatorio de cumpleaños",
+  "settingNotifyBirthdayHelp": "A esta hora tu teléfono te dice quién cumple años hoy: los demás de la familia y todas las personas de la lista de cumpleaños.",
+  "reminderBirthdayTitle": "Hoy es el cumpleaños de {name}",
+  "@reminderBirthdayTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBirthdayBody": "Es el momento de felicitar.",
+  "notifyAccessTitle": "Notificaciones en este teléfono",
+  "notifyAccessHelp": "Si este teléfono puede mostrarlas, cómo cambiarlo y una prueba",
+  "notifyStatusRefused": "Las notificaciones de WuselWall están desactivadas en este teléfono.",
+  "notifyStepsAndroid": "Para activarlas: Ajustes del teléfono › Aplicaciones › WuselWall › Notificaciones.",
+  "notifyStepsIos": "Para activarlas: Ajustes del iPhone › Notificaciones › WuselWall › Permitir notificaciones.",
+  "notifySystemSettingsAction": "Abrir los ajustes del sistema",
+  "notifySystemSettingsShort": "Abrir",
+  "notifyExactOff": "Android puede retrasar un recordatorio hasta una hora. Para que lleguen a su hora, permite «Alarmas y recordatorios» a WuselWall.",
+  "notifyExactAction": "Recordar a su hora",
+  "notifyTestAction": "Enviar una prueba",
+  "notifyTestTitle": "Así te avisa WuselWall",
+  "notifyTestBody": "Todo en orden: este teléfono muestra notificaciones.",
+  "notifyTestSent": "La prueba está en camino. Si no la ves, revisa «No molestar» y los ajustes del sistema.",
+  "notifyTestFailed": "No se ha podido mostrar la prueba.",
+  "notifyPromptTitle": "¿Puede WuselWall recordarte cosas?",
+  "notifyPromptBody": "Los eventos, los cumpleaños y lo que hay hoy. Tu teléfono te preguntará ahora si puede mostrarlo.",
+  "notifyPromptWhere": "Los recordatorios se crean en este teléfono; no se envía nada a nadie. Eliges lo que recibes en Ajustes › Notificaciones.",
+  "notifyPromptLater": "Ahora no",
+  "notifyOffHint": "Este teléfono no muestra notificaciones, así que tampoco este recordatorio."
 }

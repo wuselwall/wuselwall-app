@@ -2145,7 +2145,6 @@
       }
     }
   },
-  "reminderChannelName": "Reminders",
   "reminderStartLabel": "Turn on reminders",
   "reminderMorningEventsAndTasks": "Today: {events, plural, one{1 appointment} other{{events} appointments}}, {tasks, plural, one{1 chore} other{{tasks} chores}}",
   "@reminderMorningEventsAndTasks": {
@@ -2229,16 +2228,12 @@
       }
     }
   },
-  "reminderSettingsTitle": "Reminders",
-  "reminderSettingsSubtitle": "On this phone",
-  "reminderSettingsSection": "What you want to be reminded of",
-  "reminderStatusOn": "Reminders are on on this phone.",
-  "reminderStatusOff": "Reminders are off on this phone.",
-  "reminderStatusUnavailable": "This device cannot show reminders.",
-  "reminderEnableAction": "Turn on reminders",
-  "reminderDeniedNote": "Without permission there are no reminders. You can change the permission in the system settings.",
+  "reminderStatusOn": "This phone shows notifications from WuselWall.",
+  "reminderStatusOff": "This phone does not show notifications from WuselWall yet.",
+  "reminderStatusUnavailable": "This device cannot show notifications.",
+  "reminderEnableAction": "Turn on notifications",
+  "reminderDeniedNote": "Without permission this phone shows nothing. You can give it in the system settings.",
   "reminderLocalNote": "Reminders are created on this phone. Nothing is sent to a server or to anyone else.",
-  "reminderOnlyPersonal": "Reminders are only available on a member's personal device.",
   "pairFrontDoorAction": "Connect a family tablet or wall display",
   "pairTitle": "Connect this device",
   "pairScanHint": "Open WuselWall on your phone and scan this code.",
@@ -4248,7 +4243,7 @@
   "weekHighlightHelped": "helped with the chores",
   "weekHighlightHere": "was part of our week",
   "settingsGroupPersonalTitle": "Personal",
-  "settingsGroupPersonalSubtitle": "Wusel, sounds and reminders for you",
+  "settingsGroupPersonalSubtitle": "Wusel and sounds for you",
   "settingsGroupFamilyTitle": "Family",
   "settingsGroupFamilySubtitle": "Name, region, members and the usual week",
   "settingsGroupTasksTitle": "Tasks & rewards",
@@ -4285,6 +4280,7 @@
   "settingsSectionWusel": "Wusel",
   "settingsSectionSound": "Sound",
   "settingsSectionNotifications": "Notifications",
+  "settingsGroupNotificationsShortTitle": "Notifications",
   "settingsSectionTableQuestion": "Question at the table",
   "settingsSectionWeekReview": "Week review",
   "settingsSectionCountdowns": "Countdowns",
@@ -6558,5 +6554,40 @@
   "errMoneyNotYours": "This is someone else’s account.",
   "errMoneyRuleNotFound": "There is no regular amount to pause.",
   "moduleOffNote": "Off: gone from every screen. Nothing is deleted.",
-  "errModuleOff": "This function is switched off for your family."
+  "errModuleOff": "This function is switched off for your family.",
+  "settingsGroupNotificationsSubtitle": "What this phone reminds you of",
+  "notifySectionMorning": "In the morning",
+  "notifyKindEvents": "Events",
+  "notifyKindBirthdays": "Birthdays",
+  "notifyKindSchool": "School",
+  "settingNotifyBirthdayTitle": "Birthday reminder",
+  "settingNotifyBirthdayHelp": "At this time your phone tells you whose birthday it is today: the others in the family and everyone on the birthday list.",
+  "reminderBirthdayTitle": "It’s {name}’s birthday today",
+  "@reminderBirthdayTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBirthdayBody": "Time to say happy birthday.",
+  "notifyAccessTitle": "Notifications on this phone",
+  "notifyAccessHelp": "Whether this phone may show them, how to change that, and a test",
+  "notifyStatusRefused": "Notifications from WuselWall are switched off on this phone.",
+  "notifyStepsAndroid": "To turn them on: the phone’s Settings › Apps › WuselWall › Notifications.",
+  "notifyStepsIos": "To turn them on: the iPhone’s Settings › Notifications › WuselWall › Allow Notifications.",
+  "notifySystemSettingsAction": "Open system settings",
+  "notifySystemSettingsShort": "Open",
+  "notifyExactOff": "Android may hold a reminder back for up to an hour. For reminders on time, allow WuselWall “Alarms & reminders”.",
+  "notifyExactAction": "Remind on time",
+  "notifyTestAction": "Send a test",
+  "notifyTestTitle": "This is how WuselWall gets in touch",
+  "notifyTestBody": "All good: this phone shows notifications.",
+  "notifyTestSent": "The test is on its way. If you do not see it, check Do Not Disturb and the system settings.",
+  "notifyTestFailed": "The test could not be shown.",
+  "notifyPromptTitle": "May WuselWall remind you?",
+  "notifyPromptBody": "Of events, of birthdays and of what today holds. Your phone will ask next whether it may show that.",
+  "notifyPromptWhere": "The reminders are made on this phone; nothing goes to anyone else. You choose what you get under Settings › Notifications.",
+  "notifyPromptLater": "Not now",
+  "notifyOffHint": "This phone shows no notifications, so it will not show this reminder either."
 }

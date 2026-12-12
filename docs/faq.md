@@ -26,3 +26,9 @@ Eine neue Liste zeigt bereits [Vorschläge](/shopping/add#vorschlage-fur-den-anf
 
 ## Wie ändere ich die Sprache? {#language}
 Unter **Einstellungen → Sprache** wählst du Deutsch, Englisch, Französisch oder Spanisch für dieses Gerät; das gilt auch für die Erinnerungen auf dem Handy. Mit **Automatisch** folgt WuselWall der Sprache deines Geräts (bei anderen Sprachen erscheint die deutsche Version). Die Wahl bleibt auf dem Gerät, im Browser bei der Web-App: jedes Handy, Tablet und jeder Browser der Familie kann eine andere Sprache zeigen.
+
+## Warum bekomme ich keine Benachrichtigungen? {#no-notifications}
+
+Öffne **Einstellungen → Benachrichtigungen**. Ganz oben unter **Dieses Gerät** steht, ob dein Handy WuselWalls Benachrichtigungen zeigen darf. Steht dort, dass es noch keine zeigt, tippe auf **Benachrichtigungen einschalten**. Steht dort, dass sie ausgeschaltet sind, hast du sie in den Systemeinstellungen ausgeschaltet oder beim ersten Mal Nein gesagt: Tippe auf **Systemeinstellungen öffnen** und erlaube sie dort. Mit **Probe senden** prüfst du, ob eine Benachrichtigung ankommt. Kommt auch die Probe nicht, schau nach, ob **Nicht stören** an ist.
+
+Auf Android kann eine Erinnerung bis zu etwa eine Stunde zu spät kommen, solange WuselWall nicht **Wecker und Erinnerungen** nutzen darf; die Zeile bietet dafür **Pünktlich erinnern** an. Außerdem plant die App Erinnerungen nur für die nächsten sieben Tage und nach dem, was sie wusste, als du sie zuletzt geöffnet hast. Ein neuer oder geänderter Termin erreicht ein Handy deshalb erst, wenn die App dort wieder geöffnet wird. Alles dazu steht unter [Benachrichtigungen](/settings/reminders).
