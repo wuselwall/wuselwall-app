@@ -3,7 +3,9 @@ import {
   abParity,
   type ExceptionRow,
   type HolidayRow,
+  lessonNumber,
   type LessonRow,
+  lessonSlotName,
   type PeriodRow,
   projectSchoolDays,
   publicHolidayRows,
@@ -812,4 +814,70 @@ Deno.test("a public holiday from the region frees the school day in the projecti
   assertEquals(tue.holiday_name, "Auffahrt");
   assertEquals(tue.lessons, []);
   assertEquals(dayOf(d, WED).free, null);
+});
+
+// ── slots in the order of the day, and named slots (issue #388) ──────────────────
+
+Deno.test("periods come out by time, whatever order and numbers they were stored with", () => {
+  // Stored upside down: the lesson numbered 3 is the earliest, and the rows arrive
+  // latest first.
+  const d = data({
+    periods: [
+      period(1, "lesson", "09:55", "10:40"),
+      period(2, "break", "09:35", "09:55"),
+      period(2, "lesson", "08:50", "09:35"),
+      period(1, "break", "08:45", "08:50"),
+      period(3, "lesson", "08:00", "08:45"),
+    ],
+  });
+  assertEquals(
+    timetablesJson(d, MON)[0].periods.map((p) => `${p.starts} ${p.kind}`),
+    [
+      "08:00 lesson",
+      "08:45 break",
+      "08:50 lesson",
+      "09:35 break",
+      "09:55 lesson",
+    ],
+  );
+  // A lesson and a break that start together: the lesson first.
+  const tied = data({
+    periods: [
+      period(1, "break", "08:00", "08:45"),
+      period(1, "lesson", "08:00", "08:45"),
+    ],
+  });
+  assertEquals(
+    timetablesJson(tied, MON)[0].periods.map((p) => p.kind),
+    ["lesson", "break"],
+  );
+});
+
+Deno.test("a cell in a named slot shows the slot's name and times and has no lesson number", () => {
+  const d = data({
+    periods: [
+      { ...period(15, "lesson", "07:45", "08:00"), label: "Ankunft" },
+      ...PERIODS,
+    ],
+    lessons: [
+      // Entered when the slot was still called "Ankommen": the slot's name wins.
+      lesson("an1", 1, null, { period_index: 15, title: "Ankommen" }),
+      lesson("mo1", 1, "mathe", { period_index: 1 }),
+    ],
+  });
+  const day = dayOf(d, MON);
+  assertEquals(day.starts, "07:45");
+  assertEquals(
+    day.lessons.map((l) => [l.period, l.starts, l.ends, l.subject]),
+    [[15, "07:45", "08:00", "Ankunft"], [1, "08:00", "08:45", "Mathematik"]],
+  );
+  assertEquals(day.lessons.map(lessonSlotName), ["Ankunft", null]);
+  assertEquals(day.lessons.map(lessonNumber), [null, 1]);
+  assertEquals(timetablesJson(d, MON)[0].periods[0], {
+    index: 15,
+    label: "Ankunft",
+    starts: "07:45",
+    ends: "08:00",
+    kind: "lesson",
+  });
 });

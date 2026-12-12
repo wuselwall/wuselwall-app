@@ -1942,6 +1942,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String get schoolAddBreak => 'Pause hinzufügen';
 
   @override
+  String get schoolBellTimesHelp =>
+      'Die Zeiten eines Schultags: Stunden, Pausen und benannte Zeiten wie „Ankunft“, die keine Stunde sind. Sie gelten für alle Kinder an dieser Schule.';
+
+  @override
+  String get schoolAddNamedSlot => 'Benannte Zeit hinzufügen';
+
+  @override
+  String get schoolSlotName => 'Name';
+
+  @override
+  String get schoolSlotNameHint => 'z. B. Ankunft';
+
+  @override
+  String schoolSlotsTooMany(int count) {
+    return 'Eine Schule hat höchstens $count Stunden und benannte Zeiten und $count Pausen.';
+  }
+
+  @override
   String get schoolRemove => 'Entfernen';
 
   @override
@@ -10487,6 +10505,15 @@ class AppLocalizationsDeCh extends AppLocalizationsDe {
 
   @override
   String get schoolAddLesson => 'Lektion hinzufügen';
+
+  @override
+  String get schoolBellTimesHelp =>
+      'Die Zeiten eines Schultags: Lektionen, Pausen und benannte Zeiten wie «Ankunft», die keine Lektion sind. Sie gelten für alle Kinder an dieser Schule.';
+
+  @override
+  String schoolSlotsTooMany(int count) {
+    return 'Eine Schule hat höchstens $count Lektionen und benannte Zeiten und $count Pausen.';
+  }
 
   @override
   String get feedSummarySchoolLessons => 'Lektionen';

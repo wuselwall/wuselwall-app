@@ -1944,6 +1944,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String get schoolAddBreak => 'Añadir recreo';
 
   @override
+  String get schoolBellTimesHelp =>
+      'Los horarios de un día de colegio: clases, recreos y franjas con nombre como «Llegada», que no son clases. Valen para todos los niños de este colegio.';
+
+  @override
+  String get schoolAddNamedSlot => 'Añadir franja con nombre';
+
+  @override
+  String get schoolSlotName => 'Nombre';
+
+  @override
+  String get schoolSlotNameHint => 'p. ej., Llegada';
+
+  @override
+  String schoolSlotsTooMany(int count) {
+    return 'Un colegio tiene como máximo $count clases y franjas con nombre, y $count recreos.';
+  }
+
+  @override
   String get schoolRemove => 'Quitar';
 
   @override

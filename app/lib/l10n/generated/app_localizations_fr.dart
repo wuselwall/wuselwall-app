@@ -1950,6 +1950,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get schoolAddBreak => 'Ajouter une pause';
 
   @override
+  String get schoolBellTimesHelp =>
+      'Les horaires d’une journée d’école : cours, pauses et créneaux nommés comme « Accueil », qui ne sont pas des cours. Ils valent pour tous les enfants de cette école.';
+
+  @override
+  String get schoolAddNamedSlot => 'Ajouter un créneau nommé';
+
+  @override
+  String get schoolSlotName => 'Nom';
+
+  @override
+  String get schoolSlotNameHint => 'p. ex. Accueil';
+
+  @override
+  String schoolSlotsTooMany(int count) {
+    return 'Une école a au plus $count cours et créneaux nommés, et $count pauses.';
+  }
+
+  @override
   String get schoolRemove => 'Retirer';
 
   @override

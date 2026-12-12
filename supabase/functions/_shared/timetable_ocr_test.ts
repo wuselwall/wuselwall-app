@@ -2,6 +2,7 @@ import { assert, assertEquals } from "jsr:@std/assert@1.0.19";
 import {
   clocksOf,
   labelClocks,
+  labelWords,
   lessonOf,
   type OcrLine,
   parseTimetableScan,
@@ -730,4 +731,270 @@ Deno.test("a care word on a row with clock times becomes a care row", () => {
   const plain = parseTimetableScan(numbered, { languages: ["de"] })!;
   assertEquals(plain.payload.care, undefined);
   assertEquals(plain.payload.lessons.length, 14);
+});
+
+// ── named rows, breaks and marks (issue #388) ──────────────────────────────────
+
+/** A kindergarten week: arrival, two blocks around the snack, the goodbye and the lunch
+ *  table, each with its clock times; marks where a row applies, words in the blocks. */
+function kindergarten(): OcrLine[] {
+  const lines: OcrLine[] = [at("Kindergarten Sonnenblume", 0.5, 0.05, 0.3)];
+  DAYS.forEach((d, i) => lines.push(at(d, COLS[i], 0.15)));
+  const rows = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8];
+  // The word and the times in two boxes, in one box, and the times alone.
+  lines.push(at("Ankunft", 0.05, rows[0], 0.07));
+  lines.push(at("08:00 - 08:20", 0.15, rows[0], 0.1));
+  lines.push(at("08:20 - 10:00", 0.15, rows[1], 0.1));
+  lines.push(at("Znüni 10:00 - 10:20", 0.1, rows[2], 0.18));
+  lines.push(at("10:20 - 11:40", 0.15, rows[3], 0.1));
+  lines.push(at("Verabschiedung 11:40 - 11:50 Uhr", 0.1, rows[4], 0.19));
+  lines.push(at("Mittagstisch", 0.05, rows[5], 0.08));
+  lines.push(at("11:50 - 13:30", 0.15, rows[5], 0.1));
+  const grid = [
+    ["X", "X", "X", "X", "X"],
+    ["Freispiel", "Turnen", "Freispiel", "Wald", "Freispiel"],
+    [null, null, null, null, null],
+    ["Basteln", "Musik", "Basteln", "Wald", "Musik"],
+    ["x", "x", "x", "x", "x"],
+    ["×", null, null, "×", null],
+  ];
+  grid.forEach((row, r) =>
+    row.forEach((cell, c) => {
+      if (cell) lines.push(at(cell, COLS[c], rows[r], 0.05));
+    })
+  );
+  return lines;
+}
+
+Deno.test("row labels: the words next to the clock times", () => {
+  assertEquals(labelWords("Ankunft 08:00 - 08:20"), "Ankunft");
+  assertEquals(
+    labelWords("11:40 – 11:50 Uhr Verabschiedung"),
+    "Verabschiedung",
+  );
+  assertEquals(labelWords("grosse Pause"), "grosse Pause");
+  assertEquals(labelWords("Znüni-Pause 1000"), "Znüni-Pause");
+  assertEquals(labelWords("1. Stunde 08:00 - 08:45"), "");
+  assertEquals(labelWords("08:00 - 08:45"), "");
+  assertEquals(labelWords("3."), "");
+  assertEquals(labelWords("a".repeat(60)).length, 40);
+});
+
+Deno.test("a kindergarten sheet: named rows count down from 15, the snack is a break", () => {
+  const read = parseTimetableScan(kindergarten(), { slots: true });
+  assert(read);
+  assertEquals(read.unplaced, 0);
+  assertEquals(read.rows, 6);
+  assertEquals(read.payload.periods, [
+    { index: 1, starts: "08:20", ends: "10:00" },
+    { index: 2, starts: "10:20", ends: "11:40" },
+  ]);
+  assertEquals(read.payload.slots, [
+    { index: 15, label: "Ankunft", starts: "08:00", ends: "08:20" },
+    {
+      kind: "break",
+      label: "Znüni",
+      starts: "10:00",
+      ends: "10:20",
+      after: 1,
+    },
+    {
+      index: 14,
+      label: "Verabschiedung",
+      starts: "11:40",
+      ends: "11:50",
+      after: 2,
+    },
+    {
+      index: 13,
+      label: "Mittagstisch",
+      starts: "11:50",
+      ends: "13:30",
+      after: 14,
+    },
+  ]);
+  const monday = read.payload.lessons.filter((l) => l.day === 1);
+  assertEquals(monday, [
+    { day: 1, period: 1, subject: "Freispiel" },
+    { day: 1, period: 2, subject: "Basteln" },
+    { day: 1, period: 13, subject: "X", title: "Mittagstisch" },
+    { day: 1, period: 14, subject: "X", title: "Verabschiedung" },
+    { day: 1, period: 15, subject: "X", title: "Ankunft" },
+  ]);
+  // The lunch table on Monday and Thursday only.
+  assertEquals(
+    read.payload.lessons.filter((l) => l.period === 13).map((l) => l.day),
+    [1, 4],
+  );
+  assertEquals(read.payload.lessons.length, 22);
+  assert(read.payload.lessons.every((l) => l.period >= 1 && l.period <= 15));
+});
+
+Deno.test("an app that does not ask gets the payload it knows: rows count up, no slots", () => {
+  const read = parseTimetableScan(kindergarten());
+  assert(read);
+  assertEquals(read.payload.slots, undefined);
+  assertEquals(read.payload.periods?.map((p) => p.index), [1, 2, 3, 4, 5, 6]);
+  assertEquals(Math.max(...read.payload.lessons.map((l) => l.period)), 6);
+  assert(read.payload.lessons.every((l) => l.title === undefined));
+  // The marks are lessons named "X", whichever letter the sheet prints.
+  assertEquals(
+    read.payload.lessons.filter((l) => l.day === 1).map((l) => l.subject),
+    ["X", "Freispiel", "Basteln", "X", "X"],
+  );
+});
+
+Deno.test("a break row between numbered lessons, with its times", () => {
+  const lines: OcrLine[] = [];
+  DAYS.forEach((d, i) => lines.push(at(d, COLS[i], 0.15)));
+  const rows = [0.3, 0.4, 0.5, 0.6];
+  const labels = ["1.", "2.", null, "3."];
+  const clocks = [
+    "08:00 - 08:45",
+    "08:50 - 09:35",
+    "09:35 - 09:55",
+    "09:55 - 10:40",
+  ];
+  rows.forEach((y, i) => {
+    if (labels[i]) lines.push(at(labels[i]!, 0.04, y, 0.03));
+    else lines.push(at("grosse", 0.03, y, 0.04), at("Pause", 0.075, y, 0.04));
+    lines.push(at(clocks[i], 0.17, y, 0.1));
+    if (labels[i]) lines.push(at("Ma", COLS[0], y), at("D", COLS[2], y));
+  });
+  // The word once more across the row's cells, as many sheets print it.
+  lines.push(at("Pause", COLS[2], rows[2]));
+  const read = parseTimetableScan(lines, { slots: true });
+  assert(read);
+  assertEquals(read.unplaced, 0);
+  assertEquals(read.payload.periods, [
+    { index: 1, starts: "08:00", ends: "08:45" },
+    { index: 2, starts: "08:50", ends: "09:35" },
+    { index: 3, starts: "09:55", ends: "10:40" },
+  ]);
+  assertEquals(read.payload.slots, [
+    {
+      kind: "break",
+      label: "grosse Pause",
+      starts: "09:35",
+      ends: "09:55",
+      after: 2,
+    },
+  ]);
+  assertEquals(read.payload.lessons.map((l) => `${l.day}:${l.period}`), [
+    "1:1",
+    "1:2",
+    "1:3",
+    "3:1",
+    "3:2",
+    "3:3",
+  ]);
+  // Unasked, the break's label and times fit no row, as before.
+  const old = parseTimetableScan(lines);
+  assert(old);
+  assertEquals(old.payload.slots, undefined);
+  assertEquals(old.payload.periods?.length, 3);
+});
+
+Deno.test("breaks in other languages, in the label or only in the cells, are not counted as lessons", () => {
+  for (const word of ["récréation", "Recreo", "Break", "Pause"]) {
+    for (const inCells of [false, true]) {
+      const lines: OcrLine[] = [];
+      DAYS.forEach((d, i) => lines.push(at(d, COLS[i], 0.15)));
+      const rows = [0.3, 0.4, 0.5];
+      const clocks = ["08:00 - 08:45", "08:45 - 09:05", "09:05 - 09:50"];
+      rows.forEach((y, i) => {
+        lines.push(at(clocks[i], 0.12, y, 0.1));
+        if (i !== 1) lines.push(at("Ma", COLS[0], y), at("D", COLS[1], y));
+      });
+      if (inCells) lines.push(at(word, COLS[2], rows[1], 0.08));
+      else lines.push(at(word, 0.03, rows[1], 0.05));
+      const read = parseTimetableScan(lines, { slots: true });
+      assert(read, word);
+      assertEquals(read.payload.periods, [
+        { index: 1, starts: "08:00", ends: "08:45" },
+        { index: 2, starts: "09:05", ends: "09:50" },
+      ], word);
+      assertEquals(read.payload.slots, [
+        {
+          kind: "break",
+          label: word,
+          starts: "08:45",
+          ends: "09:05",
+          after: 1,
+        },
+      ], word);
+      assertEquals(read.payload.lessons.map((l) => l.period), [1, 2, 1, 2]);
+    }
+  }
+});
+
+Deno.test("marks for general teaching stay lessons, and a named row needs no clock times", () => {
+  const lines: OcrLine[] = [];
+  DAYS.forEach((d, i) => lines.push(at(d, COLS[i], 0.15)));
+  const rows = [0.3, 0.42, 0.54, 0.66];
+  rows.slice(0, 3).forEach((y, i) => lines.push(at(`${i + 1}.`, 0.1, y, 0.03)));
+  lines.push(at("Auffangzeit", 0.1, rows[3], 0.1));
+  const grid = [
+    ["X", "x", "×", "Tu", "X"],
+    ["X", "X", "Mu", "X", null],
+    ["We", "X", "X", "-", "X"],
+    ["X", null, "X", null, "Basteln"],
+  ];
+  grid.forEach((row, r) =>
+    row.forEach((cell, c) => {
+      if (cell) lines.push(at(cell, COLS[c], rows[r], 0.03));
+    })
+  );
+  // Words beside the grid that are no row: nothing stands in their line.
+  lines.push(at("Klassenlehrerin", 0.1, 0.9, 0.12));
+  for (const slots of [false, true]) {
+    const read = parseTimetableScan(lines, { slots });
+    assert(read);
+    assertEquals(
+      read.payload.lessons.filter((l) => l.period === 1).map((l) => l.subject),
+      ["X", "X", "X", "Tu", "X"],
+    );
+    assertEquals(
+      read.payload.lessons.filter((l) => l.period <= 3).length,
+      13,
+      "the dash is no lesson",
+    );
+    assertEquals(read.payload.periods, undefined);
+    if (!slots) {
+      // The row without a number is not found: its label and cells fit no row.
+      assertEquals(read.payload.slots, undefined);
+      assertEquals(read.payload.lessons.length, 13);
+      assertEquals(read.unplaced, 5);
+      continue;
+    }
+    assertEquals(read.payload.slots, [
+      { index: 15, label: "Auffangzeit", after: 3 },
+    ]);
+    assertEquals(read.payload.lessons.filter((l) => l.period === 15), [
+      { day: 1, period: 15, subject: "X", title: "Auffangzeit" },
+      { day: 3, period: 15, subject: "X", title: "Auffangzeit" },
+      { day: 5, period: 15, subject: "Basteln" },
+    ]);
+    assertEquals(read.unplaced, 1, "the remark below the grid");
+  }
+  assertEquals(lessonOf(2, 3, "X"), { day: 2, period: 3, subject: "X" });
+  assertEquals(lessonOf(2, 3, "×"), { day: 2, period: 3, subject: "X" });
+  assertEquals(lessonOf(2, 3, "X R12")?.subject, "X");
+  assertEquals(lessonOf(2, 3, "Xy")?.subject, "Xy");
+});
+
+Deno.test("a kindergarten sheet turned on its side reads the same", () => {
+  // Days down the left, the rows of the sheet across the top.
+  const turned = kindergarten().map((l) => {
+    const b = l.box;
+    return {
+      ...l,
+      box: [b[1], b[0], b[7], b[6], b[5], b[4], b[3], b[2]],
+    };
+  });
+  const upright = parseTimetableScan(kindergarten(), { slots: true })!;
+  const read = parseTimetableScan(turned, { slots: true });
+  assert(read);
+  assert(read.transposed);
+  assertEquals(read.payload, upright.payload);
 });

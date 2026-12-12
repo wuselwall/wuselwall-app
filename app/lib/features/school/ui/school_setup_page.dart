@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wuselwall/app/theme/palette.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
@@ -23,6 +23,7 @@ import 'package:wuselwall/features/region/ui/region_field.dart';
 import 'package:wuselwall/features/school/application/school_providers.dart';
 import 'package:wuselwall/features/school/data/school_repository.dart';
 import 'package:wuselwall/features/school/domain/school_models.dart';
+import 'package:wuselwall/features/school/domain/slots.dart';
 import 'package:wuselwall/features/school/ui/open_timetable_editor.dart';
 import 'package:wuselwall/features/school/ui/school_icons.dart';
 import 'package:wuselwall/features/school/ui/timetable_import_menu.dart';
@@ -101,7 +102,10 @@ class _SchoolSetupPageState extends ConsumerState<SchoolSetupPage> {
         actions: [
           if (!creating && (_dirty || _saving))
             TextButton(
-              onPressed: _saving || !(_formKey.currentState?.isValid ?? false)
+              onPressed:
+                  _saving ||
+                      !(_formKey.currentState?.isValid ?? false) ||
+                      !(_bellsKey.currentState?.isValid ?? true)
                   ? null
                   : _save,
               child: Text(l10n.save),
@@ -486,7 +490,8 @@ class _SchoolFormState extends ConsumerState<_SchoolForm>
   }
 }
 
-/// Bell times in order: a lesson (its index counts up) and the break after it.
+/// The school's slots in the order of the day: lessons (counted), breaks, and named slots
+/// ("Ankunft") that are no lesson. Every child at the school shares them.
 class _BellTimes extends ConsumerStatefulWidget {
   const _BellTimes({
     required this.data,
@@ -504,11 +509,39 @@ class _BellTimes extends ConsumerStatefulWidget {
 }
 
 class _BellRow {
-  _BellRow({required this.isBreak, required this.starts, required this.ends});
+  _BellRow({
+    required this.kind,
+    required this.starts,
+    required this.ends,
+    String label = '',
+    this.origin,
+  }) : name = TextEditingController(text: label);
 
-  final bool isBreak;
+  factory _BellRow.of(PeriodRecord p) => _BellRow(
+    kind: p.isBreak
+        ? SlotKind.pause
+        : (p.isNamed ? SlotKind.named : SlotKind.lesson),
+    starts: p.starts,
+    ends: p.ends,
+    label: p.label ?? '',
+    origin: p.isBreak ? null : p.index,
+  );
+
+  final SlotKind kind;
   TimeOfDay starts;
   TimeOfDay ends;
+
+  /// A named slot's name (a break keeps the label it was stored with).
+  final TextEditingController name;
+
+  /// The index the slot is stored under, for a lesson or a named slot the school already
+  /// has: the timetables' lessons point at it, and follow the slot when it is renumbered.
+  int? origin;
+
+  SlotDraft get draft =>
+      SlotDraft(kind: kind, starts: starts, ends: ends, label: name.text);
+
+  bool get endsAfterStart => minutesOf(ends) > minutesOf(starts);
 }
 
 class _BellTimesState extends ConsumerState<_BellTimes>
@@ -516,67 +549,163 @@ class _BellTimesState extends ConsumerState<_BellTimes>
   @override
   bool get wantKeepAlive => true;
 
-  late final List<_BellRow> _rows = [
-    for (final p in widget.data.periods.where(
-      (p) => p.schoolId == widget.school.id,
-    ))
-      _BellRow(isBreak: p.isBreak, starts: p.starts, ends: p.ends),
-  ];
+  /// The school's slots as the server has them.
+  late List<PeriodRecord> _stored = _schoolPeriods(widget);
 
-  List<(bool, TimeOfDay, TimeOfDay)> _snapshot() => [
-    for (final row in _rows) (row.isBreak, row.starts, row.ends),
-  ];
+  /// Always in the order of the day, never by index or by arrival.
+  late List<_BellRow> _rows = _rowsOf(_stored);
 
-  late List<(bool, TimeOfDay, TimeOfDay)> _saved;
+  /// Writes of a save that stopped half way (the slots are stored, a timetable is not
+  /// renumbered yet): the next save finishes them first.
+  final List<Future<Result<Object?>> Function(String? actor)> _pending = [];
+
+  static List<PeriodRecord> _schoolPeriods(_BellTimes w) =>
+      periodsByTime(w.data.periods, schoolId: w.school.id);
+
+  static List<_BellRow> _rowsOf(List<PeriodRecord> periods) => [
+    for (final p in periods) _BellRow.of(p),
+  ];
 
   @override
   void initState() {
     super.initState();
-    // Capture the original rows before the first edit.
-    _saved = _snapshot();
+    // Slots stored with numbers that do not follow their times are unsaved work from
+    // the start: the page has to offer Save, and it asks only after this state exists.
+    if (isDirty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) widget.onChanged();
+      });
+    }
   }
 
-  bool get isDirty => !listEquals(_saved, _snapshot());
+  @override
+  void didUpdateWidget(_BellTimes old) {
+    super.didUpdateWidget(old);
+    // The slots changed elsewhere (an import added lessons) while nothing is being
+    // edited here: show them.
+    final now = _schoolPeriods(widget);
+    if (!samePeriods(now, _stored) && !isDirty) {
+      final gone = _rows;
+      _stored = now;
+      _rows = _rowsOf(now);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        for (final r in gone) {
+          r.name.dispose();
+        }
+      });
+    }
+  }
 
+  @override
+  void dispose() {
+    for (final r in _rows) {
+      r.name.dispose();
+    }
+    super.dispose();
+  }
+
+  List<SlotDraft> get _drafts => [for (final r in _rows) r.draft];
+
+  /// The rows with the index each is stored under (`numberSlots`: lessons 1..n by time,
+  /// named slots from 15 downward, a break after its lesson).
+  List<NumberedSlot> _numbered() =>
+      numberSlotDrafts(_drafts, schoolId: widget.school.id, existing: _stored);
+
+  List<SlotIssue> get _issues => validateSlots(_drafts);
+
+  /// Overlapping slots are stored as before; everything else must be put right first.
+  bool get isValid =>
+      !_issues.any((i) => i.kind != SlotIssueKind.overlap) &&
+      _numbered().length == _rows.length;
+
+  /// Also true for slots stored with numbers that do not follow their times: saving
+  /// puts the numbers right.
+  bool get isDirty =>
+      _pending.isNotEmpty ||
+      !samePeriods([for (final n in _numbered()) n.period], _stored);
+
+  /// Stores the slots, then moves the lessons of this school's timetables (and the
+  /// changes entered for single dates) to the new number of their slot, so every lesson
+  /// keeps its time.
   Future<bool> save() async {
-    final saved = await _write(
-      context,
-      ref,
-      (actor) => ref
-          .read(schoolRepositoryProvider)
-          .setPeriods(
-            actor: actor,
-            schoolId: widget.school.id,
-            periods: _periods(),
-          ),
-      refresh: false,
-    );
-    if (saved && mounted) _saved = _snapshot();
-    return saved;
+    if (_pending.isEmpty) {
+      if (!isValid) return false;
+      final repo = ref.read(schoolRepositoryProvider);
+      final numbered = _numbered();
+      final periods = [for (final n in numbered) n.period];
+      final rows = [..._rows];
+      _slotsStored = false;
+      final moved = <int, int>{
+        for (final n in numbered)
+          if (!n.slot.isBreak) ?rows[n.position].origin: n.period.index,
+      };
+      _pending.add((actor) async {
+        final result = await repo.setPeriods(
+          actor: actor,
+          schoolId: widget.school.id,
+          periods: periods,
+        );
+        if (result.isOk) {
+          _slotsStored = true;
+          _stored = periods;
+          for (final n in numbered) {
+            rows[n.position].origin = n.slot.isBreak ? null : n.period.index;
+          }
+        }
+        return result;
+      });
+      for (final t in widget.data.timetables) {
+        if (t.schoolId != widget.school.id) continue;
+        final lessons = renumberLessons(
+          widget.data.lessons.where((l) => l.timetableId == t.id),
+          moved,
+        );
+        if (lessons != null) {
+          _pending.add(
+            (actor) => repo.setLessons(
+              actor: actor,
+              timetableId: t.id,
+              lessons: lessons,
+            ),
+          );
+        }
+        for (final e in widget.data.exceptions) {
+          if (e.timetableId != t.id) continue;
+          final to = moved[e.periodIndex];
+          if (to == null || to == e.periodIndex) continue;
+          _pending.add(
+            (actor) =>
+                repo.saveException(actor: actor, exception: e.onPeriod(to)),
+          );
+        }
+      }
+    }
+    while (_pending.isNotEmpty) {
+      final done = await _write(context, ref, _pending.first, refresh: false);
+      if (!done) {
+        // Nothing was stored yet: the next save starts from the rows as they are then.
+        if (!_slotsStored) _pending.clear();
+        return false;
+      }
+      _pending.removeAt(0);
+    }
+    _slotsStored = false;
+    return true;
   }
 
-  /// Indexes follow the order: lessons count up, a break takes the lesson before it.
-  List<PeriodRecord> _periods() {
-    var lesson = 0;
-    return [
-      for (final r in _rows)
-        if (r.isBreak)
-          PeriodRecord(
-            schoolId: widget.school.id,
-            index: lesson,
-            starts: r.starts,
-            ends: r.ends,
-            kind: 'break',
-          )
-        else
-          PeriodRecord(
-            schoolId: widget.school.id,
-            index: ++lesson,
-            starts: r.starts,
-            ends: r.ends,
-            kind: 'lesson',
-          ),
-    ];
+  /// Whether the save in [_pending] has stored the slots already.
+  bool _slotsStored = false;
+
+  /// In the order of the day; rows at the same time keep their order.
+  void _sort() {
+    final indexed = _rows.indexed.toList()
+      ..sort((a, b) {
+        final start = minutesOf(a.$2.starts).compareTo(minutesOf(b.$2.starts));
+        if (start != 0) return start;
+        final end = minutesOf(a.$2.ends).compareTo(minutesOf(b.$2.ends));
+        return end != 0 ? end : a.$1.compareTo(b.$1);
+      });
+    _rows = [for (final e in indexed) e.$2];
   }
 
   Future<void> _pick(_BellRow row, {required bool start}) async {
@@ -592,23 +721,16 @@ class _BellTimesState extends ConsumerState<_BellTimes>
       } else {
         row.ends = picked;
       }
+      _sort();
       widget.onChanged();
     });
   }
 
-  void _add({required bool isBreak}) {
-    final last = _rows.isEmpty ? null : _rows.last.ends;
-    final start = last ?? const TimeOfDay(hour: 8, minute: 0);
-    final minutes = start.hour * 60 + start.minute;
-    TimeOfDay at(int m) => TimeOfDay(hour: (m ~/ 60) % 24, minute: m % 60);
+  void _add(SlotKind kind) {
+    final next = nextSlot(_drafts, kind);
     setState(() {
-      _rows.add(
-        _BellRow(
-          isBreak: isBreak,
-          starts: start,
-          ends: at(minutes + (isBreak ? 20 : 45)),
-        ),
-      );
+      _rows.add(_BellRow(kind: kind, starts: next.starts, ends: next.ends));
+      _sort();
       widget.onChanged();
     });
   }
@@ -617,17 +739,59 @@ class _BellTimesState extends ConsumerState<_BellTimes>
   Widget build(BuildContext context) {
     super.build(context);
     final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
     // Numbered once here: a card's builder can run again on its own (a theme
     // change), and a counter there would keep counting ("10. Stunde").
     var lessonNo = 0;
-    final numbers = [for (final r in _rows) r.isBreak ? 0 : ++lessonNo];
+    final numbers = [
+      for (final r in _rows) r.kind == SlotKind.lesson ? ++lessonNo : 0,
+    ];
+    final tooMany = _issues.any((i) => i.kind == SlotIssueKind.tooMany);
     return TitledSection(
       title: l10n.schoolBellTimes,
       children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: Tokens.space2),
+          child: Text(
+            l10n.schoolBellTimesHelp,
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: context.ww.ink2),
+          ),
+        ),
         for (var i = 0; i < _rows.length; i++)
           Builder(
+            // The row's state (a name being typed) moves with it when the times re-sort.
+            key: ObjectKey(_rows[i]),
             builder: (context) {
               final r = _rows[i];
+              final times = Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Tooltip(
+                    message: l10n.schoolStart,
+                    child: TextButton(
+                      key: ValueKey('bell-start-$i'),
+                      style: TextButton.styleFrom(
+                        minimumSize: const Size(48, 48),
+                      ),
+                      onPressed: () => _pick(r, start: true),
+                      child: Text(context.time(r.starts)),
+                    ),
+                  ),
+                  const Text('–'),
+                  Tooltip(
+                    message: l10n.schoolEnd,
+                    child: TextButton(
+                      key: ValueKey('bell-end-$i'),
+                      style: TextButton.styleFrom(
+                        minimumSize: const Size(48, 48),
+                      ),
+                      onPressed: () => _pick(r, start: false),
+                      child: Text(context.time(r.ends)),
+                    ),
+                  ),
+                ],
+              );
               return Card(
                 margin: _cardMargin,
                 // One row: the name, the two times, the remove button centred on them.
@@ -638,60 +802,88 @@ class _BellTimesState extends ConsumerState<_BellTimes>
                   ),
                   child: Row(
                     children: [
-                      // The times follow the name on one line, and drop under it at
-                      // enlarged text sizes instead of overflowing.
                       Expanded(
-                        child: Wrap(
-                          crossAxisAlignment: WrapCrossAlignment.center,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            ConstrainedBox(
-                              constraints: BoxConstraints(
-                                minWidth: MediaQuery.textScalerOf(context)
-                                    .scale(104),
-                              ),
-                              child: Text(
-                                r.isBreak
-                                    ? l10n.boardBreak
-                                    : l10n.boardPeriod(numbers[i]),
-                                style: Theme.of(context).textTheme.bodyLarge,
-                              ),
-                            ),
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Tooltip(
-                                  message: l10n.schoolStart,
-                                  child: TextButton(
-                                    style: TextButton.styleFrom(
-                                      minimumSize: const Size(48, 48),
+                            if (r.kind == SlotKind.named) ...[
+                              // A named slot says what it is called, over its times.
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                  top: Tokens.space2,
+                                ),
+                                child: TextField(
+                                  key: ValueKey('bell-name-$i'),
+                                  controller: r.name,
+                                  textCapitalization:
+                                      TextCapitalization.sentences,
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                      maxSlotLabel,
                                     ),
-                                    onPressed: () => _pick(r, start: true),
-                                    child: Text(context.time(r.starts)),
+                                  ],
+                                  onChanged: (_) => setState(widget.onChanged),
+                                  decoration: InputDecoration(
+                                    labelText: l10n.schoolSlotName,
+                                    hintText: l10n.schoolSlotNameHint,
+                                    errorText: r.name.text.trim().isEmpty
+                                        ? l10n.fieldRequired
+                                        : null,
                                   ),
                                 ),
-                                const Text('–'),
-                                Tooltip(
-                                  message: l10n.schoolEnd,
-                                  child: TextButton(
-                                    style: TextButton.styleFrom(
-                                      minimumSize: const Size(48, 48),
+                              ),
+                              times,
+                            ] else
+                              // The times follow the name on one line, and drop under
+                              // it at enlarged text sizes instead of overflowing.
+                              Wrap(
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                children: [
+                                  ConstrainedBox(
+                                    constraints: BoxConstraints(
+                                      minWidth: MediaQuery.textScalerOf(context)
+                                          .scale(104),
                                     ),
-                                    onPressed: () => _pick(r, start: false),
-                                    child: Text(context.time(r.ends)),
+                                    child: Text(
+                                      r.kind == SlotKind.pause
+                                          ? l10n.boardBreak
+                                          : l10n.boardPeriod(numbers[i]),
+                                      key: ValueKey('bell-label-$i'),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyLarge,
+                                    ),
                                   ),
+                                  times,
+                                ],
+                              ),
+                            if (!r.endsAfterStart)
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                  bottom: Tokens.space2,
                                 ),
-                              ],
-                            ),
+                                child: Text(
+                                  l10n.eventEndBeforeStart,
+                                  style: Theme.of(context).textTheme.bodySmall
+                                      ?.copyWith(color: scheme.error),
+                                ),
+                              ),
                           ],
                         ),
                       ),
                       IconButton(
                         tooltip: l10n.schoolRemove,
                         icon: const Icon(Icons.delete_outline),
-                        onPressed: () => setState(() {
-                          _rows.removeAt(i);
-                          widget.onChanged();
-                        }),
+                        onPressed: () {
+                          setState(() {
+                            _rows.removeAt(i);
+                            widget.onChanged();
+                          });
+                          // After the frame that takes its field off the screen.
+                          WidgetsBinding.instance.addPostFrameCallback(
+                            (_) => r.name.dispose(),
+                          );
+                        },
                       ),
                     ],
                   ),
@@ -699,16 +891,32 @@ class _BellTimesState extends ConsumerState<_BellTimes>
               );
             },
           ),
+        if (tooMany)
+          Padding(
+            padding: const EdgeInsets.only(bottom: Tokens.space2),
+            child: Text(
+              l10n.schoolSlotsTooMany(maxSlotIndex),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: scheme.error),
+            ),
+          ),
         Wrap(
           spacing: 8,
           children: [
             OutlinedButton(
-              onPressed: () => _add(isBreak: false),
+              key: const ValueKey('bell-add-lesson'),
+              onPressed: () => _add(SlotKind.lesson),
               child: Text(l10n.schoolAddLesson),
             ),
             OutlinedButton(
-              onPressed: () => _add(isBreak: true),
+              key: const ValueKey('bell-add-break'),
+              onPressed: () => _add(SlotKind.pause),
               child: Text(l10n.schoolAddBreak),
+            ),
+            OutlinedButton(
+              key: const ValueKey('bell-add-named'),
+              onPressed: () => _add(SlotKind.named),
+              child: Text(l10n.schoolAddNamedSlot),
             ),
           ],
         ),

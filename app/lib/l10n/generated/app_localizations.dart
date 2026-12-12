@@ -3422,6 +3422,36 @@ abstract class AppLocalizations {
   /// **'Add break'**
   String get schoolAddBreak;
 
+  /// No description provided for @schoolBellTimesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The times of a school day: lessons, breaks, and named slots such as “Arrival” that are not lessons. Every child at this school shares them.'**
+  String get schoolBellTimesHelp;
+
+  /// No description provided for @schoolAddNamedSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Add named slot'**
+  String get schoolAddNamedSlot;
+
+  /// No description provided for @schoolSlotName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get schoolSlotName;
+
+  /// No description provided for @schoolSlotNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Arrival'**
+  String get schoolSlotNameHint;
+
+  /// No description provided for @schoolSlotsTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'A school has at most {count} lessons and named slots, and {count} breaks.'**
+  String schoolSlotsTooMany(int count);
+
   /// No description provided for @schoolRemove.
   ///
   /// In en, this message translates to:

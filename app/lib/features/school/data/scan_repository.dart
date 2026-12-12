@@ -58,6 +58,8 @@ class ScanRepository {
         for (final s in subjectList)
           {'short': s.shortName, 'name': s.name, 'aliases': s.aliases},
       ],
+      // Named rows and breaks apart from the lessons (`payload.slots`, specs/24).
+      'slots': true,
     },
     parse: (json) => ScanResult.fromJson(json! as Map<String, dynamic>),
   );

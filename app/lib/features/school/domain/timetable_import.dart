@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/school/domain/school_models.dart';
+import 'package:wuselwall/features/school/domain/slots.dart';
 
 /// The timetable import payload (specs/24 "The payload"): what a parent pastes after an
 /// assistant read the school's sheet, what an assistant proposes over MCP, and what a
@@ -32,6 +33,7 @@ class ImportLesson {
     this.room,
     this.parity = 'all',
     this.like,
+    this.title,
   });
 
   /// ISO weekday, 1 = Monday.
@@ -54,6 +56,13 @@ class ImportLesson {
   /// The household's subject this word may be, by the scan's reading ("HSU" is
   /// Sachunterricht): the preview offers it instead of a new subject.
   final String? like;
+
+  /// The label of the named row the cell stands in ("Ankunft"), sent when the cell holds
+  /// only a mark: the row applies that day, and the mark is no subject.
+  final String? title;
+
+  /// A cell that only says "this named slot applies today".
+  bool get isSlotMark => title != null && isGenericSubjectMark(subject);
 }
 
 /// A care row (Hort, an AG): a name, times and weekdays.
@@ -84,6 +93,34 @@ class ImportPeriod {
   final TimeOfDay ends;
 }
 
+/// A row of the sheet that is no lesson (the payload's `slots`, in reading order): a
+/// named row ("Ankunft") or a break ("Znüni"). Times only where the sheet prints them.
+class ImportSlot {
+  const ImportSlot({
+    required this.label,
+    this.index,
+    this.isBreak = false,
+    this.starts,
+    this.ends,
+    this.after,
+  });
+
+  /// At most 40 characters.
+  final String label;
+
+  /// A named row's index (15, 14, …): the `period` of the lessons in that row. Null on a
+  /// break, whose cells are never lessons.
+  final int? index;
+  final bool isBreak;
+  final TimeOfDay? starts;
+  final TimeOfDay? ends;
+
+  /// The index of the lesson or named row directly above; null for the first row.
+  final int? after;
+
+  bool get isNamed => !isBreak;
+}
+
 /// The parsed payload.
 class TimetableImport {
   const TimetableImport({
@@ -93,6 +130,7 @@ class TimetableImport {
     this.classLabel,
     this.weekCycle,
     this.periods = const [],
+    this.slots = const [],
     this.care = const [],
   });
 
@@ -103,6 +141,9 @@ class TimetableImport {
   /// 'weekly', 'ab' or null (unknown: 'ab' when any lesson names a parity).
   final String? weekCycle;
   final List<ImportPeriod> periods;
+
+  /// The sheet's named rows and breaks; empty from a source that does not tell them.
+  final List<ImportSlot> slots;
   final List<ImportLesson> lessons;
   final List<ImportCare> care;
 
@@ -123,6 +164,18 @@ class TimetableImport {
         for (final p in periods)
           {'index': p.index, 'starts': _hm(p.starts), 'ends': _hm(p.ends)},
       ],
+    if (slots.isNotEmpty)
+      'slots': [
+        for (final s in slots)
+          {
+            'index': ?s.index,
+            if (s.isBreak) 'kind': 'break',
+            'label': s.label,
+            'starts': ?_hmOrNull(s.starts),
+            'ends': ?_hmOrNull(s.ends),
+            'after': ?s.after,
+          },
+      ],
     'lessons': [
       for (final l in lessons)
         {
@@ -132,6 +185,7 @@ class TimetableImport {
           'ends': ?_hmOrNull(l.ends),
           'subject': l.subject,
           'name': ?l.subjectName,
+          'title': ?l.title,
           'like': ?l.like,
           'teacher': ?l.teacher,
           'room': ?l.room,
@@ -272,6 +326,38 @@ TimetableImport parseTimetableImportJson(Map<String, dynamic> json) {
     }
   }
 
+  // The named rows and breaks. Tolerant: a row without a label is skipped, a time the
+  // sheet does not print (or that cannot be read) is simply absent.
+  final slots = <ImportSlot>[];
+  final rawSlots = json['slots'];
+  if (rawSlots is List) {
+    if (rawSlots.length > importMaxPeriods) {
+      throw const ImportParseException(ImportError.tooMany);
+    }
+    for (final item in rawSlots) {
+      if (item is! Map) continue;
+      final label = _str(item['label'], 40);
+      if (label == null) continue;
+      final isBreak = _str(item['kind'], 12)?.toLowerCase() == 'break';
+      final starts = parseClock(item['starts']?.toString() ?? '');
+      var ends = parseClock(item['ends']?.toString() ?? '');
+      if (starts == null ||
+          (ends != null && minutesOf(ends) <= minutesOf(starts))) {
+        ends = null;
+      }
+      slots.add(
+        ImportSlot(
+          label: label,
+          index: isBreak ? null : _periodIndex(item['index']),
+          isBreak: isBreak,
+          starts: starts,
+          ends: ends,
+          after: _periodIndex(item['after']),
+        ),
+      );
+    }
+  }
+
   final care = <ImportCare>[];
   final rawCare = json['care'];
   if (rawCare is List) {
@@ -318,6 +404,7 @@ TimetableImport parseTimetableImportJson(Map<String, dynamic> json) {
     classLabel: _str(json['class'], 20),
     weekCycle: cycle == 'ab' || cycle == 'weekly' ? cycle : null,
     periods: periods,
+    slots: slots,
     lessons: lessons,
     care: care,
   );
@@ -394,6 +481,8 @@ ImportLesson? _lesson(Map<String, dynamic> item) {
     room: _str(item['room'], 40),
     parity: week == 'a' || week == 'b' ? week! : 'all',
     like: _str(item['like'], 60),
+    // Without a subject the title is the subject (above); beside one it names the row.
+    title: _str(item['subject'], 60) == null ? null : _str(item['title'], 40),
   );
 }
 
@@ -509,7 +598,91 @@ String? _hmOrNull(TimeOfDay? t) => t == null ? null : _hm(t);
 
 // ── resolution against the household ─────────────────────────────────────────────
 
-/// A subject the import would create, because nothing in the household matched.
+/// The marks a sheet uses for "general teaching" instead of a subject's name: a cross, a
+/// tick, a dot. The preview proposes a name of its own for such a subject.
+bool isGenericSubjectMark(String word) => const {
+  'x',
+  '×',
+  '✗',
+  '✕',
+  '✘',
+  '✓',
+  '✔',
+  '•',
+}.contains(word.trim().toLowerCase());
+
+/// What the parent decided about one subject the import would create ([NewSubject.key]):
+/// other names, a look, leaving it out, or taking an existing subject instead. A subject
+/// without a decision follows the scan's suggestion ([NewSubject.suggestedId]); one with a
+/// decision and no [mapToSubjectId] is created.
+class SubjectDecision {
+  const SubjectDecision({
+    this.shortName,
+    this.name,
+    this.tint,
+    this.iconKey,
+    this.skip = false,
+    this.mapToSubjectId,
+  });
+
+  /// Leave the subject and its lessons out.
+  const SubjectDecision.skipped() : this(skip: true);
+
+  /// Take the household's subject [subjectId]; it remembers the sheet's word.
+  const SubjectDecision.mapTo(String subjectId)
+    : this(mapToSubjectId: subjectId);
+
+  /// The edited short name (at most 12 characters) and name (at most 60); null or blank
+  /// keeps what the sheet had.
+  final String? shortName;
+  final String? name;
+
+  /// One of [subjectTints]; null lets the import pick the least used.
+  final String? tint;
+  final String? iconKey;
+  final bool skip;
+  final String? mapToSubjectId;
+
+  SubjectDecision renamed({String? shortName, String? name}) => SubjectDecision(
+    shortName: shortName ?? this.shortName,
+    name: name ?? this.name,
+    tint: tint,
+    iconKey: iconKey,
+    skip: skip,
+    mapToSubjectId: mapToSubjectId,
+  );
+
+  SubjectDecision withLook({String? tint, String? iconKey}) => SubjectDecision(
+    shortName: shortName,
+    name: name,
+    tint: tint ?? this.tint,
+    iconKey: iconKey ?? this.iconKey,
+    skip: skip,
+    mapToSubjectId: mapToSubjectId,
+  );
+
+  /// Left out, or back in.
+  SubjectDecision withSkip({required bool skip}) => SubjectDecision(
+    shortName: shortName,
+    name: name,
+    tint: tint,
+    iconKey: iconKey,
+    skip: skip,
+    mapToSubjectId: mapToSubjectId,
+  );
+
+  /// Taken as existing subject [subjectId]; null creates a new subject after all.
+  SubjectDecision mappedTo(String? subjectId) => SubjectDecision(
+    shortName: shortName,
+    name: name,
+    tint: tint,
+    iconKey: iconKey,
+    mapToSubjectId: subjectId,
+  );
+}
+
+/// A subject the import would create, because nothing in the household matched, with what
+/// the parent decided about it ([applySubjectDecisions]).
 class NewSubject {
   const NewSubject({
     required this.key,
@@ -517,6 +690,11 @@ class NewSubject {
     required this.shortName,
     required this.word,
     this.suggestedId,
+    this.tint,
+    this.iconKey,
+    this.skip = false,
+    this.mapToSubjectId,
+    this.isGeneric = false,
   });
 
   /// The folded short name, what the lessons refer to.
@@ -531,10 +709,27 @@ class NewSubject {
   /// An existing subject the scan took this for ("HSU" for Sachunterricht), preselected in
   /// the preview.
   final String? suggestedId;
+
+  /// The chosen tint and icon; null picks the least used tint and no icon.
+  final String? tint;
+  final String? iconKey;
+
+  /// Left out: its lessons are not in [ResolvedImport.lessons].
+  final bool skip;
+
+  /// The existing subject its lessons were given to; they carry that id already.
+  final String? mapToSubjectId;
+
+  /// The sheet only marked the cell ("X"): general teaching, for which the preview
+  /// proposes a name ([isGenericSubjectMark]).
+  final bool isGeneric;
+
+  /// Whether applying the import creates this subject.
+  bool get willCreate => !skip && mapToSubjectId == null;
 }
 
-/// One lesson ready for the grid: a period, and a subject that exists ([subjectId]) or
-/// is about to ([newSubjectKey]).
+/// One cell ready for the grid: a period, and a subject that exists ([subjectId]) or is
+/// about to ([newSubjectKey]), or, in a named slot, only the slot's name as [title].
 class ResolvedLesson {
   const ResolvedLesson({
     required this.weekday,
@@ -542,6 +737,7 @@ class ResolvedLesson {
     required this.parity,
     this.subjectId,
     this.newSubjectKey,
+    this.title,
     this.teacher,
     this.room,
   });
@@ -551,8 +747,15 @@ class ResolvedLesson {
   final String parity;
   final String? subjectId;
   final String? newSubjectKey;
+
+  /// A named slot's label; such a cell has no subject.
+  final String? title;
   final String? teacher;
   final String? room;
+
+  /// A cell of a named slot ("Ankunft"), no lesson.
+  bool get isNamedSlot =>
+      title != null && subjectId == null && newSubjectKey == null;
 }
 
 /// What the preview tells before the import is applied.
@@ -589,63 +792,428 @@ class ResolvedImport {
   });
 
   final List<ResolvedLesson> lessons;
+
+  /// Every subject the sheet has and the household does not, also the skipped ones and
+  /// those taken as an existing subject.
   final List<NewSubject> newSubjects;
   final List<ImportCare> care;
 
   /// The school's bell times after the import: the existing ones, extended when the
-  /// sheet has more periods than the school. Null when nothing changes.
+  /// sheet has more periods than the school, or the slots given to [resolveImport]. Null
+  /// when nothing changes.
   final List<PeriodRecord>? periods;
   final List<ImportWarning> warnings;
   final String weekCycle;
 
-  int get lessonCount => lessons.length;
+  /// The subject lessons, without the cells of named slots.
+  int get lessonCount => lessons.where((l) => !l.isNamedSlot).length;
 }
+
+/// The household's subject a sheet's [word] means: by short name, then name, then a
+/// remembered alias, all folded. Null when none does.
+SubjectRecord? findSubject(Iterable<SubjectRecord> subjects, String? word) {
+  if (word == null) return null;
+  final key = foldText(word);
+  if (key.isEmpty) return null;
+  SubjectRecord? byName;
+  SubjectRecord? byAlias;
+  for (final s in subjects) {
+    if (foldText(s.shortName) == key) return s;
+    if (byName == null && foldText(s.name) == key) byName = s;
+    if (byAlias == null && s.aliases.any((a) => foldText(a) == key)) {
+      byAlias = s;
+    }
+  }
+  return byName ?? byAlias;
+}
+
+/// One row while the slots of an import are put in order: times may still be open.
+class _Row {
+  _Row(
+    this.kind, {
+    this.start,
+    this.end,
+    this.label = '',
+    this.weekdays = defaultSlotWeekdays,
+    this.sheetIndex,
+    this.anchor,
+    this.fresh = false,
+  });
+
+  factory _Row.of(SlotDraft s) => _Row(
+    s.kind,
+    start: s.startMinutes,
+    end: s.endMinutes,
+    label: s.label,
+    weekdays: s.weekdays,
+  );
+
+  final SlotKind kind;
+  int? start;
+  int? end;
+  final String label;
+  Set<int> weekdays;
+  int? sheetIndex;
+
+  /// For a row placed by the payload's `after`: the index it follows (0: the first row).
+  final int? anchor;
+
+  /// A lesson row the school did not have.
+  final bool fresh;
+}
+
+/// The slots a wizard starts from when [import] lands in a school with the bell times
+/// [existing] (none: a new school), by time: the payload's `periods` and `slots` as one
+/// list of lessons, breaks and named slots. Each slot that stands for a row of the sheet
+/// carries its [SlotDraft.sheetIndex] (the `period` its lessons name), which is how
+/// [resolveImport] places the lessons.
+///
+/// The school's own times stay (the sheet's n-th lesson is the school's n-th, a named row
+/// is the school's named slot of that label); rows the school does not have are added. A
+/// school without slots takes the sheet's, or the starter template when the sheet shows
+/// no lesson times. A row without times gets them from its place (`after`): it starts
+/// where the row above ends, or ends where the first row starts, and lasts
+/// [defaultSlotMinutes] unless the next row starts earlier; a new lesson follows the last
+/// after a 5-minute break. A named row applies on the days the sheet marks in it, or on
+/// every day of the sheet when it marks none.
+List<SlotDraft> slotsForImport(
+  TimetableImport import, {
+  Iterable<PeriodRecord> existing = const [],
+}) {
+  final hasOwn = existing.isNotEmpty;
+  final namedIndexes = {
+    for (final s in import.slots)
+      if (s.isNamed && s.index != null) s.index!,
+  };
+  final sheetTimes = {
+    for (final p in import.periods)
+      if (!namedIndexes.contains(p.index)) p.index: p,
+  };
+  final rows = [
+    for (final s
+        in hasOwn
+            ? slotsFromPeriods(existing)
+            : (sheetTimes.isEmpty ? defaultSlots() : const <SlotDraft>[]))
+      _Row.of(s),
+  ];
+
+  // The lesson rows, 1 to the highest the sheet uses; a named row's index is no lesson.
+  var top = 0;
+  for (final l in import.lessons) {
+    final p = l.period;
+    if (p != null && !namedIndexes.contains(p) && p > top) top = p;
+  }
+  for (final p in sheetTimes.keys) {
+    if (p > top) top = p;
+  }
+  final own = [
+    for (final r in rows)
+      if (r.kind == SlotKind.lesson) r,
+  ];
+  for (var n = 1; n <= top; n++) {
+    if (n <= own.length) {
+      own[n - 1].sheetIndex = n;
+      continue;
+    }
+    final t = sheetTimes[n];
+    rows.add(
+      _Row(
+        SlotKind.lesson,
+        start: t == null ? null : minutesOf(t.starts),
+        end: t == null ? null : minutesOf(t.ends),
+        sheetIndex: n,
+        fresh: true,
+      ),
+    );
+  }
+
+  // The named rows and the breaks, each behind the row the sheet has above it.
+  final sheetDays = {for (final l in import.lessons) l.weekday};
+  for (final s in import.slots) {
+    // A school with slots of its own keeps its breaks.
+    if (s.isBreak && hasOwn) continue;
+    final start = s.starts == null ? null : minutesOf(s.starts!);
+    var weekdays = defaultSlotWeekdays;
+    if (s.isNamed) {
+      final marked = {
+        for (final l in import.lessons)
+          if (l.isSlotMark &&
+              (l.period != null
+                  ? l.period == s.index
+                  : start != null && (minutesOf(l.starts!) - start).abs() <= 5))
+            l.weekday,
+      };
+      weekdays = marked.isNotEmpty
+          ? marked
+          : (sheetDays.isNotEmpty ? sheetDays : defaultSlotWeekdays);
+      final label = foldText(s.label);
+      final have = rows
+          .where(
+            (r) =>
+                r.kind == SlotKind.named &&
+                r.sheetIndex == null &&
+                r.anchor == null &&
+                foldText(r.label) == label,
+          )
+          .firstOrNull;
+      if (have != null) {
+        have
+          ..sheetIndex = s.index
+          ..weekdays = weekdays;
+        continue;
+      }
+    }
+    final row = _Row(
+      s.isBreak ? SlotKind.pause : SlotKind.named,
+      start: start,
+      end: s.ends == null ? null : minutesOf(s.ends!),
+      label: s.label,
+      weekdays: weekdays,
+      sheetIndex: s.index,
+      anchor: s.after ?? 0,
+    );
+    // Behind the row it names and whatever was already put behind that one.
+    var at = 0;
+    if (s.after != null) {
+      final above = rows.indexWhere((r) => r.sheetIndex == s.after);
+      at = above < 0 ? rows.length : above + 1;
+    }
+    while (at < rows.length && rows[at].anchor == row.anchor) {
+      at++;
+    }
+    rows.insert(at, row);
+  }
+
+  // Times for the rows that have none.
+  int? nextStart(int from) {
+    for (var i = from; i < rows.length; i++) {
+      if (rows[i].start != null) return rows[i].start;
+    }
+    return null;
+  }
+
+  int minutes(_Row r) => defaultSlotMinutes(r.kind);
+  final first = rows.indexWhere((r) => r.start != null);
+  if (first < 0 && rows.isNotEmpty) rows.first.start = 8 * 60;
+  for (var i = first - 1; i >= 0; i--) {
+    rows[i]
+      ..end = rows[i + 1].start
+      ..start = rows[i + 1].start! - minutes(rows[i]);
+  }
+  final gaps = <(int, int)>[];
+  final namesBreaks = hasOwn || import.slots.any((s) => s.isBreak);
+  for (var i = 0; i < rows.length; i++) {
+    final r = rows[i];
+    final before = i == 0 ? null : rows[i - 1];
+    if (r.start == null) {
+      final pause = r.fresh && before != null && before.kind == SlotKind.lesson;
+      r.start = before!.end! + (pause ? 5 : 0);
+    }
+    if (r.end == null || r.end! <= r.start!) {
+      final next = nextStart(i + 1);
+      final end = r.start! + minutes(r);
+      r.end = next != null && next > r.start! && next < end ? next : end;
+    }
+    final gap = before == null ? 0 : r.start! - before.end!;
+    if (r.fresh && !namesBreaks && gap > 0 && gap <= 30) {
+      gaps.add((before!.end!, r.start!));
+    }
+  }
+
+  TimeOfDay at(int m) {
+    final c = m.clamp(0, 23 * 60 + 59);
+    return TimeOfDay(hour: c ~/ 60, minute: c % 60);
+  }
+
+  return sortSlots([
+    for (final r in rows)
+      SlotDraft(
+        kind: r.kind,
+        starts: at(r.start!),
+        ends: at(r.end!),
+        label: r.label,
+        weekdays: r.weekdays,
+        sheetIndex: r.sheetIndex,
+      ),
+    for (final (from, to) in gaps)
+      SlotDraft.pause(starts: at(from), ends: at(to)),
+  ]);
+}
+
+/// [resolved] with the parent's [decisions] carried out: a skipped subject loses its
+/// lessons, a subject taken as an existing one gives them to it, an edited one shows its
+/// new names. Without a decision a subject follows the scan's suggestion. Applying the
+/// same decisions twice changes nothing more.
+ResolvedImport applySubjectDecisions(
+  ResolvedImport resolved,
+  Map<String, SubjectDecision> decisions,
+) {
+  String? text(String? edited, int max) {
+    final t = edited?.trim() ?? '';
+    return t.isEmpty ? null : _clip(t, max);
+  }
+
+  final subjects = <String, NewSubject>{};
+  for (final s in resolved.newSubjects) {
+    final d = decisions[s.key];
+    if (d == null) {
+      subjects[s.key] = s.skip || s.mapToSubjectId != null
+          ? s
+          : NewSubject(
+              key: s.key,
+              name: s.name,
+              shortName: s.shortName,
+              word: s.word,
+              suggestedId: s.suggestedId,
+              tint: s.tint,
+              iconKey: s.iconKey,
+              mapToSubjectId: s.suggestedId,
+              isGeneric: s.isGeneric,
+            );
+      continue;
+    }
+    subjects[s.key] = NewSubject(
+      key: s.key,
+      name: text(d.name, 60) ?? s.name,
+      shortName: text(d.shortName, 12) ?? s.shortName,
+      word: s.word,
+      suggestedId: s.suggestedId,
+      tint: subjectTints.contains(d.tint) ? d.tint : s.tint,
+      iconKey: text(d.iconKey, 40) ?? s.iconKey,
+      skip: d.skip,
+      mapToSubjectId: d.skip ? null : d.mapToSubjectId,
+      isGeneric: s.isGeneric,
+    );
+  }
+  final lessons = <ResolvedLesson>[];
+  for (final l in resolved.lessons) {
+    final s = subjects[l.newSubjectKey];
+    if (s == null) {
+      lessons.add(l);
+    } else if (s.skip) {
+      continue;
+    } else if (s.mapToSubjectId != null) {
+      lessons.add(
+        ResolvedLesson(
+          weekday: l.weekday,
+          period: l.period,
+          parity: l.parity,
+          subjectId: s.mapToSubjectId,
+          teacher: l.teacher,
+          room: l.room,
+        ),
+      );
+    } else {
+      lessons.add(l);
+    }
+  }
+  return ResolvedImport(
+    lessons: lessons,
+    newSubjects: subjects.values.toList(),
+    care: resolved.care,
+    periods: resolved.periods,
+    warnings: resolved.warnings,
+    weekCycle: resolved.weekCycle,
+  );
+}
+
+/// The cells [slots]' named slots put into a timetable: one per weekday the slot applies
+/// to, on the slot's index, with its label as the title and no subject.
+List<ResolvedLesson> namedSlotCells(Iterable<NumberedSlot> slots) => [
+  for (final n in slots)
+    if (n.slot.isNamed && n.period.label != null)
+      for (final day in n.slot.weekdays.toList()..sort())
+        if (day >= 1 && day <= 7)
+          ResolvedLesson(
+            weekday: day,
+            period: n.period.index,
+            parity: 'all',
+            title: _clip(n.period.label!, 60),
+          ),
+];
 
 /// Matches [import]'s subjects to [subjects] (short name first, then name, then the
 /// remembered aliases, folded) and its lessons to [periods] (by index, or by start time
 /// within five minutes).
+///
+/// With [slots] (the wizard's edited list, see [slotsForImport]) the lessons are placed
+/// in those instead: by the sheet row a slot stands for, or by start time; the result's
+/// periods are the numbered slots, and every named slot adds its cells. Without, the
+/// school's bell times stay and are only extended.
+///
+/// With [decisions] (also an empty map) the parent's choices about new subjects are
+/// carried out ([applySubjectDecisions]); without, every new subject is listed untouched.
 ResolvedImport resolveImport(
   TimetableImport import, {
   required List<SubjectRecord> subjects,
   required List<PeriodRecord> periods,
   required String schoolId,
   String? schoolName,
+  List<SlotDraft>? slots,
+  Map<String, SubjectDecision>? decisions,
 }) {
-  final byShort = {for (final s in subjects) foldText(s.shortName): s};
-  final byName = {for (final s in subjects) foldText(s.name): s};
-  final byAlias = {
-    for (final s in subjects)
-      for (final a in s.aliases) foldText(a): s,
+  final namedRows = {
+    for (final s in import.slots)
+      if (s.isNamed && s.index != null) s.index!,
   };
-  SubjectRecord? find(String? word) {
-    if (word == null) return null;
-    final key = foldText(word);
-    return byShort[key] ?? byName[key] ?? byAlias[key];
-  }
-
-  final lessonPeriods = periods.where((p) => !p.isBreak).toList()
+  final lessonPeriods = periods.where(isLessonPeriod).toList()
     ..sort((a, b) => a.index.compareTo(b.index));
+  final numbered = slots == null
+      ? null
+      : numberSlotDrafts(slots, schoolId: schoolId, existing: periods);
   final newSubjects = <String, NewSubject>{};
   final out = <ResolvedLesson>[];
   var unmatchedTimes = 0;
   var maxPeriod = 0;
 
-  for (final l in import.lessons) {
-    var period = l.period;
-    if (period == null) {
-      final start = minutesOf(l.starts!);
-      final hit = lessonPeriods
-          .where((p) => (minutesOf(p.starts) - start).abs() <= 5)
-          .firstOrNull;
-      if (hit == null) {
-        unmatchedTimes++;
-        continue;
+  /// The index the lesson lands on; null when it has no place (a time no slot has, a
+  /// break) or is no lesson (the mark that a named slot applies that day).
+  int? place(ImportLesson l) {
+    final start = l.starts == null ? null : minutesOf(l.starts!);
+    if (numbered != null) {
+      NumberedSlot? hit;
+      if (l.period != null) {
+        hit = numbered.where((n) => n.slot.sheetIndex == l.period).firstOrNull;
+      } else {
+        final near = numbered
+            .where((n) => (n.slot.startMinutes - start!).abs() <= 5)
+            .toList();
+        hit =
+            near.where((n) => n.slot.isLesson).firstOrNull ?? near.firstOrNull;
       }
-      period = hit.index;
+      if (hit == null || hit.slot.isBreak) {
+        // A mark for a slot that is gone needs no word; a lesson without a place does.
+        if (!l.isSlotMark) unmatchedTimes++;
+        return null;
+      }
+      // The mark is the slot's weekday (slotsForImport), not a subject "X".
+      if (l.isSlotMark && hit.slot.isNamed) return null;
+      return hit.period.index;
     }
+    // Without slots a named row has no place: it never extends the bell times.
+    if (l.isSlotMark) return null;
+    if (l.period != null) {
+      if (namedRows.contains(l.period)) {
+        unmatchedTimes++;
+        return null;
+      }
+      return l.period;
+    }
+    final hit = lessonPeriods
+        .where((p) => (minutesOf(p.starts) - start!).abs() <= 5)
+        .firstOrNull;
+    if (hit == null) unmatchedTimes++;
+    return hit?.index;
+  }
+
+  for (final l in import.lessons) {
+    final period = place(l);
+    if (period == null) continue;
     if (period > maxPeriod) maxPeriod = period;
     final key = foldText(l.subject);
-    final existing = find(l.subject) ?? find(l.subjectName);
+    final existing =
+        findSubject(subjects, l.subject) ??
+        findSubject(subjects, l.subjectName);
     String? newKey;
     if (existing == null) {
       newKey = key;
@@ -656,7 +1224,8 @@ ResolvedImport resolveImport(
           name: l.subjectName ?? l.subject,
           shortName: _clip(l.subject, 12),
           word: l.subject,
-          suggestedId: find(l.like)?.id,
+          suggestedId: findSubject(subjects, l.like)?.id,
+          isGeneric: l.subjectName == null && isGenericSubjectMark(l.subject),
         ),
       );
     }
@@ -687,37 +1256,58 @@ ResolvedImport resolveImport(
     );
   }
 
-  List<PeriodRecord>? extended;
-  final have = lessonPeriods.isEmpty ? 0 : lessonPeriods.last.index;
-  if (maxPeriod > have) {
-    extended = extendPeriods(
-      periods,
-      schoolId: schoolId,
-      upTo: maxPeriod,
-      sheet: import.periods,
+  List<PeriodRecord>? changed;
+  if (numbered != null) {
+    // A named slot's cell gives way to a lesson the sheet wrote into that slot.
+    final used = {for (final l in out) (l.weekday, l.period)};
+    out.addAll(
+      namedSlotCells(numbered)
+          .where((c) => !used.contains((c.weekday, c.period))),
     );
-    warnings.add(
-      ImportWarning(ImportWarningKind.periodsExtended, count: maxPeriod - have),
-    );
-  } else if (import.periods.isNotEmpty &&
-      _periodsDiffer(import.periods, periods)) {
-    warnings.add(const ImportWarning(ImportWarningKind.periodsDiffer));
+    final after = [for (final n in numbered) n.period];
+    if (!samePeriods(periods, after)) changed = after;
+  } else {
+    final sheetLessons = [
+      for (final p in import.periods)
+        if (!namedRows.contains(p.index)) p,
+    ];
+    final have = lessonPeriods.isEmpty ? 0 : lessonPeriods.last.index;
+    if (maxPeriod > have) {
+      changed = extendPeriods(
+        periods,
+        schoolId: schoolId,
+        upTo: maxPeriod,
+        sheet: sheetLessons,
+      );
+      warnings.add(
+        ImportWarning(
+          ImportWarningKind.periodsExtended,
+          count: maxPeriod - have,
+        ),
+      );
+    } else if (sheetLessons.isNotEmpty &&
+        _periodsDiffer(sheetLessons, periods)) {
+      warnings.add(const ImportWarning(ImportWarningKind.periodsDiffer));
+    }
   }
 
-  return ResolvedImport(
+  final resolved = ResolvedImport(
     lessons: out,
     newSubjects: newSubjects.values.toList(),
     care: import.care,
-    periods: extended,
+    periods: changed,
     warnings: warnings,
     weekCycle: import.effectiveCycle,
   );
+  return decisions == null
+      ? resolved
+      : applySubjectDecisions(resolved, decisions);
 }
 
 bool _periodsDiffer(List<ImportPeriod> sheet, List<PeriodRecord> periods) {
   for (final p in sheet) {
     final own = periods
-        .where((x) => !x.isBreak && x.index == p.index)
+        .where((x) => isLessonPeriod(x) && x.index == p.index)
         .firstOrNull;
     if (own == null) return true;
     if (minutesOf(own.starts) != minutesOf(p.starts) ||
@@ -730,23 +1320,35 @@ bool _periodsDiffer(List<ImportPeriod> sheet, List<PeriodRecord> periods) {
 
 /// [periods] with lessons added up to index [upTo]: from the sheet's bell times where
 /// it names them, else 45 minutes after a 5-minute break, continuing the last lesson.
+/// Named slots keep their indexes, so the lessons never grow into them.
 List<PeriodRecord> extendPeriods(
   List<PeriodRecord> periods, {
   required String schoolId,
   required int upTo,
   List<ImportPeriod> sheet = const [],
 }) {
-  final out = [...periods]
-    ..sort((a, b) => minutesOf(a.starts).compareTo(minutesOf(b.starts)));
-  var last = out.isEmpty ? 0 : out.where((p) => !p.isBreak).last.index;
+  final out = sortPeriods(periods);
+  var last = 0;
+  var limit = maxSlotIndex;
+  for (final p in out) {
+    if (isLessonPeriod(p) && p.index > last) last = p.index;
+    if (isNamedPeriod(p) && p.index <= limit) limit = p.index - 1;
+  }
+  final breaks = {
+    for (final p in out)
+      if (p.isBreak) p.index,
+  };
   var end = out.isEmpty ? 8 * 60 : minutesOf(out.last.ends);
   TimeOfDay at(int m) => TimeOfDay(hour: (m ~/ 60) % 24, minute: m % 60);
-  while (last < upTo) {
+  while (last < upTo && last < limit) {
     last++;
     final named = sheet.where((p) => p.index == last).firstOrNull;
     final starts = named?.starts ?? at(end + (out.isEmpty ? 0 : 5));
     final ends = named?.ends ?? at(minutesOf(starts) + 45);
-    if (out.isNotEmpty && minutesOf(starts) > end) {
+    if (out.isNotEmpty &&
+        last > 1 &&
+        minutesOf(starts) > end &&
+        breaks.add(last - 1)) {
       out.add(
         PeriodRecord(
           schoolId: schoolId,

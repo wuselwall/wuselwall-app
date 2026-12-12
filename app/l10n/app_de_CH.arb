@@ -30,6 +30,8 @@
   "mealsSlotDinner": "Znacht",
   "mealsSlotSnack": "Zvieri",
   "schoolAddLesson": "Lektion hinzufügen",
+  "schoolBellTimesHelp": "Die Zeiten eines Schultags: Lektionen, Pausen und benannte Zeiten wie «Ankunft», die keine Lektion sind. Sie gelten für alle Kinder an dieser Schule.",
+  "schoolSlotsTooMany": "Eine Schule hat höchstens {count} Lektionen und benannte Zeiten und {count} Pausen.",
   "feedSummarySchoolLessons": "Lektionen",
   "feedSchoolHint": "Schultage als ganzer Tag oder jede Lektion.",
   "tasksTabChores": "Ämtli",

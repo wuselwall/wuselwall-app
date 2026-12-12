@@ -83,7 +83,9 @@ class SchoolDayDetailBody extends ConsumerWidget {
     BoardTimetable? timetable,
   ) {
     final l10n = context.l10n;
-    final periods = timetable?.periods ?? const <SchoolPeriod>[];
+    // In the order of the day, whatever order the server sent or stored them in.
+    final periods = [...?timetable?.periods]
+      ..sort((a, b) => minutesOf(a.starts).compareTo(minutesOf(b.starts)));
     final gridIndexes = {
       for (final p in periods)
         if (p.kind == PeriodKind.lesson) p.index,
@@ -104,7 +106,11 @@ class SchoolDayDetailBody extends ConsumerWidget {
         _Entry(
           starts: p.starts,
           ends: p.ends,
-          periodLabel: l10n.boardPeriod(p.index),
+          // A named slot says its name, not a number, and only when the lesson
+          // does not say it already.
+          periodLabel: p.name == null
+              ? l10n.boardPeriod(p.index)
+              : (p.name == lesson.subject ? null : p.name),
           lesson: lesson,
         ),
       );

@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
-import 'package:wuselwall/core/error/result.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/ui/async_value_view.dart';
 import 'package:wuselwall/core/ui/content_width.dart';
@@ -14,9 +13,10 @@ import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/school/application/school_providers.dart';
-import 'package:wuselwall/features/school/data/school_repository.dart';
+import 'package:wuselwall/features/school/application/timetable_setup_writer.dart';
 import 'package:wuselwall/features/school/domain/school_models.dart';
 import 'package:wuselwall/features/school/domain/timetable_import.dart';
+import 'package:wuselwall/features/school/domain/timetable_setup.dart';
 import 'package:wuselwall/features/school/ui/school_icons.dart';
 
 /// What the import preview opens on: a parsed payload from text or a photo (specs/24).
@@ -164,26 +164,14 @@ class _TimetableImportPageState extends ConsumerState<TimetableImportPage> {
     ResolvedImport resolved,
   ) async {
     final l10n = context.l10n;
-    final repo = ref.read(schoolRepositoryProvider);
     final actor = ref.read(actingProfileProvider);
     setState(() => _busy = true);
 
-    Future<bool> run(Future<Result<Object?>> Function() step) async {
-      final result = await step();
-      if (!mounted) return false;
-      if (result case Err(:final failure)) {
-        setState(() => _busy = false);
-        context.showFailure(failure);
-        return false;
-      }
-      return true;
-    }
-
-    // 1. The term, when the week has none yet.
+    // The term, when the week has none yet: the school year around it.
     var term = existingTerm;
     if (term == null) {
       final year = schoolYearAround(ref.read(selectedWeekProvider));
-      final draft = TermRecord(
+      term = TermRecord(
         id: '',
         schoolId: school.id,
         name: l10n.schoolYearName(
@@ -194,152 +182,38 @@ class _TimetableImportPageState extends ConsumerState<TimetableImportPage> {
         endsOn: year.to,
         isCurrent: true,
       );
-      String? termId;
-      if (!await run(() async {
-        final r = await repo.saveTerm(actor: actor, term: draft);
-        termId = r.valueOrNull;
-        return r;
-      })) {
-        return;
-      }
-      term = TermRecord(
-        id: termId!,
-        schoolId: draft.schoolId,
-        name: draft.name,
-        startsOn: draft.startsOn,
-        endsOn: draft.endsOn,
-        isCurrent: true,
-      );
     }
-
-    // 2. More bell times, when the sheet has more periods than the school.
-    if (resolved.periods != null) {
-      if (!await run(
-        () => repo.setPeriods(
+    // The parent's choices: an existing subject instead, or (the switch) no new ones.
+    final decided = applySubjectDecisions(resolved, {
+      for (final s in resolved.newSubjects)
+        s.key: switch (_targetOf(s)) {
+          final target? => SubjectDecision.mapTo(target),
+          null => SubjectDecision(skip: !_createSubjects),
+        },
+    });
+    final outcome = await ref
+        .read(timetableSetupWriterProvider)
+        .write(
+          SetupWrite(
+            plan: SetupPlan.ofImport(
+              decided,
+              childId: child.id,
+              schoolId: school.id,
+              periods: d.periods.where((p) => p.schoolId == school.id).toList(),
+              current: existingTerm == null
+                  ? null
+                  : d.timetableOf(child.id, existingTerm.id),
+            ),
+            term: term,
+            subjects: d.subjects,
+            classLabel: _import.classLabel,
+          ),
           actor: actor,
-          schoolId: school.id,
-          periods: resolved.periods!,
-        ),
-      )) {
-        return;
-      }
-    }
-
-    // 3. The subjects the household does not have yet: taken as an existing one, which
-    //    then remembers the sheet's word, or created.
-    final created = <String, String>{};
-    final existing = [...d.subjects];
-    for (final s in resolved.newSubjects) {
-      final target = _targetOf(s);
-      if (target == null) continue;
-      created[s.key] = target;
-      final subject = existing.where((x) => x.id == target).firstOrNull;
-      if (subject == null) continue;
-      final known = {
-        foldText(subject.shortName),
-        foldText(subject.name),
-        for (final a in subject.aliases) foldText(a),
-      };
-      if (known.contains(foldText(s.word)) || subject.aliases.length >= 20) {
-        continue;
-      }
-      final remembered = SubjectRecord(
-        id: subject.id,
-        name: subject.name,
-        shortName: subject.shortName,
-        tint: subject.tint,
-        iconKey: subject.iconKey,
-        equipmentNote: subject.equipmentNote,
-        notableDefault: subject.notableDefault,
-        aliases: [...subject.aliases, s.word],
-      );
-      if (!await run(
-        () => repo.saveSubject(actor: actor, subject: remembered),
-      )) {
-        return;
-      }
-    }
-    if (_createSubjects) {
-      var i = 0;
-      for (final s in resolved.newSubjects) {
-        if (created.containsKey(s.key)) continue;
-        final record = SubjectRecord(
-          id: '',
-          name: s.name,
-          shortName: s.shortName,
-          tint: nextSubjectTint(existing, i++),
         );
-        String? id;
-        if (!await run(() async {
-          final r = await repo.saveSubject(actor: actor, subject: record);
-          id = r.valueOrNull;
-          return r;
-        })) {
-          return;
-        }
-        created[s.key] = id!;
-        existing.add(
-          SubjectRecord(
-            id: id!,
-            name: s.name,
-            shortName: s.shortName,
-            tint: record.tint,
-          ),
-        );
-      }
-    }
-
-    // 4. The timetable's metadata, then its whole grid.
-    final current = d.timetableOf(child.id, term.id);
-    final meta = TimetableRecord(
-      id: current?.id ?? '',
-      profileId: child.id,
-      schoolId: school.id,
-      termId: term.id,
-      classLabel: _import.classLabel ?? current?.classLabel,
-      weekCycle: resolved.weekCycle,
-      validFrom: term.startsOn,
-    );
-    String? timetableId = current?.id;
-    if (!await run(() async {
-      final r = await repo.saveTimetable(actor: actor, timetable: meta);
-      timetableId = r.valueOrNull;
-      return r;
-    })) {
-      return;
-    }
-    final lessons = <LessonRecord>[
-      for (final l in resolved.lessons)
-        if (l.subjectId != null || created.containsKey(l.newSubjectKey))
-          LessonRecord(
-            id: '',
-            timetableId: timetableId!,
-            weekday: l.weekday,
-            periodIndex: l.period,
-            subjectId: l.subjectId ?? created[l.newSubjectKey],
-            teacher: l.teacher,
-            room: l.room,
-            weekParity: l.parity,
-          ),
-      for (final c in resolved.care)
-        for (final day in c.days.toList()..sort())
-          LessonRecord(
-            id: '',
-            timetableId: timetableId!,
-            weekday: day,
-            kind: 'care',
-            title: c.title,
-            startsAt: c.starts,
-            endsAt: c.ends,
-          ),
-    ];
-    if (!await run(
-      () => repo.setLessons(
-        actor: actor,
-        timetableId: timetableId!,
-        lessons: lessons,
-      ),
-    )) {
+    if (!mounted) return;
+    if (outcome case SetupFailed(:final failure)) {
+      setState(() => _busy = false);
+      context.showFailure(failure);
       return;
     }
 

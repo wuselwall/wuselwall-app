@@ -1929,6 +1929,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schoolAddBreak => 'Add break';
 
   @override
+  String get schoolBellTimesHelp =>
+      'The times of a school day: lessons, breaks, and named slots such as “Arrival” that are not lessons. Every child at this school shares them.';
+
+  @override
+  String get schoolAddNamedSlot => 'Add named slot';
+
+  @override
+  String get schoolSlotName => 'Name';
+
+  @override
+  String get schoolSlotNameHint => 'e.g. Arrival';
+
+  @override
+  String schoolSlotsTooMany(int count) {
+    return 'A school has at most $count lessons and named slots, and $count breaks.';
+  }
+
+  @override
   String get schoolRemove => 'Remove';
 
   @override

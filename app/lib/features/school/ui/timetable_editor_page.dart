@@ -12,7 +12,6 @@ import 'package:wuselwall/core/ui/async_value_view.dart';
 import 'package:wuselwall/core/ui/content_width.dart';
 import 'package:wuselwall/core/ui/snackbars.dart';
 import 'package:wuselwall/core/ui/time_wheel.dart';
-import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
@@ -111,8 +110,10 @@ class _Draft {
     required this.period,
     required this.parity,
     this.subjectId,
+    this.title,
     this.room,
     this.teacher,
+    this.note,
     this.isNotable,
   });
 
@@ -120,6 +121,12 @@ class _Draft {
   final int period;
   String parity;
   String? subjectId;
+
+  /// What an entry without a subject is called: a named slot's name ("Ankunft").
+  String? title;
+
+  /// Kept from the saved row; the grid does not edit it.
+  String? note;
   String? room;
   String? teacher;
 
@@ -134,19 +141,25 @@ class _Draft {
     period: period,
     parity: parity,
     subjectId: subjectId,
+    title: title,
     room: room,
     teacher: teacher,
+    note: note,
     isNotable: isNotable,
   );
 
-  LessonRecord toRecord(String timetableId) => LessonRecord(
+  /// [slotName] is the name of the named slot the entry sits in, if it is one: an entry
+  /// without a subject is called what the slot is called now.
+  LessonRecord toRecord(String timetableId, {String? slotName}) => LessonRecord(
     id: '',
     timetableId: timetableId,
     weekday: weekday,
     periodIndex: period,
     subjectId: subjectId,
+    title: subjectId == null ? (slotName ?? title) : title,
     teacher: teacher,
     room: room,
+    note: note,
     weekParity: parity,
     isNotable: isNotable,
   );
@@ -186,13 +199,15 @@ DateTime _weekdayDate(int weekday) =>
     DateTime(2023, 1, 2).add(Duration(days: weekday - 1));
 
 /// The lessons the server takes for a whole grid: the Stunden cells, then the care rows
-/// on their weekdays.
+/// on their weekdays. [slotNames] names the named slots by index.
 List<LessonRecord> _gridLessons(
   String timetableId,
   Iterable<_Draft> drafts,
-  List<_CareBlock> care,
-) => [
-  for (final d in drafts) d.toRecord(timetableId),
+  List<_CareBlock> care, {
+  Map<int, String> slotNames = const {},
+}) => [
+  for (final d in drafts)
+    d.toRecord(timetableId, slotName: slotNames[d.period]),
   for (final b in care)
     for (final day in b.days.toList()..sort())
       LessonRecord(
@@ -306,8 +321,10 @@ class _EditorBodyState extends ConsumerState<_EditorBody> {
           period: l.periodIndex!,
           parity: l.weekParity,
           subjectId: l.subjectId,
+          title: l.title,
           room: l.room,
           teacher: l.teacher,
+          note: l.note,
           isNotable: l.isNotable,
         ),
   };
@@ -552,6 +569,29 @@ class _EditorBodyState extends ConsumerState<_EditorBody> {
     });
   }
 
+  /// A named slot's cell is on or off for the weekday: no subject to choose.
+  void _toggleSlot(int weekday, PeriodRecord slot) => setState(() {
+    final had = _cells.values.any(
+      (d) => d.weekday == weekday && d.period == slot.index,
+    );
+    _cells.removeWhere(
+      (_, d) => d.weekday == weekday && d.period == slot.index,
+    );
+    if (!had) {
+      final draft = _Draft(
+        weekday: weekday,
+        period: slot.index,
+        parity: 'all',
+        title: slot.name,
+      );
+      _cells[draft.key] = draft;
+    }
+  });
+
+  /// The school's slots in the order of the day.
+  List<PeriodRecord> get _periods =>
+      periodsByTime(widget.data.periods, schoolId: _schoolId);
+
   void _clearCell(int weekday, int period) => setState(
     () => _cells.removeWhere(
       (_, d) => d.weekday == weekday && d.period == period,
@@ -604,7 +644,12 @@ class _EditorBodyState extends ConsumerState<_EditorBody> {
     final result = await repo.setLessons(
       actor: actor,
       timetableId: timetableId!,
-      lessons: _gridLessons(timetableId, _cells.values, _care),
+      lessons: _gridLessons(
+        timetableId,
+        _cells.values,
+        _care,
+        slotNames: {for (final p in _periods) p.index: ?p.name},
+      ),
     );
     if (!mounted) return;
     setState(() => _busy = false);
@@ -675,10 +720,7 @@ class _EditorBodyState extends ConsumerState<_EditorBody> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final periods = [
-      for (final p in widget.data.periods.where((p) => p.schoolId == _schoolId))
-        p,
-    ]..sort((a, b) => minutesOf(a.starts).compareTo(minutesOf(b.starts)));
+    final periods = _periods;
     final days = [1, 2, 3, 4, 5];
     return Scaffold(
       appBar: AppBar(title: Text(widget.title)),
@@ -759,6 +801,7 @@ class _EditorBodyState extends ConsumerState<_EditorBody> {
                               labelWidth: labelWidth,
                               label: SchoolPeriodLabel(
                                 index: p.index,
+                                name: p.name,
                                 starts: p.starts,
                                 ends: p.ends,
                               ),
@@ -767,6 +810,7 @@ class _EditorBodyState extends ConsumerState<_EditorBody> {
                                   _CellTile(
                                     weekday: d,
                                     period: p.index,
+                                    slotName: p.name,
                                     drafts: [
                                       for (final parity in const [
                                         'all',
@@ -778,7 +822,14 @@ class _EditorBodyState extends ConsumerState<_EditorBody> {
                                           _cells['$d:${p.index}:$parity']!,
                                     ],
                                     subjectOf: _subjectOf,
-                                    onTap: () => _editCell(d, p.index),
+                                    // A named slot is on or off; the subject
+                                    // dialog stays a long press away.
+                                    onTap: p.isNamed
+                                        ? () => _toggleSlot(d, p)
+                                        : () => _editCell(d, p.index),
+                                    onLongPress: p.isNamed
+                                        ? () => _editCell(d, p.index)
+                                        : null,
                                     onClear: () => _clearCell(d, p.index),
                                   ),
                               ],
@@ -940,14 +991,29 @@ class _CellTile extends StatelessWidget {
     required this.subjectOf,
     required this.onTap,
     required this.onClear,
+    this.slotName,
+    this.onLongPress,
   });
 
   final int weekday;
   final int period;
+
+  /// The name of the named slot this cell belongs to; null in a lesson's row.
+  final String? slotName;
   final List<_Draft> drafts;
   final SubjectRecord? Function(String? id) subjectOf;
   final VoidCallback onTap;
+  final VoidCallback? onLongPress;
   final VoidCallback onClear;
+
+  /// What an entry is called: its subject, else its own name, else the slot's.
+  String _name(_Draft d, {required bool short}) {
+    final subject = subjectOf(d.subjectId);
+    return (short ? subject?.shortName : subject?.name) ??
+        slotName ??
+        d.title ??
+        '—';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -967,17 +1033,25 @@ class _CellTile extends StatelessWidget {
         padding: const EdgeInsets.all(2),
         child: Semantics(
           container: true,
-          label: drafts.isEmpty
-              ? context.l10n.schoolLessonActions(
-                  context.l10n.schoolAddLesson,
-                  context.weekdayLong(_weekdayDate(weekday)),
-                  context.l10n.boardPeriod(period),
-                )
-              : null,
+          // A named slot's cell is a switch: its name, the weekday, on or off.
+          checked: slotName == null ? null : drafts.isNotEmpty,
+          value: slotName == null
+              ? null
+              : context.weekdayLong(_weekdayDate(weekday)),
+          label:
+              slotName ??
+              (drafts.isEmpty
+                  ? context.l10n.schoolLessonActions(
+                      context.l10n.schoolAddLesson,
+                      context.weekdayLong(_weekdayDate(weekday)),
+                      context.l10n.boardPeriod(period),
+                    )
+                  : null),
           child: InkWell(
             key: ValueKey('cell-$weekday-$period'),
             borderRadius: BorderRadius.circular(8),
             onTap: onTap,
+            onLongPress: onLongPress,
             child: Container(
               constraints: const BoxConstraints(minHeight: 52),
               padding: const EdgeInsets.all(4),
@@ -994,10 +1068,7 @@ class _CellTile extends StatelessWidget {
                   // in _Row needs); the tooltip preserves its full name.
                   for (final d in drafts)
                     Tooltip(
-                      message: [
-                        subjectOf(d.subjectId)?.name ?? '—',
-                        ?d.room,
-                      ].join(' · '),
+                      message: [_name(d, short: false), ?d.room].join(' · '),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -1018,13 +1089,20 @@ class _CellTile extends StatelessWidget {
                                   size: 14,
                                 ),
                                 const SizedBox(width: 2),
+                              ] else if (slotName != null) ...[
+                                Icon(
+                                  Icons.check,
+                                  size: 14,
+                                  color: scheme.primary,
+                                ),
+                                const SizedBox(width: 2),
                               ],
                               Expanded(
                                 child: FittedBox(
                                   fit: BoxFit.scaleDown,
                                   alignment: AlignmentDirectional.centerStart,
                                   child: Text(
-                                    subjectOf(d.subjectId)?.shortName ?? '—',
+                                    _name(d, short: true),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
@@ -1262,8 +1340,11 @@ class _CellDialogState extends State<_CellDialog> {
                   period: widget.period,
                   parity: _parity,
                   subjectId: _subjectId,
+                  // Without a subject the entry keeps what it was called.
+                  title: _subjectId == null ? _current?.title : null,
                   room: room.isEmpty ? null : room,
                   teacher: teacher.isEmpty ? null : teacher,
+                  note: _current?.note,
                   isNotable: _current?.isNotable,
                 ),
               ),

@@ -1140,6 +1140,18 @@
   "schoolBellTimes": "Bell times",
   "schoolAddLesson": "Add lesson",
   "schoolAddBreak": "Add break",
+  "schoolBellTimesHelp": "The times of a school day: lessons, breaks, and named slots such as “Arrival” that are not lessons. Every child at this school shares them.",
+  "schoolAddNamedSlot": "Add named slot",
+  "schoolSlotName": "Name",
+  "schoolSlotNameHint": "e.g. Arrival",
+  "schoolSlotsTooMany": "A school has at most {count} lessons and named slots, and {count} breaks.",
+  "@schoolSlotsTooMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "schoolRemove": "Remove",
   "schoolStart": "Start",
   "schoolEnd": "End",
