@@ -6,7 +6,7 @@ Der Kalender zeigt alle Termine der Familie und, wer wo ist, auf einen Blick. Di
 
 ## Ansichten
 
-Titel, Datumsnavigation, Ansichtswahl und Einstellungen teilen sich eine kompakte Leiste. Auf dem Handy startet der Kalender in der **Tagesansicht**, damit die Termine gut lesbar sind. Unter **Kalenderansicht** kannst du jederzeit **Tag**, **3 Tage**, **Woche** oder **Monat** wählen; auf einem großen Bildschirm startet er mit der Woche. Deine eigene Auswahl bleibt beim Wechsel zu einem anderen Tab und beim Drehen des Geräts erhalten. Das Kalendersymbol führt zu **Heute**.
+Titel, Datumsnavigation, Ansichtswahl und Einstellungen teilen sich eine kompakte Leiste. Auf dem Handy startet der Kalender in der **Tagesansicht**, damit die Termine gut lesbar sind. Unter **Kalenderansicht** kannst du jederzeit **Tag**, **3 Tage**, **Woche** oder **Monat** wählen; auf einem großen Bildschirm startet er mit der Woche. Deine eigene Auswahl bleibt beim Wechsel zu einem anderen Tab und beim Drehen des Geräts erhalten. Das Kalendersymbol führt zu **Heute**. War der Kalender länger als eine halbe Stunde nicht in Gebrauch (die App im Hintergrund, ein anderer Tab offen oder niemand hat ihn berührt), zeigt er von selbst wieder heute, in der gewählten Ansicht.
 
 <Shot name="calendar-phone" alt="Kalender auf dem Handy mit Datumsnavigation und Ansichtsmenü in einer Leiste" />
 

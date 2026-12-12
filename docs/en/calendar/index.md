@@ -6,7 +6,7 @@ The calendar shows everyone's appointments and, at a glance, who is where. The a
 
 ## Views
 
-The title, date navigation, view selector and settings share one compact bar. On a phone, the calendar opens in **Day** so appointments are easy to read. Open **Calendar view** to choose **Day**, **3 days**, **Week** or **Month** at any time; on a wide screen it opens in Week. Your choice stays when you switch tabs or rotate the device. The calendar icon returns to **Today**.
+The title, date navigation, view selector and settings share one compact bar. On a phone, the calendar opens in **Day** so appointments are easy to read. Open **Calendar view** to choose **Day**, **3 days**, **Week** or **Month** at any time; on a wide screen it opens in Week. Your choice stays when you switch tabs or rotate the device. The calendar icon returns to **Today**. When the calendar was out of use for more than half an hour (the app in the background, another tab open, or nobody touched it), it shows today again by itself, in the view you chose.
 
 <Shot name="calendar-phone" alt="Calendar on a phone with date navigation and the view menu in one bar" />
 

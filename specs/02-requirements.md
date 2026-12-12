@@ -36,6 +36,7 @@ Priority: **M** = must have in v1 · **S** = should have · **C** = could have �
 | FR-1.22 | An appointment carries **a reminder of its own**, chosen in the editor: none, or 15 or 30 minutes, 1 or 2 hours, 1, 2 or 7 days before. It is saved with the event, so everyone the event concerns gets it on their own phone; it replaces that person's general lead time (`notify.event_reminder`) for this event. Local notifications only, nothing is pushed ([05](05-module-calendar.md#a-reminder-for-one-event)) | S | late |
 | FR-1.23 | A tap or click on **a free time** of the day, three-day or week grid marks that half hour with a plus, and a tap on the mark starts a new event on that day at that time; an existing appointment keeps its own tap ([05](05-module-calendar.md)) | S | late |
 | FR-1.24 | The family keeps a **birthday list** of people outside the household (a name, a day, the year of birth when known): each birthday shows every year with the age, and a new event can be made an entry of the list from the editor. Whether they count down is a household setting, overridden per entry ([27](27-family-rituals.md#the-birthday-list)) | S | late |
+| FR-1.25 | The calendar keeps the day in view only while it is in use: after **more than 30 minutes** without a look or a touch (the app in the background, another tab on screen, or the calendar open and untouched) it shows **today** again, in the view the person chose ([05](05-module-calendar.md#back-to-today)) | S | late |
 
 ## FR-2 Tasks & Gamification (A2)
 
