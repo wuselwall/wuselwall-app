@@ -53,9 +53,9 @@ SettingEntry _keyDefault(String value) => SettingEntry(
   type: SettingType.enumeration,
   constraints: const {},
   selfService: false,
-  defaultValue: 'whole_family',
+  defaultValue: 'all',
   value: value,
-  isDefault: value == 'whole_family',
+  isDefault: value == 'all',
 );
 
 Future<void> _tap(WidgetTester t, Finder finder) async {

@@ -1,5 +1,5 @@
 begin;
-select plan(62);
+select plan(64);
 
 -- Start from an empty system, whatever the database already holds (all rolled back).
 delete from app.household;
@@ -102,18 +102,34 @@ select is((select attendee_ids from api.events where id = (select id from ids wh
 select is((select starts_at from api.events where id = (select id from ids where name = 'e1')),
   '2026-10-14T14:00:00+02:00'::timestamptz, 'a timed event keeps its instants');
 
--- Importance: no attendees is the whole family (key); one of three is normal.
+-- Importance: every new event is key by default; under the family's own whole-family rule no
+-- attendees is the whole family (key) and one of three is normal.
+insert into ids select 'e_any', (api.event_save(null, jsonb_build_object(
+  'title', 'Paul turnt', 'kind', 'appointment', 'is_all_day', true,
+  'start_date', '2026-10-16', 'end_date', '2026-10-16',
+  'attendee_ids', jsonb_build_array((select id from ids where name = 'paul')))) ->> 'id')::uuid;
+select is((select importance from api.events where id = (select id from ids where name = 'e_any')), 'key',
+  'one attendee of several is key under the default: every new event');
+select is((select default_value #>> '{}' from app.setting_definition where key = 'calendar.key_default'), 'all',
+  'the catalogue''s default for new events on the wall is all');
+reset role;
+insert into app.household_setting (household_id, key, value)
+  values ((select id from ids where name = 'hh_a'), 'calendar.key_default', '"whole_family"');
+select pg_temp.act_as_dev('papa');
 insert into ids select 'e_key', (api.event_save(null, jsonb_build_object(
   'title', 'Muell raus', 'kind', 'appointment', 'is_all_day', true,
   'start_date', '2026-10-15', 'end_date', '2026-10-15')) ->> 'id')::uuid;
 select is((select importance from api.events where id = (select id from ids where name = 'e_key')), 'key',
-  'an event without attendees is key under the whole-family default');
+  'an event without attendees is key under the whole-family rule');
 insert into ids select 'e_one', (api.event_save(null, jsonb_build_object(
   'title', 'Paul liest', 'kind', 'appointment', 'is_all_day', true,
   'start_date', '2026-10-16', 'end_date', '2026-10-16',
   'attendee_ids', jsonb_build_array((select id from ids where name = 'paul')))) ->> 'id')::uuid;
 select is((select importance from api.events where id = (select id from ids where name = 'e_one')), 'normal',
-  'one attendee of several is not key');
+  'one attendee of several is not key under the whole-family rule');
+reset role;
+delete from app.household_setting where household_id = (select id from ids where name = 'hh_a') and key = 'calendar.key_default';
+select pg_temp.act_as_dev('papa');
 
 -- Update: the same id, the uid stays, the sequence goes up.
 insert into snap select 'uid', uid from api.events where id = (select id from ids where name = 'e1');
