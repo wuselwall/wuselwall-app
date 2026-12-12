@@ -174,6 +174,10 @@ A tap on a free time (2026-11-29, issue #335, FR-1.23, specs/05 "A tap on a free
 day, three-day and week grids a tap on a day's free room marks the half hour with a plus and a
 second tap on the mark opens *Neuer Termin* for that day and time (two taps, so a touch meant
 to scroll opens nothing; `CalendarBoard.onNewEvent`, `EventEditArgs.startMinute`; no server change).
+Back to today (2026-12-12, issue #391, FR-1.25, specs/05 "Back to today"): the calendar keeps the
+day in view only while in use; after more than 30 minutes without a look or a touch (background,
+another tab, or open and untouched) it shows today again in the chosen view
+(`CalendarViewNotifier.shown`/`rested`, `calendarRestsAfter`; no server change, no setting).
 The birthday list (2026-11-29, issue #338, FR-1.24, [specs/27](specs/27-family-rituals.md#the-birthday-list)
 "The birthday list"): birthdays of people outside the household, never called members
 (`app.birthday_entry`, `api.birthday_entries`, `api.birthday_entry_save` / `_delete`, migration

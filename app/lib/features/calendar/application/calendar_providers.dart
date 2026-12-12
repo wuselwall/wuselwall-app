@@ -80,11 +80,19 @@ DateTime _addCalendarDays(DateTime date, int days) =>
 DateTime _mondayOf(DateTime date) =>
     _addCalendarDays(date, DateTime.monday - date.weekday);
 
+/// How long the calendar may be out of use before it shows today again (FR-1.25).
+const calendarRestsAfter = Duration(minutes: 30);
+
 /// The calendar's mode and anchor. Previous and next move by the mode's span; in week
 /// mode they move by a week, always keeping the Monday of the week in view, and in the
 /// month mode by a month.
+///
+/// The day in view is kept only while the calendar is in use: after
+/// [calendarRestsAfter] without a look or a touch it shows today again, in the same
+/// mode (specs/05 "Back to today").
 class CalendarViewNotifier extends Notifier<CalendarView> {
   bool _modeWasSelected = false;
+  DateTime? _usedAt;
 
   @override
   CalendarView build() {
@@ -104,12 +112,14 @@ class CalendarViewNotifier extends Notifier<CalendarView> {
   }
 
   void setMode(CalendarMode mode) {
+    used();
     _modeWasSelected = true;
     state = CalendarView(mode: mode, anchor: state.anchor);
   }
 
   /// Opens [day] in the day view: a tap on a day of the month, where editing happens.
   void openDay(DateTime day) {
+    used();
     _modeWasSelected = true;
     state = CalendarView(
       mode: CalendarMode.day,
@@ -122,6 +132,7 @@ class CalendarViewNotifier extends Notifier<CalendarView> {
   void next() => _shift(1);
 
   void today() {
+    used();
     final now = DateTime.now();
     state = CalendarView(
       mode: state.mode,
@@ -129,7 +140,37 @@ class CalendarViewNotifier extends Notifier<CalendarView> {
     );
   }
 
-  void _shift(int direction) => state = state.shifted(direction);
+  /// Someone touched the calendar or chose where it looks.
+  void used([DateTime? now]) => _usedAt = now ?? DateTime.now();
+
+  /// The calendar comes on screen (its tab is opened, the app returns from the
+  /// background): after more than [calendarRestsAfter] out of use it shows today.
+  void shown([DateTime? now]) {
+    now ??= DateTime.now();
+    final usedAt = _usedAt;
+    _usedAt = now;
+    if (usedAt != null && now.difference(usedAt) > calendarRestsAfter) {
+      _toToday(now);
+    }
+  }
+
+  /// The calendar stayed on screen untouched for [calendarRestsAfter].
+  void rested([DateTime? now]) {
+    now ??= DateTime.now();
+    _usedAt = now;
+    _toToday(now);
+  }
+
+  void _toToday(DateTime now) {
+    final day = DateTime(now.year, now.month, now.day);
+    if (state.anchor == day) return;
+    state = CalendarView(mode: state.mode, anchor: day);
+  }
+
+  void _shift(int direction) {
+    used();
+    state = state.shifted(direction);
+  }
 }
 
 /// Not auto-disposed: the mode and the week in view survive a trip to the shopping tab.
