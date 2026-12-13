@@ -1,17 +1,40 @@
 import 'package:flutter/material.dart' show TimeOfDay;
+import 'package:wuselwall/core/notifications/notification_scheduler.dart';
+import 'package:wuselwall/features/birthdays/domain/birthday_entry.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart' show parseTime;
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/calendar/domain/event_reminder.dart';
+import 'package:wuselwall/features/reminders/domain/reminder_channels.dart';
 import 'package:wuselwall/l10n/generated/app_localizations.dart';
 
 /// One notification the phone will show (specs/09 "Realtime and notifications").
 class Reminder {
-  const Reminder({required this.when, required this.title, required this.body});
+  const Reminder({
+    required this.when,
+    required this.title,
+    required this.body,
+    required this.channel,
+  });
 
   /// Local time the notification is shown.
   final DateTime when;
   final String title;
   final String body;
+
+  /// The kind it is, as Android's settings list it.
+  final NotificationChannel channel;
+
+  /// The number the phone keeps it under: the same for the same reminder in every plan
+  /// and after every start of the app, so a new plan replaces it instead of showing it
+  /// twice. Within Android's 32 bits, and above the numbers of what the modules show at
+  /// once.
+  int get id {
+    var hash = when.millisecondsSinceEpoch ~/ Duration.millisecondsPerMinute;
+    for (final unit in title.codeUnits) {
+      hash = (hash * 31 + unit) & 0x3fffffff;
+    }
+    return 0x40000000 | (hash & 0x3fffffff);
+  }
 }
 
 /// What the phone should show for the next days. [active] is false when reminders do
@@ -66,6 +89,8 @@ final reminderWindowDays = planDays + longestReminderChoice.inDays;
 /// for approval is named only by the next summary, since a later one would be guessing
 /// (specs/16 step 10.5), and that summary comes even on an empty day. [planned] are the
 /// modules' own reminders (the evening packing reminder), kept with the others.
+/// [birthdays] are the birthdays of the plan's days, today first, without the person's
+/// own, each said at [birthdayAt] on its day; a null [birthdayAt] switches them off.
 /// Presence entries and cancelled events get no event reminder, and all-day events only
 /// their own; an event counts for [actor] when it is theirs or for the whole family.
 ReminderPlan planReminders({
@@ -77,6 +102,8 @@ ReminderPlan planReminders({
   required List<Occurrence> occurrences,
   List<MorningAddition> morning = const [],
   List<Reminder> planned = const [],
+  TimeOfDay? birthdayAt,
+  List<List<DayBirthday>> birthdays = const [],
 }) {
   final today = DateTime(now.year, now.month, now.day);
   final end = DateTime(today.year, today.month, today.day + planDays);
@@ -122,6 +149,7 @@ ReminderPlan planReminders({
           body: busy && waiting > 0
               ? '$firstLine · ${l10n.reminderMorningApprovals(waiting)}'
               : firstLine,
+          channel: dayChannel(l10n),
         ),
       );
     }
@@ -131,8 +159,39 @@ ReminderPlan planReminders({
     final when = _eventReminderAt(o, eventMinutes);
     if (when == null || !when.isAfter(now) || !when.isBefore(end)) continue;
     reminders.add(
-      Reminder(when: when, title: o.title, body: _eventBody(l10n, o, when)),
+      Reminder(
+        when: when,
+        title: o.title,
+        body: _eventBody(l10n, o, when),
+        channel: eventChannel(l10n),
+      ),
     );
+  }
+
+  if (birthdayAt != null) {
+    for (final (i, people) in birthdays.take(planDays).indexed) {
+      final at = DateTime(
+        today.year,
+        today.month,
+        today.day + i,
+        birthdayAt.hour,
+        birthdayAt.minute,
+      );
+      if (!at.isAfter(now)) continue;
+      for (final person in people) {
+        reminders.add(
+          Reminder(
+            when: at,
+            title: l10n.reminderBirthdayTitle(person.name),
+            body: switch (person.age) {
+              final age? => l10n.countdownBirthdayTurns(person.name, age),
+              null => l10n.reminderBirthdayBody,
+            },
+            channel: birthdayChannel(l10n),
+          ),
+        );
+      }
+    }
   }
 
   reminders.addAll(planned);

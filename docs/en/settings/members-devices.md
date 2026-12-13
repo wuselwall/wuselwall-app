@@ -7,7 +7,7 @@ When you came from another view, swipe inward from the left edge on iPhone or iP
 
 ## Basic or Advanced {#view}
 
-At the top of the settings you choose the view. **Basic** is the default and shows what matters most. The settings are sorted into groups (see [All settings](/en/settings/household)). **Basic** shows only the groups with something important in them: **Personal**, **Family** (family profile, region, members, usual week), **Tasks & rewards**, **Calendar & school**, **Meals**, **Rituals**, **Devices** (This device, All devices), **Help & about** and, on your own phone, **Account & security** (sign-in, security, leaving the family, deleting the account). **Advanced** also shows **Celebrations & seasons**, **Kitchen wall**, **Sharing and connections** (sharing the family calendar, outside calendars) and the **server**.
+At the top of the settings you choose the view. **Basic** is the default and shows what matters most. The settings are sorted into groups (see [All settings](/en/settings/household)). **Basic** shows only the groups with something important in them: **Personal**, **Notifications** (on your own phone), **Family** (family profile, region, members, usual week), **Tasks & rewards**, **Calendar & school**, **Meals**, **Rituals**, **Devices** (This device, All devices), **Help & about** and, on your own phone, **Account & security** (sign-in, security, leaving the family, deleting the account). **Advanced** also shows **Celebrations & seasons**, **Kitchen wall**, **Sharing and connections** (sharing the family calendar, outside calendars) and the **server**.
 
 Whatever is hidden **still applies**. The view only changes what you see, and WuselWall remembers it for each device. The same goes for the group pages, a person's page, the **family profile** and editing a shopping list: Basic shows what most families need, Advanced the rest.
 
@@ -115,4 +115,4 @@ You subscribe to calendars from clubs or the town under **Settings → Calendar 
 
 ## Show Getting started again
 
-If you hid the **Getting started** card on the Today tab, bring it back under **Settings → Help & about → Getting started**. The card shows what is still missing: inviting adults, connecting a tablet, setting up the wall display, setting the PIN, subscribing to calendars, entering the timetable and switching on reminders (see [Reminders](/en/settings/reminders)).
+If you hid the **Getting started** card on the Today tab, bring it back under **Settings → Help & about → Getting started**. The card shows what is still missing: inviting adults, connecting a tablet, setting up the wall display, setting the PIN, subscribing to calendars, entering the timetable and switching on reminders (see [Notifications](/en/settings/reminders)).

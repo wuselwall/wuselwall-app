@@ -153,12 +153,14 @@ class _ShoppingStartHostState extends ConsumerState<ShoppingStartHost>
     try {
       if (personal && scheduler.available) {
         final l10n = reminderL10n(ref.read(appLocaleProvider));
-        await scheduler.init(channelName: l10n.reminderChannelName);
+        final channel = shoppingChannel(l10n);
+        await scheduler.init(channels: [channel]);
         if (await scheduler.permissionGranted()) {
           await scheduler.show(
             id: shoppingStartNotificationId(trip.key),
             title: l10n.shoppingStartNotifyTitle(trip.name),
             body: l10n.shoppingStartNotifyBody(trip.listName ?? ''),
+            channel: channel,
           );
           return;
         }
@@ -191,3 +193,12 @@ class _ShoppingStartHostState extends ConsumerState<ShoppingStartHost>
 
 /// A notification id for a trip, in a range of its own above the planned reminders'.
 int shoppingStartNotificationId(String key) => 900000 + (key.hashCode & 0xFFFF);
+
+/// Shopping's kind of notification, as Android's settings list it: somebody is leaving
+/// for the shop now, so it is shown over what the person is doing.
+NotificationChannel shoppingChannel(AppLocalizations l10n) =>
+    NotificationChannel(
+      id: 'shopping',
+      name: l10n.settingsGroupShoppingTitle,
+      urgent: true,
+    );

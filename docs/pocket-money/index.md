@@ -113,7 +113,7 @@ Die Wandanzeige zeigt **nichts** vom Taschengeld. Schaltet ihr **Sparziele an de
 
 ## Benachrichtigungen {#notifications}
 
-Jede Person stellt das für sich selbst ein, unter **Einstellungen → Persönlich → Benachrichtigungen**:
+Jede Person stellt das für sich selbst ein, unter **Einstellungen → Benachrichtigungen**:
 
 - **Wenn ein Kind um eine Auszahlung bittet** (für Eltern): die Karte auf **Heute** und, solange die App läuft, eine Nachricht auf dem Handy.
 - **Wenn mein Taschengeld kommt** (für Kinder): eine Nachricht auf dem eigenen Handy am Morgen, an dem der feste Betrag kommt, und wenn ein Elternteil auf die Anfrage antwortet.

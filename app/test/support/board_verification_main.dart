@@ -25,7 +25,7 @@ void main() {
         ...demoOverrides(scenario: q['scenario'] ?? 'kiosk'),
         nightProvider.overrideWith(_VerificationNight.new),
         notificationSchedulerProvider.overrideWithValue(
-          const DemoNotificationScheduler(),
+          DemoNotificationScheduler(),
         ),
       ],
       child: MediaQuery(

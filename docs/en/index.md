@@ -248,7 +248,7 @@ The wall shows the whole family's week in large type. On the tablet, the childre
 - [An item is on the list twice](/en/faq#duplicate-item)
 - [Where are my tiles?](/en/faq#tiles)
 - [How do I change the language?](/en/faq#language)
-- [Setting up reminders](/en/settings/reminders)
+- [Setting up notifications](/en/settings/reminders)
 
 </div>
 <div>

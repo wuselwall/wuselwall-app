@@ -11,6 +11,7 @@ import 'package:wuselwall/core/realtime/household_channel.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
+import 'package:wuselwall/features/pocket_money/application/allowance_reminder_planner.dart';
 import 'package:wuselwall/features/pocket_money/application/pocket_money_providers.dart';
 import 'package:wuselwall/features/pocket_money/data/pocket_money_repository.dart';
 import 'package:wuselwall/features/pocket_money/domain/pocket_money_models.dart';
@@ -187,12 +188,14 @@ class _PocketMoneyHostState extends ConsumerState<PocketMoneyHost>
     }
     try {
       final l10n = reminderL10n(ref.read(appLocaleProvider));
-      await scheduler.init(channelName: l10n.reminderChannelName);
+      final channel = pocketMoneyChannel(l10n);
+      await scheduler.init(channels: [channel]);
       if (!await scheduler.permissionGranted()) return;
       await scheduler.show(
         id: pocketMoneyNotificationId(notice.key),
         title: words.title,
         body: words.body,
+        channel: channel,
       );
     } on Object catch (error, stack) {
       logError(

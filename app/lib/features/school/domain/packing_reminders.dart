@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart' show TimeOfDay;
+import 'package:wuselwall/core/notifications/notification_scheduler.dart';
 import 'package:wuselwall/features/reminders/domain/reminder_plan.dart';
 import 'package:wuselwall/l10n/generated/app_localizations.dart';
 
@@ -52,6 +53,7 @@ List<Reminder> planPackingReminders({
           case final at when at.isAfter(now) && at.isBefore(end))
         Reminder(
           when: at,
+          channel: schoolChannel(l10n),
           title: l10n.reminderPackTitle,
           body: lists.length == 1 && lists.single.profileId == actor
               ? lists.single.items.join(', ')
@@ -63,3 +65,7 @@ List<Reminder> planPackingReminders({
         ),
   ];
 }
+
+/// The school's kind of notification, as Android's settings list it.
+NotificationChannel schoolChannel(AppLocalizations l10n) =>
+    NotificationChannel(id: 'school', name: l10n.notifyKindSchool);

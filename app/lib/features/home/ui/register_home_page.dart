@@ -25,6 +25,7 @@ import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/ui/acting_profile_bar.dart';
 import 'package:wuselwall/features/kid/ui/kid_home.dart';
 import 'package:wuselwall/features/kid/ui/kid_simple_home.dart';
+import 'package:wuselwall/features/reminders/ui/notification_prompt.dart';
 import 'package:wuselwall/features/settings/application/settings_access.dart';
 import 'package:wuselwall/features/settings/ui/look_chooser.dart';
 import 'package:wuselwall/features/settings/ui/open_settings.dart';
@@ -65,7 +66,12 @@ class RegisterHomePage extends ConsumerWidget {
             ? KioskCanvas(child: child)
             : child,
       );
-      return familyDisplay ? KioskDisplay(child: shifted) : shifted;
+      // A child's own phone has notifications too (the allowance, a birthday), so it
+      // is offered them; the colours are not offered in this register, so nothing
+      // is waited for.
+      return familyDisplay
+          ? KioskDisplay(child: shifted)
+          : NotificationPrompt(afterLooks: false, child: shifted);
     }
 
     final l10n = context.l10n;
@@ -212,11 +218,12 @@ class RegisterHomePage extends ConsumerWidget {
             : null,
       ),
     );
-    // A personal device is offered its colours once, here (specs/20).
+    // A personal device is offered its colours once, here (specs/20), and on a later
+    // start its notifications (specs/09 "Asking for notifications").
     final shifted = PixelShift(child: home);
     return familyDisplay
         ? KioskDisplay(child: shifted)
-        : FirstLookPrompt(child: shifted);
+        : FirstLookPrompt(child: NotificationPrompt(child: shifted));
   }
 }
 

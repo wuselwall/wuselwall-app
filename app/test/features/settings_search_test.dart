@@ -144,24 +144,22 @@ void main() {
       expect(_hit(with_, SettingsGroup.server), isNotNull);
     });
 
-    test('reminders are for a personal phone with notifications', () {
+    test('notifications are for a personal phone that can show them', () {
       expect(
-        _hit(_index(_env()), SettingsGroup.personal, 'reminders'),
+        _hit(_index(_env()), SettingsGroup.notifications, 'notificationAccess'),
         isNotNull,
       );
       expect(
-        _hit(
-          _index(_env(deviceClass: DeviceClass.shared)),
-          SettingsGroup.personal,
-          'reminders',
-        ),
-        isNull,
+        _index(_env(deviceClass: DeviceClass.shared))
+            .where((h) => h.group == SettingsGroup.notifications),
+        isEmpty,
       );
+      // A browser: the settings of what the app itself shows stay, the phone's row goes.
       expect(
         _hit(
           _index(_env(notifications: false)),
-          SettingsGroup.personal,
-          'reminders',
+          SettingsGroup.notifications,
+          'notificationAccess',
         ),
         isNull,
       );
@@ -248,17 +246,17 @@ void main() {
     });
 
     test('a title match comes before a match of the explanation only', () {
-      final hits = search('reminder');
+      final hits = search('notification');
       final ids = [for (final h in hits) '${h.group.name}/${h.item?.rowId}'];
-      // "Reminders" and "Reminder before events" are titles; the group Personal
-      // only says "reminders" in its subtitle.
-      final reminders = ids.indexOf('personal/reminders');
-      final event = ids.indexOf('personal/notify.event_reminder');
-      final personal = ids.indexOf('personal/null');
-      expect(reminders, greaterThanOrEqualTo(0));
-      expect(event, greaterThanOrEqualTo(0));
-      expect(personal, greaterThan(reminders));
-      expect(personal, greaterThan(event));
+      // "Notifications" and "Notifications on this phone" are titles; "Reminder
+      // before events" only says "notification" in its explanation.
+      final group = ids.indexOf('notifications/null');
+      final phone = ids.indexOf('notifications/notificationAccess');
+      final event = ids.indexOf('notifications/notify.event_reminder');
+      expect(group, greaterThanOrEqualTo(0));
+      expect(phone, greaterThanOrEqualTo(0));
+      expect(event, greaterThan(group));
+      expect(event, greaterThan(phone));
     });
 
     test('every term has to be found, in the title or around it', () {

@@ -26,6 +26,7 @@ The birthdays of grandparents, godparents and friends belong on the **birthday l
 - **Changing and removing**: tap the entry. Every adult may; children only see the list.
 - **Where they show**: in the calendar's day, 3-day and week views at the top of the day and in the month, each with a cake, and on the wall under the date, like the family's own birthdays. Bunting, the party hat and the cheer are for the family only.
 - **Looking forward**: whether the list's birthdays are counted down is set for all of them (**Settings → Rituals → Countdown for the birthday list**, off at first) and differently for each entry under **Countdown to look forward to**: **Always** or **Never** instead of **As set for the family**. That way the wall counts down to Grandma's birthday without the whole list counting.
+- **Reminder**: if you want a notification of your own, use the **Birthday reminder** on your phone (see [Notifications](/en/settings/reminders)). In the morning it names who has a birthday today, the list included, and needs an up-to-date server.
 
 The list needs an up-to-date server; with an older one the app does not show it. A birthday you entered as a yearly event earlier stays an event until you delete it and put it on the list.
 

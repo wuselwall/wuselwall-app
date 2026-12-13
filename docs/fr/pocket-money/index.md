@@ -111,7 +111,7 @@ Par défaut, l’écran mural ne montre **rien** de l’argent de poche. Si vous
 
 ## Notifications {#notifications}
 
-Chacun règle cela pour soi, sous **Paramètres → Personnel → Notifications** :
+Chacun règle cela pour soi, sous **Paramètres → Notifications** :
 
 - **Quand un enfant demande un versement** (pour les parents) : la carte sur **Aujourd’hui** et, tant que l’appli tourne, un message sur le téléphone.
 - **Quand mon argent de poche arrive** (pour les enfants) : un message sur son propre téléphone le matin où arrive le montant régulier, et quand un parent répond à la demande.

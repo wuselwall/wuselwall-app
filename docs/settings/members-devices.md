@@ -7,7 +7,7 @@ Wenn du von einer anderen Ansicht kommst, kannst du auf iPhone und iPad am linke
 
 ## Einfach oder Erweitert {#ansicht}
 
-Oben in den Einstellungen wählst du die Ansicht. **Einfach** ist der Standard und zeigt das Wichtigste. Die Einstellungen sind in Gruppen geordnet (siehe [Alle Einstellungen](/settings/household)). **Einfach** zeigt nur die Gruppen, in denen etwas Wichtiges steht: **Persönlich**, **Familie** (Familienprofil, Region, Mitglieder, übliche Woche), **Aufgaben & Belohnungen**, **Kalender & Schule**, **Essen**, **Rituale**, **Geräte** (Dieses Gerät, Alle Geräte), **Hilfe & Info** und auf deinem eigenen Handy **Konto & Sicherheit** (Anmeldung, Sicherheit, Familie verlassen, Konto löschen). **Erweitert** zeigt zusätzlich **Feste & Jahreszeiten**, **Küchenwand**, **Teilen und Verbindungen** (Familienkalender teilen, Kalender von außen) und den **Server**.
+Oben in den Einstellungen wählst du die Ansicht. **Einfach** ist der Standard und zeigt das Wichtigste. Die Einstellungen sind in Gruppen geordnet (siehe [Alle Einstellungen](/settings/household)). **Einfach** zeigt nur die Gruppen, in denen etwas Wichtiges steht: **Persönlich**, **Benachrichtigungen** (auf deinem eigenen Handy), **Familie** (Familienprofil, Region, Mitglieder, übliche Woche), **Aufgaben & Belohnungen**, **Kalender & Schule**, **Essen**, **Rituale**, **Geräte** (Dieses Gerät, Alle Geräte), **Hilfe & Info** und auf deinem eigenen Handy **Konto & Sicherheit** (Anmeldung, Sicherheit, Familie verlassen, Konto löschen). **Erweitert** zeigt zusätzlich **Feste & Jahreszeiten**, **Küchenwand**, **Teilen und Verbindungen** (Familienkalender teilen, Kalender von außen) und den **Server**.
 
 Was ausgeblendet ist, **gilt trotzdem weiter**. Die Ansicht ändert nur, was du siehst, und WuselWall merkt sie sich für jedes Gerät. Dasselbe gilt auf den Seiten der Gruppen, auf der Seite einer Person, unter **Familienprofil** und beim Bearbeiten einer Einkaufsliste: Einfach zeigt, was die meisten brauchen, Erweitert den Rest.
 
@@ -115,4 +115,4 @@ Kalender von Vereinen oder der Gemeinde abonnierst du unter **Einstellungen → 
 
 ## Erste Schritte wieder anzeigen
 
-Hast du die Karte **Erste Schritte** auf dem Heute-Tab ausgeblendet, holst du sie unter **Einstellungen → Hilfe & Info → Erste Schritte** zurück. Die Karte zeigt, was noch fehlt: Erwachsene einladen, Tablet verbinden, Wandanzeige einrichten, PIN festlegen, Kalender abonnieren, Stundenplan eintragen und Erinnerungen einschalten (siehe [Erinnerungen](/settings/reminders)).
+Hast du die Karte **Erste Schritte** auf dem Heute-Tab ausgeblendet, holst du sie unter **Einstellungen → Hilfe & Info → Erste Schritte** zurück. Die Karte zeigt, was noch fehlt: Erwachsene einladen, Tablet verbinden, Wandanzeige einrichten, PIN festlegen, Kalender abonnieren, Stundenplan eintragen und Erinnerungen einschalten (siehe [Benachrichtigungen](/settings/reminders)).

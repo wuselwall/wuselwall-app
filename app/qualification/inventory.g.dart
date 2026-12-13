@@ -27,7 +27,6 @@ import 'package:wuselwall/features/meals/ui/recipes_page.dart';
 import 'package:wuselwall/features/pocket_money/ui/money_account_page.dart';
 import 'package:wuselwall/features/pocket_money/ui/pocket_money_page.dart';
 import 'package:wuselwall/features/region/ui/holidays_page.dart';
-import 'package:wuselwall/features/reminders/ui/reminders_page.dart';
 import 'package:wuselwall/features/school/ui/schedule_section.dart';
 import 'package:wuselwall/features/school/ui/school_setup_page.dart';
 import 'package:wuselwall/features/school/ui/timetable_editor_page.dart';
@@ -106,7 +105,6 @@ bool isQualificationDestination(Widget widget, String name) => switch (name) {
   'RecipeViewPage' => widget is RecipeViewPage,
   'RecipesPage' => widget is RecipesPage,
   'RegisterDevicePage' => widget is RegisterDevicePage,
-  'RemindersPage' => widget is RemindersPage,
   'ScheduleBody' => widget is ScheduleBody,
   'SchoolSetupPage' => widget is SchoolSetupPage,
   'SearchPage' => widget is SearchPage,

@@ -237,7 +237,7 @@ Widget qualificationApp({
         ),
       ),
       notificationSchedulerProvider.overrideWithValue(
-        const DemoNotificationScheduler(),
+        DemoNotificationScheduler(),
       ),
     ],
     child: const WuselWallApp(),

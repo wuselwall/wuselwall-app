@@ -248,7 +248,7 @@ La pantalla de pared muestra la semana de toda la familia con letra grande. En l
 - [Un producto aparece dos veces](/es/faq#duplicate-item)
 - [¿Dónde están las tarjetas?](/es/faq#tiles)
 - [¿Cómo cambio el idioma?](/es/faq#language)
-- [Configurar los recordatorios](/es/settings/reminders)
+- [Configurar las notificaciones](/es/settings/reminders)
 
 </div>
 <div>

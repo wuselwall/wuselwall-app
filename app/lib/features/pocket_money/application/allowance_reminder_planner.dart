@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wuselwall/core/money/money.dart';
+import 'package:wuselwall/core/notifications/notification_scheduler.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/pocket_money/application/pocket_money_providers.dart';
 import 'package:wuselwall/features/pocket_money/data/pocket_money_repository.dart';
@@ -7,6 +8,7 @@ import 'package:wuselwall/features/pocket_money/domain/pocket_money_models.dart'
 import 'package:wuselwall/features/reminders/application/reminder_slots.dart';
 import 'package:wuselwall/features/reminders/domain/reminder_plan.dart';
 import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
+import 'package:wuselwall/l10n/generated/app_localizations.dart';
 
 /// When a child's phone says that the allowance has come: the morning of its day, well
 /// after the server has booked it in the night (specs/31 "The allowance").
@@ -45,6 +47,7 @@ Future<List<Reminder>> planAllowanceDays(
       title: request.l10n.pocketMoneyNotifyAllowanceTitle,
       body: (amount) => request.l10n.pocketMoneyNotifyAllowanceBody(amount),
       locale: request.l10n.localeName,
+      channel: pocketMoneyChannel(request.l10n),
     );
   } on Object {
     // Without the accounts (no network) the plan keeps what it has from the others.
@@ -61,6 +64,7 @@ List<Reminder> allowanceReminders({
   required String title,
   required String Function(String amount) body,
   required String locale,
+  required NotificationChannel channel,
 }) {
   final today = DateTime(now.year, now.month, now.day);
   final last = DateTime(today.year, today.month, today.day + planDays);
@@ -79,6 +83,10 @@ List<Reminder> allowanceReminders({
             allowanceNoticeMinute,
           )
           case final at when at.isAfter(now))
-        Reminder(when: at, title: title, body: body(amount)),
+        Reminder(when: at, title: title, body: body(amount), channel: channel),
   ];
 }
+
+/// Pocket money's kind of notification, as Android's settings list it.
+NotificationChannel pocketMoneyChannel(AppLocalizations l10n) =>
+    NotificationChannel(id: 'pocket_money', name: l10n.modulePocketMoneyName);
