@@ -30,11 +30,16 @@ Future<bool> ensureGuardian(BuildContext context, WidgetRef ref) async {
   if (device.deviceClass == DeviceClass.personal) return true;
   if (ref.read(guardianVerifiedProvider.notifier).isActive) return true;
 
-  final ok = await showDialog<bool>(
+  final verified = await showDialog<PinVerified>(
     context: context,
-    builder: (_) => PinPadDialog(guardian: acting),
+    barrierDismissible: false,
+    builder: (_) => PinPadDialog(member: acting),
   );
-  return ok ?? false;
+  if (verified == null || !context.mounted) return false;
+  ref.read(guardianVerifiedProvider.notifier).set(verified.verifiedUntil);
+  if (ref.read(actingProfileProvider) == actingId) return true;
+  guardianStepDown(ref);
+  return false;
 }
 
 /// Ends the PIN step-up of this device early (specs/08 "Guardian PIN step-up"): when the

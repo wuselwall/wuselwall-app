@@ -8,6 +8,7 @@ import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/ui/header_icon_button.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/board/application/board_slots.dart';
+import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/board/ui/board_grid.dart';
 import 'package:wuselwall/features/board/ui/board_next_up.dart';
@@ -20,16 +21,28 @@ import 'package:wuselwall/features/wusel/ui/board_wusel.dart';
 /// way to settings and, once the connection is lost, the time of the last good board.
 /// Ticks with the clock.
 class BoardHeader extends ConsumerWidget {
-  const BoardHeader({required this.frame, required this.snapshot, super.key});
+  const BoardHeader({
+    required this.frame,
+    required this.snapshot,
+    this.onShowToday,
+    super.key,
+  });
 
   static const height = 72.0;
 
   final BoardFrame frame;
   final BoardSnapshot snapshot;
+  final VoidCallback? onShowToday;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final board = snapshot.board!;
+    final ahead = ref.watch(boardNextWeekProvider);
+    final monday = board.weekStart;
+    final shownWeek = ahead
+        ? DateTime(monday.year, monday.month, monday.day + 7)
+        : monday;
+    final l10n = context.l10n;
     final now = ref.watch(nowProvider);
     final ww = context.ww;
     final scheme = Theme.of(context).colorScheme;
@@ -93,7 +106,7 @@ class BoardHeader extends ConsumerWidget {
                       ),
                       if (!compact)
                         Text(
-                          context.l10n.boardWeekNumber(board.isoWeek),
+                          l10n.boardWeekNumber(isoWeekOf(shownWeek)),
                           // On the sky: ink-2, never ink-3 (specs/26, 3.6:1).
                           style: boardNum(
                             24,
@@ -145,11 +158,19 @@ class BoardHeader extends ConsumerWidget {
                   ),
                 ],
                 Center(
+                  child: BoardHeaderMenu(
+                    actions: {
+                      l10n.boardToday: ?onShowToday,
+                      (ahead ? l10n.boardBackToWeek : l10n.boardNextWeek): () =>
+                          ref.read(boardNextWeekProvider.notifier).set(!ahead),
+                    },
+                  ),
+                ),
+                Center(
                   child: HeaderIconButton(
                     wall: true,
-                    tooltip: context.l10n.settingsTitle,
+                    tooltip: l10n.settingsTitle,
                     icon: Icons.settings,
-                    // Nobody selected: asks who is asking first (specs/09).
                     onPressed: () => unawaited(openSettings(context, ref)),
                   ),
                 ),
@@ -158,6 +179,33 @@ class BoardHeader extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Secondary display actions live with the clock and date in the header.
+class BoardHeaderMenu extends StatelessWidget {
+  const BoardHeaderMenu({required this.actions, super.key});
+
+  final Map<String, VoidCallback> actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return PopupMenuButton<VoidCallback>(
+      tooltip: MaterialLocalizations.of(context).showMenuTooltip,
+      icon: const Icon(Icons.more_horiz),
+      style: IconButton.styleFrom(
+        fixedSize: const Size.square(56),
+        iconSize: 30,
+        backgroundColor: scheme.surfaceContainerLow.withValues(alpha: 0.92),
+        foregroundColor: scheme.onSurface,
+      ),
+      onSelected: (action) => action(),
+      itemBuilder: (_) => [
+        for (final MapEntry(:key, :value) in actions.entries)
+          PopupMenuItem(value: value, child: Text(key)),
+      ],
     );
   }
 }

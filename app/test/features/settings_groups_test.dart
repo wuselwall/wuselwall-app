@@ -10,6 +10,7 @@ import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/demo/demo_repositories.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
+import 'package:wuselwall/features/settings/application/settings_access.dart';
 import 'package:wuselwall/features/settings/application/settings_groups.dart';
 import 'package:wuselwall/features/settings/application/settings_view.dart';
 import 'package:wuselwall/features/settings/data/household_settings_repository.dart';
@@ -394,6 +395,9 @@ void main() {
       );
       if (acting != null) {
         container.read(actingProfileProvider.notifier).select(acting);
+        container
+            .read(settingsVisitProvider.notifier)
+            .open(acting, DateTime.now().add(const Duration(minutes: 5)));
       }
       container.read(routerProvider).go(route);
       await tester.pumpAndSettle();

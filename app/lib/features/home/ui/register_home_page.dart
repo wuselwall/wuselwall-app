@@ -14,11 +14,10 @@ import 'package:wuselwall/core/ui/header_icon_button.dart';
 import 'package:wuselwall/core/ui/module_band.dart';
 import 'package:wuselwall/core/ui/nav_labels.dart';
 import 'package:wuselwall/core/ui/system_bars.dart';
-import 'package:wuselwall/features/board/application/board_providers.dart';
+import 'package:wuselwall/features/board/ui/family_display_page.dart';
 import 'package:wuselwall/features/board/ui/kiosk_canvas.dart';
 import 'package:wuselwall/features/board/ui/kiosk_display.dart';
 import 'package:wuselwall/features/board/ui/last_updated.dart';
-import 'package:wuselwall/features/board/ui/week_board_page.dart';
 import 'package:wuselwall/features/home/application/home_section.dart';
 import 'package:wuselwall/features/home/application/home_slots.dart';
 import 'package:wuselwall/features/home/application/home_tab.dart';
@@ -34,10 +33,8 @@ import 'package:wuselwall/features/wusel/ui/ambience_sky.dart';
 import 'package:wuselwall/features/wusel/ui/pixel_shift.dart';
 
 /// Home for every register (specs/09 "Screens by register"). The adult home has one tab
-/// per module, each a [HomeSection] owned by its feature. The kid
-/// home is [KidHome] (features/kid). The kiosk shows the week board
-/// (specs/09 "The week board") with no app bar and no navigation, and reverts to nobody
-/// after 60 s idle. Nothing in the kiosk is smaller than 24 px.
+/// per module, each a [HomeSection] owned by its feature. Children get their
+/// own home. The family display shows Today or the week board between visits.
 class RegisterHomePage extends ConsumerWidget {
   const RegisterHomePage({required this.register, super.key});
 
@@ -50,52 +47,31 @@ class RegisterHomePage extends ConsumerWidget {
     final young = ref.watch(youngChildActingProvider)
         ? ref.watch(actingMemberProvider)
         : null;
-    // The wall stays the wall while it shows a child's simple view: the device's own
-    // register decides, and [register] alone where a caller names the kiosk.
-    if (register == UiRegister.kiosk ||
-        ref.watch(deviceRegisterProvider) == UiRegister.kiosk) {
-      return IdleReverter(
-        // The board goes back to key appointments (FR-8.11) and to this week when
-        // nobody touches it; a child's simple view goes with the child.
-        onIdle: () {
-          ref.read(boardAllEventsProvider.notifier).set(false);
-          ref.read(boardNextWeekProvider.notifier).set(false);
-        },
-        child: young != null
-            // On the board's canvas, so a large panel shows it at the board's scale.
-            ? KioskDisplay(
-                child: PixelShift(
-                  child: KioskCanvas(
-                    child: KidSimpleHome(
-                      key: ValueKey('simple-${young.id}'),
-                      member: young,
-                      onWall: true,
-                    ),
-                  ),
-                ),
-              )
-            : const Scaffold(
-                body: SafeArea(child: PixelShift(child: WeekBoardPage())),
-              ),
-      );
+    final familyDisplay = ref.watch(familyDisplayProvider);
+    if (register == UiRegister.kiosk) {
+      return const PixelShift(child: FamilyDisplayPage());
     }
     // `device.pixel_shift` may be on for any device (specs/26); PixelShift does
     // nothing while it is off.
     if (register == UiRegister.kid) {
+      final child = young == null
+          ? const KidHome()
+          : KidSimpleHome(
+              key: ValueKey('simple-${young.id}'),
+              member: young,
+              onWall: familyDisplay,
+            );
+      final shifted = PixelShift(
+        child: young != null && familyDisplay
+            ? KioskCanvas(child: child)
+            : child,
+      );
       // A child's own phone has notifications too (the allowance, a birthday), so it
       // is offered them; the colours are not offered in this register, so nothing
       // is waited for.
-      return NotificationPrompt(
-        afterLooks: false,
-        child: PixelShift(
-          child: young != null
-              ? KidSimpleHome(
-                  key: ValueKey('simple-${young.id}'),
-                  member: young,
-                )
-              : const KidHome(),
-        ),
-      );
+      return familyDisplay
+          ? KioskDisplay(child: shifted)
+          : NotificationPrompt(afterLooks: false, child: shifted);
     }
 
     final l10n = context.l10n;
@@ -244,9 +220,10 @@ class RegisterHomePage extends ConsumerWidget {
     );
     // A personal device is offered its colours once, here (specs/20), and on a later
     // start its notifications (specs/09 "Asking for notifications").
-    return FirstLookPrompt(
-      child: NotificationPrompt(child: PixelShift(child: home)),
-    );
+    final shifted = PixelShift(child: home);
+    return familyDisplay
+        ? KioskDisplay(child: shifted)
+        : FirstLookPrompt(child: NotificationPrompt(child: shifted));
   }
 }
 

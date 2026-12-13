@@ -75,8 +75,18 @@ extension SettingsGroupPresentation on SettingsGroup {
 
   /// What the group's page holds in this view: Basic names only the rows Basic shows, so
   /// the tile never promises what opens hidden (specs/21).
-  String subtitle(AppLocalizations l10n, {bool advanced = true}) =>
-      advanced ? _subtitleAdvanced(l10n) : _subtitleBasic(l10n);
+  String subtitle(
+    AppLocalizations l10n, {
+    bool advanced = true,
+    bool shared = false,
+    bool wall = false,
+  }) => switch (this) {
+    SettingsGroup.personal when shared =>
+      l10n.settingsGroupSharedPersonalSubtitle,
+    SettingsGroup.family when wall => l10n.settingsGroupWallFamilySubtitle,
+    SettingsGroup.calendar when wall => l10n.settingsGroupCalendarSubtitleBasic,
+    _ => advanced ? _subtitleAdvanced(l10n) : _subtitleBasic(l10n),
+  };
 
   String _subtitleBasic(AppLocalizations l10n) => switch (this) {
     SettingsGroup.tasks => l10n.settingsGroupTasksSubtitleBasic,

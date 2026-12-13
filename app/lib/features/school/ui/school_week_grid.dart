@@ -57,15 +57,18 @@ double schoolLabelWidth(BuildContext context, {required bool compact}) {
 }
 
 /// A period's name over its bell times; [schoolLabelWidth] measures the column for it.
+/// A named slot ("Ankunft") shows its [name] in place of the lesson's number.
 class SchoolPeriodLabel extends StatelessWidget {
   const SchoolPeriodLabel({
     required this.index,
     required this.starts,
     required this.ends,
+    this.name,
     super.key,
   });
 
   final int index;
+  final String? name;
   final TimeOfDay starts;
   final TimeOfDay ends;
 
@@ -73,7 +76,13 @@ class SchoolPeriodLabel extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text(context.l10n.boardPeriod(index), style: _periodStyle(context)),
+      Text(
+        name ?? context.l10n.boardPeriod(index),
+        // A name is as long as the school made it: two lines, then cut.
+        maxLines: name == null ? null : 2,
+        overflow: name == null ? null : TextOverflow.ellipsis,
+        style: _periodStyle(context),
+      ),
       Text(
         context.span(starts, ends),
         style: SchoolWeekGrid._numeric(context.ww.ink2),
@@ -236,8 +245,11 @@ class SchoolWeekGrid extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final ww = context.ww;
     final raised = raisedIndex;
+    // In the order of the day, whatever order the server sent or stored them in.
+    final periods = [...timetable.periods]
+      ..sort((a, b) => minutesOf(a.starts).compareTo(minutesOf(b.starts)));
     final periodIndexes = {
-      for (final p in timetable.periods)
+      for (final p in periods)
         if (p.kind == PeriodKind.lesson) p.index,
     };
     final extras = <String, Lesson>{};
@@ -308,7 +320,7 @@ class SchoolWeekGrid extends StatelessWidget {
           ),
           const SizedBox(height: 4),
         ],
-        for (final p in timetable.periods)
+        for (final p in periods)
           if (p.kind == PeriodKind.breakTime)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),
@@ -338,12 +350,19 @@ class SchoolWeekGrid extends StatelessWidget {
               label: compactLabels
                   ? Semantics(
                       label:
-                          '${l10n.boardPeriod(p.index)} ${context.span(p.starts, p.ends)}',
+                          '${p.name ?? l10n.boardPeriod(p.index)} ${context.span(p.starts, p.ends)}',
                       excludeSemantics: true,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('${p.index}.', style: _periodStyle(context)),
+                          Text(
+                            p.name ?? '${p.index}.',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: p.name == null
+                                ? _periodStyle(context)
+                                : _periodStyle(context).copyWith(fontSize: 12),
+                          ),
                           // Stacked, a full hour keeps its ":00": a lone "8"
                           // over "8:45" reads as a count, not a time.
                           Text(
@@ -359,6 +378,7 @@ class SchoolWeekGrid extends StatelessWidget {
                     )
                   : SchoolPeriodLabel(
                       index: p.index,
+                      name: p.name,
                       starts: p.starts,
                       ends: p.ends,
                     ),

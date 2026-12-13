@@ -1169,10 +1169,10 @@
       "fixture": true
     },
     {
-      "id": "timetable-import",
-      "widget": "TimetableImportPage",
+      "id": "timetable-setup",
+      "widget": "TimetableSetupPage",
       "scenario": "adult",
-      "route": "/school/import",
+      "route": "/school/timetable-setup",
       "titleKey": null,
       "widths": [
         360,

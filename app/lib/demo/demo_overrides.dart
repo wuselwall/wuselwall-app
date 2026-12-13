@@ -50,6 +50,7 @@ import 'package:wuselwall/features/household/data/new_family_draft_store.dart';
 import 'package:wuselwall/features/identity/application/first_run.dart';
 import 'package:wuselwall/features/identity/data/identity_repository.dart';
 import 'package:wuselwall/features/identity/data/pairing_repository.dart';
+import 'package:wuselwall/features/identity/data/step_up_repository.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/invitations/application/invitation_providers.dart';
 import 'package:wuselwall/features/invitations/data/invitation_repository.dart';
@@ -191,6 +192,7 @@ List<Override> _overrides(
   functionsChoiceStoreProvider.overrideWithValue(
     MemoryFunctionsChoiceStore(owed: functionsOwed),
   ),
+  stepUpRepositoryProvider.overrideWithValue(const DemoStepUpRepository()),
   identityRepositoryProvider.overrideWithValue(
     DemoIdentityRepository(
       device: _device(scenario),
@@ -238,9 +240,10 @@ List<Override> _overrides(
     DemoHolidaysRepository(DemoSchoolRepository(empty: scenario == 'noschool')),
   ),
   scanRepositoryProvider.overrideWithValue(const DemoScanRepository()),
-  // No camera and no files in the demo: picking gives none.
-  imagePickerProvider.overrideWithValue((_) async => null),
-  filePickerProvider.overrideWithValue(() async => null),
+  // No camera and no files in the demo: picking a timetable gives a stand-in sheet,
+  // which the demo's scan reads as a kindergarten's week (demo_scan.dart).
+  imagePickerProvider.overrideWithValue(demoPickImage),
+  filePickerProvider.overrideWithValue(demoPickFile),
   calendarFilePickerProvider.overrideWithValue(() async => null),
   regionRepositoryProvider.overrideWithValue(DemoRegionRepository()),
   mealsRepositoryProvider.overrideWithValue(DemoMealsRepository()),

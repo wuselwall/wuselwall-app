@@ -14,6 +14,12 @@ enum DeviceClass {
   bool get isTapToSwitch => this != personal;
 }
 
+/// Both paired family device records use the family display. The original wall
+/// class still carries its own server-side permissions.
+bool usesFamilyDisplay(DeviceClass? deviceClass, UiRegister? register) =>
+    deviceClass == DeviceClass.kiosk ||
+    (deviceClass == DeviceClass.shared && register == UiRegister.adult);
+
 enum Role {
   guardian,
   member;
@@ -187,6 +193,10 @@ sealed class PinResult {
 final class PinVerified extends PinResult {
   const PinVerified(this.verifiedUntil);
   final DateTime verifiedUntil;
+}
+
+final class PinNotSet extends PinResult {
+  const PinNotSet();
 }
 
 final class PinWrong extends PinResult {

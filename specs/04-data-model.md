@@ -210,9 +210,15 @@ school
 
 school_period                    -- the bell times, shared by every timetable at a school
   id, school_id, index INT,                     -- 1 = 1. Stunde
-  label TEXT,                                   -- "1. Stunde", "Große Pause"
+  label TEXT,                                   -- "Große Pause"; on a lesson, the name of a
+                                                -- named slot ("Ankunft"), which is no counted lesson
   starts_at TIME, ends_at TIME,
   kind ENUM('lesson','break')
+  -- Since 2026-12-12 (issue #388, no migration): real lessons are numbered 1..n by start
+  -- time; a `lesson` with a label is a named slot and takes an index from 15 downward; a
+  -- break takes the number of the lesson before it. Screens order by time, never by index.
+  -- See 15 "The pieces". A cell of a named slot is a timetable_lesson with a title and no
+  -- subject.
 
 school_term                      -- Schuljahr / Halbjahr
   id, school_id, name, starts_on DATE, ends_on DATE,
@@ -239,7 +245,8 @@ timetable_lesson                 -- one cell of the grid
   period_index INT NULL,                        -- resolves against school_period
   starts_at TIME NULL, ends_at TIME NULL,       -- override for off-grid rows (Hort)
   subject_id NULL, kind ENUM('lesson','care','club'),
-  title TEXT NULL,                              -- for kind='care'/'club' without a subject
+  title TEXT NULL,                              -- for kind='care'/'club' without a subject; a named
+                                                -- slot's cell (kind='lesson', no subject): its name
   teacher TEXT NULL, room TEXT NULL,
   week_parity ENUM('all','a','b'),
   is_notable BOOLEAN,                           -- shown on the kiosk week board, FR-8.3

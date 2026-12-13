@@ -43,10 +43,10 @@ Auf dem **Tablet für alle** haben Kinder ab 12 dieselben Reiter wie die Erwachs
 
 Zwei Schalter unter [Einstellungen → Familie](/settings/household#the-areas) bestimmen, was Kinder von Einkaufsliste und Kalender sehen:
 
-- **Einkaufen für Kinder**: In einer neuen Familie ist er aus; Familien, die WuselWall schon nutzten, behalten ihn an. Ist er an, fügen Kinder wie alle anderen Artikel hinzu und haken sie ab – auch bevor sie schreiben können, denn die Kacheln brauchen keine Tastatur. Ist er aus, haben Kinder nirgends eine Einkaufsliste. Auf dem Tablet für alle fehlt dann der Reiter **Einkaufen**, solange niemand oder ein Kind ausgewählt ist. An der Wandanzeige öffnet sich die Einkaufsliste in der Fußzeile erst, wenn ein Erwachsener auf seinen Namen getippt hat; bis dahin steht dort: „Die Einkaufsliste ist für die Großen. Tipp auf deinen Namen.“ Tippt ein Erwachsener auf seinen Namen, hat er wieder alles.
-- **Kalender für Kinder**: Er ist von Anfang an an. Dann sehen Kinder ihre eigenen Termine für heute und die nächsten drei Tage. Ist er aus, sehen sie nur heute: Die Tagesknöpfe verschwinden, und das Tablet für alle hat keinen Reiter **Kalender**, solange niemand oder ein Kind ausgewählt ist. Die Wochenübersicht der Wand bleibt in jedem Fall. Auf einem älteren Server ist der Kalender für Kinder einfach immer an.
+- **Einkaufen für Kinder**: In einer neuen Familie ist er aus; Familien, die WuselWall schon nutzten, behalten ihn an. Ist er an, fügen Kinder wie alle anderen Artikel hinzu und haken sie ab – auch bevor sie schreiben können, denn die Kacheln brauchen keine Tastatur. Ist er aus, haben Kinder nirgends eine Einkaufsliste. In der Wochenübersicht öffnet sich die Einkaufsliste bei ausgeschaltetem Schalter erst, wenn ein Erwachsener auf seinen Namen getippt hat.
+- **Kalender für Kinder**: Er ist von Anfang an an. Ohne diesen Schalter sehen Kinder in ihrer Ansicht nur heute. Die gemeinsame Anzeige zeigt weiterhin Termine für die Wand.
 
-Beide Schalter gelten auch auf dem Tablet für alle, solange noch niemand auf seinen Namen getippt hat, denn dort kann ein Kind stehen. Die Namen sind eine Verabredung, kein Schloss: Tippt ein Kind auf den Namen eines Elternteils, sieht es die Ansicht dieses Elternteils. Was wirklich zählt, verlangt weiter die PIN (siehe [Wer bist du?](/guide/who-are-you)).
+Die Namen sind eine Verabredung, kein Schloss: Tippt ein Kind auf den Namen eines Elternteils, sieht es die Ansicht dieses Elternteils. Was wirklich zählt, verlangt weiter die PIN (siehe [Wer bist du?](/guide/who-are-you)).
 
 <Shot name="kid-shopping" alt="Kinder-Ansicht der Einkaufsliste" wide />
 
@@ -54,7 +54,7 @@ Kinder können keine Geräte oder Mitglieder verwalten und keine Einkaufslisten 
 
 ## Wandanzeige in der Küche
 
-Die Wandanzeige ist für den Blick aus zweieinhalb Metern gemacht: große Schrift, klare Flächen – und **keine Eingabe nötig**, denn an der Wand tippt niemand. Ihr Startbildschirm ist die **Wochenübersicht**: die ganze Woche auf einen Blick.
+Das Familien-Tablet zeigt **Heute** mit Terminen für die Wand, Anwesenheit und Essen oder die ganze Woche. Wechsle die Ansicht im **Menü oben neben dem Zahnrad**. Es merkt sich deine Wahl. Ein bereits verbundenes Wanddisplay startet mit dem Kalender. Tippe auf deinen Namen, um deine Ansicht zu öffnen. Über die Tür oder nach einer Minute ohne Eingabe erscheint wieder die gemeinsame Anzeige.
 
 <Shot name="wall-board" alt="Wochenübersicht auf der Wandanzeige: sieben Tage nebeneinander" wide />
 
@@ -68,8 +68,8 @@ Die sieben Tage stehen nebeneinander, von Montag bis Sonntag. Heute ist die Spal
 
 - **Wer ist wo**: eine Zeile pro Familienmitglied. Bei Kindern stehen die Schulzeit (zum Beispiel 8–14:25), besondere Stunden wie Sport oder Schwimmen und das Hortende. Bei Erwachsenen zeigt ein blasser Streifen ihren üblichen Zustand, etwa Homeoffice. Alles, was anders ist – Dienst, Dienstreise, Büro –, erscheint als farbiges Band; eine mehrtägige Reise ist ein durchgehendes Band. Eine kleine Uhr mit „bis 17“ heißt: Termine bis 17 Uhr. Ein Feiertag steht über seiner Spalte, ebenso ein Geburtstag mit einem Kuchen und dem Alter, etwa „Emma wird 9“; Kinder ohne Schule haben „frei“. **Blass = wie üblich, kräftig = anders.**
 - **Termine**: Vormittag, Nachmittag und Abend. Gezeigt werden nur Termine, die ihr für die Küchenanzeige markiert habt. Ein Punkt zeigt, wer dabei ist. Gestrichelt und mit „?“ heißt: noch nicht sicher. Passt nicht alles hinein, steht dort „+2 weitere“. Eine [Familientradition](/guide/rituals#traditions) steht immer da, mit einem zitronengelben Band und ihrem Bild.
-  Mit **Alle Termine** (rechts im Streifen über den Terminen) zeigt jede Spalte alle ihre Termine, nicht nur die markierten. Das Häkchen geht von selbst wieder aus, wenn niemand die Wand berührt.
-  Daneben zeigt **Nächste Woche** die Spalten der kommenden Woche; ein Wisch nach links tut dasselbe, ein Wisch nach rechts oder ein zweiter Tipp führt zurück. Uhr, „als Nächstes“ und Fußzeile bleiben bei heute. Nach einer Minute ohne Berührung zeigt die Wand wieder diese Woche.
+  Tippe auf einen Tag, um alle seine Termine zu sehen.
+  Wische nach links zur nächsten Woche und nach rechts zurück. Der Wochenwechsel steht auch im Menü neben dem Zahnrad. Uhr, „als Nächstes“ und Fußzeile bleiben bei heute. Nach einer Minute ohne Berührung zeigt die Wand wieder diese Woche.
 - **Warmes Essen** (so steht es links in der Zeile): die warme Mahlzeit des Tages – Sonne für das Mittagessen, Mond für das Abendessen – mit dem Gericht. Ein Punkt pro Person zeigt, wer mitisst: gefüllt = isst mit uns, leer = ist nicht da. Dazu steht, wer kocht. Ein Stern heißt: Das hat sich jemand gewünscht ([Wunschessen](/guide/rituals#meal-wishes)). Isst eure Familie mittags und abends warm (**Beide** unter [Einstellungen → Essen](/settings/household)), steht das Mittagessen über dem Abendessen; bei **Keine** bleibt der Tag leer.
 - **Fußzeile**: die offenen Aufgaben jeder Person für heute, ein Tipp auf **Heute offen** öffnet das Aufgabenbrett der Familie, und die Anzahl der Artikel auf der Einkaufsliste. Dazwischen stehen die nächsten [Countdowns](/guide/rituals#countdowns), etwa „Emma wird 9 · noch 3× schlafen“, so viele wie hineinpassen, und am Sonntagabend die Kachel **Unsere Woche**. Hat keiner dieser Teile etwas zu zeigen, lässt die Wand die Fußzeile weg und die Woche bekommt ihren Platz; nachts bleibt sie, mit dem Mond.
 
@@ -84,7 +84,7 @@ In kompakten Zeilen ist die **ganze Mitgliederzeile** eine einzige große Schalt
 Ein Tipp zeigt mehr, und nach einer Minute geht die Anzeige von selbst zurück zur Woche:
 
 - auf die **Tagesüberschrift**: der ganze Tag
-- auf den **Namen eines Kindes unter 12**: die [einfache Ansicht](#simple-view) des Kindes, bildschirmfüllend. Oben links führt **Zurück zur Woche** wieder zur Wochenübersicht, und nach einer Minute ohne Berührung kehrt die Wand von selbst dorthin zurück. Hat vorher ein Erwachsener an der Wand seinen Namen gewählt, öffnet der Tipp stattdessen den Stundenplan des Kindes, wie bei einem älteren Kind.
+- auf den **Namen eines Kindes unter 12**: die [einfache Ansicht](#simple-view) des Kindes, bildschirmfüllend. Oben links führt **Zurück** wieder zur Wochenübersicht, und nach einer Minute ohne Berührung kehrt die Wand von selbst dorthin zurück. Hat vorher ein Erwachsener an der Wand seinen Namen gewählt, öffnet der Tipp stattdessen den Stundenplan des Kindes, wie bei einem älteren Kind.
 - auf den **Namen eines Kindes ab 12**: der Stundenplan der Woche. Entfall ist durchgestrichen, Vertretungen sind markiert, und „Morgen einpacken“ steht dabei. Wer ausgewählt ist, kann dort auch [etwas Einmaliges zum Mitbringen](/school/#one-off) notieren oder entfernen.
 - auf eine **Schulzeit in einer kompakten Zeile**: bei einem Kind ab 12 der Wochenstundenplan; den einzelnen Schultag erreicht ihr über die Tagesüberschrift
 - auf den **Namen eines Erwachsenen**: seine Woche
@@ -96,7 +96,7 @@ In den Details steht alles vollständig, auch bei großer Schrift: lange Namen, 
 
 <Shot name="wall-child-week" alt="Wandanzeige: Stundenplan eines älteren Kindes für die Woche" wide />
 
-<Shot name="wall-child" alt="Wandanzeige: die einfache Ansicht eines Kindes unter 12, oben links Zurück zur Woche" wide />
+<Shot name="wall-child" alt="Wandanzeige: die einfache Ansicht eines Kindes unter 12, oben links Zurück" wide />
 
 ### Einkaufsliste
 
@@ -121,12 +121,10 @@ Kinder unter 12 haben überall eine einfache Seite ohne Reiter. Die Reiter **Mei
 
 ## Verbinden
 
-Ist die App auf dem Gerät neu, fragt sie zuerst nach dem Server. Tippen musst du die Adresse nicht: Scanne den QR-Code, den dein Handy unter **Einstellungen → Erweitert → Server** zeigt. Danach verbindest du die Wandanzeige ohne Tippen von Code: Auf dem Gerät tippst du auf **Familien-Tablet oder Wanddisplay verbinden**. Auf deinem Handy wählst du unter **Einstellungen → Geräte → Gerät verbinden** die Art **Wanddisplay**, scannst den QR-Code und gibst dem Gerät einen Namen. Den ganzen Ablauf zeigt [Anmelden und verbinden](/guide/setup#_4-familien-tablet-oder-wanddisplay-verbinden).
+Ist die App auf dem Gerät neu, fragt sie zuerst nach dem Server. Tippen musst du die Adresse nicht: Scanne den QR-Code, den dein Handy unter **Einstellungen → Erweitert → Server** zeigt. Danach verbindest du die Wandanzeige ohne Tippen von Code: Auf dem Gerät tippst du auf **Gemeinsames Tablet verbinden**. Auf deinem Handy wählst du unter **Einstellungen → Geräte → Gerät verbinden** die Art **Familien-Tablet (auch für die Wand)**, scannst den QR-Code und gibst dem Gerät einen Namen. Den ganzen Ablauf zeigt [Anmelden und verbinden](/guide/setup#_4-familien-tablet-oder-wanddisplay-verbinden).
 
-Beim ersten Start zeigt die Wandanzeige eine **Checkliste** mit drei Schritten, die du einmal auf dem Gerät durchgehst:
+Für den Einsatz an der Wand:
 
 1. **App festhalten**: Bei iPhone und iPad schaltest du unter **Bedienungshilfen** den **Geführten Zugriff** ein. Bei Android unter **Sicherheit** die **App-Anheftung**. So bleibt die Anzeige immer auf WuselWall.
 2. **Bildschirm anlassen**: Die automatische Sperre oder das Bildschirm-Timeout stellst du auf „nie“ bzw. das Maximum.
 3. **Am Strom lassen**: Dauerhaft ans Stromnetz, damit sie nach einem Stromausfall wieder bereit ist.
-
-Mit **Fertig** verschwindet die Checkliste.

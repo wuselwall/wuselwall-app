@@ -228,7 +228,7 @@ Future<void> _open(BuildContext context, WidgetRef ref, StartItem item) async {
     StartItem.connectTablet =>
       '${Routes.devicePair}?kind=${PairingKind.kidTablet.wire}',
     StartItem.wallDisplay =>
-      '${Routes.devicePair}?kind=${PairingKind.wallDisplay.wire}',
+      '${Routes.devicePair}?kind=${PairingKind.familyTablet.wire}',
     _ => Routes.settings,
   };
   await context.push<void>(route);

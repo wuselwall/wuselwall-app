@@ -16,6 +16,8 @@
 // On a device: --dart-define=DEMO_NOTIFICATIONS=device uses the phone's own notifications.
 //   &firstlook=1       the themes are still to be offered: the sheet of the first arrival
 //   &functions=1       the family was just created here: the choice of its functions first
+//   #/school/timetable-setup?child=p-son   the guided timetable setup (issue #388); its
+//                      photo or PDF way reads a kindergarten's sheet (demo_scan.dart)
 // On a device (no URL): flutter run -t lib/main_demo.dart --dart-define=DEMO_SCENARIO=kid
 // Language and light/dark follow the browser, as on a real device.
 import 'package:flutter/foundation.dart';

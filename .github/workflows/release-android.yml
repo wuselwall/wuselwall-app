@@ -109,7 +109,7 @@ jobs:
       # Gem keeps its cache under XDG_CACHE_HOME; the self-hosted runner's ~/.cache is not
       # the job's to write (the fleet mounts its own caches there), so the job uses its
       # temporary directory.
-      - uses: ruby/setup-ruby@be3c7df29b3349ec6bcfc6b4792f1cf9f5237d18 # v1.343.0
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
         with: { ruby-version: '3.3', bundler-cache: false, working-directory: app/android }
         env:
           XDG_CACHE_HOME: ${{ runner.temp }}/cache
@@ -125,7 +125,11 @@ jobs:
           BUNDLE_PATH: ${{ runner.temp }}/bundle
           BUNDLE_FROZEN: 'true'
           XDG_CACHE_HOME: ${{ runner.temp }}/cache
-      - run: bundle exec fastlane android internal
+      # The internal track, then the same build as a release on the closed testing track
+      # (the variable PLAY_CLOSED_TRACK names it; unset means Play's own, "alpha").
+      # The version code is the one the apk job built with (same run, same number).
+      - run: PLAY_VERSION_CODE=$(( ${{ github.run_number }} + 100 )) bundle exec fastlane android internal
         env:
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          PLAY_CLOSED_TRACK: ${{ vars.PLAY_CLOSED_TRACK }}
           XDG_CACHE_HOME: ${{ runner.temp }}/cache

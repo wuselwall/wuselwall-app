@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # The repository's GitHub settings as code (CONTRIBUTING.md "Repository settings"): merge
-# options, labels and the rulesets in .github/rulesets/. Run by a repository administrator
+# options, labels, the rulesets in .github/rulesets/ and the Actions event policies in
+# .github/actions-policies/. Run by a repository administrator
 # with the gh CLI; safe to run again, it only sets what is written here.
 #
-#   scripts/github-settings.sh [repo] [labels] [rulesets]      (no argument = all three)
+#   scripts/github-settings.sh [repo] [labels] [rulesets] [policies]   (no argument = all)
 #   scripts/github-settings.sh ruleset .github/rulesets/release-tags.json
 #
 # Not here, because they hold reviewers or secrets and are set once by hand: the
@@ -55,14 +56,31 @@ ruleset() {
 
 rulesets() { for file in .github/rulesets/*.json; do ruleset "$file"; done; }
 
-[ $# -gt 0 ] || set -- repo labels rulesets
+# Actions event policies. Since 2026-12-02 GitHub blocks pull_request_target in public
+# repositories unless a policy allows it; triage.yml needs it for the pr-policy status
+# (it checks out the default branch only, never the pull request). Scoped to that one file.
+policy_api() { gh api -H "X-GitHub-Api-Version: 2026-03-10" "$@"; }
+
+policy() {
+  local file=$1 name id
+  name=$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).name' "$file")
+  id=$(policy_api "repos/$repo/actions/policies" --jq ".policies[] | select(.name == \"$name\") | .id")
+  if [ -n "$id" ]; then policy_api -X PUT "repos/$repo/actions/policies/$id" --input "$file" >/dev/null
+  else policy_api -X POST "repos/$repo/actions/policies" --input "$file" >/dev/null; fi
+  echo "actions policy: $name"
+}
+
+policies() { for file in .github/actions-policies/*.json; do policy "$file"; done; }
+
+[ $# -gt 0 ] || set -- repo labels rulesets policies
 while [ $# -gt 0 ]; do
   case $1 in
     repo) settings ;;
     labels) labels ;;
     rulesets) rulesets ;;
+    policies) policies ;;
     ruleset) ruleset "${2:?usage: github-settings.sh ruleset <file>}"; shift ;;
-    *) echo "usage: github-settings.sh [repo] [labels] [rulesets] | ruleset <file>" >&2; exit 2 ;;
+    *) echo "usage: github-settings.sh [repo] [labels] [rulesets] [policies] | ruleset <file>" >&2; exit 2 ;;
   esac
   shift
 done

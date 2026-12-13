@@ -481,7 +481,7 @@ class IdentityRepository {
     await _auth.signInWithPasskey(PasskeyAuthenticator());
   });
 
-  /// Sets a new guardian PIN and clears a lockout. Only a guardian's own phone may.
+  /// Sets a new adult PIN and clears a lockout from the account's own phone.
   Future<Result<void>> setPin({required String pin}) => _api.rpc(
     'guardian_set_pin',
     params: {'p_actor': null, 'p_new_pin': pin},
@@ -500,6 +500,7 @@ class IdentityRepository {
         return PinVerified(DateTime.parse(map['verified_until'] as String));
       }
       return switch (map['reason']) {
+        'pin_not_set' => const PinNotSet(),
         'pin_locked' => const PinLocked(),
         'pin_backoff' => PinBackoff(
           map['retry_at'] == null

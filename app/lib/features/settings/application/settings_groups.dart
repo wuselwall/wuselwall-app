@@ -120,21 +120,28 @@ enum SettingsTile {
 
   bool visible(SettingsEnv env) => switch (this) {
     notificationAccess => env.personalPhone && env.notificationsAvailable,
-    // The way to the family's own questions belongs to the question setting.
-    familyQuestions => env.resolve('rituals.table_question') != null,
+    // The wall's device class cannot edit these. The settings search uses the
+    // same visibility rules as the group pages.
+    members ||
+    tripHome ||
+    baselines ||
+    feedTokens ||
+    externalCalendars ||
+    schoolHolidays ||
+    shortcutKeys => !env.wall,
+    familyQuestions =>
+      !env.wall && env.resolve('rituals.table_question') != null,
     signInMethods ||
     security ||
     leaveFamily ||
     deleteAccount => env.personalPhone,
     server => env.hasServer,
     // Weather and maps of the trips (ADR-023): only where the server has them.
-    services => env.services,
+    services => !env.wall && env.services,
     // The birthday list (specs/27): only where the server keeps one.
     birthdayList => env.birthdayList,
     // What the family taught the app is for its guardians to read and forget.
     learnedWords => env.guardian && env.localMatching,
-    // A key is made on the phone or tablet the shortcut runs on, never on the wall.
-    shortcutKeys => env.deviceClass != DeviceClass.kiosk,
     // The children's accounts: only where the server keeps them (specs/31).
     pocketMoney => env.resolve('pocket_money.currency') != null,
     _ => true,
@@ -564,6 +571,8 @@ class SettingsEnv {
   final bool ownOnly;
 
   bool get personalPhone => deviceClass == DeviceClass.personal;
+
+  bool get wall => deviceClass == DeviceClass.kiosk;
 
   /// The country of `household.region` (`CH` of `CH-ZH`), for the holidays' defaults.
   String? get country => switch (resolve('household.region')?.value) {

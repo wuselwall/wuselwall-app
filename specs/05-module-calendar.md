@@ -186,6 +186,21 @@ floats only **Neuer Termin**; a new tradition starts from its tile on that page.
 presence band shows its title's first letter, and every narrow tile's tooltip names the
 title, the time and who.
 
+### Back to today
+
+*Added 2026-12-12, issue #391, FR-1.25.* The view and the day in view survive a trip to another
+tab, so that someone planning can look something up and come back. Hours later that turns
+against the family: a day three weeks ahead, opened the next morning, is taken for today. So
+the day in view is kept only while the calendar is in use. When it comes on screen (its tab
+is opened, the app returns from the background) more than 30 minutes after it was last shown
+or touched, it shows today; on screen and untouched for 30 minutes, it goes back to today as
+well. The view (day, three days, week, month) stays. Every touch on the grid and every step in
+the toolbar counts as use, and so does a day opened from elsewhere (the search, a day of the
+month). A page above the calendar (the editor) is somebody at work: the day stays under it.
+The rule lives on the device (`CalendarViewNotifier.shown` and `rested`,
+`calendarRestsAfter`); it is no setting. A child's four days and the wall's week board always
+start at today and are not concerned.
+
 The week board is a *composition* of this module, `school` and `meals`, and it is the
 screen the household will look at most. Treat its query — seven days, key appointments,
 presence, projected school days, meals with attendees — as a first-class read model with

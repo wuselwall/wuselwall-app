@@ -36,7 +36,7 @@ Dieselben Treffer findest du auch in der [Suche über alles](/guide/concepts#sea
 
 Ganz unten auf der Liste steht **Dieses Gerät abmelden**.
 
-Auf einem Tablet für alle oder an der Wandanzeige sehen Eltern, die ihren Namen getippt haben, alles. Alle anderen finden nur ihre eigenen Einstellungen (Wusel, Was Wusel trägt, Ton), und ohne ausgewählte Person gibt es auf dem Tablet gar keine; siehe [Wer bist du?](/guide/who-are-you#settings-on-shared-devices).
+Auf einem Tablet für alle oder an der Wandanzeige geben Erwachsene ihre PIN ein, bevor die Einstellungen öffnen. Danach sehen sie, was sie auf dem Gerät ändern dürfen. Kinder öffnen ihre eigenen Einstellungen direkt. Siehe [Wer bist du?](/guide/who-are-you#settings-on-shared-devices).
 
 <Shot name="settings-tasks" alt="Die Gruppe Aufgaben & Belohnungen mit ihren Einstellungen" />
 
