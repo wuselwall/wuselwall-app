@@ -43,16 +43,16 @@ Sur la **tablette pour tous**, les enfants de 12 ans et plus ont les mêmes ongl
 
 Deux réglages dans [Paramètres → Famille](/fr/settings/household#the-areas) déterminent ce que les enfants voient de la liste de courses et du calendrier :
 
-- **Courses pour les enfants** : désactivé dans une nouvelle famille ; les familles qui utilisaient déjà WuselWall le gardent activé. Activé, les enfants ajoutent et cochent les articles ; les tuiles permettent de participer sans savoir écrire. Désactivé, les enfants n’ont de liste de courses nulle part. Sur la tablette pour tous, l’onglet **Courses** manque alors tant que personne n’est choisi ou qu’un enfant est choisi. Sur l’écran mural, la liste de courses du pied de page ne s’ouvre qu’une fois qu’un adulte a touché son prénom ; jusque-là, elle dit : « La liste de courses est pour les grands. Appuie sur ton prénom. » Un adulte qui touche son prénom retrouve tout.
-- **Calendrier pour les enfants** : activé au départ. Les enfants voient alors leurs propres rendez-vous d’aujourd’hui et des trois jours suivants. Désactivé, ils ne voient qu’aujourd’hui : les boutons de jour disparaissent, et la tablette pour tous n’a pas d’onglet **Calendrier** tant que personne n’est choisi ou qu’un enfant est choisi. Le tableau hebdomadaire du mur reste toujours. Sur un serveur plus ancien, le calendrier pour les enfants est simplement toujours activé.
+- **Courses pour les enfants** : désactivé dans une nouvelle famille ; les familles qui utilisaient déjà WuselWall le gardent activé. Activé, les enfants ajoutent et cochent les articles ; les tuiles permettent de participer sans savoir écrire. Désactivé, les enfants n’ont de liste de courses nulle part. Dans le tableau hebdomadaire, si le réglage est désactivé, un adulte doit toucher son prénom pour ouvrir la liste de courses.
+- **Calendrier pour les enfants** : activé au départ. Si le réglage est désactivé, les enfants ne voient qu’aujourd’hui dans leur vue. L’écran partagé affiche toujours les rendez-vous prévus pour le mur.
 
-Les deux réglages valent aussi sur la tablette pour tous tant que personne n’a touché son prénom, car un enfant peut se trouver devant. Les prénoms sont un accord, pas une serrure : si un enfant touche le prénom d’un parent, il voit la vue de ce parent. Ce qui compte vraiment demande toujours le PIN (voir [Qui êtes-vous ?](/fr/guide/who-are-you)).
+Les prénoms sont un accord, pas une serrure : si un enfant touche le prénom d’un parent, il voit la vue de ce parent. Ce qui compte vraiment demande toujours le PIN (voir [Qui êtes-vous ?](/fr/guide/who-are-you)).
 
 <Shot name="kid-shopping" alt="La liste de courses dans la vue des enfants" wide />
 
 ## L’écran de cuisine {#wall-display-in-the-kitchen}
 
-Le **tableau hebdomadaire** est lisible à distance, avec de grands caractères et sans saisie au clavier.
+La tablette familiale affiche **Aujourd’hui** avec les rendez-vous prévus pour le mur, les présences et le repas, ou toute la semaine dans **Calendrier**. Elle mémorise votre choix. Un écran mural déjà connecté commence par le calendrier. Touchez votre prénom pour ouvrir votre vue. La porte ramène à l’écran partagé, qui revient aussi après une minute sans interaction.
 
 <Shot name="wall-board" alt="Les sept jours du tableau hebdomadaire" wide />
 
@@ -69,7 +69,7 @@ L’en-tête affiche heure, date, numéro de semaine et prochain rendez-vous du 
 
 La taille des caractères suit l’appareil. Les résumés peuvent être abrégés sans réduire les lettres ; les détails restent complets. Si trois parties de journée ne tiennent plus, une ligne résume les rendez-vous du jour. Les sept colonnes et toutes les zones restent visibles.
 
-Touchez l’en-tête d’un jour pour sa journée, le nom d’un enfant de moins de 12 ans pour sa [vue simple](#simple-view) en plein écran (**Revenir à la semaine** en haut à gauche ramène au tableau, et après une minute sans contact le mur y revient tout seul), le nom d’un enfant de 12 ans et plus pour son emploi du temps (avec le matériel du lendemain ; une personne choisie peut y [noter ou retirer une chose à apporter](/fr/school/#one-off)), celui d’un adulte pour sa semaine, ou les repas pour le menu. Une ligne compacte entière sert de bouton : elle ouvre la vue simple pour un enfant de moins de 12 ans, l’emploi du temps de la semaine pour un enfant plus âgé et la semaine d’un adulte. Au clavier, **Tab** déplace le cadre de focus et **Entrée** ou **Espace** ouvre les détails. Si un adulte a d’abord choisi son prénom sur le mur, le nom d’un enfant de moins de 12 ans ouvre aussi son emploi du temps.
+Touchez l’en-tête d’un jour pour sa journée, le nom d’un enfant de moins de 12 ans pour sa [vue simple](#simple-view) en plein écran (**Retour** en haut à gauche ramène au tableau, et après une minute sans contact le mur y revient tout seul), le nom d’un enfant de 12 ans et plus pour son emploi du temps (avec le matériel du lendemain ; une personne choisie peut y [noter ou retirer une chose à apporter](/fr/school/#one-off)), celui d’un adulte pour sa semaine, ou les repas pour le menu. Une ligne compacte entière sert de bouton : elle ouvre la vue simple pour un enfant de moins de 12 ans, l’emploi du temps de la semaine pour un enfant plus âgé et la semaine d’un adulte. Au clavier, **Tab** déplace le cadre de focus et **Entrée** ou **Espace** ouvre les détails. Si un adulte a d’abord choisi son prénom sur le mur, le nom d’un enfant de moins de 12 ans ouvre aussi son emploi du temps.
 
 Les détails se referment automatiquement après une minute. Les textes longs passent à la ligne ; les événements terminés et cours annulés restent lisibles sur un fond atténué. Les remplacements et annulations figurent dans l’emploi du temps, avec le matériel à préparer.
 
@@ -77,7 +77,7 @@ Les détails se referment automatiquement après une minute. Les textes longs pa
 
 <Shot name="wall-child-week" alt="L’emploi du temps hebdomadaire d’un enfant plus âgé sur le mur" wide />
 
-<Shot name="wall-child" alt="La vue simple d’un enfant de moins de 12 ans sur l’écran mural, avec Revenir à la semaine en haut à gauche" wide />
+<Shot name="wall-child" alt="La vue simple d’un enfant de moins de 12 ans sur l’écran mural, avec Retour en haut à gauche" wide />
 
 ### Courses {#shopping-list}
 
@@ -95,12 +95,10 @@ Les enfants de moins de 12 ans ont partout une page simple sans onglets. Les ong
 
 ## Connecter et préparer l’appareil {#connecting}
 
-Si l’application est nouvelle sur l’appareil, elle demande d’abord le serveur. Inutile de saisir l’adresse : scannez le QR que votre téléphone affiche sous **Paramètres → Avancés → Serveur**. Ensuite, sur le nouvel appareil, choisissez **Connecter une tablette familiale ou un écran mural**. Sur votre téléphone, ouvrez **Paramètres → Appareils → Connecter un appareil**, scannez le QR, choisissez l’écran mural et nommez-le. Voir la [procédure](/fr/guide/setup#_4-connecting-a-family-tablet-or-wall-display).
+Si l’application est nouvelle sur l’appareil, elle demande d’abord le serveur. Inutile de saisir l’adresse : scannez le QR que votre téléphone affiche sous **Paramètres → Avancés → Serveur**. Ensuite, sur le nouvel appareil, choisissez **Connecter une tablette partagée**. Sur votre téléphone, ouvrez **Paramètres → Appareils → Connecter un appareil**, scannez le QR, choisissez **Tablette familiale (aussi pour le mur)** et nommez-le. Voir la [procédure](/fr/guide/setup#_4-connecting-a-family-tablet-or-wall-display).
 
-La première fois, une liste de préparation rappelle de :
+Pour laisser la tablette allumée au mur :
 
 1. garder l’app ouverte avec **Accès guidé** sur iPhone/iPad (Accessibilité) ou l’**épinglage d’application** sur Android (Sécurité) ;
 2. régler la veille de l’écran au maximum ou sur jamais ;
 3. laisser l’alimentation branchée, pour repartir après une coupure.
-
-Terminez pour masquer cette liste.

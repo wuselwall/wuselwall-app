@@ -121,19 +121,19 @@ Ein Konto gehört zu genau **einer** Familie. Öffnest du eine Einladung, währe
 
 ## 4. Familien-Tablet oder Wanddisplay verbinden
 
-So kommen das **Wanddisplay** in der Küche, ein **Kinder-Tablet** oder ein **Tablet für alle** in den Haushalt. Du brauchst dafür keinen Code abzutippen, nur kurz dein Handy. Der QR-Code des neuen Geräts nennt auch den Server; öffnest du ihn mit der Kamera deines Handys, startet WuselWall direkt bei der Bestätigung:
+So verbindest du ein **Familien-Tablet**, auch für die Küche, oder ein **Kinder-Tablet**. Der QR-Code nennt auch den Server und öffnet auf deinem Handy die Bestätigung.
 
-1. Auf dem neuen Gerät tippst du auf **Familien-Tablet oder Wanddisplay verbinden**. Es zeigt einen **QR-Code** und einen Code.
+1. Auf dem neuen Gerät tippst du auf **Gemeinsames Tablet verbinden**. Es zeigt einen **QR-Code** und einen Code.
 2. Auf deinem Handy öffnest du **Einstellungen → Geräte → Gerät verbinden**. Du kannst den Code auch aus der Karte **Erste Schritte** auf dem Tab Heute starten.
 3. Scanne den QR-Code oder tippe den Code ab und tippe auf **Weiter**. Beim Tippen erscheinen die Buchstaben automatisch groß und der Bindestrich wird eingefügt. Du kannst den Code klein und ohne Bindestrich eingeben.
-4. Wähle die Art des Geräts: **Wanddisplay**, **Kinder-Tablet**, **Tablet für alle** oder **Handy eines Kindes**. Bei einem Kinderhandy wählst du das Kind. Gib dem Gerät einen Namen und tippe auf **Verbinden**.
+4. Wähle die Art des Geräts: **Familien-Tablet (auch für die Wand)**, **Kinder-Tablet** oder **Handy eines Kindes**. Bei einem Kinderhandy wählst du das Kind. Gib dem Gerät einen Namen und tippe auf **Verbinden**.
 5. Beim allerersten Mal legst du die **Eltern-PIN** fest. Sie bestätigt Änderungen auf geteilten Geräten (siehe [Wer bist du?](/guide/who-are-you)).
 
 <Shot name="pair-device" alt="Neues Gerät zeigt QR-Code und Code" />
 
 <Shot name="pair-approve" alt="Handy eines Erwachsenen: Gerät prüfen und verbinden" />
 
-Danach ist das neue Gerät fertig. Das Wanddisplay zeigt einmal eine kurze Checkliste, damit es dauerhaft läuft (siehe [Wandanzeige](/guide/wall)). Der Code gilt **10 Minuten** und nur **einmal**. Stimmt er nicht, fange auf dem neuen Gerät noch einmal an.
+Das Familien-Tablet öffnet **Heute**. Für die Wand kannst du die [Wochenübersicht](/guide/wall) unter **Kalender** wählen. Der Code gilt **10 Minuten** und funktioniert **einmal**.
 
 ::: tip Ältere Geräte
 Hat ein Gerät noch eine ältere Version von WuselWall, nimmt es den alten Code an: unter **Einstellungen → Erweitert → Geräte** tippst du dafür auf **Code für ein älteres Gerät erzeugen**. Diese Möglichkeit bleibt, solange unterstützte ältere App-Versionen sie noch brauchen.

@@ -43,10 +43,10 @@ On the **tablet for everyone**, children aged 12 and older have the same tabs as
 
 Two switches under [Settings → Family](/en/settings/household#the-areas) decide what children see of the shopping list and the calendar:
 
-- **Shopping for children**: off in a new family; families that were already using WuselWall keep it on. When it is on, children add and tick items like everyone else, even before they can spell, because the tiles need no keyboard. When it is off, children have no shopping list anywhere. On the tablet for everyone the **Shopping** tab is then missing while nobody is chosen or a child is chosen. On the wall display the shopping list in the footer opens only once an adult has tapped their name; until then it says: "The shopping list is for the grown-ups. Tap your name." An adult who taps their name gets everything back.
-- **Calendar for children**: on from the start. Children then see their own appointments for today and the next three days. When it is off, they see only today: the day buttons disappear, and the tablet for everyone has no **Calendar** tab while nobody is chosen or a child is chosen. The wall's week board always stays. On an older server the calendar for children is simply always on.
+- **Shopping for children**: off in a new family; families that were already using WuselWall keep it on. When it is on, children add and tick items like everyone else, even before they can spell, because the tiles need no keyboard. When it is off, children have no shopping list anywhere. In the week board footer, if this switch is off, an adult must choose their name before opening the shopping list.
+- **Calendar for children**: on from the start. When this switch is off, children see only today in their own view. The shared display still shows appointments marked for the wall.
 
-Both switches also apply on the tablet for everyone while nobody has tapped a name yet, because a child may be standing there. Names are an agreement, not a lock: if a child taps a parent's name, they see that parent's view. What really matters still asks for the PIN (see [Who are you?](/en/guide/who-are-you)).
+Names are an agreement, not a lock: if a child taps a parent's name, they see that parent's view. What really matters still asks for the PIN (see [Who are you?](/en/guide/who-are-you)).
 
 <Shot name="kid-shopping" alt="Children's view of the shopping list" wide />
 
@@ -54,7 +54,7 @@ Children cannot manage devices or members, nor create or edit shopping lists; th
 
 ## Wall display in the kitchen
 
-The wall display is made to be read from two and a half metres: big type, clear areas — and **no input needed**, because nobody types on a wall. Its home screen is the **week board**: the whole week at a glance.
+The family tablet shows **Today** with appointments marked for the wall, where everyone is and the meal, or the whole week under **Calendar**. It remembers your choice. An already connected wall display starts on Calendar. Tap your name to open your own view. Use the door button to return to the shared display, or it comes back after a minute without interaction.
 
 <Shot name="wall-board" alt="Week board on the wall display: seven days side by side" wide />
 
@@ -84,7 +84,7 @@ In compact rows the **whole member row** is one large button: it opens the simpl
 A tap shows more, and after a minute the display returns to the week by itself:
 
 - on a **day header**: that whole day
-- on the **name of a child under 12**: the child's [simple view](#simple-view), filling the screen. **Back to the week** at the top left returns to the week board, and after a minute without a touch the wall goes back to it by itself. If an adult has chosen their name on the wall first, the tap opens the child's timetable instead, as for an older child.
+- on the **name of a child under 12**: the child's [simple view](#simple-view), filling the screen. **Back** at the top left returns to the week board, and after a minute without a touch the wall goes back to it by itself. If an adult has chosen their name on the wall first, the tap opens the child's timetable instead, as for an older child.
 - on the **name of a child aged 12 or older**: the timetable for the week. Cancelled lessons are struck through, substitutions are marked, and "Pack for tomorrow" is shown. Whoever is chosen can also [note or remove something to bring once](/en/school/#one-off) there.
 - on a **school time in a compact row**: for a child aged 12 or older, the weekly timetable; use the day header for an individual school day
 - on an **adult's name**: their week
@@ -96,7 +96,7 @@ The details show everything in full, also at large text sizes: long names, place
 
 <Shot name="wall-child-week" alt="Wall display: an older child's timetable for the week" wide />
 
-<Shot name="wall-child" alt="Wall display: the simple view of a child under 12, with Back to the week at the top left" wide />
+<Shot name="wall-child" alt="Wall display: the simple view of a child under 12, with Back at the top left" wide />
 
 ### Shopping list
 
@@ -121,12 +121,10 @@ Children under 12 have one simple page without tabs everywhere. The tabs **My da
 
 ## Connecting
 
-If the app is new on the device, it first asks for the server. You don't have to type the address: scan the QR code your phone shows under **Settings → Advanced → Server**. Then you connect the wall display without typing a code: on the device, tap **Connect a family tablet or wall display**. On your phone choose **Settings → Devices → Connect a device**, pick the kind **Wall display**, scan the QR code and give the device a name. The whole process is shown under [Signing in and connecting](/en/guide/setup#_4-connecting-a-family-tablet-or-wall-display).
+If the app is new on the device, it first asks for the server. You don't have to type the address: scan the QR code your phone shows under **Settings → Advanced → Server**. Then you connect the wall display without typing a code: on the device, tap **Connect a shared tablet**. On your phone choose **Settings → Devices → Connect a device**, pick the kind **Family tablet (also for the wall)**, scan the QR code and give the device a name. The whole process is shown under [Signing in and connecting](/en/guide/setup#_4-connecting-a-family-tablet-or-wall-display).
 
-The first time, the wall display shows a **checklist** with three steps, which you go through once on the device:
+To keep the tablet running on the wall:
 
 1. **Keep the app open**: On iPhone and iPad you turn on **Guided Access** under **Accessibility**. On Android you turn on **App pinning** under **Security**. This keeps the display on WuselWall.
 2. **Keep the screen on**: Set auto-lock or the screen timeout to "never" or to the maximum.
 3. **Leave it plugged in**: Keep it connected to the power, so that it is ready again after a power cut.
-
-**Done** removes the checklist.

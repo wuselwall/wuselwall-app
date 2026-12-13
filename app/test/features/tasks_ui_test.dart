@@ -102,6 +102,10 @@ Future<ProviderContainer> pumpTasks(
     ),
     tasks: api,
   );
+  if (identity?.current?.deviceClass == DeviceClass.shared) {
+    await t.tap(find.byKey(const ValueKey('avatar-$guardianId')));
+    await t.pumpAndSettle();
+  }
   await openTab(t, 'Aufgaben');
   return container;
 }

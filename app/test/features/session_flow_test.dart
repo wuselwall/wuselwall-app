@@ -75,7 +75,7 @@ void main() {
       t,
       overrides: baseOverrides(identity: identity, signedIn: false),
     );
-    await t.tap(find.text('Familien-Tablet oder Wanddisplay verbinden'));
+    await t.tap(find.text('Gemeinsames Tablet verbinden'));
     await t.pump();
     await t.pump();
     await t.tap(find.text('Ich habe einen Code vom Handy (ältere Version)'));
@@ -94,7 +94,7 @@ void main() {
         signedIn: false,
       ),
     );
-    await t.tap(find.text('Familien-Tablet oder Wanddisplay verbinden'));
+    await t.tap(find.text('Gemeinsames Tablet verbinden'));
     await t.pump();
     await t.pump();
     await t.tap(find.text('Ich habe einen Code vom Handy (ältere Version)'));

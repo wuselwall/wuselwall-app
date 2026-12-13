@@ -74,14 +74,26 @@ class BoardNotifier extends Notifier<BoardSnapshot> {
       }
     });
 
-    final periodic = Timer.periodic(refetchEvery, (_) => unawaited(refresh()));
-    final now = DateTime.now();
-    final midnight = DateTime(now.year, now.month, now.day + 1, 0, 0, 5);
-    final daily = Timer(midnight.difference(now), ref.invalidateSelf);
-    ref.onDispose(() {
-      periodic.cancel();
-      daily.cancel();
-    });
+    Timer? periodic;
+    Timer? daily;
+    void startPolling() {
+      periodic = Timer.periodic(refetchEvery, (_) => unawaited(refresh()));
+      final now = DateTime.now();
+      final midnight = DateTime(now.year, now.month, now.day + 1, 0, 0, 5);
+      daily = Timer(midnight.difference(now), ref.invalidateSelf);
+    }
+
+    void stopPolling() {
+      periodic?.cancel();
+      daily?.cancel();
+    }
+
+    startPolling();
+    // People can leave the display open behind another route or switch to their
+    // own home. Poll only while something watches the board.
+    ref.onCancel(stopPolling);
+    ref.onResume(startPolling);
+    ref.onDispose(stopPolling);
 
     if (kept.board == null) unawaited(_showStored(_generation));
     Future.microtask(refresh);

@@ -146,14 +146,16 @@ void main() {
       expect(_path(c), Routes.home);
     });
 
-    _test('has no gear in the adult register', (tester) async {
+    _test('the family display gear asks who is there', (tester) async {
       final c = await _pump(
         tester,
         deviceClass: DeviceClass.shared,
         register: UiRegister.adult,
       );
-      expect(_gear, findsNothing);
-      await _go(tester, c, Routes.settings);
+      await tester.tap(_gear);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('who-are-you')), findsOneWidget);
+      expect(c.read(actingProfileProvider), isNull);
       expect(_path(c), Routes.home);
     });
 
@@ -176,13 +178,13 @@ void main() {
       }
     });
 
-    _test('gets the gear once someone is picked', (tester) async {
+    _test('keeps the gear once someone is picked', (tester) async {
       final c = await _pump(
         tester,
         deviceClass: DeviceClass.shared,
         register: UiRegister.adult,
       );
-      expect(_gear, findsNothing);
+      expect(_gear, findsOneWidget);
       c.read(actingProfileProvider.notifier).select(guardianId);
       await tester.pumpAndSettle();
       expect(_gear, findsOneWidget);
@@ -390,7 +392,7 @@ void main() {
       c.read(actingProfileProvider.notifier).clear();
       await tester.pumpAndSettle();
       expect(_path(c), Routes.home);
-      expect(_gear, findsNothing);
+      expect(_gear, findsOneWidget);
     });
 
     _test('a child on their page is taken home', (tester) async {

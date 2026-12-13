@@ -3269,10 +3269,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get todayStartInvitePartner => 'Invita a tu pareja';
 
   @override
-  String get todayStartConnectTablet => 'Conecta la tableta familiar';
+  String get todayStartConnectTablet => 'Conecta la tableta de los niños';
 
   @override
-  String get todayStartWallDisplay => 'Configura la pantalla de pared';
+  String get todayStartWallDisplay => 'Configura la pantalla familiar';
 
   @override
   String get todayStartSetPin => 'Establece tu PIN';
@@ -3839,8 +3839,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los recordatorios solo están disponibles en el dispositivo personal de cada persona.';
 
   @override
-  String get pairFrontDoorAction =>
-      'Conectar una tableta familiar o pantalla de pared';
+  String get pairFrontDoorAction => 'Conecta una tableta compartida';
 
   @override
   String get pairTitle => 'Conectar este dispositivo';
@@ -3902,7 +3901,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pairKindKid => 'Tableta infantil';
 
   @override
-  String get pairKindFamily => 'Tableta compartida';
+  String get pairKindFamily => 'Tableta familiar (también para la pared)';
 
   @override
   String get pairKindChild => 'Teléfono de un niño o niña';
@@ -3920,7 +3919,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pairDefaultKid => 'Tableta infantil';
 
   @override
-  String get pairDefaultFamily => 'Tableta';
+  String get pairDefaultFamily => 'Tableta familiar';
 
   @override
   String pairDefaultChild(String name) {

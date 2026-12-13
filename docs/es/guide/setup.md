@@ -97,17 +97,17 @@ Una cuenta pertenece a **una sola** familia. Si abres una invitación cuando ya 
 
 Una madre o un padre aprueba el nuevo dispositivo desde su móvil:
 
-1. En el nuevo dispositivo, toca **Conectar una tableta familiar o pantalla de pared**. Aparecen un QR y un código.
+1. En el nuevo dispositivo, toca **Conecta una tableta compartida**. Aparecen un QR y un código.
 2. En tu móvil, abre **Ajustes → Dispositivos → Conectar un dispositivo**. También puedes empezar desde **Primeros pasos**.
 3. Escanea el QR o escribe el código y toca **Siguiente**. Las letras pasan a mayúsculas y el guion se inserta automáticamente.
-4. Elige pantalla de pared, tableta infantil, tableta compartida o teléfono de un niño. Para este último, elige al niño. Pon un nombre y conecta.
+4. Elige **Tableta familiar (también para la pared)**, **Tableta infantil** o **Teléfono de un niño**. Para este último, elige al niño. Pon un nombre y conecta.
 5. La primera vez defines el **PIN de los padres** para acciones protegidas en dispositivos compartidos ([¿Quién eres?](/es/guide/who-are-you)).
 
 <Shot name="pair-device" alt="El QR y el código del nuevo dispositivo" />
 
 <Shot name="pair-approve" alt="La aprobación del dispositivo en el móvil de una madre o un padre" />
 
-El QR contiene el servidor: también puedes abrirlo con la cámara del móvil para llegar a la confirmación. El código dura **10 minutos** y se usa **una sola vez**. Si falla, empieza de nuevo en el dispositivo nuevo. La pantalla de pared muestra después una breve [lista de preparación](/es/guide/wall).
+El QR contiene el servidor: también puedes abrirlo con la cámara del móvil para llegar a la confirmación. El código dura **10 minutos** y se usa **una sola vez**. Si falla, empieza de nuevo en el dispositivo nuevo. La tableta familiar abre **Hoy**. Elige **Calendario** para ver la semana (consulta [la pantalla de cocina](/es/guide/wall)).
 
 ::: tip Versiones antiguas
 **Ajustes → Avanzados → Dispositivos → Crear un código para un dispositivo antiguo** mantiene la conexión con una versión anterior. Esta opción seguirá disponible mientras la necesiten versiones anteriores compatibles.

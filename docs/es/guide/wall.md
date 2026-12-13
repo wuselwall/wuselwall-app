@@ -43,16 +43,16 @@ En la **tableta para todos**, los niños de 12 años o más tienen las mismas pe
 
 Dos ajustes en [Ajustes → Familia](/es/settings/household#the-areas) deciden lo que los niños ven de la lista de la compra y del calendario:
 
-- **Compra para los niños**: desactivado en una familia nueva; las familias que ya usaban WuselWall lo conservan activado. Activado, los niños añaden y marcan productos; las tarjetas permiten participar sin saber escribir. Desactivado, los niños no tienen lista de la compra en ninguna parte. En la tableta para todos falta entonces la pestaña **Compra** mientras no haya nadie elegido o haya un niño elegido. En la pantalla de pared, la lista de la compra del pie solo se abre cuando un adulto ha tocado su nombre; hasta entonces dice: «La lista de la compra es para los mayores. Toca tu nombre.» Un adulto que toca su nombre lo recupera todo.
-- **Calendario para los niños**: activado desde el principio. Los niños ven entonces sus propias citas de hoy y de los tres días siguientes. Desactivado, solo ven hoy: los botones de día desaparecen, y la tableta para todos no tiene pestaña **Calendario** mientras no haya nadie elegido o haya un niño elegido. El panel semanal de la pared se queda siempre. En un servidor más antiguo, el calendario para los niños está simplemente siempre activado.
+- **Compra para los niños**: desactivado en una familia nueva; las familias que ya usaban WuselWall lo conservan activado. Activado, los niños añaden y marcan productos; las tarjetas permiten participar sin saber escribir. Desactivado, los niños no tienen lista de la compra en ninguna parte. En el panel semanal, si la opción está desactivada, un adulto debe tocar su nombre para abrir la lista de la compra.
+- **Calendario para los niños**: activado desde el principio. Si la opción está desactivada, los niños solo ven hoy en su propia vista. La pantalla compartida sigue mostrando las citas marcadas para la pared.
 
-Los dos ajustes valen también en la tableta para todos mientras nadie haya tocado su nombre, porque puede haber un niño delante. Los nombres son un acuerdo, no una cerradura: si un niño toca el nombre de un padre, ve la vista de ese padre. Lo que de verdad importa sigue pidiendo el PIN (ver [¿Quién eres?](/es/guide/who-are-you)).
+Los nombres son un acuerdo, no una cerradura: si un niño toca el nombre de un padre, ve la vista de ese padre. Lo que de verdad importa sigue pidiendo el PIN (ver [¿Quién eres?](/es/guide/who-are-you)).
 
 <Shot name="kid-shopping" alt="La compra en la vista infantil" wide />
 
 ## La pantalla de cocina {#wall-display-in-the-kitchen}
 
-El **panel semanal** se lee a distancia, con letra grande y sin necesidad de teclado.
+La tableta familiar muestra **Hoy** con las citas marcadas para la pared, dónde está cada persona y la comida, o toda la semana en **Calendario**. Recuerda tu elección. Una pantalla de pared ya conectada empieza en Calendario. Toca tu nombre para abrir tu vista. Usa la puerta para volver a la pantalla compartida, que también vuelve tras un minuto sin interacción.
 
 <Shot name="wall-board" alt="Los siete días del panel semanal" wide />
 
@@ -69,7 +69,7 @@ Arriba aparecen hora, fecha, número de semana y próxima cita del día con cuen
 
 La letra sigue el tamaño configurado en el dispositivo. Los resúmenes se abrevian sin encogerla y los detalles siguen completos. Si no caben tres partes del día, una fila resume las citas. Se mantienen visibles los siete días y todas las zonas.
 
-Toca la cabecera de día para su detalle, el nombre de un niño menor de 12 años para su [vista sencilla](#simple-view) a pantalla completa (**Volver a la semana**, arriba a la izquierda, devuelve al panel, y tras un minuto sin tocar la pared vuelve sola), el nombre de un niño de 12 años o más para su horario (con el material de mañana; quien esté elegido puede [anotar o quitar algo para llevar](/es/school/#one-off)), el de un adulto para su semana o las comidas para el menú. La fila compacta completa es un botón: abre la vista sencilla en un niño menor de 12 años, el horario semanal en un niño mayor y la semana de un adulto. Con teclado, **Tab** mueve el foco visible; **Intro** o **Espacio** abre. Si antes un adulto ha elegido su nombre en la pared, el nombre de un niño menor de 12 años abre también su horario.
+Toca la cabecera de día para su detalle, el nombre de un niño menor de 12 años para su [vista sencilla](#simple-view) a pantalla completa (**Atrás**, arriba a la izquierda, devuelve al panel, y tras un minuto sin tocar la pared vuelve sola), el nombre de un niño de 12 años o más para su horario (con el material de mañana; quien esté elegido puede [anotar o quitar algo para llevar](/es/school/#one-off)), el de un adulto para su semana o las comidas para el menú. La fila compacta completa es un botón: abre la vista sencilla en un niño menor de 12 años, el horario semanal en un niño mayor y la semana de un adulto. Con teclado, **Tab** mueve el foco visible; **Intro** o **Espacio** abre. Si antes un adulto ha elegido su nombre en la pared, el nombre de un niño menor de 12 años abre también su horario.
 
 El detalle vuelve a la semana tras un minuto. Los textos largos continúan en otra línea y los eventos pasados o clases canceladas siguen legibles sobre un fondo atenuado. El horario marca suplencias, cancelaciones y material para mañana.
 
@@ -77,7 +77,7 @@ El detalle vuelve a la semana tras un minuto. Los textos largos continúan en ot
 
 <Shot name="wall-child-week" alt="El horario semanal de un niño mayor en la pared" wide />
 
-<Shot name="wall-child" alt="La vista sencilla de un niño menor de 12 años en la pantalla de pared, con Volver a la semana arriba a la izquierda" wide />
+<Shot name="wall-child" alt="La vista sencilla de un niño menor de 12 años en la pantalla de pared, con Atrás arriba a la izquierda" wide />
 
 ### Compra {#shopping-list}
 
@@ -95,12 +95,10 @@ Los niños menores de 12 años tienen en todas partes una página sencilla sin p
 
 ## Conectar y preparar {#connecting}
 
-Si la app es nueva en el equipo, primero pide el servidor. No hace falta escribir la dirección: escanea el QR que tu móvil muestra en **Ajustes → Avanzados → Servidor**. Después, en el nuevo equipo, elige **Conectar una tableta familiar o pantalla de pared**. En el móvil abre **Ajustes → Dispositivos → Conectar un dispositivo**, escanea el QR, elige pantalla de pared y nómbrala. Consulta el [proceso completo](/es/guide/setup#_4-connecting-a-family-tablet-or-wall-display).
+Si la app es nueva en el equipo, primero pide el servidor. No hace falta escribir la dirección: escanea el QR que tu móvil muestra en **Ajustes → Avanzados → Servidor**. Después, en el nuevo equipo, elige **Conecta una tableta compartida**. En el móvil abre **Ajustes → Dispositivos → Conectar un dispositivo**, escanea el QR, elige **Tableta familiar (también para la pared)** y nómbrala. Consulta el [proceso completo](/es/guide/setup#_4-connecting-a-family-tablet-or-wall-display).
 
 La lista inicial recuerda:
 
 1. mantener abierta la app mediante **Acceso guiado** en iPhone/iPad (Accesibilidad) o fijación de aplicaciones en Android (Seguridad);
 2. poner el bloqueo automático al máximo o en nunca;
 3. dejarla conectada a la corriente para recuperarse de un corte.
-
-Termina para ocultar la lista.

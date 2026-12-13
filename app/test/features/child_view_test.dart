@@ -336,9 +336,9 @@ void main() {
       },
     );
 
-    test('nobody and an adult leave the device register alone', () async {
+    test('a family tablet shows the display until an adult visits', () async {
       final nobody = await _container();
-      expect(nobody.read(uiRegisterProvider), UiRegister.adult);
+      expect(nobody.read(uiRegisterProvider), UiRegister.kiosk);
       final adult = await _container(acting: _papa);
       expect(adult.read(uiRegisterProvider), UiRegister.adult);
     });

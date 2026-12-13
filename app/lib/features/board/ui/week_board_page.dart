@@ -16,7 +16,9 @@ import 'package:wuselwall/features/board/ui/week_board_view.dart';
 /// awake. Before the first board it waits calmly; if the first fetch fails it says so and
 /// offers a retry.
 class WeekBoardPage extends ConsumerWidget {
-  const WeekBoardPage({super.key});
+  const WeekBoardPage({this.showSettings = true, super.key});
+
+  final bool showSettings;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) =>
@@ -43,6 +45,7 @@ class WeekBoardPage extends ConsumerWidget {
         child: KioskCanvas(
           child: WeekBoardView(
             snapshot: snapshot,
+            showSettings: showSettings,
             week: nextWeek?.value,
             placeholder: switch (nextWeek) {
               null || AsyncData() => null,

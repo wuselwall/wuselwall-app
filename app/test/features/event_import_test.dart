@@ -373,6 +373,10 @@ void main() {
         ],
         calendar: cal,
       );
+      if (on?.deviceClass == DeviceClass.shared) {
+        await t.tap(find.byKey(const ValueKey('avatar-$guardianId')));
+        await t.pumpAndSettle();
+      }
       await openTab(t, 'Kalender');
       unawaited(
         container.read(routerProvider).push(Routes.eventImport, extra: bytes),

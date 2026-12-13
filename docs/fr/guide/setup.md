@@ -98,17 +98,17 @@ Un compte n’appartient qu’à **une seule** famille. Si vous ouvrez une invit
 
 Un parent approuve le nouvel appareil sur son téléphone :
 
-1. Sur le nouvel appareil, touchez **Connecter une tablette familiale ou un écran mural**. Un code QR et un code s’affichent.
+1. Sur le nouvel appareil, touchez **Connecter une tablette partagée**. Un code QR et un code s’affichent.
 2. Sur votre téléphone : **Paramètres → Appareils → Connecter un appareil**. La carte **Premiers pas** donne aussi accès à cette étape.
 3. Scannez le code QR ou saisissez le code, puis touchez **Suivant**. Les lettres passent automatiquement en majuscules et le tiret est ajouté.
-4. Choisissez **Écran mural**, **Tablette des enfants**, **Tablette partagée** ou **Téléphone d’un enfant**. Pour ce dernier, choisissez l’enfant. Nommez l’appareil et connectez-le.
+4. Choisissez **Tablette familiale (aussi pour le mur)**, **Tablette des enfants** ou **Téléphone d’un enfant**. Pour ce dernier, choisissez l’enfant. Nommez l’appareil et connectez-le.
 5. La première fois, définissez le **PIN parental**, utilisé pour les actions protégées sur les appareils partagés ([Qui êtes-vous ?](/fr/guide/who-are-you)).
 
 <Shot name="pair-device" alt="Le code QR et le code du nouvel appareil" />
 
 <Shot name="pair-approve" alt="L’approbation du nouvel appareil sur le téléphone d’un parent" />
 
-Le code QR contient aussi le serveur : la caméra de votre téléphone peut donc ouvrir directement la confirmation dans l’app. Le code dure **10 minutes** et ne sert **qu’une fois**. En cas d’échec, recommencez sur le nouvel appareil. L’écran mural présente ensuite une courte [liste de préparation](/fr/guide/wall).
+Le code QR contient aussi le serveur : la caméra de votre téléphone peut donc ouvrir directement la confirmation dans l’app. Le code dure **10 minutes** et ne sert **qu’une fois**. En cas d’échec, recommencez sur le nouvel appareil. La tablette familiale ouvre **Aujourd’hui**. Pour afficher la semaine, choisissez **Calendrier** (voir [l’écran de cuisine](/fr/guide/wall)).
 
 ::: tip Appareils plus anciens
 Dans **Paramètres → Avancés → Appareils**, **Créer un code pour un ancien appareil** permet encore de connecter une ancienne version. Cette option reste disponible tant que des versions plus anciennes encore prises en charge en ont besoin.

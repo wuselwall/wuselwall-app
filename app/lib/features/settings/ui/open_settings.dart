@@ -9,13 +9,12 @@ import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/identity/ui/member_circle.dart';
 
-/// What the settings gear does. On the kitchen wall with nobody selected it first asks who
+/// What the settings gear does. On the family display with nobody selected it first asks who
 /// is asking, makes that person the acting one and then opens settings; Cancel opens
 /// nothing. Everywhere else it opens settings (the router decides what that person may
 /// see, see `settingsAccessProvider`).
 Future<void> openSettings(BuildContext context, WidgetRef ref) async {
-  final device = ref.read(deviceProvider).value;
-  if (device?.deviceClass == DeviceClass.kiosk &&
+  if (ref.read(familyDisplayProvider) &&
       ref.read(actingProfileProvider) == null) {
     final picked = await showDialog<String>(
       context: context,

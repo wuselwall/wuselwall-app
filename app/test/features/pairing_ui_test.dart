@@ -213,7 +213,7 @@ void main() {
     );
 
     testWidgets(
-      'a wall display opens preselected, named by its kind, with no child picker',
+      'old wall links preselect the family tablet without offering a second layout',
       (t) async {
         final pairing = FakePairingRepository();
         final container = await pumpDevicePair(
@@ -231,13 +231,17 @@ void main() {
               .widget<TextField>(find.byKey(const ValueKey('pair-name')))
               .controller!
               .text,
-          'Wanddisplay',
+          'Familien-Tablet',
         );
         expect(find.byKey(const ValueKey('pair-child')), findsNothing);
+        expect(
+          find.byKey(const ValueKey('pair-kind-wall_display')),
+          findsNothing,
+        );
 
         await t.tap(find.text('Verbinden'));
         await t.pumpAndSettle();
-        expect(pairing.approvals.single.kind, PairingKind.wallDisplay);
+        expect(pairing.approvals.single.kind, PairingKind.familyTablet);
         expect(pairing.approvals.single.childProfileId, isNull);
 
         await unmountApp(t, container);

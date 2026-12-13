@@ -587,9 +587,9 @@ void main() {
     ) async {
       await _pump(t, register: UiRegister.adult, shopping: false);
 
-      // Nobody has chosen: a child may be standing there.
-      expect(_destinations(t), contains(_en.calendarTitle));
-      expect(_destinations(t), isNot(contains(_en.shoppingNavLabel)));
+      // Between visits the tablet shows the family display.
+      expect(find.byType(NavigationRail), findsNothing);
+      expect(find.text(_en.calendarTitle), findsOneWidget);
 
       await _choose(t, guardianId);
 
@@ -599,7 +599,7 @@ void main() {
 
     _test('shows the simple view to a child of eight', (t) async {
       await _pump(t, register: UiRegister.adult);
-      expect(find.byType(NavigationRail), findsOneWidget);
+      expect(find.byType(NavigationRail), findsNothing);
 
       await _choose(t, _anna);
 
@@ -695,7 +695,7 @@ void main() {
       expect(find.byType(WeekBoardPage), findsNothing);
       expect(find.byKey(const ValueKey('kid-simple-week')), findsOneWidget);
       // It is the wall's simple view: the wall itself is still a wall.
-      expect(find.text(_en.boardBackToWeek), findsOneWidget);
+      expect(find.text(_en.kidSimpleBack), findsOneWidget);
 
       await _tapKey(t, 'kid-simple-week');
 

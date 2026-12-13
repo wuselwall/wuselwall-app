@@ -194,6 +194,7 @@ class WithActingProfileBar extends ConsumerWidget {
   const WithActingProfileBar({
     required this.child,
     this.show = true,
+    this.overlayVisible = true,
     super.key,
   });
 
@@ -201,6 +202,9 @@ class WithActingProfileBar extends ConsumerWidget {
 
   /// False where a page leaves the bar out for a while.
   final bool show;
+
+  /// A dialog can provide its own picker while the home stays mounted beneath it.
+  final bool overlayVisible;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -220,11 +224,14 @@ class WithActingProfileBar extends ConsumerWidget {
             child: child,
           ),
         ),
-        const Positioned(
+        Positioned(
           left: 0,
           right: 0,
           bottom: 0,
-          child: ActingProfileBar(),
+          child: Offstage(
+            offstage: !overlayVisible,
+            child: const ActingProfileBar(),
+          ),
         ),
       ],
     );
@@ -429,13 +436,13 @@ class _Avatar extends StatelessWidget {
   }
 }
 
-/// Reverts a kiosk to "nobody" after [timeout] without any touch (specs/08: 60 s).
-/// Wrap the kiosk's home screen in it.
+/// Ends a family-display visit after [timeout] without interaction.
 class IdleReverter extends ConsumerStatefulWidget {
   const IdleReverter({
     required this.child,
     this.timeout = const Duration(seconds: 60),
     this.onIdle,
+    this.onVisitExpired,
     super.key,
   });
 
@@ -445,6 +452,7 @@ class IdleReverter extends ConsumerStatefulWidget {
   /// Also called after the revert: state the screen resets itself, such as the board's
   /// "Alle Termine" switch.
   final VoidCallback? onIdle;
+  final VoidCallback? onVisitExpired;
 
   @override
   ConsumerState<IdleReverter> createState() => _IdleReverterState();
@@ -459,8 +467,12 @@ class _IdleReverterState extends ConsumerState<IdleReverter> {
       if (!mounted) return;
       // Nobody acts any more, so nobody is verified either: the server forgets the
       // PIN window with the client (specs/08, step-up on the wall).
-      guardianStepDown(ref);
-      ref.read(actingProfileProvider.notifier).clear();
+      final acting = ref.read(actingProfileProvider);
+      if (acting != null) {
+        guardianStepDown(ref);
+        ref.read(actingProfileProvider.notifier).clear();
+        widget.onVisitExpired?.call();
+      }
       widget.onIdle?.call();
     });
   }
@@ -481,6 +493,14 @@ class _IdleReverterState extends ConsumerState<IdleReverter> {
   Widget build(BuildContext context) => Listener(
     behavior: HitTestBehavior.translucent,
     onPointerDown: (_) => _touch(),
-    child: widget.child,
+    onPointerSignal: (_) => _touch(),
+    child: Focus(
+      canRequestFocus: false,
+      onKeyEvent: (_, _) {
+        _touch();
+        return KeyEventResult.ignored;
+      },
+      child: widget.child,
+    ),
   );
 }

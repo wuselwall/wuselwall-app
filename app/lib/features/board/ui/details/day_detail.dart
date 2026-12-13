@@ -21,12 +21,14 @@ class DayDetailBody extends ConsumerWidget {
     required this.board,
     required this.dayIndex,
     required this.host,
+    this.summary = false,
     super.key,
   });
 
   final WeekBoard board;
   final int dayIndex;
   final BuildContext host;
+  final bool summary;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -35,6 +37,43 @@ class DayDetailBody extends ConsumerWidget {
     final day = board.days[dayIndex];
     final isToday = isSameDay(day.date, board.today);
     final holiday = day.holiday;
+    final appointments = _Appointments(
+      board: board,
+      events: summary ? day.keyEvents : day.events,
+      isToday: isToday,
+      nowMinutes: nowMinutes,
+    );
+    final whoAndMeal = _WhoAndMeal(
+      board: board,
+      dayIndex: dayIndex,
+      host: host,
+      summary: summary,
+    );
+    if (summary) {
+      return LayoutBuilder(
+        builder: (context, box) => ListView(
+          padding: const EdgeInsets.all(Tokens.space6),
+          children: [
+            if (holiday != null)
+              DetailHeading(context.l10n.boardHolidayLabel(holiday.name)),
+            if (box.maxWidth >= 720)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(flex: 3, child: appointments),
+                  const SizedBox(width: Tokens.space8),
+                  Expanded(flex: 2, child: whoAndMeal),
+                ],
+              )
+            else ...[
+              appointments,
+              const SizedBox(height: Tokens.space6),
+              whoAndMeal,
+            ],
+          ],
+        ),
+      );
+    }
     return Padding(
       padding: const EdgeInsets.all(Tokens.space6),
       child: Column(
@@ -54,27 +93,14 @@ class DayDetailBody extends ConsumerWidget {
                 Expanded(
                   flex: 3,
                   child: BoardScrollFade(
-                    child: SingleChildScrollView(
-                      child: _Appointments(
-                        board: board,
-                        dayIndex: dayIndex,
-                        isToday: isToday,
-                        nowMinutes: nowMinutes,
-                      ),
-                    ),
+                    child: SingleChildScrollView(child: appointments),
                   ),
                 ),
                 const SizedBox(width: Tokens.space8),
                 Expanded(
                   flex: 2,
                   child: BoardScrollFade(
-                    child: SingleChildScrollView(
-                      child: _WhoAndMeal(
-                        board: board,
-                        dayIndex: dayIndex,
-                        host: host,
-                      ),
-                    ),
+                    child: SingleChildScrollView(child: whoAndMeal),
                   ),
                 ),
               ],
@@ -89,20 +115,19 @@ class DayDetailBody extends ConsumerWidget {
 class _Appointments extends StatelessWidget {
   const _Appointments({
     required this.board,
-    required this.dayIndex,
+    required this.events,
     required this.isToday,
     required this.nowMinutes,
   });
 
   final WeekBoard board;
-  final int dayIndex;
+  final List<BoardEvent> events;
   final bool isToday;
   final int nowMinutes;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final events = board.days[dayIndex].events;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -224,21 +249,30 @@ class _WhoAndMeal extends StatelessWidget {
     required this.board,
     required this.dayIndex,
     required this.host,
+    required this.summary,
   });
 
   final WeekBoard board;
   final int dayIndex;
   final BuildContext host;
+  final bool summary;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Column(
+    final day = board.days[dayIndex];
+    final shownMembers = [
+      for (final member in board.members)
+        if (!summary ||
+            board.presenceOn(member.id, dayIndex).isNotEmpty ||
+            board.usualOn(member.id, dayIndex).isNotEmpty ||
+            day.busyUntil.containsKey(member.id) ||
+            day.school[member.id]?.hasSchool == true)
+          member,
+    ];
+    final meal = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        DetailHeading(l10n.boardZoneWhere),
-        for (final m in board.members) _memberBlock(context, m),
-        const SizedBox(height: Tokens.space4),
         DetailHeading(l10n.boardZoneMeal),
         Container(
           padding: const EdgeInsets.all(Tokens.space4),
@@ -250,13 +284,23 @@ class _WhoAndMeal extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: Tokens.space3,
             children: [
-              for (final meal in board.days[dayIndex].meals)
-                MealFacts(board: board, meal: meal),
-              if (board.days[dayIndex].meals.isEmpty)
-                MealFacts(board: board, meal: null),
+              for (final meal in day.meals) MealFacts(board: board, meal: meal),
+              if (day.meals.isEmpty) MealFacts(board: board, meal: null),
             ],
           ),
         ),
+        if (summary) const SizedBox(height: Tokens.space4),
+      ],
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (summary && day.meals.isNotEmpty) meal,
+        if (shownMembers.isNotEmpty) ...[
+          DetailHeading(l10n.boardZoneWhere),
+          for (final member in shownMembers) _memberBlock(context, member),
+        ],
+        if (!summary) ...[const SizedBox(height: Tokens.space4), meal],
       ],
     );
   }
@@ -312,7 +356,7 @@ class _WhoAndMeal extends StatelessWidget {
             _SchoolLine(
               school: school,
               onTap: () {
-                Navigator.of(context).pop();
+                if (!summary) Navigator.of(context).pop();
                 unawaited(openSchoolDay(host, board, m.id, dayIndex));
               },
             ),

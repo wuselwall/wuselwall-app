@@ -43,10 +43,10 @@ Auf dem **Tablet für alle** haben Kinder ab 12 dieselben Reiter wie die Erwachs
 
 Zwei Schalter unter [Einstellungen → Familie](/settings/household#the-areas) bestimmen, was Kinder von Einkaufsliste und Kalender sehen:
 
-- **Einkaufen für Kinder**: In einer neuen Familie ist er aus; Familien, die WuselWall schon nutzten, behalten ihn an. Ist er an, fügen Kinder wie alle anderen Artikel hinzu und haken sie ab – auch bevor sie schreiben können, denn die Kacheln brauchen keine Tastatur. Ist er aus, haben Kinder nirgends eine Einkaufsliste. Auf dem Tablet für alle fehlt dann der Reiter **Einkaufen**, solange niemand oder ein Kind ausgewählt ist. An der Wandanzeige öffnet sich die Einkaufsliste in der Fußzeile erst, wenn ein Erwachsener auf seinen Namen getippt hat; bis dahin steht dort: „Die Einkaufsliste ist für die Großen. Tipp auf deinen Namen.“ Tippt ein Erwachsener auf seinen Namen, hat er wieder alles.
-- **Kalender für Kinder**: Er ist von Anfang an an. Dann sehen Kinder ihre eigenen Termine für heute und die nächsten drei Tage. Ist er aus, sehen sie nur heute: Die Tagesknöpfe verschwinden, und das Tablet für alle hat keinen Reiter **Kalender**, solange niemand oder ein Kind ausgewählt ist. Die Wochenübersicht der Wand bleibt in jedem Fall. Auf einem älteren Server ist der Kalender für Kinder einfach immer an.
+- **Einkaufen für Kinder**: In einer neuen Familie ist er aus; Familien, die WuselWall schon nutzten, behalten ihn an. Ist er an, fügen Kinder wie alle anderen Artikel hinzu und haken sie ab – auch bevor sie schreiben können, denn die Kacheln brauchen keine Tastatur. Ist er aus, haben Kinder nirgends eine Einkaufsliste. In der Wochenübersicht öffnet sich die Einkaufsliste bei ausgeschaltetem Schalter erst, wenn ein Erwachsener auf seinen Namen getippt hat.
+- **Kalender für Kinder**: Er ist von Anfang an an. Ohne diesen Schalter sehen Kinder in ihrer Ansicht nur heute. Die gemeinsame Anzeige zeigt weiterhin Termine für die Wand.
 
-Beide Schalter gelten auch auf dem Tablet für alle, solange noch niemand auf seinen Namen getippt hat, denn dort kann ein Kind stehen. Die Namen sind eine Verabredung, kein Schloss: Tippt ein Kind auf den Namen eines Elternteils, sieht es die Ansicht dieses Elternteils. Was wirklich zählt, verlangt weiter die PIN (siehe [Wer bist du?](/guide/who-are-you)).
+Die Namen sind eine Verabredung, kein Schloss: Tippt ein Kind auf den Namen eines Elternteils, sieht es die Ansicht dieses Elternteils. Was wirklich zählt, verlangt weiter die PIN (siehe [Wer bist du?](/guide/who-are-you)).
 
 <Shot name="kid-shopping" alt="Kinder-Ansicht der Einkaufsliste" wide />
 
@@ -54,7 +54,7 @@ Kinder können keine Geräte oder Mitglieder verwalten und keine Einkaufslisten 
 
 ## Wandanzeige in der Küche
 
-Die Wandanzeige ist für den Blick aus zweieinhalb Metern gemacht: große Schrift, klare Flächen – und **keine Eingabe nötig**, denn an der Wand tippt niemand. Ihr Startbildschirm ist die **Wochenübersicht**: die ganze Woche auf einen Blick.
+Das Familien-Tablet zeigt **Heute** mit Terminen für die Wand, Anwesenheit und Essen oder unter **Kalender** die ganze Woche. Es merkt sich deine Wahl. Ein bereits verbundenes Wanddisplay startet mit dem Kalender. Tippe auf deinen Namen, um deine Ansicht zu öffnen. Über die Tür oder nach einer Minute ohne Eingabe erscheint wieder die gemeinsame Anzeige.
 
 <Shot name="wall-board" alt="Wochenübersicht auf der Wandanzeige: sieben Tage nebeneinander" wide />
 
@@ -84,7 +84,7 @@ In kompakten Zeilen ist die **ganze Mitgliederzeile** eine einzige große Schalt
 Ein Tipp zeigt mehr, und nach einer Minute geht die Anzeige von selbst zurück zur Woche:
 
 - auf die **Tagesüberschrift**: der ganze Tag
-- auf den **Namen eines Kindes unter 12**: die [einfache Ansicht](#simple-view) des Kindes, bildschirmfüllend. Oben links führt **Zurück zur Woche** wieder zur Wochenübersicht, und nach einer Minute ohne Berührung kehrt die Wand von selbst dorthin zurück. Hat vorher ein Erwachsener an der Wand seinen Namen gewählt, öffnet der Tipp stattdessen den Stundenplan des Kindes, wie bei einem älteren Kind.
+- auf den **Namen eines Kindes unter 12**: die [einfache Ansicht](#simple-view) des Kindes, bildschirmfüllend. Oben links führt **Zurück** wieder zur Wochenübersicht, und nach einer Minute ohne Berührung kehrt die Wand von selbst dorthin zurück. Hat vorher ein Erwachsener an der Wand seinen Namen gewählt, öffnet der Tipp stattdessen den Stundenplan des Kindes, wie bei einem älteren Kind.
 - auf den **Namen eines Kindes ab 12**: der Stundenplan der Woche. Entfall ist durchgestrichen, Vertretungen sind markiert, und „Morgen einpacken“ steht dabei. Wer ausgewählt ist, kann dort auch [etwas Einmaliges zum Mitbringen](/school/#one-off) notieren oder entfernen.
 - auf eine **Schulzeit in einer kompakten Zeile**: bei einem Kind ab 12 der Wochenstundenplan; den einzelnen Schultag erreicht ihr über die Tagesüberschrift
 - auf den **Namen eines Erwachsenen**: seine Woche
@@ -96,7 +96,7 @@ In den Details steht alles vollständig, auch bei großer Schrift: lange Namen, 
 
 <Shot name="wall-child-week" alt="Wandanzeige: Stundenplan eines älteren Kindes für die Woche" wide />
 
-<Shot name="wall-child" alt="Wandanzeige: die einfache Ansicht eines Kindes unter 12, oben links Zurück zur Woche" wide />
+<Shot name="wall-child" alt="Wandanzeige: die einfache Ansicht eines Kindes unter 12, oben links Zurück" wide />
 
 ### Einkaufsliste
 
@@ -121,12 +121,10 @@ Kinder unter 12 haben überall eine einfache Seite ohne Reiter. Die Reiter **Mei
 
 ## Verbinden
 
-Ist die App auf dem Gerät neu, fragt sie zuerst nach dem Server. Tippen musst du die Adresse nicht: Scanne den QR-Code, den dein Handy unter **Einstellungen → Erweitert → Server** zeigt. Danach verbindest du die Wandanzeige ohne Tippen von Code: Auf dem Gerät tippst du auf **Familien-Tablet oder Wanddisplay verbinden**. Auf deinem Handy wählst du unter **Einstellungen → Geräte → Gerät verbinden** die Art **Wanddisplay**, scannst den QR-Code und gibst dem Gerät einen Namen. Den ganzen Ablauf zeigt [Anmelden und verbinden](/guide/setup#_4-familien-tablet-oder-wanddisplay-verbinden).
+Ist die App auf dem Gerät neu, fragt sie zuerst nach dem Server. Tippen musst du die Adresse nicht: Scanne den QR-Code, den dein Handy unter **Einstellungen → Erweitert → Server** zeigt. Danach verbindest du die Wandanzeige ohne Tippen von Code: Auf dem Gerät tippst du auf **Gemeinsames Tablet verbinden**. Auf deinem Handy wählst du unter **Einstellungen → Geräte → Gerät verbinden** die Art **Familien-Tablet (auch für die Wand)**, scannst den QR-Code und gibst dem Gerät einen Namen. Den ganzen Ablauf zeigt [Anmelden und verbinden](/guide/setup#_4-familien-tablet-oder-wanddisplay-verbinden).
 
-Beim ersten Start zeigt die Wandanzeige eine **Checkliste** mit drei Schritten, die du einmal auf dem Gerät durchgehst:
+Für den Einsatz an der Wand:
 
 1. **App festhalten**: Bei iPhone und iPad schaltest du unter **Bedienungshilfen** den **Geführten Zugriff** ein. Bei Android unter **Sicherheit** die **App-Anheftung**. So bleibt die Anzeige immer auf WuselWall.
 2. **Bildschirm anlassen**: Die automatische Sperre oder das Bildschirm-Timeout stellst du auf „nie“ bzw. das Maximum.
 3. **Am Strom lassen**: Dauerhaft ans Stromnetz, damit sie nach einem Stromausfall wieder bereit ist.
-
-Mit **Fertig** verschwindet die Checkliste.

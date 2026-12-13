@@ -3284,10 +3284,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get todayStartInvitePartner => 'Inviter ton ou ta partenaire';
 
   @override
-  String get todayStartConnectTablet => 'Connecter la tablette familiale';
+  String get todayStartConnectTablet => 'Connecter la tablette des enfants';
 
   @override
-  String get todayStartWallDisplay => 'Configurer l’écran mural';
+  String get todayStartWallDisplay => 'Configurer l’écran familial';
 
   @override
   String get todayStartSetPin => 'Définir ton code PIN';
@@ -3855,8 +3855,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les rappels sont disponibles uniquement sur l’appareil personnel d’un membre de la famille.';
 
   @override
-  String get pairFrontDoorAction =>
-      'Connecter une tablette familiale ou un écran mural';
+  String get pairFrontDoorAction => 'Connecter une tablette partagée';
 
   @override
   String get pairTitle => 'Connecter cet appareil';
@@ -3917,7 +3916,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pairKindKid => 'Tablette des enfants';
 
   @override
-  String get pairKindFamily => 'Tablette partagée';
+  String get pairKindFamily => 'Tablette familiale (aussi pour le mur)';
 
   @override
   String get pairKindChild => 'Téléphone d’un enfant';
@@ -3935,7 +3934,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pairDefaultKid => 'Tablette des enfants';
 
   @override
-  String get pairDefaultFamily => 'Tablette';
+  String get pairDefaultFamily => 'Tablette familiale';
 
   @override
   String pairDefaultChild(String name) {

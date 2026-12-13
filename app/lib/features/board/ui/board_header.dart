@@ -20,12 +20,18 @@ import 'package:wuselwall/features/wusel/ui/board_wusel.dart';
 /// way to settings and, once the connection is lost, the time of the last good board.
 /// Ticks with the clock.
 class BoardHeader extends ConsumerWidget {
-  const BoardHeader({required this.frame, required this.snapshot, super.key});
+  const BoardHeader({
+    required this.frame,
+    required this.snapshot,
+    this.showSettings = true,
+    super.key,
+  });
 
   static const height = 72.0;
 
   final BoardFrame frame;
   final BoardSnapshot snapshot;
+  final bool showSettings;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -144,15 +150,16 @@ class BoardHeader extends ConsumerWidget {
                     child: _LastUpdated(snapshot: snapshot, now: now),
                   ),
                 ],
-                Center(
-                  child: HeaderIconButton(
-                    wall: true,
-                    tooltip: context.l10n.settingsTitle,
-                    icon: Icons.settings,
-                    // Nobody selected: asks who is asking first (specs/09).
-                    onPressed: () => unawaited(openSettings(context, ref)),
+                if (showSettings)
+                  Center(
+                    child: HeaderIconButton(
+                      wall: true,
+                      tooltip: context.l10n.settingsTitle,
+                      icon: Icons.settings,
+                      // Nobody selected: asks who is asking first (specs/09).
+                      onPressed: () => unawaited(openSettings(context, ref)),
+                    ),
                   ),
-                ),
               ],
             ),
           ),

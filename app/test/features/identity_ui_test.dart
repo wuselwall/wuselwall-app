@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/app/theme/ui_register.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/board/ui/week_board_page.dart';
@@ -68,12 +72,12 @@ void main() {
     expect(container.read(actingProfileProvider), kidId);
   });
 
-  testWidgets('the kiosk home shows the week board, not the avatars', (
+  testWidgets('the kiosk home shows Calendar and the profile picker', (
     t,
   ) async {
     final container = await pumpKiosk(t);
     expect(find.byType(WeekBoardPage), findsOneWidget);
-    expect(find.byKey(const ValueKey('avatar-$kidId')), findsNothing);
+    expect(find.byKey(const ValueKey('avatar-$kidId')), findsOneWidget);
     // No app bar with its actions: the board's header has the one gear.
     expect(find.byType(AppBar), findsNothing);
     expect(find.byIcon(Icons.settings), findsOneWidget);
@@ -208,6 +212,46 @@ void main() {
       expect(find.text('Das darf nur ein Elternteil.'), findsOneWidget);
     });
   });
+  testWidgets(
+    'a family tablet remembers Calendar and returns to it from a visit',
+    (t) async {
+      FlutterSecureStorage.setMockInitialValues({});
+      final identity = FakeIdentityRepository(
+        current: device(
+          deviceClass: DeviceClass.shared,
+          register: UiRegister.adult,
+        ),
+      );
+      Future<ProviderContainer> pumpTablet() => pumpApp(
+        t,
+        size: const Size(1024, 768),
+        overrides: baseOverrides(identity: identity),
+      );
+
+      final container = await pumpTablet();
+      expect(find.byType(WeekBoardPage), findsNothing);
+      await t.tap(find.text('Kalender'));
+      await t.pumpAndSettle();
+      expect(find.byType(WeekBoardPage), findsOneWidget);
+
+      await t.tap(find.byKey(const ValueKey('avatar-$guardianId')));
+      await t.pumpAndSettle();
+      expect(container.read(actingProfileProvider), guardianId);
+      expect(find.byType(WeekBoardPage), findsNothing);
+      unawaited(container.read(routerProvider).push<void>(Routes.settings));
+      await t.pumpAndSettle();
+
+      await t.pump(const Duration(seconds: 61));
+      await t.pumpAndSettle();
+      expect(container.read(actingProfileProvider), isNull);
+      expect(find.byType(WeekBoardPage), findsOneWidget);
+      await unmountApp(t, container);
+
+      final restarted = await pumpTablet();
+      expect(find.byType(WeekBoardPage), findsOneWidget);
+      await unmountApp(t, restarted);
+    },
+  );
 }
 
 class _StaticBoard extends BoardNotifier {

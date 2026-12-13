@@ -37,12 +37,14 @@ class WeekBoardView extends ConsumerWidget {
     required this.snapshot,
     this.week,
     this.placeholder,
+    this.showSettings = true,
     super.key,
   });
 
   final BoardSnapshot snapshot;
   final WeekBoard? week;
   final Widget? placeholder;
+  final bool showSettings;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -97,6 +99,7 @@ class WeekBoardView extends ConsumerWidget {
           BoardHeader(
             frame: week == null ? frame : frameOf(today),
             snapshot: snapshot,
+            showSettings: showSettings,
           ),
           if (snapshot.isStale) const BoardOfflineBanner(),
           if (placeholder case final placeholder?)

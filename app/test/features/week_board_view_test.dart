@@ -21,10 +21,10 @@ import 'package:wuselwall/features/board/ui/board_primitives.dart';
 import 'package:wuselwall/features/board/ui/board_zones.dart';
 import 'package:wuselwall/features/board/ui/week_board_page.dart';
 import 'package:wuselwall/features/board/ui/week_board_view.dart';
-import 'package:wuselwall/features/home/ui/register_home_page.dart';
-import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/meals/ui/board_meal_row.dart';
+
+import '../support/fakes.dart';
 
 // The reference household (specs/21) in test data only: nothing below is logic.
 // Week of Mon 12 Oct 2026; today is Wed 14 Oct, 14:05.
@@ -365,37 +365,23 @@ Future<void> _pumpBoard(
   await t.pump();
 }
 
-/// The kiosk home as the app shows it: the idle reverter wraps the board (register_home_page).
-Future<void> _pumpKiosk(WidgetTester t) async {
-  t.view.physicalSize = const Size(1280, 800);
-  t.view.devicePixelRatio = 1;
-  addTearDown(t.view.resetPhysicalSize);
-  addTearDown(t.view.resetDevicePixelRatio);
-
-  await t.pumpWidget(
-    ProviderScope(
-      overrides: [
-        boardProvider.overrideWith(() => _FixedBoard(_snapshot)),
-        nowProvider.overrideWithValue(DateTime(2026, 10, 14, 14, 5)),
-        nightProvider.overrideWith(() => _FixedNight(false)),
-        deviceKeyProvider.overrideWithValue((
-          deviceId: 'kiosk-1',
+/// The family display through the app's navigator and idle wrapper.
+Future<ProviderContainer> _pumpKiosk(WidgetTester t) => pumpApp(
+  t,
+  size: const Size(1280, 800),
+  overrides: [
+    ...baseOverrides(
+      identity: FakeIdentityRepository(
+        current: device(
           deviceClass: DeviceClass.kiosk,
-          profileId: null,
-        )),
-        deviceRegisterProvider.overrideWithValue(UiRegister.kiosk),
-      ],
-      child: MaterialApp(
-        theme: AppTheme.build(UiRegister.kiosk, Shade.light),
-        localizationsDelegates: localizationsDelegates,
-        supportedLocales: supportedLocales,
-        locale: const Locale('de'),
-        home: const RegisterHomePage(register: UiRegister.kiosk),
+          register: UiRegister.kiosk,
+        ),
       ),
+      now: DateTime(2026, 10, 14, 14, 5),
     ),
-  );
-  await t.pump();
-}
+    boardProvider.overrideWith(() => _FixedBoard(_snapshot)),
+  ],
+);
 
 void main() {
   setUpAll(() async {
@@ -1022,7 +1008,7 @@ void main() {
     testWidgets('the idle kiosk reverts "Alle Termine" to key appointments', (
       t,
     ) async {
-      await _pumpKiosk(t);
+      final container = await _pumpKiosk(t);
       await t.tap(find.text('Alle Termine'));
       await t.pump();
       expect(find.text('Heizungswartung'), findsOneWidget);
@@ -1037,6 +1023,7 @@ void main() {
             .read(boardAllEventsProvider),
         isFalse,
       );
+      await unmountApp(t, container);
     });
   });
 
