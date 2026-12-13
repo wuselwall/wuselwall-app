@@ -168,7 +168,7 @@ void main() {
       expect(_path(c), Routes.home);
     });
 
-    _test('offers the person picker in the adult register', (tester) async {
+    _test('the family display gear asks who is there', (tester) async {
       final c = await _pump(
         tester,
         deviceClass: DeviceClass.shared,
@@ -177,6 +177,7 @@ void main() {
       await tester.tap(_gear);
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('who-are-you')), findsOneWidget);
+      expect(c.read(actingProfileProvider), isNull);
       expect(_path(c), Routes.home);
     });
 
@@ -199,7 +200,9 @@ void main() {
       }
     });
 
-    _test('gets the gear once someone is picked', (tester) async {
+    _test('shows the gear once someone is picked on a children’s tablet', (
+      tester,
+    ) async {
       final c = await _pump(
         tester,
         deviceClass: DeviceClass.shared,

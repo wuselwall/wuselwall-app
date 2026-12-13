@@ -3282,10 +3282,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayStartInvitePartner => 'Invite your partner';
 
   @override
-  String get todayStartConnectTablet => 'Connect the family tablet';
+  String get todayStartConnectTablet => 'Connect the children’s tablet';
 
   @override
-  String get todayStartWallDisplay => 'Set up the wall display';
+  String get todayStartWallDisplay => 'Set up the family display';
 
   @override
   String get todayStartSetPin => 'Set your PIN';
@@ -3701,9 +3701,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedSubSummary => 'Outside calendars';
 
   @override
-  String get boardAllEvents => 'All events';
-
-  @override
   String get boardNextWeek => 'Next week';
 
   @override
@@ -3847,7 +3844,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Reminders are only available on a member\'s personal device.';
 
   @override
-  String get pairFrontDoorAction => 'Connect a family tablet or wall display';
+  String get pairFrontDoorAction => 'Connect a shared tablet';
 
   @override
   String get pairTitle => 'Connect this device';
@@ -3906,7 +3903,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pairKindKid => 'Children\'s tablet';
 
   @override
-  String get pairKindFamily => 'Shared tablet';
+  String get pairKindFamily => 'Family tablet (also for the wall)';
 
   @override
   String get pairKindChild => 'A child\'s phone';
@@ -3924,7 +3921,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pairDefaultKid => 'Children\'s tablet';
 
   @override
-  String get pairDefaultFamily => 'Tablet';
+  String get pairDefaultFamily => 'Family tablet';
 
   @override
   String pairDefaultChild(String name) {

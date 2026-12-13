@@ -257,6 +257,10 @@ void main() {
         ],
         calendar: FakeCalendarRepository(const [], {'e1': event ?? _event()}),
       );
+      if (on?.deviceClass == DeviceClass.shared) {
+        await t.tap(find.byKey(const ValueKey('avatar-$guardianId')));
+        await t.pumpAndSettle();
+      }
       await openTab(t, 'Kalender');
       unawaited(
         container

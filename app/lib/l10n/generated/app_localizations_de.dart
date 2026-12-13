@@ -3299,10 +3299,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get todayStartInvitePartner => 'Partner:in einladen';
 
   @override
-  String get todayStartConnectTablet => 'Familien-Tablet verbinden';
+  String get todayStartConnectTablet => 'Kinder-Tablet verbinden';
 
   @override
-  String get todayStartWallDisplay => 'Wandanzeige einrichten';
+  String get todayStartWallDisplay => 'Familien-Tablet für die Wand einrichten';
 
   @override
   String get todayStartSetPin => 'Deine PIN festlegen';
@@ -3718,9 +3718,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get feedSubSummary => 'Kalender von außen';
 
   @override
-  String get boardAllEvents => 'Alle Termine';
-
-  @override
   String get boardNextWeek => 'Nächste Woche';
 
   @override
@@ -3867,8 +3864,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Erinnerungen gibt es nur auf dem persönlichen Gerät eines Familienmitglieds.';
 
   @override
-  String get pairFrontDoorAction =>
-      'Familien-Tablet oder Wanddisplay verbinden';
+  String get pairFrontDoorAction => 'Gemeinsames Tablet verbinden';
 
   @override
   String get pairTitle => 'Dieses Gerät verbinden';
@@ -3930,7 +3926,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pairKindKid => 'Kinder-Tablet';
 
   @override
-  String get pairKindFamily => 'Tablet für alle';
+  String get pairKindFamily => 'Familien-Tablet (auch für die Wand)';
 
   @override
   String get pairKindChild => 'Handy eines Kindes';
@@ -3948,7 +3944,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pairDefaultKid => 'Kinder-Tablet';
 
   @override
-  String get pairDefaultFamily => 'Tablet';
+  String get pairDefaultFamily => 'Familien-Tablet';
 
   @override
   String pairDefaultChild(String name) {

@@ -37,12 +37,14 @@ class WeekBoardView extends ConsumerWidget {
     required this.snapshot,
     this.week,
     this.placeholder,
+    this.onShowToday,
     super.key,
   });
 
   final BoardSnapshot snapshot;
   final WeekBoard? week;
   final Widget? placeholder;
+  final VoidCallback? onShowToday;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -52,7 +54,6 @@ class WeekBoardView extends ConsumerWidget {
     final night = ref.watch(nightProvider);
     // The zones the modules put under the appointments (the warm meal).
     final zones = ref.slot(boardZoneSlot);
-    final allEvents = ref.watch(boardAllEventsProvider);
     BoardFrame frameOf(WeekBoard board) => BoardFrame(
       board: board,
       geometry: BoardGeometry(
@@ -64,7 +65,6 @@ class WeekBoardView extends ConsumerWidget {
         todayIndex: board.todayIndex,
       ),
       night: night,
-      allEvents: allEvents,
     );
     final board = week ?? today;
     final frame = frameOf(board);
@@ -97,6 +97,7 @@ class WeekBoardView extends ConsumerWidget {
           BoardHeader(
             frame: week == null ? frame : frameOf(today),
             snapshot: snapshot,
+            onShowToday: onShowToday,
           ),
           if (snapshot.isStale) const BoardOfflineBanner(),
           if (placeholder case final placeholder?)
@@ -164,7 +165,7 @@ class WeekBoardView extends ConsumerWidget {
                             height: memberHeight * board.members.length,
                             child: PresenceRows(frame: frame),
                           ),
-                          const BoardDivider(trailing: BoardViewSwitches()),
+                          const BoardDivider(),
                           // Without a zone under them, the appointments take the
                           // room that is left.
                           if (zones.isEmpty)

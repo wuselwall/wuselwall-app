@@ -28,9 +28,7 @@ import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/application/first_run.dart';
 import 'package:wuselwall/features/identity/application/pairing_providers.dart';
 import 'package:wuselwall/features/identity/application/sign_in_choice.dart';
-import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/identity/domain/pairing.dart';
-import 'package:wuselwall/features/identity/ui/acting_profile_bar.dart';
 import 'package:wuselwall/features/identity/ui/device_pair_page.dart';
 import 'package:wuselwall/features/invitations/domain/invitation.dart';
 import 'package:wuselwall/features/invitations/ui/invite_code_page.dart';
@@ -227,9 +225,7 @@ String? settingsRedirect(SettingsAccess access, String path) {
 /// `go`, but a page opened with `push` (the gear does) sits above the location the router
 /// re-checks, so the page watches who is acting itself: when that person may no longer see
 /// it (the wall's 60 s idle return, someone else tapping their avatar) it shows nothing and
-/// moves on at once rather than leave stale content up. The wall also goes back to nobody
-/// after 60 s without a touch, and the home board that counts that is not under a settings
-/// page, so settings count it themselves.
+/// moves on at once rather than leave stale content up.
 class _SettingsScope extends ConsumerWidget {
   const _SettingsScope({required this.path, required this.child});
 
@@ -245,10 +241,7 @@ class _SettingsScope extends ConsumerWidget {
       });
       return const widgets.SizedBox.shrink();
     }
-    final page = child(context);
-    return ref.watch(deviceProvider).value?.deviceClass == DeviceClass.kiosk
-        ? IdleReverter(child: page)
-        : page;
+    return child(context);
   }
 }
 

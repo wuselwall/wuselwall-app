@@ -5699,13 +5699,13 @@ abstract class AppLocalizations {
   /// No description provided for @todayStartConnectTablet.
   ///
   /// In en, this message translates to:
-  /// **'Connect the family tablet'**
+  /// **'Connect the children’s tablet'**
   String get todayStartConnectTablet;
 
   /// No description provided for @todayStartWallDisplay.
   ///
   /// In en, this message translates to:
-  /// **'Set up the wall display'**
+  /// **'Set up the family display'**
   String get todayStartWallDisplay;
 
   /// No description provided for @todayStartSetPin.
@@ -6392,12 +6392,6 @@ abstract class AppLocalizations {
   /// **'Outside calendars'**
   String get feedSubSummary;
 
-  /// No description provided for @boardAllEvents.
-  ///
-  /// In en, this message translates to:
-  /// **'All events'**
-  String get boardAllEvents;
-
   /// No description provided for @boardNextWeek.
   ///
   /// In en, this message translates to:
@@ -6557,7 +6551,7 @@ abstract class AppLocalizations {
   /// No description provided for @pairFrontDoorAction.
   ///
   /// In en, this message translates to:
-  /// **'Connect a family tablet or wall display'**
+  /// **'Connect a shared tablet'**
   String get pairFrontDoorAction;
 
   /// No description provided for @pairTitle.
@@ -6665,7 +6659,7 @@ abstract class AppLocalizations {
   /// No description provided for @pairKindFamily.
   ///
   /// In en, this message translates to:
-  /// **'Shared tablet'**
+  /// **'Family tablet (also for the wall)'**
   String get pairKindFamily;
 
   /// No description provided for @pairKindChild.
@@ -6701,7 +6695,7 @@ abstract class AppLocalizations {
   /// No description provided for @pairDefaultFamily.
   ///
   /// In en, this message translates to:
-  /// **'Tablet'**
+  /// **'Family tablet'**
   String get pairDefaultFamily;
 
   /// No description provided for @pairDefaultChild.

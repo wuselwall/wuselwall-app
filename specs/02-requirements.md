@@ -172,7 +172,7 @@ Added 2026-08-30. The kitchen display's standard view. Specified in
 | FR-8.8 | Tapping a day or a member opens detail — full day, full Stundenplan, that person's tasks — and reverts after 60 s | M | late, FR-5.3 |
 | FR-8.9 | A footer strip retains today's operational numbers: open tasks per member, shopping-list count | S | late |
 | FR-8.10 | Offline or stale data is shown honestly with a last-updated marker; never an error screen | M | late, NFR-6 |
-| FR-8.11 | A night variant after 21:00, and a "alle Termine zeigen" tap for the case where a key flag was forgotten | S | late |
+| FR-8.11 | A night variant after 21:00, and a day detail that shows all of that day’s appointments | S | late |
 | FR-8.12 | The footer's shopping count opens the same tile capture as the phone — larger tiles, categories, and **no search field**, because nobody types on a wall. It always writes to the default list (FR-4.8) | M | late |
 
 ## FR-9 Trips

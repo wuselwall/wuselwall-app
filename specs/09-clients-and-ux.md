@@ -15,10 +15,10 @@ laptop can be the same physical size and still need different interfaces.
 |---|---|---|
 | **adult** | Laptop browser (web build), parents' iPhones | Dense. Full navigation and all administrative screens; a navigation rail at 840 logical pixels and wider (built #129; [16, step 10.11](16-setup-plan.md#step-10--journey-gaps-before-launch-m15)). This is where planning happens. Keyboard shortcuts and bulk editing are M3. |
 | **kid** | Children's iPads | Large. Icons before words, four or five destinations maximum, no destructive actions, generous animation and feedback. |
-| **kiosk** | Wall display | Glanceable. A read-first **week board**, no navigation chrome, huge type, tap-to-act on a small set of things, auto-revert to home after 60 s. |
+| **kiosk** | Family tablet between visits, including a previously paired wall display | Glanceable **Today** summary or **Calendar** week board. Choose a name to visit, and return to the selected display after 60 seconds idle. |
 
 Responsive layout still applies within each register — the adult register must work on a
-phone — but the register itself is a device property.
+phone. On the family display the register also follows the person visiting.
 
 **The bottom bar** (*added 2026-11-01*): on a phone (narrower than 600 dp) the home's
 navigation bar is lower than Material's 80 dp: 64 dp in the adult register, 72 dp in the
@@ -29,9 +29,8 @@ touch target (specs/17). Wider screens keep the 80 dp bar. (`navBarHeight`)
 
 Before a device belongs to a household it shows the **front door**
 ([20](20-onboarding.md#the-front-door)), the same on every device: continue with Apple,
-Google or email, or connect this device as a family tablet or wall display. The register
-is decided by what happens there: an adult's sign-in gives `adult`, and the pairing choice
-on the parent's phone gives `kid` or `kiosk`.
+Google or email, or connect a shared tablet. The pairing choice on the parent's phone
+gives the child tablet or the family display, which can also be mounted on the wall.
 
 ## Screens by register
 
@@ -81,7 +80,7 @@ on the parent's phone gives `kid` or `kiosk`.
   together; the calendar and the meal week, grids that use the width, take all of it.
 
 **Settings on a shared device** (device classes of [08](08-users-auth-permissions.md)).
-The family tablet in the adult register and the wall keep the Settings gear visible.
+The family display shows the Settings gear on the wall and on the family tablet.
 When nobody is acting it asks **Who are you?** and lets someone pick from the active
 profiles. The children's tablet shows the gear once someone has chosen their name.
 
@@ -128,7 +127,7 @@ than a young child needs. A child **under twelve** therefore gets one page, on e
   child is chosen (`uiRegisterProvider` is the register on screen, `deviceRegisterProvider`
   the device's own). On the wall a tap on the child's name on the week board chooses them,
   and so does their avatar in a detail (the chore board, the shopping list), which then
-  closes; *Zurück zur Woche* in the band and the 60 s idle return bring the board back.
+  closes; *Zurück* in the band and the 60 s idle return bring the display back.
 - **What:** Wusel's greeting with the points (a tap opens the points page), the day buttons,
   and the chosen day: on today the child's chores, then school as one card (a tap shows that
   day's lessons), what to pack, the appointments the child attends, the warm meal, and on
@@ -160,10 +159,9 @@ age and the device (`features/kid/application/child_view.dart`):
 - **Two switches for guardians**, `household.kid_shopping` and `household.kid_calendar`
   ([21](21-household-settings.md#household-and-members)). Shopping off: no Shopping tab or card
   for a child. Calendar off: a child sees only today (no day buttons, no Calendar tab).
-- **A shared device with nobody chosen counts as a child's**, because a child may be standing
-  there: the tablet for everyone hides the Calendar and Shopping tabs the switches turn off
-  until an adult taps their name, and the wall's shopping list says it is for the grown-ups
-  until an adult has done so. The wall's week board itself always stays: it is the wall.
+- **The family display between visits** shows the appointments marked for the wall. The
+  shopping list respects the children's shopping switch until an adult taps their name.
+  A child who selects their name gets the existing limits in their own calendar.
 
 Attribution on a shared device is cooperative ([08](08-users-auth-permissions.md)), so these
 limits decide what the app offers, not what the server allows: a child who taps a parent's
@@ -171,10 +169,10 @@ name sees the parent's view. What needs a guardian still asks for the PIN.
 
 | Who is at the device | Kids' tablet | Tablet for everyone | Wall |
 |---|---|---|---|
-| nobody | the picker (Shopping and Family open, as before) | adult tabs without the switched-off ones | the week board; shopping opens for an adult |
-| a child under twelve | simple view | simple view | simple view, back to the week after 60 s |
+| nobody | the picker (Shopping and Family open, as before) | the chosen Today or Calendar display | the same Today or Calendar display |
+| a child under twelve | simple view | simple view, back to the display after 60 s | same |
 | a child of twelve or older | the kid tabs | adult tabs without the switched-off ones, own four days in the calendar | the week board, as for an adult |
-| an adult | the kid tabs, as before | everything | everything |
+| an adult | the kid tabs, as before | adult tabs | the display and the original wall actions |
 
 How the kid register fits its screen (decided 2026-10-26, after layout checks on phones,
 tablets and the web from 320 to 1920 px):
@@ -205,9 +203,12 @@ left out rather than shown as a card.
   leaves out "nothing planned" and "no chores open".
 
 **kiosk**
-- The **week board** (below): the standard screen, seven days at once.
-- Tap-through detail: one day in full, one child's Stundenplan, one member's tasks.
-  Everything reverts to the week board after 60 s.
+- **Today** shows today’s appointments marked for the wall, who is where, and the meal.
+  **Calendar** shows the week board, seven days at once, with the existing tap-through details.
+  The header menu changes the view, and the device remembers the selection locally. A family tablet starts with Today and a previously
+  paired wall starts with Calendar.
+- The profile dock opens a visit. Leaving, or 60 seconds without input, returns to the display,
+  clears the acting profile and ends any guardian verification window.
 
 ### Who is here
 
@@ -281,7 +282,7 @@ everywhere, so the rules are the same on every screen:
 | Mein Stundenplan (kid) | The next school day, Monday to Friday | The day tabs |
 | Simple view (child under twelve): the day page and a day's lessons | The next of the child's days; on the lessons, back from the first day closes them | The day buttons, *Zurück* |
 | Simple view: the points | Towards the start only: back to the day page | *Zurück* |
-| Week board (kiosk) | Next week; back is this week, never further | **Nächste Woche** beside **Alle Termine** |
+| Week board (kiosk) | Next week; back is this week, never further | Header menu, also available with a mouse or keyboard |
 | Dienstplan picker in the event editor | The next month | Previous / next month |
 | Shopping list item (adult only) | Takes it off, with **Rückgängig** for 5 s | Item sheet (long press, or a tap in Plan) → **Entfernen** |
 
@@ -598,7 +599,8 @@ address or a code in its location, so none lands in the browser's history.
 
 ## The wall display
 
-> **Built 2026-10-15.** The wall shows only the appointments marked for the kitchen unless "Alle Termine" is ticked (FR-8.11): every day column then shows all its appointments. The kiosk reverts the switch to key-only when it goes idle. A newly paired wall display shows a one-time checklist (keep the app pinned, keep the screen on, leave it plugged in), and a kids' tablet a welcome screen.
+> **Built 2026-10-15.** The wall shows appointments marked for the kitchen. Tapping a day shows its full appointment list. Existing wall devices keep
+their original server permissions and can use either display mode from their current pairing.
 
 The hardware is a decision worth making early because it constrains the UI.
 

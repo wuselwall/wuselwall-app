@@ -9,7 +9,6 @@ import 'package:wuselwall/app/theme/app_theme.dart';
 import 'package:wuselwall/app/theme/appearance.dart';
 import 'package:wuselwall/app/theme/night.dart';
 import 'package:wuselwall/app/theme/palette.dart';
-import 'package:wuselwall/app/theme/ui_register.dart';
 import 'package:wuselwall/core/l10n/app_locale.dart';
 import 'package:wuselwall/core/l10n/austrian_dates.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
@@ -17,9 +16,13 @@ import 'package:wuselwall/core/ui/empty_view.dart';
 import 'package:wuselwall/core/ui/motion.dart';
 import 'package:wuselwall/core/ui/system_bars.dart';
 import 'package:wuselwall/core/wusel/wusel_stage.dart';
+import 'package:wuselwall/features/board/application/board_providers.dart'
+    show boardNextWeekProvider;
+import 'package:wuselwall/features/home/application/home_tab.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
+import 'package:wuselwall/features/identity/ui/acting_profile_bar.dart';
 import 'package:wuselwall/features/pocket_money/ui/pocket_money_host.dart';
 import 'package:wuselwall/features/reminders/application/reminder_providers.dart';
 import 'package:wuselwall/features/settings/application/app_locale_provider.dart';
@@ -47,15 +50,28 @@ class WuselWallApp extends ConsumerWidget {
     // The wall display switches to its night shade in its night hours
     // (`device.night_hours`) whatever the OS or the device's appearance says;
     // otherwise the appearance picks light or dark, by default as the OS does.
-    final night =
-        ref.watch(deviceRegisterProvider) == UiRegister.kiosk &&
-        ref.watch(nightProvider);
+    final familyDisplay = ref.watch(familyDisplayProvider);
+    final night = familyDisplay && ref.watch(nightProvider);
+    final router = ref.watch(routerProvider);
+
+    void resetBoard() {
+      ref.read(boardNextWeekProvider.notifier).set(false);
+    }
+
+    if (familyDisplay) {
+      ref.listen(actingProfileProvider, (previous, next) {
+        if (previous != null && next == null) {
+          resetBoard();
+          ref.read(homeTabProvider.notifier).select(HomeTab.today);
+        }
+      });
+    }
     // Each device shows the light and the dark theme it chose (specs/17 "Themes").
     final looks = ref.watch(looksProvider).value ?? const Looks();
 
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appTitle,
-      routerConfig: ref.watch(routerProvider),
+      routerConfig: router,
       // The chosen language, else the device's; German as the family's country writes
       // it unless a variant was chosen (specs/09 "Regional German"). Set explicitly:
       // MaterialApp would not resolve again when the family's country arrives.
@@ -65,6 +81,11 @@ class WuselWallApp extends ConsumerWidget {
       theme: AppTheme.look(register, night ? Look.night : looks.light),
       darkTheme: AppTheme.look(register, night ? Look.night : looks.dark),
       themeMode: ref.watch(appearanceProvider).value ?? ThemeMode.system,
+      // A visit swaps layouts immediately. The adult and child pages must not
+      // inherit the display's larger type during that transition.
+      themeAnimationDuration: familyDisplay
+          ? Duration.zero
+          : kThemeAnimationDuration,
       builder: (context, child) {
         // Wusel's stage sits above the navigator, so a trip can cross a dialog
         // (specs/25 "Wusel on the move").
@@ -78,7 +99,22 @@ class WuselWallApp extends ConsumerWidget {
                       child: _MemberAccent(
                         child: EmptyIllustration(
                           builder: _emptyWusel,
-                          child: child!,
+                          child: familyDisplay
+                              ? IdleReverter(
+                                  onIdle: resetBoard,
+                                  onVisitExpired: () {
+                                    router
+                                        .routerDelegate
+                                        .navigatorKey
+                                        .currentState
+                                        ?.popUntil(
+                                          (route) => route is PageRoute,
+                                        );
+                                    router.go(Routes.home);
+                                  },
+                                  child: child!,
+                                )
+                              : child!,
                         ),
                       ),
                     ),

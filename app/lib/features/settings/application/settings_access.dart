@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wuselwall/app/theme/ui_register.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/data/step_up_repository.dart';
@@ -58,9 +57,7 @@ final settingsAccessProvider = Provider<SettingsAccess>((ref) {
 
 /// The displays that offer a Settings gear while nobody is acting.
 bool settingsCanChooseMember(DeviceInfo? device) =>
-    device?.deviceClass == DeviceClass.kiosk ||
-    (device?.deviceClass == DeviceClass.shared &&
-        device?.register == UiRegister.adult);
+    usesFamilyDisplay(device?.deviceClass, device?.register);
 
 final settingsGearVisibleProvider = Provider<bool>((ref) {
   final device = ref.watch(deviceProvider).value;

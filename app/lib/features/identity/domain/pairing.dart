@@ -37,6 +37,8 @@ enum PairingKind {
 
   /// The kind whose wire value is [wire], or null for an unknown one (a route parameter).
   static PairingKind? fromWire(String? wire) {
+    // Old links lead to the merged family display.
+    if (wire == wallDisplay.wire) return familyTablet;
     for (final kind in values) {
       if (kind.wire == wire) return kind;
     }

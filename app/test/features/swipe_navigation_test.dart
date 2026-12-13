@@ -287,16 +287,20 @@ void main() {
     DateTime? shownWeek(WidgetTester t) =>
         t.widget<WeekBoardView>(find.byType(WeekBoardView)).week?.weekStart;
 
-    testWidgets('by its switch, and back', (t) async {
+    testWidgets('through the header menu and back', (t) async {
       final (board, container) = await pumpKiosk(t);
       expect(shownWeek(t), isNull);
 
+      await t.tap(find.byIcon(Icons.more_horiz));
+      await t.pumpAndSettle();
       await t.tap(find.text(_de.boardNextWeek));
       await t.pumpAndSettle();
       expect(board.weekStarts, contains(nextMonday));
       expect(shownWeek(t), nextMonday);
 
-      await t.tap(find.text(_de.boardNextWeek));
+      await t.tap(find.byIcon(Icons.more_horiz));
+      await t.pumpAndSettle();
+      await t.tap(find.text(_de.boardBackToWeek));
       await t.pumpAndSettle();
       expect(shownWeek(t), isNull);
       await unmountApp(t, container);
@@ -338,11 +342,15 @@ void main() {
         ahead: const Err(NetworkFailure()),
       );
 
+      await t.tap(find.byIcon(Icons.more_horiz));
+      await t.pumpAndSettle();
       await t.tap(find.text(_de.boardNextWeek));
       await t.pumpAndSettle();
       expect(find.text(_de.boardNextWeekUnavailable), findsOneWidget);
       // The way back is where it was.
-      await t.tap(find.text(_de.boardNextWeek));
+      await t.tap(find.byIcon(Icons.more_horiz));
+      await t.pumpAndSettle();
+      await t.tap(find.text(_de.boardBackToWeek));
       await t.pumpAndSettle();
       expect(find.text(_de.boardNextWeekUnavailable), findsNothing);
       expect(t.takeException(), isNull);
