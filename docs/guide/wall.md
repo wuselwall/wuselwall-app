@@ -54,7 +54,7 @@ Kinder können keine Geräte oder Mitglieder verwalten und keine Einkaufslisten 
 
 ## Wandanzeige in der Küche
 
-Das Familien-Tablet zeigt **Heute** mit Terminen für die Wand, Anwesenheit und Essen oder unter **Kalender** die ganze Woche. Es merkt sich deine Wahl. Ein bereits verbundenes Wanddisplay startet mit dem Kalender. Tippe auf deinen Namen, um deine Ansicht zu öffnen. Über die Tür oder nach einer Minute ohne Eingabe erscheint wieder die gemeinsame Anzeige.
+Das Familien-Tablet zeigt **Heute** mit Terminen für die Wand, Anwesenheit und Essen oder die ganze Woche. Wechsle die Ansicht im **Menü oben neben dem Zahnrad**. Es merkt sich deine Wahl. Ein bereits verbundenes Wanddisplay startet mit dem Kalender. Tippe auf deinen Namen, um deine Ansicht zu öffnen. Über die Tür oder nach einer Minute ohne Eingabe erscheint wieder die gemeinsame Anzeige.
 
 <Shot name="wall-board" alt="Wochenübersicht auf der Wandanzeige: sieben Tage nebeneinander" wide />
 
@@ -68,8 +68,8 @@ Die sieben Tage stehen nebeneinander, von Montag bis Sonntag. Heute ist die Spal
 
 - **Wer ist wo**: eine Zeile pro Familienmitglied. Bei Kindern stehen die Schulzeit (zum Beispiel 8–14:25), besondere Stunden wie Sport oder Schwimmen und das Hortende. Bei Erwachsenen zeigt ein blasser Streifen ihren üblichen Zustand, etwa Homeoffice. Alles, was anders ist – Dienst, Dienstreise, Büro –, erscheint als farbiges Band; eine mehrtägige Reise ist ein durchgehendes Band. Eine kleine Uhr mit „bis 17“ heißt: Termine bis 17 Uhr. Ein Feiertag steht über seiner Spalte, ebenso ein Geburtstag mit einem Kuchen und dem Alter, etwa „Emma wird 9“; Kinder ohne Schule haben „frei“. **Blass = wie üblich, kräftig = anders.**
 - **Termine**: Vormittag, Nachmittag und Abend. Gezeigt werden nur Termine, die ihr für die Küchenanzeige markiert habt. Ein Punkt zeigt, wer dabei ist. Gestrichelt und mit „?“ heißt: noch nicht sicher. Passt nicht alles hinein, steht dort „+2 weitere“. Eine [Familientradition](/guide/rituals#traditions) steht immer da, mit einem zitronengelben Band und ihrem Bild.
-  Mit **Alle Termine** (rechts im Streifen über den Terminen) zeigt jede Spalte alle ihre Termine, nicht nur die markierten. Das Häkchen geht von selbst wieder aus, wenn niemand die Wand berührt.
-  Daneben zeigt **Nächste Woche** die Spalten der kommenden Woche; ein Wisch nach links tut dasselbe, ein Wisch nach rechts oder ein zweiter Tipp führt zurück. Uhr, „als Nächstes“ und Fußzeile bleiben bei heute. Nach einer Minute ohne Berührung zeigt die Wand wieder diese Woche.
+  Tippe auf einen Tag, um alle seine Termine zu sehen.
+  Wische nach links zur nächsten Woche und nach rechts zurück. Der Wochenwechsel steht auch im Menü neben dem Zahnrad. Uhr, „als Nächstes“ und Fußzeile bleiben bei heute. Nach einer Minute ohne Berührung zeigt die Wand wieder diese Woche.
 - **Warmes Essen** (so steht es links in der Zeile): die warme Mahlzeit des Tages – Sonne für das Mittagessen, Mond für das Abendessen – mit dem Gericht. Ein Punkt pro Person zeigt, wer mitisst: gefüllt = isst mit uns, leer = ist nicht da. Dazu steht, wer kocht. Ein Stern heißt: Das hat sich jemand gewünscht ([Wunschessen](/guide/rituals#meal-wishes)). Isst eure Familie mittags und abends warm (**Beide** unter [Einstellungen → Essen](/settings/household)), steht das Mittagessen über dem Abendessen; bei **Keine** bleibt der Tag leer.
 - **Fußzeile**: die offenen Aufgaben jeder Person für heute, ein Tipp auf **Heute offen** öffnet das Aufgabenbrett der Familie, und die Anzahl der Artikel auf der Einkaufsliste. Dazwischen stehen die nächsten [Countdowns](/guide/rituals#countdowns), etwa „Emma wird 9 · noch 3× schlafen“, so viele wie hineinpassen, und am Sonntagabend die Kachel **Unsere Woche**. Hat keiner dieser Teile etwas zu zeigen, lässt die Wand die Fußzeile weg und die Woche bekommt ihren Platz; nachts bleibt sie, mit dem Mond.
 

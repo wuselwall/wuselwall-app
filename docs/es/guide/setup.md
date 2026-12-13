@@ -107,7 +107,7 @@ Una madre o un padre aprueba el nuevo dispositivo desde su móvil:
 
 <Shot name="pair-approve" alt="La aprobación del dispositivo en el móvil de una madre o un padre" />
 
-El QR contiene el servidor: también puedes abrirlo con la cámara del móvil para llegar a la confirmación. El código dura **10 minutos** y se usa **una sola vez**. Si falla, empieza de nuevo en el dispositivo nuevo. La tableta familiar abre **Hoy**. Elige **Calendario** para ver la semana (consulta [la pantalla de cocina](/es/guide/wall)).
+El QR contiene el servidor: también puedes abrirlo con la cámara del móvil para llegar a la confirmación. El código dura **10 minutos** y se usa **una sola vez**. Si falla, empieza de nuevo en el dispositivo nuevo. La tableta familiar abre **Hoy**. Elige **Calendario** en el menú junto a Ajustes para ver la semana (consulta [la pantalla de cocina](/es/guide/wall)).
 
 ::: tip Versiones antiguas
 **Ajustes → Avanzados → Dispositivos → Crear un código para un dispositivo antiguo** mantiene la conexión con una versión anterior. Esta opción seguirá disponible mientras la necesiten versiones anteriores compatibles.

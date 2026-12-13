@@ -1,5 +1,4 @@
-// A11y A1: the kid picker, the members row, every board cell and the
-// "all events" toggle wrap their tappable child in
+// A11y A1: the kid picker, the members row and board cells wrap their tappable child in
 // `Semantics(excludeSemantics: true)`, which used to drop the child's own tap
 // action and focusability. These tests pin the fix: the merged semantics node
 // itself must carry `SemanticsAction.tap` and be focusable.
@@ -11,9 +10,8 @@ import 'package:wuselwall/app/app.dart';
 import 'package:wuselwall/app/theme/app_theme.dart';
 import 'package:wuselwall/app/theme/palette.dart';
 import 'package:wuselwall/app/theme/ui_register.dart';
-import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/board/ui/board_grid.dart';
-import 'package:wuselwall/features/board/ui/board_zones.dart';
+import 'package:wuselwall/features/board/ui/board_header.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/identity/ui/acting_profile_bar.dart';
@@ -135,59 +133,21 @@ void main() {
     });
   });
 
-  group('BoardAllEventsToggle', () {
-    testWidgets('the toggle is focusable, has a tap action and keeps state', (
-      tester,
-    ) async {
-      final handle = tester.ensureSemantics();
-      final container = ProviderContainer();
-      addTearDown(container.dispose);
+  testWidgets('the wall header menu offers an accessible display action', (
+    tester,
+  ) async {
+    var opened = false;
+    final handle = tester.ensureSemantics();
 
-      await tester.pumpWidget(
-        UncontrolledProviderScope(
-          container: container,
-          child: MaterialApp(
-            theme: AppTheme.build(UiRegister.kiosk, Shade.light),
-            localizationsDelegates: localizationsDelegates,
-            supportedLocales: supportedLocales,
-            locale: const Locale('de'),
-            home: const Scaffold(body: BoardAllEventsToggle()),
-          ),
-        ),
-      );
-
-      final finder = find.byType(BoardAllEventsToggle);
-      var node = tester.getSemantics(finder);
-      expect(
-        node,
-        matchesSemantics(
-          isButton: true,
-          isFocusable: true,
-          hasTapAction: true,
-          hasToggledState: true,
-          isToggled: false,
-          hasFocusAction: true,
-        ),
-      );
-
-      await tester.tap(finder);
-      await tester.pumpAndSettle();
-      expect(container.read(boardAllEventsProvider), isTrue);
-
-      node = tester.getSemantics(finder);
-      expect(
-        node,
-        matchesSemantics(
-          isButton: true,
-          isFocusable: true,
-          hasTapAction: true,
-          hasToggledState: true,
-          isToggled: true,
-          hasFocusAction: true,
-          isFocused: true,
-        ),
-      );
-      handle.dispose();
-    });
+    await tester.pumpWidget(
+      _host(BoardHeaderMenu(actions: {'Kalender': () => opened = true})),
+    );
+    final menu = find.byIcon(Icons.more_horiz);
+    await tester.tap(menu);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Kalender'));
+    await tester.pumpAndSettle();
+    expect(opened, isTrue);
+    handle.dispose();
   });
 }

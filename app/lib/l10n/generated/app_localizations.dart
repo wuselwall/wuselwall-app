@@ -6338,12 +6338,6 @@ abstract class AppLocalizations {
   /// **'Outside calendars'**
   String get feedSubSummary;
 
-  /// No description provided for @boardAllEvents.
-  ///
-  /// In en, this message translates to:
-  /// **'All events'**
-  String get boardAllEvents;
-
   /// No description provided for @boardNextWeek.
   ///
   /// In en, this message translates to:

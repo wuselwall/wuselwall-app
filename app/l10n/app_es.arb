@@ -2029,7 +2029,6 @@
   "feedSubTitle": "Incluir calendarios externos",
   "feedSubHelp": "Los eventos de calendarios importados, como los de un club o la recogida de basura, también aparecerán en esta suscripción.",
   "feedSubSummary": "Calendarios externos",
-  "boardAllEvents": "Todos los eventos",
   "boardNextWeek": "La semana que viene",
   "boardThisWeek": "Esta semana",
   "boardNextWeekUnavailable": "Ahora no se puede cargar la semana que viene",

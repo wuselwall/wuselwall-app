@@ -7,7 +7,6 @@ import 'package:wuselwall/core/ui/async_value_view.dart';
 import 'package:wuselwall/core/ui/swipe_stepper.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/board/ui/board_grid.dart';
-import 'package:wuselwall/features/board/ui/board_zones.dart';
 import 'package:wuselwall/features/board/ui/kiosk_canvas.dart';
 import 'package:wuselwall/features/board/ui/kiosk_display.dart';
 import 'package:wuselwall/features/board/ui/week_board_view.dart';
@@ -16,9 +15,9 @@ import 'package:wuselwall/features/board/ui/week_board_view.dart';
 /// awake. Before the first board it waits calmly; if the first fetch fails it says so and
 /// offers a retry.
 class WeekBoardPage extends ConsumerWidget {
-  const WeekBoardPage({this.showSettings = true, super.key});
+  const WeekBoardPage({this.onShowToday, super.key});
 
-  final bool showSettings;
+  final VoidCallback? onShowToday;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) =>
@@ -37,15 +36,14 @@ class WeekBoardPage extends ConsumerWidget {
               ),
             )
           : null;
-      // A swipe looks a week ahead and back again, as the switch does (specs/09
-      // "Gestures"); never further, the wall is about this week.
+      // A swipe looks one week ahead or returns to this week.
       return SwipeStepper(
         onPrevious: ahead ? () => next.set(false) : null,
         onNext: ahead ? null : () => next.set(true),
         child: KioskCanvas(
           child: WeekBoardView(
             snapshot: snapshot,
-            showSettings: showSettings,
+            onShowToday: onShowToday,
             week: nextWeek?.value,
             placeholder: switch (nextWeek) {
               null || AsyncData() => null,
@@ -91,22 +89,15 @@ class WeekBoardPage extends ConsumerWidget {
   }
 }
 
-/// Where next week's columns go while they load or cannot: the switch stays, so the
-/// way back is where it was.
+/// Takes the place of the columns while next week loads or fails. The header
+/// keeps the way back to this week available.
 class _NextWeekPlaceholder extends StatelessWidget {
   const _NextWeekPlaceholder({required this.child});
 
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      const BoardDivider(trailing: BoardViewSwitches()),
-      Expanded(
-        child: Center(
-          child: Padding(padding: const EdgeInsets.all(24), child: child),
-        ),
-      ),
-    ],
+  Widget build(BuildContext context) => Center(
+    child: Padding(padding: const EdgeInsets.all(24), child: child),
   );
 }

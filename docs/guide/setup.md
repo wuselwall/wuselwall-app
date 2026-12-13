@@ -133,7 +133,7 @@ So verbindest du ein **Familien-Tablet**, auch für die Küche, oder ein **Kinde
 
 <Shot name="pair-approve" alt="Handy eines Erwachsenen: Gerät prüfen und verbinden" />
 
-Das Familien-Tablet öffnet **Heute**. Für die Wand kannst du die [Wochenübersicht](/guide/wall) unter **Kalender** wählen. Der Code gilt **10 Minuten** und funktioniert **einmal**.
+Das Familien-Tablet öffnet **Heute**. Über das Menü neben dem Zahnrad kannst du für die Wand die [Wochenübersicht](/guide/wall) **Kalender** wählen. Der Code gilt **10 Minuten** und funktioniert **einmal**.
 
 ::: tip Ältere Geräte
 Hat ein Gerät noch eine ältere Version von WuselWall, nimmt es den alten Code an: unter **Einstellungen → Erweitert → Geräte** tippst du dafür auf **Code für ein älteres Gerät erzeugen**. Diese Möglichkeit bleibt, solange unterstützte ältere App-Versionen sie noch brauchen.

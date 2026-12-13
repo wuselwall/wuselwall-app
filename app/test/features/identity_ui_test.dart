@@ -230,6 +230,8 @@ void main() {
 
       final container = await pumpTablet();
       expect(find.byType(WeekBoardPage), findsNothing);
+      await t.tap(find.byIcon(Icons.more_horiz));
+      await t.pumpAndSettle();
       await t.tap(find.text('Kalender'));
       await t.pumpAndSettle();
       expect(find.byType(WeekBoardPage), findsOneWidget);

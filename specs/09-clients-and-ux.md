@@ -206,7 +206,7 @@ left out rather than shown as a card.
 **kiosk**
 - **Today** shows today’s appointments marked for the wall, who is where, and the meal.
   **Calendar** shows the week board, seven days at once, with the existing tap-through details.
-  The device remembers the selection locally. A family tablet starts with Today and a previously
+  The header menu changes the view, and the device remembers the selection locally. A family tablet starts with Today and a previously
   paired wall starts with Calendar.
 - The profile dock opens a visit. Leaving, or 60 seconds without input, returns to the display,
   clears the acting profile and ends any guardian verification window.
@@ -283,7 +283,7 @@ everywhere, so the rules are the same on every screen:
 | Mein Stundenplan (kid) | The next school day, Monday to Friday | The day tabs |
 | Simple view (child under twelve): the day page and a day's lessons | The next of the child's days; on the lessons, back from the first day closes them | The day buttons, *Zurück* |
 | Simple view: the points | Towards the start only: back to the day page | *Zurück* |
-| Week board (kiosk) | Next week; back is this week, never further | **Nächste Woche** beside **Alle Termine** |
+| Week board (kiosk) | Next week; back is this week, never further | Header menu, also available with a mouse or keyboard |
 | Dienstplan picker in the event editor | The next month | Previous / next month |
 | Shopping list item (adult only) | Takes it off, with **Rückgängig** for 5 s | Item sheet (long press, or a tap in Plan) → **Entfernen** |
 
@@ -600,7 +600,7 @@ address or a code in its location, so none lands in the browser's history.
 
 ## The wall display
 
-> **Built 2026-10-15.** The wall shows only the appointments marked for the kitchen unless "Alle Termine" is ticked (FR-8.11): every day column then shows all its appointments. The display reverts the switch to key-only when it goes idle. Existing wall devices keep
+> **Built 2026-10-15.** The wall shows appointments marked for the kitchen. Tapping a day shows its full appointment list. Existing wall devices keep
 their original server permissions and can use either display mode from their current pairing.
 
 The hardware is a decision worth making early because it constrains the UI.

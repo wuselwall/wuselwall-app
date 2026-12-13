@@ -108,7 +108,7 @@ Un parent approuve le nouvel appareil sur son téléphone :
 
 <Shot name="pair-approve" alt="L’approbation du nouvel appareil sur le téléphone d’un parent" />
 
-Le code QR contient aussi le serveur : la caméra de votre téléphone peut donc ouvrir directement la confirmation dans l’app. Le code dure **10 minutes** et ne sert **qu’une fois**. En cas d’échec, recommencez sur le nouvel appareil. La tablette familiale ouvre **Aujourd’hui**. Pour afficher la semaine, choisissez **Calendrier** (voir [l’écran de cuisine](/fr/guide/wall)).
+Le code QR contient aussi le serveur : la caméra de votre téléphone peut donc ouvrir directement la confirmation dans l’app. Le code dure **10 minutes** et ne sert **qu’une fois**. En cas d’échec, recommencez sur le nouvel appareil. La tablette familiale ouvre **Aujourd’hui**. Pour afficher la semaine, choisissez **Calendrier** dans le menu à côté des paramètres (voir [l’écran de cuisine](/fr/guide/wall)).
 
 ::: tip Appareils plus anciens
 Dans **Paramètres → Avancés → Appareils**, **Créer un code pour un ancien appareil** permet encore de connecter une ancienne version. Cette option reste disponible tant que des versions plus anciennes encore prises en charge en ont besoin.

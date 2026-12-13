@@ -21,10 +21,7 @@ import 'package:wuselwall/features/board/ui/board_primitives.dart';
 import 'package:wuselwall/features/board/ui/board_zones.dart';
 import 'package:wuselwall/features/board/ui/week_board_page.dart';
 import 'package:wuselwall/features/board/ui/week_board_view.dart';
-import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/meals/ui/board_meal_row.dart';
-
-import '../support/fakes.dart';
 
 // The reference household (specs/21) in test data only: nothing below is logic.
 // Week of Mon 12 Oct 2026; today is Wed 14 Oct, 14:05.
@@ -365,24 +362,6 @@ Future<void> _pumpBoard(
   await t.pump();
 }
 
-/// The family display through the app's navigator and idle wrapper.
-Future<ProviderContainer> _pumpKiosk(WidgetTester t) => pumpApp(
-  t,
-  size: const Size(1280, 800),
-  overrides: [
-    ...baseOverrides(
-      identity: FakeIdentityRepository(
-        current: device(
-          deviceClass: DeviceClass.kiosk,
-          register: UiRegister.kiosk,
-        ),
-      ),
-      now: DateTime(2026, 10, 14, 14, 5),
-    ),
-    boardProvider.overrideWith(() => _FixedBoard(_snapshot)),
-  ],
-);
-
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -561,58 +540,16 @@ void main() {
       expect(find.text('Heizungswartung'), findsNothing);
     });
 
-    testWidgets(
-      '"Alle Termine" shows a non-key appointment and keeps presence in its zone',
-      (t) async {
-        await _pumpBoard(t);
-        await t.tap(find.text('Alle Termine'));
-        await t.pump();
-
-        expect(find.text('Heizungswartung'), findsOneWidget);
-        expect(
-          ProviderScope.containerOf(t.element(find.byType(WeekBoardPage)))
-              .read(boardAllEventsProvider),
-          isTrue,
-        );
-        expect(find.text('Dienstreise Berlin'), findsOneWidget);
-      },
-    );
-
-    testWidgets(
-      'overflow still counts with every appointment shown, and nothing scrolls',
-      (t) async {
-        final json = _boardJson();
-        final wednesday = (json['days'] as List)[2] as Map<String, Object?>;
-        (wednesday['events'] as List<Map<String, Object?>>).addAll(
-          <Map<String, Object?>>[
-            _event('a', 'Arzt', starts: '12:30', ends: '13:00', who: ['paul']),
-            _event(
-              'f',
-              'Friseur',
-              starts: '16:30',
-              ends: '17:00',
-              who: ['emma'],
-            ),
-          ],
-        );
-        await _pumpBoard(
-          t,
-          snapshot: BoardSnapshot(
-            board: WeekBoard.fromJson(json),
-            fetchedAt: DateTime(2026, 10, 14, 14, 4),
-          ),
-        );
-        // Four key appointments in the afternoon: one shown, three counted.
-        expect(find.text('+3 weitere'), findsOneWidget);
-
-        await t.tap(find.text('Alle Termine'));
-        await t.pump();
-        // Six in the afternoon now: still one shown, five counted, no exception.
-        expect(find.text('+5 weitere'), findsOneWidget);
-        expect(find.text('+3 weitere'), findsNothing);
-        expect(t.takeException(), isNull);
-      },
-    );
+    testWidgets('the day detail includes appointments unmarked for the wall', (
+      t,
+    ) async {
+      await _pumpBoard(t);
+      expect(find.text('Heizungswartung'), findsNothing);
+      await t.tap(find.text('Heute'));
+      await t.pumpAndSettle();
+      expect(find.text('Heizungswartung'), findsOneWidget);
+      expect(t.takeException(), isNull);
+    });
 
     testWidgets('keeps the empty meal zone and says nothing is planned', (
       t,
@@ -970,14 +907,19 @@ void main() {
       expect(paragraph.didExceedMaxLines, isFalse);
     });
 
-    testWidgets('the view toggles are switches, not checkboxes (L-9)', (
-      t,
-    ) async {
+    testWidgets('week navigation stays in the heading menu', (t) async {
       await _pumpBoard(t);
-      expect(find.byIcon(Icons.check_box_outline_blank), findsNothing);
-      expect(find.byIcon(Icons.check_box), findsNothing);
-      expect(find.byType(BoardNextWeekToggle), findsOneWidget);
-      expect(find.byType(BoardAllEventsToggle), findsOneWidget);
+      expect(find.text('Nächste Woche'), findsNothing);
+      expect(find.text('Alle Termine'), findsNothing);
+      final menu = find.descendant(
+        of: find.byType(BoardHeader),
+        matching: find.byType(BoardHeaderMenu),
+      );
+      expect(menu, findsOneWidget);
+      await t.tap(menu);
+      await t.pumpAndSettle();
+      expect(find.text('Nächste Woche'), findsOneWidget);
+      expect(find.text('Alle Termine'), findsNothing);
     });
   });
 
@@ -1004,29 +946,6 @@ void main() {
       expect(g.width(0), closeTo(g.width(6), 0.001));
     });
   });
-  group('the all-events switch when the kiosk goes idle', () {
-    testWidgets('the idle kiosk reverts "Alle Termine" to key appointments', (
-      t,
-    ) async {
-      final container = await _pumpKiosk(t);
-      await t.tap(find.text('Alle Termine'));
-      await t.pump();
-      expect(find.text('Heizungswartung'), findsOneWidget);
-
-      // Nobody touches the wall for the idle time: the board is key-only again.
-      await t.pump(const Duration(seconds: 61));
-      await t.pump();
-      expect(find.text('Heizungswartung'), findsNothing);
-      expect(find.text('Zahnarzt'), findsOneWidget);
-      expect(
-        ProviderScope.containerOf(t.element(find.byType(WeekBoardPage)))
-            .read(boardAllEventsProvider),
-        isFalse,
-      );
-      await unmountApp(t, container);
-    });
-  });
-
   group('A6/A7 scaling and legibility matrix (t_0b191bb3)', () {
     // A non-reference household: three adults and two children, long names, so no
     // fixture-shaped assumption (four members, short names) hides a layout bug.
@@ -1368,12 +1287,9 @@ void main() {
             expect(find.byType(DayHeaderRow), findsOneWidget);
             expect(find.byType(TermineRows), findsOneWidget);
             expect(find.byType(MealRow), findsOneWidget);
-            // Both view switches stay whole and on the board.
-            for (final toggle in [BoardNextWeekToggle, BoardAllEventsToggle]) {
-              final rect = t.getRect(find.byType(toggle));
-              expect(rect.left, greaterThanOrEqualTo(0), reason: '$toggle');
-              expect(rect.right, lessThanOrEqualTo(834.01), reason: '$toggle');
-            }
+            final menu = t.getRect(find.byType(BoardHeaderMenu));
+            expect(menu.left, greaterThanOrEqualTo(0));
+            expect(menu.right, lessThanOrEqualTo(834.01));
             final targets = <Rect>[];
             for (final element in find.byType(BoardTap).evaluate()) {
               final box = element.renderObject! as RenderBox;

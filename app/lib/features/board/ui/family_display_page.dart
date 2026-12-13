@@ -36,70 +36,27 @@ class FamilyDisplayPage extends ConsumerWidget {
       initial: initial,
     ));
     final mode = ref.watch(modeProvider).value ?? initial;
-    final l10n = context.l10n;
+    void select(FamilyDisplayMode value) {
+      unawaited(ref.read(modeProvider.notifier).select(value));
+    }
+
     return KioskDisplay(
       child: Scaffold(
         body: SafeArea(
           bottom: false,
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(
-                  Tokens.space4,
-                  Tokens.space2,
-                  Tokens.space2,
-                  Tokens.space2,
+          child: WithActingProfileBar(
+            overlayVisible: ModalRoute.isCurrentOf(context) ?? true,
+            child: SafeArea(
+              top: false,
+              child: switch (mode) {
+                FamilyDisplayMode.today => _TodaySummary(
+                  onShowCalendar: () => select(FamilyDisplayMode.calendar),
                 ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: SegmentedButton<FamilyDisplayMode>(
-                          showSelectedIcon: false,
-                          segments: [
-                            ButtonSegment(
-                              value: FamilyDisplayMode.today,
-                              label: Text(l10n.boardToday),
-                            ),
-                            ButtonSegment(
-                              value: FamilyDisplayMode.calendar,
-                              label: Text(l10n.calendarTitle),
-                            ),
-                          ],
-                          selected: {mode},
-                          onSelectionChanged: (selected) => unawaited(
-                            ref
-                                .read(modeProvider.notifier)
-                                .select(selected.single),
-                          ),
-                        ),
-                      ),
-                    ),
-                    HeaderIconButton(
-                      wall: true,
-                      tooltip: l10n.settingsTitle,
-                      icon: Icons.settings,
-                      onPressed: () => unawaited(openSettings(context, ref)),
-                    ),
-                  ],
+                FamilyDisplayMode.calendar => WeekBoardPage(
+                  onShowToday: () => select(FamilyDisplayMode.today),
                 ),
-              ),
-              Expanded(
-                child: WithActingProfileBar(
-                  overlayVisible: ModalRoute.isCurrentOf(context) ?? true,
-                  child: SafeArea(
-                    top: false,
-                    child: switch (mode) {
-                      FamilyDisplayMode.today => const _TodaySummary(),
-                      FamilyDisplayMode.calendar => const WeekBoardPage(
-                        showSettings: false,
-                      ),
-                    },
-                  ),
-                ),
-              ),
-            ],
+              },
+            ),
           ),
         ),
       ),
@@ -108,7 +65,9 @@ class FamilyDisplayPage extends ConsumerWidget {
 }
 
 class _TodaySummary extends ConsumerWidget {
-  const _TodaySummary();
+  const _TodaySummary({required this.onShowCalendar});
+
+  final VoidCallback onShowCalendar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -165,19 +124,33 @@ class _TodaySummary extends ConsumerWidget {
               horizontal: Tokens.space6,
               vertical: Tokens.space4,
             ),
-            child: Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: Tokens.space4,
-              runSpacing: Tokens.space2,
+            child: Row(
               children: [
-                Text(
-                  context.fullDate(today),
-                  style: theme.textTheme.headlineMedium,
+                Expanded(
+                  child: Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: Tokens.space4,
+                    runSpacing: Tokens.space2,
+                    children: [
+                      Text(
+                        context.time(TimeOfDay.fromDateTime(now)),
+                        style: theme.textTheme.headlineLarge,
+                      ),
+                      Text(
+                        context.fullDate(today),
+                        style: theme.textTheme.headlineMedium,
+                      ),
+                    ],
+                  ),
                 ),
-                Text(
-                  context.time(TimeOfDay.fromDateTime(now)),
-                  style: theme.textTheme.headlineLarge,
+                BoardHeaderMenu(
+                  actions: {context.l10n.calendarTitle: onShowCalendar},
+                ),
+                HeaderIconButton(
+                  wall: true,
+                  tooltip: context.l10n.settingsTitle,
+                  icon: Icons.settings,
+                  onPressed: () => unawaited(openSettings(context, ref)),
                 ),
               ],
             ),

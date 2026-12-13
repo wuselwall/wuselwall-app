@@ -17,7 +17,7 @@ import 'package:wuselwall/core/ui/motion.dart';
 import 'package:wuselwall/core/ui/system_bars.dart';
 import 'package:wuselwall/core/wusel/wusel_stage.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart'
-    show boardAllEventsProvider, boardNextWeekProvider;
+    show boardNextWeekProvider;
 import 'package:wuselwall/features/home/application/home_tab.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
@@ -55,7 +55,6 @@ class WuselWallApp extends ConsumerWidget {
     final router = ref.watch(routerProvider);
 
     void resetBoard() {
-      ref.read(boardAllEventsProvider.notifier).set(false);
       ref.read(boardNextWeekProvider.notifier).set(false);
     }
 

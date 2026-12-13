@@ -130,7 +130,7 @@ This is how you connect a **family tablet**, including one you use on the wall, 
 
 <Shot name="pair-approve" alt="A parent's phone: check the device and connect it" />
 
-The family tablet opens **Today**. Choose **Calendar** for the [week board](/en/guide/wall). The code is valid for **10 minutes** and works **once**.
+The family tablet opens **Today**. Choose **Calendar** from the menu next to Settings for the [week board](/en/guide/wall). The code is valid for **10 minutes** and works **once**.
 
 ::: tip Older devices
 A device with an older version of WuselWall still takes the old code: under **Settings → Advanced → Devices** tap **Create a code for an older device**. This option stays while supported older app versions still need it.

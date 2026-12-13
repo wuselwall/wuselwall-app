@@ -589,7 +589,7 @@ void main() {
 
       // Between visits the tablet shows the family display.
       expect(find.byType(NavigationRail), findsNothing);
-      expect(find.text(_en.calendarTitle), findsOneWidget);
+      expect(find.byIcon(Icons.more_horiz), findsOneWidget);
 
       await _choose(t, guardianId);
 

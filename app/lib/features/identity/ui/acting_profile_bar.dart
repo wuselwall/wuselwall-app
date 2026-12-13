@@ -449,8 +449,7 @@ class IdleReverter extends ConsumerStatefulWidget {
   final Widget child;
   final Duration timeout;
 
-  /// Also called after the revert: state the screen resets itself, such as the board's
-  /// "Alle Termine" switch.
+  /// Also called after the revert to reset the display to this week.
   final VoidCallback? onIdle;
   final VoidCallback? onVisitExpired;
 

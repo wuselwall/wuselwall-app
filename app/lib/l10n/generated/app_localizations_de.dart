@@ -3685,9 +3685,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get feedSubSummary => 'Kalender von außen';
 
   @override
-  String get boardAllEvents => 'Alle Termine';
-
-  @override
   String get boardNextWeek => 'Nächste Woche';
 
   @override

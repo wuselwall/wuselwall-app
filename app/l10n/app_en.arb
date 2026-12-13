@@ -2130,7 +2130,6 @@
   "feedSubTitle": "Include outside calendars",
   "feedSubHelp": "Events from imported calendars (for example a club or the bin collection) also appear in this subscription.",
   "feedSubSummary": "Outside calendars",
-  "boardAllEvents": "All events",
   "boardNextWeek": "Next week",
   "boardThisWeek": "This week",
   "boardNextWeekUnavailable": "Next week can’t be loaded right now",

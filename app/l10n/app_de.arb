@@ -1345,7 +1345,6 @@
   "feedSubTitle": "Kalender von außen einschließen",
   "feedSubHelp": "Termine aus importierten Kalendern (z. B. Verein, Müllabfuhr) erscheinen auch im Abo.",
   "feedSubSummary": "Kalender von außen",
-  "boardAllEvents": "Alle Termine",
   "boardNextWeek": "Nächste Woche",
   "boardThisWeek": "Diese Woche",
   "boardNextWeekUnavailable": "Die nächste Woche lässt sich gerade nicht laden",

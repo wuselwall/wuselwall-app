@@ -163,22 +163,8 @@ final boardProvider = NotifierProvider<BoardNotifier, BoardSnapshot>(
   BoardNotifier.new,
 );
 
-/// Whether the week board shows every appointment of each day, not only the key ones
-/// (FR-8.11: a forgotten key flag must not hide an event from the kitchen). Off by default;
-/// the kiosk's idle reverter switches it off again (register_home_page.dart).
-class BoardAllEventsNotifier extends Notifier<bool> {
-  @override
-  bool build() => false;
-
-  void set(bool on) => state = on;
-}
-
-final boardAllEventsProvider = NotifierProvider<BoardAllEventsNotifier, bool>(
-  BoardAllEventsNotifier.new,
-);
-
-/// Whether the wall looks ahead to next week, by a swipe or its switch (specs/09
-/// "Gestures"). The idle reverter brings it back to this week (register_home_page.dart).
+/// Whether the wall looks ahead to next week, by a swipe or its header arrow (specs/09
+/// "Gestures"). The family display returns to this week when idle.
 class BoardNextWeekNotifier extends Notifier<bool> {
   @override
   bool build() => false;
