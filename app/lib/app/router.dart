@@ -129,7 +129,10 @@ abstract final class Routes {
   static const recipeView = '/meals/recipes/view';
   static const schoolSetup = '/school/setup';
   static const timetableEdit = '/school/timetable';
-  static const timetableImport = '/school/import';
+
+  /// The guided timetable setup (issue #388). `extra`: a `TimetableSetupArgs`; or the
+  /// query `child=<id>&school=<id>`.
+  static const timetableSetup = '/school/timetable-setup';
   static const feedTokens = '/settings/feeds';
   static const externalCalendars = '/settings/calendars';
   static const externalCalendarNew = '/settings/calendars/new';

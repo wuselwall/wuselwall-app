@@ -4,9 +4,7 @@ import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/core/error/result.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
@@ -14,7 +12,7 @@ import 'package:wuselwall/core/ui/snackbars.dart';
 import 'package:wuselwall/features/identity/ui/guardian_gate.dart';
 import 'package:wuselwall/features/school/application/school_providers.dart';
 import 'package:wuselwall/features/school/data/scan_repository.dart';
-import 'package:wuselwall/features/school/ui/timetable_import_page.dart';
+import 'package:wuselwall/features/school/ui/open_timetable_setup.dart';
 
 /// Picks a picture, from the camera or the gallery, through [ImagePicker]. The picker
 /// resizes and re-encodes, so an iPhone's HEIC arrives as a JPEG. Overridden in tests and
@@ -66,14 +64,30 @@ String mimeOf(String name, {String? reported}) {
 enum _ScanSource { camera, gallery, file }
 
 /// Scans a timetable on the family's own server (specs/24 "Scanning"): the parent takes
-/// or picks the picture, or picks the school's PDF; the server reads it; the preview shows
-/// the result. A server without OCR says so, with a pointer to its guide.
+/// or picks the picture, or picks the school's PDF; the server reads it; the guided setup
+/// opens with the result (issue #388). A server without OCR says so, with a pointer to
+/// its guide.
 Future<void> showTimetableScan(
   BuildContext context,
   WidgetRef ref, {
   String? profileId,
 }) async {
   if (!await ensureGuardian(context, ref) || !context.mounted) return;
+  final result = await scanTimetable(context, ref);
+  if (result == null || !context.mounted) return;
+  await openTimetableSetup(
+    context,
+    ref,
+    childId: profileId,
+    import: result.import,
+    unplaced: result.unplaced,
+    checked: true,
+  );
+}
+
+/// The source sheet, the picker and the server's reading: what was read, or null when
+/// the parent stopped or the reading failed (the failure is shown).
+Future<ScanResult?> scanTimetable(BuildContext context, WidgetRef ref) async {
   final source = await showModalBottomSheet<_ScanSource>(
     context: context,
     showDragHandle: true,
@@ -113,22 +127,22 @@ Future<void> showTimetableScan(
       );
     },
   );
-  if (source == null || !context.mounted) return;
+  if (source == null || !context.mounted) return null;
 
   final Uint8List bytes;
   final String mime;
   if (source == _ScanSource.file) {
     final picked = await ref.read(filePickerProvider)();
-    if (picked == null || !context.mounted) return;
+    if (picked == null || !context.mounted) return null;
     bytes = picked.bytes;
     mime = mimeOf(picked.name);
   } else {
     final file = await ref.read(imagePickerProvider)(
       source == _ScanSource.camera ? ImageSource.camera : ImageSource.gallery,
     );
-    if (file == null || !context.mounted) return;
+    if (file == null || !context.mounted) return null;
     bytes = await file.readAsBytes();
-    if (!context.mounted) return;
+    if (!context.mounted) return null;
     mime = mimeOf(file.name, reported: file.mimeType);
   }
 
@@ -148,21 +162,13 @@ Future<void> showTimetableScan(
           subjectList: subjects,
         ),
   );
-  if (!context.mounted) return;
+  if (!context.mounted) return null;
   switch (result) {
     case Err(:final failure):
       context.showFailure(failure);
+      return null;
     case Ok(:final value):
-      unawaited(
-        context.push(
-          Routes.timetableImport,
-          extra: TimetableImportArgs(
-            import: value.import,
-            profileId: profileId,
-            unplaced: value.unplaced,
-          ),
-        ),
-      );
+      return value;
   }
 }
 

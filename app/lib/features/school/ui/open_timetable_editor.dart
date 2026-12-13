@@ -12,12 +12,15 @@ import 'package:wuselwall/features/identity/ui/guardian_gate.dart';
 import 'package:wuselwall/features/school/application/school_providers.dart';
 import 'package:wuselwall/features/school/data/school_repository.dart';
 import 'package:wuselwall/features/school/domain/school_models.dart';
+import 'package:wuselwall/features/school/ui/open_timetable_setup.dart';
 import 'package:wuselwall/features/school/ui/school_setup_page.dart';
 import 'package:wuselwall/features/school/ui/timetable_editor_page.dart';
 
 /// Opens the timetable editor for [profileId] on the term of [monday] (default: the
 /// week on screen), after the guardian check. With siblings at several schools, the
-/// household first says which school the timetable is for. A missing term is proposed
+/// household first says which school the timetable is for, or that it is another one:
+/// that, and a household without a school, opens the guided setup, which creates the
+/// school with its times (issue #388). A missing term is proposed
 /// as the school year around that week (specs/24 "Fewer required facts"): the dialog
 /// comes prefilled, and one tap continues to lesson entry.
 Future<void> openTimetableEditor(
@@ -30,6 +33,7 @@ Future<void> openTimetableEditor(
   if (!await ensureGuardian(context, ref) || !context.mounted) return;
   String? schoolId = data.schools.firstOrNull?.id;
   if (data.schools.length > 1) {
+    const other = SchoolRecord(id: '', name: '', timezone: '');
     final picked = await showDialog<SchoolRecord>(
       context: context,
       builder: (dialogContext) => SimpleDialog(
@@ -40,14 +44,19 @@ Future<void> openTimetableEditor(
               onPressed: () => Navigator.of(dialogContext).pop(s),
               child: Text(s.name),
             ),
+          SimpleDialogOption(
+            key: const ValueKey('ask-school-other'),
+            onPressed: () => Navigator.of(dialogContext).pop(other),
+            child: Text(dialogContext.l10n.schoolSetupOtherSchool),
+          ),
         ],
       ),
     );
     if (picked == null || !context.mounted) return;
-    schoolId = picked.id;
+    schoolId = picked.id.isEmpty ? null : picked.id;
   }
   if (schoolId == null) {
-    unawaited(context.push(Routes.schoolSetup));
+    await openTimetableSetup(context, ref, childId: profileId, checked: true);
     return;
   }
   final DateTime selectedDate = monday ?? ref.read(selectedWeekProvider);
