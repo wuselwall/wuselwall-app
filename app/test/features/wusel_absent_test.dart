@@ -9,8 +9,6 @@ import 'package:wuselwall/features/calendar/application/feed_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/identity/ui/pin_pad.dart';
 import 'package:wuselwall/features/school/domain/school_models.dart';
-import 'package:wuselwall/features/school/domain/timetable_import.dart';
-import 'package:wuselwall/features/school/ui/timetable_import_page.dart';
 import 'package:wuselwall/features/shopping/domain/shopping_item.dart';
 import 'package:wuselwall/features/shortcuts/application/shortcut_providers.dart';
 
@@ -19,7 +17,7 @@ import '../support/fakes.dart';
 
 final de = lookupAppLocalizations(const Locale('de'));
 
-/// The household has no school yet, so the timetable import shows its empty state.
+/// The household has no school yet: the guided timetable setup starts on a new one.
 const _noSchool = SchoolData(
   schools: [],
   periods: [],
@@ -74,11 +72,8 @@ void main() {
     (Routes.shortcuts, de.shortcutEmpty, null),
     (Routes.feedTokens, de.feedEmpty, null),
     (Routes.externalCalendars, de.extCalEmpty, null),
-    (
-      Routes.timetableImport,
-      de.schoolSetupCardBody,
-      const TimetableImportArgs(import: TimetableImport(lessons: [])),
-    ),
+    // A capture flow (issue #388): the guided timetable setup, from its first step.
+    (Routes.timetableSetup, de.schoolSetupOwnTimes, null),
   ]) {
     testWidgets('$route shows its empty state without Wusel', (t) async {
       await _open(t, route, extra: extra);
