@@ -153,7 +153,10 @@ The settings this workflow relies on are written down and applied by
 [scripts/github-settings.sh](scripts/github-settings.sh): squash-only merging, auto-merge,
 deleting merged branches, the labels, private vulnerability reporting and the rulesets in
 [.github/rulesets/](.github/rulesets/) (`main`: pull request, linear history, the required
-checks; release tags: no deletion, no update). Change a setting there and run the script,
+checks; release tags: no deletion, no update), and the Actions event policies in
+[.github/actions-policies/](.github/actions-policies/) (since 2026-12-02 GitHub blocks
+`pull_request_target` in public repositories unless a policy allows it; `triage.json` allows
+it for `triage.yml` alone, which never checks out a pull request). Change a setting there and run the script,
 so the repository and the file stay the same.
 
 Workflows pin every action to a commit, run with the least permissions they need, and keep

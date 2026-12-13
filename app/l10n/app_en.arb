@@ -1140,6 +1140,18 @@
   "schoolBellTimes": "Bell times",
   "schoolAddLesson": "Add lesson",
   "schoolAddBreak": "Add break",
+  "schoolBellTimesHelp": "The times of a school day: lessons, breaks, and named slots such as “Arrival” that are not lessons. Every child at this school shares them.",
+  "schoolAddNamedSlot": "Add named slot",
+  "schoolSlotName": "Name",
+  "schoolSlotNameHint": "e.g. Arrival",
+  "schoolSlotsTooMany": "A school has at most {count} lessons and named slots, and {count} breaks.",
+  "@schoolSlotsTooMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "schoolRemove": "Remove",
   "schoolStart": "Start",
   "schoolEnd": "End",
@@ -3044,10 +3056,6 @@
     }
   },
   "schoolImportNewSubjects": "New subjects",
-  "schoolImportCreateSubjects": "Create the new subjects",
-  "schoolImportSkipNewSubjects": "Lessons with new subjects are left out.",
-  "schoolImportCreateNew": "Create new",
-  "schoolImportMergeHint": "Already have this subject? Pick it, and WuselWall remembers the sheet's word.",
   "schoolImportWarnUnmatchedTimes": "{count, plural, one{1 lesson matches no bell time and is left out.} other{{count} lessons match no bell time and are left out.}}",
   "@schoolImportWarnUnmatchedTimes": {
     "placeholders": {
@@ -6558,5 +6566,275 @@
   "errMoneyNotYours": "This is someone else’s account.",
   "errMoneyRuleNotFound": "There is no regular amount to pause.",
   "moduleOffNote": "Off: gone from every screen. Nothing is deleted.",
-  "errModuleOff": "This function is switched off for your family."
+  "errModuleOff": "This function is switched off for your family.",
+  "schoolSetupWizardTitle": "Set up a timetable",
+  "schoolSetupWizardCardBody": "Add the school or kindergarten with its times and the first timetable in one go, by hand or from a photo.",
+  "schoolSetupStep": "Step {current} of {total}",
+  "@schoolSetupStep": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "schoolSetupBack": "Back",
+  "schoolSetupNext": "Next",
+  "schoolSetupLeave": "Leave the setup",
+  "schoolSetupLeaveTitle": "Discard the setup?",
+  "schoolSetupLeaveBody": "Nothing is saved yet. What you entered here will be lost.",
+  "schoolSetupLeaveStay": "Keep going",
+  "schoolSetupWhoTitle": "Who and where",
+  "schoolSetupWhichSchool": "School or kindergarten",
+  "schoolSetupOwnTimes": "Each school and each kindergarten has its own times.",
+  "schoolSetupOtherSchool": "Another school or kindergarten",
+  "schoolSetupNewSchoolName": "Name",
+  "schoolSetupNewSchoolHint": "e.g. Sunflower Kindergarten",
+  "schoolSetupNewSchoolNote": "It is created when you apply the timetable.",
+  "schoolSetupHowTitle": "How do you enter the timetable?",
+  "schoolSetupHowHand": "By hand",
+  "schoolSetupHowHandHelp": "You set the times now and fill in the lessons afterwards.",
+  "schoolSetupHowPhoto": "Photo or PDF",
+  "schoolSetupHowPhotoHelp": "Your server reads the sheet. You check every time and subject before anything is saved.",
+  "schoolSetupHowTextHelp": "A timetable as text in the WuselWall format, for example from an assistant.",
+  "schoolSetupSlotsTitle": "The times of the day",
+  "schoolSetupSlotsIntro": "Times are the parts of the school day: lessons, breaks and named times such as arrival, which are not lessons.",
+  "schoolSetupSlotsFromSheet": "These times come from the sheet.",
+  "schoolSetupSlotsFromSchool": "These are the times of {school}.",
+  "@schoolSetupSlotsFromSchool": {
+    "placeholders": {
+      "school": {
+        "type": "String"
+      }
+    }
+  },
+  "schoolSetupSlotsFromTemplate": "These are usual times to start from.",
+  "schoolSetupSlotsShared": "Changes apply to every child at {school}.",
+  "@schoolSetupSlotsShared": {
+    "placeholders": {
+      "school": {
+        "type": "String"
+      }
+    }
+  },
+  "schoolSetupSlotsFine": "Looks right",
+  "schoolSetupSlotsWalk": "Go through them one by one",
+  "schoolSetupSlotPosition": "Time {current} of {total}",
+  "@schoolSetupSlotPosition": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "schoolSetupKindLesson": "Lesson",
+  "schoolSetupKindLessonHelp": "Counted, with a subject",
+  "schoolSetupKindBreakHelp": "Between lessons",
+  "schoolSetupKindNamed": "Named time",
+  "schoolSetupKindNamedHelp": "Such as arrival: no lesson, no subject",
+  "schoolSetupKind": "What is this time?",
+  "schoolSlotArrival": "Arrival",
+  "schoolSlotPickup": "Pick-up",
+  "schoolSlotDropOff": "Drop-off window",
+  "schoolSlotLunch": "Lunch club",
+  "schoolSetupSlotDays": "Applies on",
+  "schoolSetupSlotRemove": "Remove this time",
+  "schoolSetupSlotAdd": "Add another time",
+  "schoolSetupSlotOverlap": "Overlaps with {slot}.",
+  "@schoolSetupSlotOverlap": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "schoolSetupSlotNoName": "Give this time a name.",
+  "schoolSetupSlotUnnamed": "Named time without a name",
+  "schoolSetupSlotOverviewTitle": "The whole day",
+  "schoolSetupSlotOverviewHelp": "Tap a time to change it.",
+  "schoolSetupFixSlots": "Put the marked times right first.",
+  "schoolSetupImpactMoved": "{count, plural, one{1 lesson of {name} moves with its time.} other{{count} lessons of {name} move with their time.}}",
+  "@schoolSetupImpactMoved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "schoolSetupImpactLost": "{count, plural, one{1 lesson of {name} loses its time.} other{{count} lessons of {name} lose their time.}}",
+  "@schoolSetupImpactLost": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "schoolSetupSubjectPosition": "Subject {current} of {total}",
+  "@schoolSetupSubjectPosition": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "schoolSetupSubjectsTitle": "New subjects",
+  "schoolSetupSubjectWord": "On the sheet: “{word}”",
+  "@schoolSetupSubjectWord": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "schoolSetupSubjectPlace": "{day} {period}",
+  "@schoolSetupSubjectPlace": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "period": {
+        "type": "int"
+      }
+    }
+  },
+  "schoolSetupSubjectCount": "{count, plural, one{Once on the sheet} other{{count} times on the sheet}}",
+  "@schoolSetupSubjectCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "schoolSetupSubjectGenericHelp": "The sheet marks lessons with “{word}” without naming a subject. Give them a name.",
+  "@schoolSetupSubjectGenericHelp": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "schoolSetupGenericSubject": "Lessons",
+  "schoolSetupSubjectCreate": "Create as a new subject",
+  "schoolSetupSubjectSame": "Same as an existing subject",
+  "schoolSetupSubjectSameHelp": "WuselWall remembers the sheet’s word for it.",
+  "schoolSetupSubjectSkip": "Leave out",
+  "schoolSetupSubjectSkipHelp": "Its lessons are not taken.",
+  "schoolSetupSubjectsAll": "Take all as they are",
+  "schoolSetupOverviewTitle": "Check and apply",
+  "schoolSetupChild": "Child: {name}",
+  "@schoolSetupChild": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "schoolSetupSchoolNew": "School: {name} (will be created)",
+  "@schoolSetupSchoolNew": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "schoolSetupEdit": "Change",
+  "schoolSetupEditSection": "Change: {section}",
+  "@schoolSetupEditSection": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "schoolSetupSubjectMapped": "“{word}” is {subject}",
+  "@schoolSetupSubjectMapped": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "schoolSetupSubjectsLeftOut": "Left out: {names}",
+  "@schoolSetupSubjectsLeftOut": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "schoolSetupNothingToApply": "Every subject is left out, so there is nothing to apply.",
+  "schoolSetupByHandNext": "After applying, you fill in the lessons in the timetable.",
+  "schoolSetupWriting": "Saving…",
+  "schoolSetupFailedSchool": "The school could not be created.",
+  "schoolSetupFailedTerm": "The school year could not be created.",
+  "schoolSetupFailedSlots": "The times could not be saved.",
+  "schoolSetupFailedOthers": "The other timetables at this school could not be updated.",
+  "schoolSetupFailedSubjects": "The subjects could not be saved.",
+  "schoolSetupFailedTimetable": "The timetable could not be created.",
+  "schoolSetupFailedLessons": "The lessons could not be saved.",
+  "schoolSetupFailedKept": "What was saved stays. Try again to finish.",
+  "schoolSetupStepOpen": "Step {current}",
+  "@schoolSetupStepOpen": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "schoolSetupSheetChild": "The sheet names {sheet}, but you are setting up the timetable for {chosen}.",
+  "@schoolSetupSheetChild": {
+    "placeholders": {
+      "sheet": {
+        "type": "String"
+      },
+      "chosen": {
+        "type": "String"
+      }
+    }
+  },
+  "schoolSetupSheetSchool": "The sheet names the school {sheet}, but you are setting up the timetable for {chosen}.",
+  "@schoolSetupSheetSchool": {
+    "placeholders": {
+      "sheet": {
+        "type": "String"
+      },
+      "chosen": {
+        "type": "String"
+      }
+    }
+  },
+  "schoolSetupBreakName": "Name (optional)",
+  "schoolSetupSubjectPick": "Choose a subject for “{word}” or decide otherwise.",
+  "@schoolSetupSubjectPick": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "schoolSetupSubjectsKnown": "Already known: {names}",
+  "@schoolSetupSubjectsKnown": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  }
 }
