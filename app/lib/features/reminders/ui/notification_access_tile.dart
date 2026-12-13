@@ -94,8 +94,6 @@ class NotificationAccessTile extends ConsumerWidget {
             ],
           ],
         ),
-        const SizedBox(height: Tokens.space1),
-        Text(l10n.reminderLocalNote, style: theme.textTheme.bodySmall),
       ],
     );
   }

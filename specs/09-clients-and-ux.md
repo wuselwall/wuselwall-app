@@ -675,7 +675,7 @@ guardian sees and many dismiss; whoever joined later was never asked.
     when this phone will not show it, with the same button;
   - Einstellungen → Benachrichtigungen, whose first row is this state
     ([21](21-household-settings.md#notifications)).
-- **A test.** While allowed, *Probe senden* shows one notification at once: the proof that
+- **A test.** While allowed, *Testen* shows one notification at once: the proof that
   the phone shows them, and what they look and sound like.
 - **On time (Android).** Android delivers an inexactly scheduled notification within a
   window of up to about an hour, which makes "15 minutes before" useless. The app schedules

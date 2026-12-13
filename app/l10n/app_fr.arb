@@ -2132,7 +2132,6 @@
   "reminderStatusUnavailable": "Cet appareil ne peut pas afficher de notifications.",
   "reminderEnableAction": "Activer les notifications",
   "reminderDeniedNote": "Sans autorisation, ce téléphone n’affiche rien. Tu peux la donner dans les paramètres du système.",
-  "reminderLocalNote": "Les rappels sont créés sur ce téléphone. Rien n’est envoyé à un serveur ni à qui que ce soit.",
   "pairFrontDoorAction": "Connecter une tablette familiale ou un écran mural",
   "pairTitle": "Connecter cet appareil",
   "pairScanHint": "Ouvre WuselWall sur ton téléphone et scanne ce code.",

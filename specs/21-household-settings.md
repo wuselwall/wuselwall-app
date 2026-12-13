@@ -65,7 +65,7 @@ household_setting                -- only what a household changed
   change it keep their own value.
 - `api.settings` (a `security_invoker` view) returns every definition with its
   effective value and an `is_default` flag. The settings screen uses that flag to show
-  "Standard" or "angepasst" and to offer **reset to default**.
+  "Default" or "angepasst" and to offer **reset to default**.
 - `api.set_setting(p_actor, p_key, p_value, p_profile_id, p_device_id)` validates the
   value against the definition's type and constraints, and raises `WW-SET-001` when it is
   out of range. `api.reset_setting(...)` deletes the row. Household-scope and device-scope

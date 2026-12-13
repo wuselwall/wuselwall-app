@@ -51,6 +51,14 @@ class SettingRow extends StatelessWidget {
               const SizedBox(width: Tokens.space2),
               Chip(
                 visualDensity: VisualDensity.compact,
+                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                padding: EdgeInsets.zero,
+                labelPadding: const EdgeInsets.symmetric(
+                  horizontal: Tokens.space1,
+                ),
+                labelStyle: theme.textTheme.labelSmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
                 label: Text(
                   entry.isDefault
                       ? l10n.settingIsDefault

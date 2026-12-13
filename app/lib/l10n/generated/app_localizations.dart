@@ -6464,12 +6464,6 @@ abstract class AppLocalizations {
   /// **'Without permission this phone shows nothing. You can give it in the system settings.'**
   String get reminderDeniedNote;
 
-  /// No description provided for @reminderLocalNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Reminders are created on this phone. Nothing is sent to a server or to anyone else.'**
-  String get reminderLocalNote;
-
   /// No description provided for @pairFrontDoorAction.
   ///
   /// In en, this message translates to:

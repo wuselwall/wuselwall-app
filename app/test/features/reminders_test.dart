@@ -1264,7 +1264,6 @@ void main() {
       final container = await openGroup(t, notifications);
 
       expect(find.text(_de.reminderStatusOff), findsOneWidget);
-      expect(find.text(_de.reminderLocalNote), findsOneWidget);
       expect(find.byKey(const ValueKey('notification-test')), findsNothing);
       // Nullable reminder controls must name what they enable, independently
       // of the adjacent time/interval control.

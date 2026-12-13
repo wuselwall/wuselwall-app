@@ -954,7 +954,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wähle zuerst, wer du bist. Dann erscheinen hier deine Einstellungen.';
 
   @override
-  String get settingIsDefault => 'Standard';
+  String get settingIsDefault => 'Default';
 
   @override
   String get settingIsCustom => 'angepasst';
@@ -3813,10 +3813,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get reminderDeniedNote =>
       'Ohne Erlaubnis zeigt dieses Handy nichts. Du kannst sie in den Systemeinstellungen geben.';
-
-  @override
-  String get reminderLocalNote =>
-      'Erinnerungen entstehen auf diesem Telefon. Nichts davon wird an einen Server oder an Dritte geschickt.';
 
   @override
   String get pairFrontDoorAction =>
@@ -10360,7 +10356,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get notifyExactAction => 'Pünktlich erinnern';
 
   @override
-  String get notifyTestAction => 'Probe senden';
+  String get notifyTestAction => 'Testen';
 
   @override
   String get notifyTestTitle => 'So meldet sich WuselWall';

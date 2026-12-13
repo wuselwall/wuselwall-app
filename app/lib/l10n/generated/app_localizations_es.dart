@@ -3819,10 +3819,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Sin permiso, este teléfono no muestra nada. Puedes darlo en los ajustes del sistema.';
 
   @override
-  String get reminderLocalNote =>
-      'Los recordatorios se crean en este teléfono. No se envía nada a ningún servidor ni a otras personas.';
-
-  @override
   String get pairFrontDoorAction =>
       'Conectar una tableta familiar o pantalla de pared';
 

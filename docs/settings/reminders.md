@@ -21,7 +21,7 @@ Alles steuerst du mit einem Schalter. Die Einstellungen gelten nur für dich. De
 
 Ob dein Handy WuselWalls Benachrichtigungen zeigen darf, steht ganz oben unter **Dieses Gerät**. Es gibt drei Fälle:
 
-- **Erlaubt**: „Dieses Handy zeigt Benachrichtigungen von WuselWall.“ Mit **Probe senden** zeigt das Handy sofort eine Benachrichtigung, damit du siehst und hörst, wie sie aussieht. **Systemeinstellungen öffnen** bringt dich zu den Einstellungen deines Handys.
+- **Erlaubt**: „Dieses Handy zeigt Benachrichtigungen von WuselWall.“ Mit **Testen** zeigt das Handy sofort eine Benachrichtigung, damit du siehst und hörst, wie sie aussieht. **Systemeinstellungen öffnen** bringt dich zu den Einstellungen deines Handys.
 - **Noch nicht erlaubt**: „Dieses Handy zeigt noch keine Benachrichtigungen von WuselWall.“ Tippe auf **Benachrichtigungen einschalten**. Erst dann stellt dir das Handy seine eigene Frage.
 - **Abgelehnt**: „Benachrichtigungen von WuselWall sind auf diesem Handy ausgeschaltet.“ Das gilt, wenn du bei der Frage des Handys Nein gesagt oder sie in den Systemeinstellungen ausgeschaltet hast. Weder Android noch iPhone fragen ein zweites Mal. Darum zeigt die Zeile die Schritte und die Taste **Systemeinstellungen öffnen**, die direkt zur Benachrichtigungsseite von WuselWall führt. Du findest sie auch selbst:
   - **Android**: Einstellungen des Handys › Apps › WuselWall › Benachrichtigungen

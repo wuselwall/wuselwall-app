@@ -3797,10 +3797,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Without permission this phone shows nothing. You can give it in the system settings.';
 
   @override
-  String get reminderLocalNote =>
-      'Reminders are created on this phone. Nothing is sent to a server or to anyone else.';
-
-  @override
   String get pairFrontDoorAction => 'Connect a family tablet or wall display';
 
   @override
