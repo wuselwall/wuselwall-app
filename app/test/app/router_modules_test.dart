@@ -89,6 +89,7 @@ void main() {
         Routes.recipes,
         Routes.schoolSetup,
         Routes.timetableEdit,
+        Routes.timetableSetup,
         Routes.trips,
         Routes.tripDiscover,
         Routes.tripComparePath('t1'),

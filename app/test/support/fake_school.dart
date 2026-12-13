@@ -323,9 +323,10 @@ SchoolData _withData(
   List<LessonRecord>? lessons,
   List<TermRecord>? terms,
   List<TimetableRecord>? timetables,
+  List<PeriodRecord>? periods,
 }) => SchoolData(
   schools: schools ?? d.schools,
-  periods: d.periods,
+  periods: periods ?? d.periods,
   terms: terms ?? d.terms,
   subjects: d.subjects,
   timetables: timetables ?? d.timetables,
@@ -463,6 +464,15 @@ class FakeSchoolRepository implements SchoolRepository {
   }) async {
     actors.add(actor);
     periodSets.add(periods);
+    // The refetch answers with what was stored, as the server would.
+    data = _withData(
+      data,
+      periods: [
+        for (final p in data.periods)
+          if (p.schoolId != schoolId) p,
+        ...periods,
+      ],
+    );
     return const Ok(null);
   }
 

@@ -11,6 +11,7 @@ import { ICS_FR } from "./ics_fr.ts";
 import { ICS_ES } from "./ics_es.ts";
 import {
   type LessonJson,
+  lessonNumber,
   lessonSourceId,
   projectSchoolDays,
   type SchoolData,
@@ -792,7 +793,9 @@ function schoolDayVEvent(
 ): string[] {
   // One line per lesson, cancellations and substitutions included: "1. Ma · 2. D (Entfall)".
   const parts = day.lessons.map((l) => {
-    const label = l.period === null ? "" : `${l.period}. `;
+    // A named slot ("Ankunft") is not counted: its index is no lesson number.
+    const number = lessonNumber(l);
+    const label = number === null ? "" : `${number}. `;
     const note = statusLabel(l.status, ctx.messages);
     return `${label}${l.short ?? l.subject}${note ? ` (${note})` : ""}`;
   });

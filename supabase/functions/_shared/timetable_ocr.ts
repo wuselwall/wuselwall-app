@@ -28,9 +28,32 @@ export type ScanLesson = {
   /** The family's subject of the same group when the word matched none of the family's
    *  ("HSU" with the family's "SU"): the preview offers it instead of a new subject. */
   like?: string;
+  /** Only with `slots`: the label of the named row a cell stands in ("Ankunft"), when the
+   *  cell holds a mark ("X") and no subject of its own. */
+  title?: string;
 };
 
 export type ScanPeriod = { index: number; starts: string; ends: string };
+
+/**
+ * A row that is no numbered lesson (issue #388), only when the caller asked for them
+ * (`ScanHints.slots`), in reading order:
+ * - a named row ("Ankunft", "Verabschiedung", "Mittagstisch"): `index` counts down from 15
+ *   and is the `period` of the lessons found in its cells;
+ * - a break row ("Pause", "récréation", "recreo", "break"): `kind` is "break", no `index`,
+ *   and its cells are no lessons.
+ * `starts`/`ends` are the row's clock times where the sheet prints them (`starts` alone when
+ * it prints one). `after` is the `index` of the lesson or named row directly above, absent
+ * for the first row of the sheet.
+ */
+export type ScanSlot = {
+  index?: number;
+  kind?: "break";
+  label: string;
+  starts?: string;
+  ends?: string;
+  after?: number;
+};
 
 /** A care row (Hort, Mittagstisch, périscolaire): the cells of that word, with the row's
  *  clock times. */
@@ -46,6 +69,9 @@ export type ScanPayload = {
   lessons: ScanLesson[];
   periods?: ScanPeriod[];
   care?: ScanCare[];
+  /** Named rows and break rows, only when asked for. Older apps never ask: a lesson in
+   *  period 15 would make them extend the school's bell times to fifteen lessons. */
+  slots?: ScanSlot[];
 };
 
 export type ScanResult = {
@@ -84,6 +110,9 @@ export type ScanHints = {
   /** The family's subjects with their remembered aliases: the words a sheet used for them
    *  before. When sent, a cell with any of a subject's words gets the subject's short name. */
   subjectList?: { short: string; name: string; aliases?: string[] }[];
+  /** The app reads `payload.slots`: named rows and break rows are told apart from the
+   *  numbered lessons (see ScanSlot). Without it the payload is the one older apps know. */
+  slots?: boolean;
 };
 
 /** The short weekday forms per language. A family's sheet is read with its own language's
@@ -487,6 +516,20 @@ export function periodOf(text: string): number | null {
   return n >= 1 && n <= 15 ? n : null;
 }
 
+/** The words of a row label next to its clock times ("Ankunft 08:00 – 08:20 Uhr" →
+ *  "Ankunft"), at most 40 characters; "" when the rest is a period number ("1. Stunde
+ *  08:00") or holds no word of three letters. */
+export function labelWords(text: string): string {
+  const rest = text.replace(CLOCK, " ").replace(/(?<!\d)\d{3,4}(?!\d)/g, " ")
+    .split(/\s+/).map((t) => t.replace(/^[-–—.:,;/|]+|[-–—.:,;/|]+$/g, ""))
+    .filter((t) => t.length > 0 && !/^(?:uhr|bis|h)$/i.test(t)).join(" ");
+  if (periodOf(rest) !== null || !/\p{L}{3}/u.test(rest)) return "";
+  return rest.slice(0, 40).trim();
+}
+
+/** A cell that holds only a mark: the "X" some sheets print for general teaching. */
+const MARK = /^[xX×✕✗✘]$/;
+
 // ── geometry ──────────────────────────────────────────────────────────────────
 
 function lineOf(l: OcrLine): Line | null {
@@ -586,7 +629,9 @@ function cluster<T>(
  *  boundaries halfway between neighbouring left edges, so a sheet that left-aligns its
  *  text (Excel, Untis) keeps a cell's right-hand teacher code in its own column. */
 type Column = { day: number; cx: number; left: number };
-type Row = { index: number; cy: number };
+/** A row: `index` is the period of its cells, negative for a break row (no lessons);
+ *  `label` is set for a named row. */
+type Row = { index: number; cy: number; label?: string };
 
 /** The header: the horizontal band with the most distinct weekdays (at least three). A box
  *  that holds several weekday names is split along its width. Every box in the band is then
@@ -705,7 +750,8 @@ function findRows(
   headerY: number,
   spacing: number,
   h: number,
-): { rows: Row[]; periods: ScanPeriod[] } {
+  named = false,
+): { rows: Row[]; periods: ScanPeriod[]; slots: ScanSlot[] } {
   // Labels may sit close to the first column on a narrow table: a third of a spacing.
   const leftEdge = columns[0].cx - spacing * 0.35;
   const rightEdge = columns[columns.length - 1].cx + spacing * 0.6;
@@ -726,6 +772,18 @@ function findRows(
     ? clockBands.length <= numberBands.length * 2
     : numberBands.length >= clockBands.length;
   const bands = byNumber ? numberBands : clockBands;
+  if (named) {
+    const found = slotRows(
+      lines,
+      labels,
+      clocked,
+      bands,
+      byNumber,
+      [leftEdge, rightEdge],
+      h,
+    );
+    if (found.rows.length > 0) return found;
+  }
   const rows: Row[] = [];
   const periods: ScanPeriod[] = [];
   let next = 1;
@@ -749,7 +807,7 @@ function findRows(
       periods.push({ index: idx, starts: clocks[0], ends: clocks[1] });
     }
   }
-  if (rows.length > 0) return { rows, periods };
+  if (rows.length > 0) return { rows, periods, slots: [] };
 
   // No labels: the cell texts themselves form the rows.
   const body = lines.filter((l) =>
@@ -759,7 +817,197 @@ function findRows(
   return {
     rows: rowBands.map((b, i) => ({ index: i + 1, cy: b.centre })),
     periods: [],
+    slots: [],
   };
+}
+
+/** "08:00", "08:20" → both; one clock, or an end not after the start → the start alone. */
+function timesOf(clocks: string[]): { starts?: string; ends?: string } {
+  if (clocks.length === 0) return {};
+  if (clocks.length >= 2 && clocks[1] > clocks[0]) {
+    return { starts: clocks[0], ends: clocks[1] };
+  }
+  return { starts: clocks[0] };
+}
+
+/**
+ * The rows when the app asked for named rows and breaks (issue #388). The numbered and the
+ * clock rows are found as findRows finds them; on top of that
+ * - a clock row whose label carries words ("Ankunft 08:00–08:20", or the word in a box of
+ *   its own on the same line) is a named row, or a break when the words are a break word;
+ * - a clock row without words whose cells hold nothing but a break word is a break;
+ * - on a numbered sheet, a row with clock times and words but no number is one too (the
+ *   "Pause 09:35–09:55" between the second and the third lesson);
+ * - a label of words alone, on no other row's line, is a break when it is a break word and
+ *   a named row when text stands in its cells. Other words left of the grid stay unplaced.
+ * Lesson rows keep their printed number, or count up from 1 without one, breaks not
+ * counted; named rows count down from 15 in reading order.
+ */
+function slotRows(
+  lines: Line[],
+  labels: Line[],
+  clocked: Line[],
+  bands: { centre: number; members: Line[] }[],
+  byNumber: boolean,
+  edges: [number, number],
+  h: number,
+): { rows: Row[]; periods: ScanPeriod[]; slots: ScanSlot[] } {
+  type Proto = {
+    cy: number;
+    kind: "lesson" | "named" | "break";
+    printed: number | null;
+    clocks: string[];
+    label: string;
+  };
+  const protos: Proto[] = [];
+  const isBreak = (label: string) => BREAK_KEYS.has(subjectKey(label));
+  const wordy = labels.filter((l) =>
+    labelClocks(l.text).length === 0 && periodOf(l.text) === null &&
+    labelWords(l.text) !== ""
+  );
+  /** The text in the cells of the row at [cy]. */
+  const body = (cy: number) =>
+    lines.filter((l) =>
+      !l.used && l.cx >= edges[0] && l.cx <= edges[1] &&
+      Math.abs(l.cy - cy) <= h * 0.6
+    ).sort((a, b) => a.cx - b.cx);
+  /** The break word the cells of the row at [cy] hold, when they hold nothing else. */
+  const breakInCells = (cy: number): string | null => {
+    const pieces = body(cy).map((l) => l.text.trim());
+    if (pieces.length === 0) return null;
+    if (isBreak(pieces.join(" "))) return pieces.join(" ").slice(0, 40);
+    return pieces.every(isBreak) ? pieces[0].slice(0, 40) : null;
+  };
+  /** The words on the line of a row: in its clock boxes, and in boxes of their own. */
+  const wordsNear = (members: Line[], cy: number) => {
+    const near = wordy.filter((w) => !w.used && Math.abs(w.cy - cy) <= h * 0.9);
+    const text = [...new Set([...members, ...near])].sort((a, b) => a.cx - b.cx)
+      .map((l) => labelWords(l.text)).filter((t) => t !== "").join(" ")
+      .slice(0, 40).trim();
+    return { text, near };
+  };
+
+  for (const band of bands) {
+    const printed = byNumber
+      ? band.members.map((m) => periodOf(m.text)).find((p) => p !== null) ??
+        null
+      : null;
+    for (const m of band.members) m.used = true;
+    const near = clocked.filter((c) =>
+      !c.used && Math.abs(c.cy - band.centre) <= h
+    );
+    for (const c of near) c.used = true;
+    const clocks = [...band.members, ...near].flatMap((m) =>
+      labelClocks(m.text)
+    );
+    let kind: Proto["kind"] = "lesson";
+    let label = "";
+    if (printed === null) {
+      const words = wordsNear([...band.members, ...near], band.centre);
+      for (const w of words.near) w.used = true;
+      label = words.text;
+      if (label !== "") kind = isBreak(label) ? "break" : "named";
+      else {
+        const inCells = breakInCells(band.centre);
+        if (inCells !== null) {
+          kind = "break";
+          label = inCells;
+        }
+      }
+    }
+    protos.push({ cy: band.centre, kind, printed, clocks, label });
+  }
+
+  // A numbered sheet: its rows with clock times and words, but no number.
+  if (byNumber) {
+    const rest = cluster(clocked.filter((c) => !c.used), (l) => l.cy, h * 0.9);
+    for (const band of rest) {
+      if (protos.some((p) => Math.abs(p.cy - band.centre) <= h)) continue;
+      const words = wordsNear(band.members, band.centre);
+      const label = words.text !== ""
+        ? words.text
+        : breakInCells(band.centre) ?? "";
+      if (label === "") continue;
+      for (const m of [...band.members, ...words.near]) m.used = true;
+      protos.push({
+        cy: band.centre,
+        kind: words.text === "" || isBreak(label) ? "break" : "named",
+        printed: null,
+        clocks: band.members.flatMap((m) => labelClocks(m.text)),
+        label,
+      });
+    }
+  }
+
+  // Labels of words alone, within the grid's height when other rows give it.
+  const ys = protos.map((p) => p.cy).sort((a, b) => a - b);
+  const pitch = median(ys.slice(1).map((y, i) => y - ys[i]));
+  const taken = [...protos];
+  for (
+    const band of cluster(wordy.filter((w) => !w.used), (l) => l.cy, h * 0.6)
+  ) {
+    if (taken.some((p) => Math.abs(p.cy - band.centre) <= h)) continue;
+    if (
+      pitch > 0 &&
+      (band.centre < ys[0] - pitch * 1.5 ||
+        band.centre > ys[ys.length - 1] + pitch * 1.5)
+    ) continue;
+    const label = wordsNear(band.members, band.centre).text;
+    const kind = isBreak(label) ? "break" : "named";
+    if (kind === "named" && body(band.centre).length === 0) continue;
+    for (const m of band.members) m.used = true;
+    protos.push({ cy: band.centre, kind, printed: null, clocks: [], label });
+  }
+
+  protos.sort((a, b) => a.cy - b.cy);
+  let next = 1;
+  let top = 0;
+  for (const p of protos) {
+    if (p.kind !== "lesson") continue;
+    p.printed ??= next;
+    next = p.printed + 1;
+    top = Math.max(top, p.printed);
+  }
+  const rows: Row[] = [];
+  const periods: ScanPeriod[] = [];
+  const slots: ScanSlot[] = [];
+  let countdown = 15;
+  let breaks = 0;
+  let above: number | undefined;
+  for (const p of protos) {
+    const after = above === undefined ? {} : { after: above };
+    if (p.kind === "lesson") {
+      const index = p.printed!;
+      rows.push({ index, cy: p.cy });
+      if (p.clocks.length >= 2 && !periods.some((x) => x.index === index)) {
+        periods.push({ index, starts: p.clocks[0], ends: p.clocks[1] });
+      }
+      above = index;
+    } else if (p.kind === "break") {
+      rows.push({ index: -(++breaks), cy: p.cy });
+      if (slots.length < 15) {
+        slots.push({
+          kind: "break",
+          label: p.label,
+          ...timesOf(p.clocks),
+          ...after,
+        });
+      }
+    } else {
+      // No room left between the numbered lessons and 15: the row is left out, and the
+      // text in its cells counts as unplaced.
+      if (countdown <= top || slots.length >= 15) continue;
+      rows.push({ index: countdown, cy: p.cy, label: p.label });
+      slots.push({
+        index: countdown,
+        label: p.label,
+        ...timesOf(p.clocks),
+        ...after,
+      });
+      above = countdown--;
+    }
+  }
+  return { rows, periods, slots };
 }
 
 // ── cells ─────────────────────────────────────────────────────────────────────
@@ -804,6 +1052,10 @@ function cellOf(
   );
   if (words.length === 0 && bracketed.length === 0) return null;
   if (BREAK_KEYS.has(subjectKey(words.join(" ")))) return null;
+  // A mark alone ("X", "x", "×") is a lesson the sheet does not name: general teaching.
+  if (bracketed.length === 0 && words.length === 1 && MARK.test(words[0])) {
+    return { lesson: { day, period, subject: "X" } };
+  }
 
   // A week marker before the subject ("B Ma") or after it ("Ma A R12").
   let parity: "a" | "b" | null = null;
@@ -998,13 +1250,14 @@ export function parseTimetableScan(
   const lines = input.map(lineOf).filter((l): l is Line => l !== null);
   if (lines.length < 4) return null;
   const vocab = vocabOf(hints);
+  const named = hints?.slots === true;
   // A tilted photo is read level first; the raw boxes are the fallback.
   const tilt = skewOf(lines);
   const sets = Math.abs(tilt) > 0.015
     ? [straighten(lines, tilt), lines]
     : [lines];
   for (const set of sets) {
-    const result = readAnyWay(set, vocab);
+    const result = readAnyWay(set, vocab, named);
     if (result) return result;
   }
   return null;
@@ -1016,7 +1269,11 @@ export function parseTimetableScan(
  * taken sideways the other way round or upside down runs the days backwards. Each is the same
  * grid under a swap or a mirror of the axes; the first plausible reading wins.
  */
-function readAnyWay(lines: Line[], vocab: Vocab): ScanResult | null {
+function readAnyWay(
+  lines: Line[],
+  vocab: Vocab,
+  named = false,
+): ScanResult | null {
   const variants: [boolean, (l: Line) => Line][] = [
     [false, (l) => ({ ...l })],
     [true, (l) => ({ ...l, cx: l.cy, cy: l.cx, w: l.h, h: l.w })],
@@ -1027,6 +1284,7 @@ function readAnyWay(lines: Line[], vocab: Vocab): ScanResult | null {
     const result = parseGrid(
       lines.map((l) => ({ ...map(l), used: false })),
       vocab,
+      named,
     );
     if (!result) continue;
     const read = { ...result, transposed };
@@ -1121,7 +1379,11 @@ function readLegend(
   return { names, consumed };
 }
 
-function parseGrid(input: Line[], vocab: Vocab): ScanResult | null {
+function parseGrid(
+  input: Line[],
+  vocab: Vocab,
+  named = false,
+): ScanResult | null {
   const lines = input.map((l) => ({ ...l, used: false }));
   const h = median(lines.map((l) => l.h));
   const header = findColumns(lines, h, vocab);
@@ -1129,7 +1391,14 @@ function parseGrid(input: Line[], vocab: Vocab): ScanResult | null {
   const { columns, headerY } = header;
   const gaps = columns.slice(1).map((c, i) => c.cx - columns[i].cx);
   const spacing = median(gaps);
-  const { rows, periods } = findRows(lines, columns, headerY, spacing, h);
+  const { rows, periods, slots } = findRows(
+    lines,
+    columns,
+    headerY,
+    spacing,
+    h,
+    named,
+  );
   if (rows.length === 0) return null;
   const rowGaps = rows.slice(1).map((r, i) => r.cy - rows[i].cy);
   const rowSpacing = rowGaps.length > 0 ? median(rowGaps) : h * 2;
@@ -1171,8 +1440,11 @@ function parseGrid(input: Line[], vocab: Vocab): ScanResult | null {
   const lessons: ScanLesson[] = [];
   const care = new Map<string, ScanCare>();
   const byIndex = new Map(periods.map((p) => [p.index, p]));
+  const labelOf = new Map(rows.map((r) => [r.index, r.label]));
   for (const [key, members] of cells) {
     const [day, period] = key.split(":").map(Number);
+    // A break row: what stands in it is read, and is no lesson.
+    if (period < 0) continue;
     members.sort((
       a,
       b,
@@ -1194,6 +1466,11 @@ function parseGrid(input: Line[], vocab: Vocab): ScanResult | null {
       if (!row.days.includes(day)) row.days.push(day);
       care.set(id, row);
       continue;
+    }
+    // A mark in a named row says the row applies that day: the row's label is its title.
+    const label = labelOf.get(period);
+    if (label !== undefined && cell.lesson.subject === "X") {
+      cell.lesson.title = label;
     }
     lessons.push(cell.lesson);
   }
@@ -1227,6 +1504,7 @@ function parseGrid(input: Line[], vocab: Vocab): ScanResult | null {
       days: c.days.sort((a, b) => a - b),
     }));
   }
+  if (slots.length > 0) payload.slots = slots;
   return {
     payload,
     placed,

@@ -191,6 +191,8 @@ type Entry = {
   kind: "lesson" | "care" | "club";
   subject: SubjectRow | null;
   title: string | null;
+  /** The name of the named slot the lesson sits in ("Ankunft"); null in a counted lesson. */
+  slot: string | null;
   teacher: string | null;
   room: string | null;
   note: string | null;
@@ -387,9 +389,10 @@ function projectDay(
       continue;
     }
     // 4. Times: the lesson's own override, else the school's lesson period.
+    const period = periodOf(data, tt.school_id, row.period_index);
     const times = row.starts_at !== null && row.ends_at !== null
       ? { starts: hhmm(row.starts_at), ends: hhmm(row.ends_at) }
-      : periodTimes(data, tt.school_id, row.period_index);
+      : periodTimes(period);
     if (times === null) continue;
     entries.push({
       source: row.id,
@@ -398,6 +401,7 @@ function projectDay(
       kind: row.kind,
       subject: subjectOf(subjects, row.subject_id),
       title: row.title,
+      slot: slotName(period),
       teacher: row.teacher,
       room: row.room,
       note: row.note,
@@ -454,9 +458,10 @@ function extraEntry(
 ): Entry[] {
   const subject = subjectOf(subjects, x.subject_id);
   if (subject === null) return [];
+  const period = periodOf(data, schoolId, x.period_index);
   const times = x.starts_at !== null && x.ends_at !== null
     ? { starts: hhmm(x.starts_at), ends: hhmm(x.ends_at) }
-    : periodTimes(data, schoolId, x.period_index);
+    : periodTimes(period);
   if (times === null) return [];
   return [{
     source: x.id,
@@ -465,6 +470,7 @@ function extraEntry(
     kind: "lesson",
     subject,
     title: null,
+    slot: slotName(period),
     teacher: x.teacher,
     room: x.room,
     note: x.note,
@@ -520,12 +526,29 @@ export function lessonSourceId(lesson: LessonJson): string | null {
   return lessonSources.get(lesson) ?? null;
 }
 
+/**
+ * The projected lessons that sit in a named slot ("Ankunft"), with the slot's name. Such
+ * a slot is not counted, so its index is no lesson number: whoever says "3. Stunde" asks
+ * here first. Kept beside the JSON for the same reason as the sources.
+ */
+const lessonSlots = new WeakMap<LessonJson, string>();
+
+export function lessonSlotName(lesson: LessonJson): string | null {
+  return lessonSlots.get(lesson) ?? null;
+}
+
+/** The period number to say for a lesson: none for a care row or a named slot. */
+export function lessonNumber(lesson: LessonJson): number | null {
+  return lessonSlots.has(lesson) ? null : lesson.period;
+}
+
 function toLessonJson(entry: Entry): LessonJson | null {
   const cancelled = entry.status === "cancelled";
-  // A care row is named by its title, a lesson by its subject (the title is the
-  // fallback for a lesson without one).
+  // A care row is named by its title, a lesson by its subject. A lesson without one is
+  // called what its named slot is called now (the title was the name when the cell was
+  // entered), else by its title.
   const name = entry.kind === "lesson"
-    ? entry.subject?.name ?? entry.title
+    ? entry.subject?.name ?? entry.slot ?? entry.title
     : entry.title ?? entry.subject?.name ?? null;
   if (name === null) return null;
   const lesson: LessonJson = {
@@ -544,6 +567,7 @@ function toLessonJson(entry: Entry): LessonJson | null {
     equipment: cancelled ? null : entry.subject?.equipment_note ?? null,
   };
   if (entry.source !== null) lessonSources.set(lesson, entry.source);
+  if (entry.slot !== null) lessonSlots.set(lesson, entry.slot);
   return lesson;
 }
 
@@ -573,19 +597,31 @@ function emptySpan(): {
 
 // ── lookups ──────────────────────────────────────────────────────────────────────
 
-/** The lesson period with this index, as "HH:MM" times; null when the grid has none. */
-function periodTimes(
+/** The lesson period with this index; null when the grid has none. */
+function periodOf(
   data: SchoolData,
   schoolId: string,
   index: number | null,
-): { starts: string; ends: string } | null {
+): PeriodRow | null {
   if (index === null) return null;
-  const period = data.periods.find((p) =>
+  return data.periods.find((p) =>
     p.school_id === schoolId && p.kind === "lesson" && p.index === index
-  );
+  ) ?? null;
+}
+
+/** A period's bell times as "HH:MM". */
+function periodTimes(
+  period: PeriodRow | null,
+): { starts: string; ends: string } | null {
   return period
     ? { starts: hhmm(period.starts_at), ends: hhmm(period.ends_at) }
     : null;
+}
+
+/** The name of a named slot: a lesson period with a label. */
+function slotName(period: PeriodRow | null): string | null {
+  const label = period?.label?.trim() ?? "";
+  return label === "" ? null : label;
 }
 
 function periodsOf(data: SchoolData, schoolId: string): PeriodJson[] {
@@ -598,7 +634,13 @@ function periodsOf(data: SchoolData, schoolId: string): PeriodJson[] {
       ends: hhmm(p.ends_at),
       kind: p.kind,
     }))
-    .sort((a, b) => a.starts.localeCompare(b.starts));
+    // The order of the day, whatever the indexes are: start, end, a lesson before a
+    // break, then the index.
+    .sort((a, b) =>
+      a.starts.localeCompare(b.starts) || a.ends.localeCompare(b.ends) ||
+      (a.kind === b.kind ? 0 : a.kind === "lesson" ? -1 : 1) ||
+      a.index - b.index
+    );
 }
 
 function subjectOf(

@@ -182,6 +182,10 @@ Turning any of these on is one deliberate checkbox on that token
 
 - A **bell-time template**: 45-minute Stunden from 08:00, a 20-minute break after the
   2nd and the 4th, 5 minutes otherwise. Edited to match the school's sheet.
+  Since 2026-12-12 (issue #388, [15](15-module-school-timetable.md#the-pieces)) the list on
+  the school page and the guided setup also take **named times** (*Ankunft*, *Verabschiedung*,
+  *Auffangzeit*, *Mittagstisch*: no lesson, no subject, on chosen weekdays), always ordered by
+  time; a kindergarten is a school of its own with its own list.
 - A **subject list** with colours and icons, following the school's region (*added
   2026-10-14, lists revised 2026-10-23 after the research in
   `specs/research/school-subjects/`*). Names and short names are the ones the region's
