@@ -17,7 +17,8 @@ if (keyPropertiesFile.exists()) {
 
 android {
     namespace = "ch.goomba.wuselwall"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications 23 needs API 37; Flutter's default is still 36.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
