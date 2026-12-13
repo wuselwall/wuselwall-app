@@ -64,7 +64,7 @@ Añade:
 - todo el día, o inicio y fin. En toda la aplicación, una hora se ajusta con dos ruedas, una para la hora y otra para los minutos de cinco en cinco; **Cada minuto** los muestra todos. Con un teclado basta con escribir la hora, por ejemplo «1430»;
 - justo debajo, un **Recordatorio antes** para esta cita (ver [más abajo](#event-reminder));
 - personas, o ninguna para toda la familia;
-- justo debajo, si debe verse en la pantalla de la cocina: una línea indica si aparecerá allí y cambia en cuanto eliges personas. Por defecto solo aparecen los eventos de toda la familia;
+- justo debajo, si debe verse en la pantalla de la cocina: una línea indica si aparecerá allí y cambia en cuanto eliges personas. Por defecto aparece cada evento nuevo; todos, solo los de toda la familia o ninguno: lo elegís en [Ajustes → Calendario y colegio](/es/settings/household);
 - si aún es incierto;
 - una **imagen**, y si es algo que **Nos hace ilusión** o una **Tradición familiar** (ver [más abajo](#picture-countdown-tradition)).
 

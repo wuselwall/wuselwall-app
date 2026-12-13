@@ -323,8 +323,8 @@ select is(pg_temp.members('sard'), '{}'::uuid[], 'null means the whole family');
 select is((select count(*)::int from app.event where trip_id is not null), 0, 'ideas have no calendar entry');
 select isnt(pg_temp.trip('ibiza', format('{"title": "Ibiza", "icon_key": "beach", "destination_name": "Ibiza", "stage": "planned", "starts_on": "2027-07-10", "ends_on": "2027-07-24", "member_ids": ["%s", "%s", "%s"]}',
   pg_temp.id('papa'), pg_temp.id('mama'), pg_temp.id('kind'))) ->> 'event_id', null, 'a planned trip answers with its calendar entry');
-select is(pg_temp.ev('ibiza'), 'Ibiza|Ibiza|beach|appointment|true|2027-07-10|2027-07-24|tentative|normal|false',
-  'an all-day appointment: the trip''s name, place and picture, dates, tentative, without a countdown');
+select is(pg_temp.ev('ibiza'), 'Ibiza|Ibiza|beach|appointment|true|2027-07-10|2027-07-24|tentative|key|false',
+  'an all-day appointment: the trip''s name, place and picture, dates, tentative, on the wall by default, without a countdown');
 select is(pg_temp.attendees('ibiza'), pg_temp.ids_of('papa', 'mama', 'kind'), 'its attendees are the trip''s members');
 select is((select e.uid = e.id::text || '@wuselwall.app' and e.sequence = 0 and e.created_by_profile_id = pg_temp.id('papa')
                   and e.timezone = (select h.timezone from app.household h where h.id = e.household_id)
@@ -354,7 +354,8 @@ select pg_temp.trip('ibiza', format('{"id": "%s", "member_ids": ["%s"]}', pg_tem
 select is(pg_temp.attendees('ibiza'), pg_temp.ids_of('opa'), 'members replace the attendees');
 select is(pg_temp.seq('ibiza'), 3, 'and count as a change');
 select pg_temp.trip('ibiza', format('{"id": "%s", "stage": "planned"}', pg_temp.id('ibiza')));
-select is(pg_temp.ev('ibiza'), 'Ibiza 27|Ibiza|beach|appointment|true|2027-07-11|2027-07-24|tentative|normal|false', 'back to planned: tentative again, no countdown');
+select is(pg_temp.ev('ibiza'), 'Ibiza 27|Ibiza|beach|appointment|true|2027-07-11|2027-07-24|tentative|key|false', 'back to planned: tentative again, no countdown, on the wall as every new event is by default');
+insert into app.household_setting (household_id, key, value) values (pg_temp.id('hh_a'), 'calendar.key_default', '"whole_family"');
 select pg_temp.trip('ibiza', format('{"id": "%s", "member_ids": []}', pg_temp.id('ibiza')));
 select is((select importance from app.event where id = pg_temp.eid('ibiza')), 'key', 'a trip of the whole family is a key appointment, as the household''s rule says');
 select pg_temp.trip('ibiza', format('{"id": "%s", "member_ids": ["%s", "%s", "%s", "%s", "%s"]}', pg_temp.id('ibiza'),
@@ -363,7 +364,7 @@ select is((select importance from app.event where id = pg_temp.eid('ibiza')), 'k
 select pg_temp.trip('ibiza', format('{"id": "%s", "member_ids": ["%s", "%s"]}', pg_temp.id('ibiza'), pg_temp.id('papa'), pg_temp.id('mama')));
 select is((select importance from app.event where id = pg_temp.eid('ibiza')), 'normal', 'but not one of two');
 update app.household_setting set value = '"all"' where false;
-insert into app.household_setting (household_id, key, value) values (pg_temp.id('hh_a'), 'calendar.key_default', '"none"');
+update app.household_setting set value = '"none"' where household_id = pg_temp.id('hh_a') and key = 'calendar.key_default';
 select pg_temp.trip('ibiza', format('{"id": "%s", "member_ids": []}', pg_temp.id('ibiza')));
 select is((select importance from app.event where id = pg_temp.eid('ibiza')), 'normal', 'the household''s own rule decides: none');
 update app.household_setting set value = '"all"' where household_id = pg_temp.id('hh_a') and key = 'calendar.key_default';
