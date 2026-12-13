@@ -2,13 +2,22 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdtemp } from 'node:fs/promises';
+import { mkdtemp, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
 
 const base = process.env.DOCS_BASE ?? '/';
 assert.ok(base.startsWith('/') && base.endsWith('/'), 'DOCS_BASE must begin and end with /');
+// The school page's screenshots come from its source, so the guide can grow without
+// editing this check; every language must show the same screenshots as the German page.
+const schoolShots = {};
+for (const lang of ['de', 'en', 'fr', 'es']) {
+  const source = await readFile(`docs/${lang === 'de' ? '' : `${lang}/`}school/index.md`, 'utf8');
+  schoolShots[lang] = [...source.matchAll(/<Shot\s+name="([\w-]+)"/g)].map((m) => m[1]);
+}
+assert.ok(schoolShots.de.length > 0, 'the school page shows screenshots');
+for (const lang of ['en', 'fr', 'es']) assert.deepEqual(schoolShots[lang], schoolShots.de, `${lang} school page shows the German page's screenshots`);
 const origin = 'http://127.0.0.1:4174';
 const server = spawn(process.execPath, ['node_modules/vitepress/bin/vitepress.js', 'preview', 'docs', '--host', '127.0.0.1', '--port', '4174'], { stdio: 'inherit', env: process.env });
 const output = await mkdtemp(join(tmpdir(), 'wuselwall-docs-preview-'));
@@ -32,11 +41,16 @@ try {
     await page.goto(`${origin}${prefix}school/`);
     assert.equal(await page.locator('html').getAttribute('lang'), lang);
     await page.waitForFunction((code) => [...document.querySelectorAll('img.shot')].every((img) => img.src.includes(`/screenshots/${code}/`)), lang);
-    assert.equal(await page.locator('img.shot-light').count(), 8);
-    for (const img of await page.locator('img.shot').all()) {
-      const src = await img.getAttribute('src');
-      assert.ok(src.startsWith(`${base}screenshots/${lang}/`), `mounted ${lang} screenshot URL`);
-      assert.equal((await page.request.get(origin + src)).status(), 200);
+    // Every <Shot> of this language's page renders, in order, as its localized light and dark image.
+    const names = schoolShots[lang];
+    for (const [theme, suffix] of [['light', ''], ['dark', '-dark']]) {
+      const srcs = await page.locator(`img.shot-${theme}`).evaluateAll((imgs) => imgs.map((img) => img.getAttribute('src')));
+      assert.deepEqual(srcs, names.map((name) => `${base}screenshots/${lang}/${name}${suffix}.png`), `${lang} school ${theme} screenshots`);
+    }
+    for (const src of await page.locator('img.shot').evaluateAll((imgs) => imgs.map((img) => img.getAttribute('src')))) {
+      const response = await page.request.get(origin + src);
+      assert.equal(response.status(), 200, src);
+      assert.equal(response.headers()['content-type'], 'image/png', src);
     }
     const themeBox = await page.locator('.VPNavBarAppearance button').boundingBox();
     assert.ok(themeBox && themeBox.x >= 0 && themeBox.x + themeBox.width <= 1280, `${lang} theme control fits the desktop header`);
