@@ -196,6 +196,15 @@ Once a week each child picks a meal, which gives children a voice in the plan.
 
 - **Who wishes:** `meals.wishes` (default *children*; also *everyone* or *off*), at most
   `meals.wishes_per_week` (default 1) open wish each.
+- **Where:** wherever the member is chosen, the kitchen wall included (issue #407, migration
+  `20261213110000`, feature flag `wall-wishes`): a wish is the member's own, like ticking a
+  chore. Before that, `api.meal_wish_set` refused wall devices; against a server without the
+  flag the wall's card only tells what is wished. Planning a wish stays off the wall.
+- **Without typing:** after the recipes the picker proposes *Ideen*, the typical dishes of the
+  family's country (the starter meals of specs/07) that the family neither cooks nor keeps as
+  a recipe, twelve at a time with *Andere Ideen*; one is wished as its name with its picture.
+  The ranking stays what it was: `api.meal_history` counts on the server, `suggestMeals`
+  orders by times cooked within 90 days. The dishes ship with the app, so no server holds them.
 - **Kid home:** a card "Dein Wunschessen diese Woche". It opens a picker with the family's
   recipes (with their pictures), the meals cooked most often recently (the source of the meal
   suggestions, FR-3.8), or an icon plus a few typed words. The wish can be changed until it is

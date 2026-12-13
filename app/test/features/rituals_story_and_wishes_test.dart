@@ -14,6 +14,7 @@ import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/meals/application/meals_providers.dart';
+import 'package:wuselwall/features/meals/data/starter_meals.dart';
 import 'package:wuselwall/features/meals/domain/meal_icons.dart';
 import 'package:wuselwall/features/meals/domain/meal_models.dart';
 import 'package:wuselwall/features/rituals/application/ritual_providers.dart';
@@ -446,6 +447,15 @@ void main() {
         ritualTodayProvider.overrideWithValue(_sunday),
         ritualsRepositoryProvider.overrideWithValue(repo),
         mealWishesProvider.overrideWith((ref) async => const <MealWish>[]),
+        // Typical dishes of the country: one the family cooks already, 14 it does not.
+        starterDishesProvider.overrideWithValue([
+          StarterDish(name: 'Fischstäbchen', icon: 'fish'),
+          for (var i = 1; i <= 14; i++)
+            StarterDish(
+              name: 'Gericht ${i.toString().padLeft(2, '0')}',
+              icon: i == 13 ? 'soup' : null,
+            ),
+        ]),
       ],
       child: MaterialApp(
         theme: AppTheme.build(UiRegister.kid, Shade.light),
@@ -499,6 +509,36 @@ void main() {
       await t.tap(find.byKey(const ValueKey('wish-recipe-r-29')));
       await t.pumpAndSettle();
       expect(repo.calls, ['set m-kid r-29 null null null']);
+    });
+
+    testWidgets('proposes typical dishes the family does not cook yet, twelve '
+        'at a time, so a child need not type', (t) async {
+      final repo = _FakeRituals();
+      await t.pumpWidget(picker(repo));
+      await t.tap(find.text('open'));
+      await t.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('wish-idea-Gericht 12')),
+        findsOneWidget,
+      );
+      expect(find.byKey(const ValueKey('wish-idea-Gericht 13')), findsNothing);
+      // What the family cooks is among its favourites, not among the ideas.
+      expect(
+        find.byKey(const ValueKey('wish-idea-Fischstäbchen')),
+        findsNothing,
+      );
+
+      final more = find.byKey(const ValueKey('wish-ideas-more'));
+      await t.ensureVisible(more);
+      await t.tap(more);
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('wish-idea-Gericht 12')), findsNothing);
+      final dish = find.byKey(const ValueKey('wish-idea-Gericht 13'));
+      await t.ensureVisible(dish);
+      await t.tap(dish);
+      await t.pumpAndSettle();
+      // Wished as words, with the dish's picture.
+      expect(repo.calls, ['set m-kid null Gericht 13 soup null']);
     });
 
     testWidgets('a search without a match says so', (t) async {

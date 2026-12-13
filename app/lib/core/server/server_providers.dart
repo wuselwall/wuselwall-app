@@ -21,6 +21,10 @@ const featureLighterDay = 'lighter-day';
 /// history (specs/28). Announced by the migration 20261025150000.
 const featureEventTemplates = 'event-templates';
 
+/// The server takes a meal wish from a wall device too, for whoever is chosen there
+/// (specs/27 "Wunschessen"). Announced by the migration 20261213110000.
+const featureWallWishes = 'wall-wishes';
+
 /// The server keeps one-time codes with which a guardian resets another adult's password
 /// (specs/20, Q48). Announced by the migration 20261026100000.
 const featurePasswordReset = 'password-reset';

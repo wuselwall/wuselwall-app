@@ -103,6 +103,7 @@ Widget _app(
   List<MealWish> wishes = const [],
   LighterDay? day,
   bool supported = true,
+  bool wishHere = true,
   _FakeRituals? repo,
   List<MealEntry> entries = const [],
   TableMoment? moment,
@@ -115,6 +116,7 @@ Widget _app(
     actingProfileProvider.overrideWith(() => _Acting(acting)),
     lighterDayProvider.overrideWith((ref) => day ?? _day()),
     lighterDaySupportedProvider.overrideWith((ref) => supported),
+    wishHereProvider.overrideWith((ref) => wishHere),
     mealWishesProvider.overrideWith((ref) async => wishes),
     ritualTodayProvider.overrideWithValue(_today),
     ritualsRepositoryProvider.overrideWithValue(repo ?? _FakeRituals()),
@@ -224,6 +226,33 @@ void main() {
       );
       await t.pumpAndSettle();
       expect(find.text('Dein Wunschessen'), findsNothing);
+    });
+
+    testWidgets('on a wall whose server takes no wish it only tells', (
+      t,
+    ) async {
+      // Nothing wished: nothing to tell, and no invitation that would fail.
+      await t.pumpWidget(
+        _app(const KidWishCard(member: _child), wishHere: false),
+      );
+      await t.pumpAndSettle();
+      expect(find.text('Dein Wunschessen'), findsNothing);
+    });
+
+    testWidgets('an open wish shows there, to take back but not to change', (
+      t,
+    ) async {
+      await t.pumpWidget(
+        _app(
+          const SingleChildScrollView(child: KidWishCard(member: _child)),
+          wishes: [_wish('w-1', 'Pizza')],
+          wishHere: false,
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(find.text('Dein Wunschessen'), findsOneWidget);
+      expect(find.text('Zurücknehmen'), findsOneWidget);
+      expect(find.text('Ändern'), findsNothing);
     });
 
     testWidgets('the planner\'s tray stays away there too', (t) async {

@@ -11,6 +11,7 @@ export 'package:wuselwall/features/meals/application/meals_providers.dart'
         entryAt,
         mealEntriesProvider,
         mealHistoryProvider,
+        newDishIdeasProvider,
         recipesProvider,
         warmSlotProvider,
         warmSlotsProvider;
@@ -18,8 +19,12 @@ export 'package:wuselwall/features/meals/application/meals_slots.dart'
     show MealsPlanDay, mealsDaySlot, mealsEntryMarkSlot, mealsWeekHeaderSlot;
 export 'package:wuselwall/features/meals/data/meals_repository.dart'
     show mealsRepositoryProvider;
+export 'package:wuselwall/features/meals/data/starter_meals.dart'
+    show StarterDish;
 export 'package:wuselwall/features/meals/domain/meal_icons.dart'
     show mealIconAsset, mealIconKeys, mealIconName;
+export 'package:wuselwall/features/meals/domain/meal_ideas.dart'
+    show mealIdeasPage;
 export 'package:wuselwall/features/meals/domain/meal_models.dart'
     show MealEntry, MealHistoryEntry, PlanSlot, Recipe;
 export 'package:wuselwall/features/meals/domain/meal_suggestions.dart'

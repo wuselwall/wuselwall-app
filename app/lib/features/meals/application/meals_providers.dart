@@ -82,6 +82,18 @@ final starterDishesProvider = Provider<List<StarterDish>>((ref) {
   );
 });
 
+/// The country's typical dishes the family neither cooks nor keeps as a recipe yet: what
+/// a meal or a wish is chosen from without typing. Most common first.
+final newDishIdeasProvider = Provider.autoDispose<List<StarterDish>>(
+  (ref) => unknownDishes(ref.watch(starterDishesProvider), [
+    for (final m
+        in ref.watch(mealHistoryProvider).value ?? const <MealHistoryEntry>[])
+      m.title,
+    for (final r in ref.watch(recipesProvider).value ?? const <Recipe>[])
+      r.title,
+  ]),
+);
+
 void _refreshOnMeals(Ref ref) {
   final householdId = ref.watch(deviceProvider).value?.householdId;
   if (householdId != null) {
