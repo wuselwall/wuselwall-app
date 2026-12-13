@@ -188,7 +188,7 @@ Deno.test("photoFetch: a redirect is an error, and neither the key nor the addre
     assertEquals(err.code, "unreachable");
     const text = String(err) + (err.stack ?? "") + JSON.stringify(err);
     assertEquals(text.includes("SECRET"), false);
-    assertEquals(text.includes("photos.example.org"), false);
+    assertEquals(text.split("photos.example.org").length, 1); // the address is nowhere in the error
     return;
   }
   throw new Error("expected an error");

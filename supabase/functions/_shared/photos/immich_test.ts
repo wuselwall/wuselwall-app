@@ -417,7 +417,7 @@ Deno.test("immich albums: one call, the whole list by name", async () => {
   assertEquals([seen[0].method, seen[0].url], ["GET", "https://photos.example.org/immich/api/albums"]);
   assertEquals(seen[0].headers.get("x-api-key"), KEY);
   assertEquals(albums.map((a) => a.name), ["–", "alltag", "Ferien 2024", "Ferien 2025", "Zoo"]);
-  assertEquals(JSON.stringify(albums).includes("example.org"), false); // nothing of the owner
+  assertEquals(JSON.stringify(albums).split("example.org").length, 1); // nothing of the owner
 });
 
 Deno.test("immich test: one random picture proves the address and the key", async () => {
