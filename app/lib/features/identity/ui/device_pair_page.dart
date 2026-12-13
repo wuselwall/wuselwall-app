@@ -44,7 +44,7 @@ class _DevicePairPageState extends ConsumerState<DevicePairPage> {
   final _typed = TextEditingController();
   final _name = TextEditingController();
   String? _code;
-  late PairingKind _kind = widget.initialKind ?? PairingKind.kidTablet;
+  late PairingKind _kind = widget.initialKind ?? PairingKind.familyTablet;
   String? _childId;
   bool _nameEdited = false;
   bool _busy = false;
@@ -268,17 +268,18 @@ class _DevicePairPageState extends ConsumerState<DevicePairPage> {
       runSpacing: Tokens.space2,
       children: [
         for (final kind in PairingKind.values)
-          ChoiceChip(
-            key: ValueKey('pair-kind-${kind.wire}'),
-            label: Text(_kindLabel(l10n, kind)),
-            selected: _kind == kind,
-            onSelected: _busy
-                ? null
-                : (_) => setState(() {
-                    _kind = kind;
-                    _syncName(children: children);
-                  }),
-          ),
+          if (kind != PairingKind.wallDisplay)
+            ChoiceChip(
+              key: ValueKey('pair-kind-${kind.wire}'),
+              label: Text(_kindLabel(l10n, kind)),
+              selected: _kind == kind,
+              onSelected: _busy
+                  ? null
+                  : (_) => setState(() {
+                      _kind = kind;
+                      _syncName(children: children);
+                    }),
+            ),
       ],
     ),
     if (_kind.bindsChild) ...[

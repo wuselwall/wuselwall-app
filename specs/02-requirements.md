@@ -27,7 +27,7 @@ Priority: **M** = must have in v1 · **S** = should have · **C** = could have �
 | FR-1.13 | Maintain a repeating presence pattern (Dienstplan) either by recurrence rule *or* by an explicit set of dates (`RDATE`) picked in a month grid | M | late |
 | FR-1.14 | Change or drop a single occurrence of any series — a swapped shift, a cancelled lesson — without touching the series | M | A1, late |
 | FR-1.15 | Tentative status for unconfirmed plans, visually distinct and emitted as `STATUS:TENTATIVE` | S | late |
-| FR-1.16 | Mark an event as a key appointment ("auf dem Küchendisplay zeigen"); default on for whole-family events | M | late |
+| FR-1.16 | Mark an event as a key appointment ("auf dem Küchendisplay zeigen"); default on for every new event, a household setting (`calendar.key_default`) | M | late |
 | FR-1.17 | Feed tokens filter by event kind, so a subscription can exclude presence and school entries | S | late |
 | FR-1.18 | Each member has a **baseline presence**, a usual week (issue #81): where they normally are on each weekday, optionally in up to three time slots a day and in alternating weeks A/B. Only deviations from it are entered and only deviations are emphasised on the week board | M | late |
 | FR-1.19 | A day may carry a **busy-until** time per member ("Termine bis 17:00"), shown under their state. Maintained by hand in v1; derivable later from an imported work calendar | S | late |
@@ -36,6 +36,7 @@ Priority: **M** = must have in v1 · **S** = should have · **C** = could have �
 | FR-1.22 | An appointment carries **a reminder of its own**, chosen in the editor: none, or 15 or 30 minutes, 1 or 2 hours, 1, 2 or 7 days before. It is saved with the event, so everyone the event concerns gets it on their own phone; it replaces that person's general lead time (`notify.event_reminder`) for this event. Local notifications only, nothing is pushed ([05](05-module-calendar.md#a-reminder-for-one-event)) | S | late |
 | FR-1.23 | A tap or click on **a free time** of the day, three-day or week grid marks that half hour with a plus, and a tap on the mark starts a new event on that day at that time; an existing appointment keeps its own tap ([05](05-module-calendar.md)) | S | late |
 | FR-1.24 | The family keeps a **birthday list** of people outside the household (a name, a day, the year of birth when known): each birthday shows every year with the age, and a new event can be made an entry of the list from the editor. Whether they count down is a household setting, overridden per entry ([27](27-family-rituals.md#the-birthday-list)) | S | late |
+| FR-1.25 | The calendar keeps the day in view only while it is in use: after **more than 30 minutes** without a look or a touch (the app in the background, another tab on screen, or the calendar open and untouched) it shows **today** again, in the view the person chose ([05](05-module-calendar.md#back-to-today)) | S | late |
 
 ## FR-2 Tasks & Gamification (A2)
 
@@ -149,6 +150,7 @@ Added 2026-08-30. Specified in [15](15-module-school-timetable.md); decision con
 | FR-7.13 | The ICS feed carries the school day collapsed to one block per child per day, configurable per token and off by default | S | late |
 | FR-7.14 | Automatic import from a school portal (WebUntis, IServ, Schulmanager) | W | — |
 | FR-7.15 | A person notes a one-off thing for one child on one day ("Turnbeutel", "Zettel unterschrieben"); it joins that day's packing list after the subjects' equipment (child's Today, Stundenplan section, wall, evening reminder, Siri), also for a child without a timetable. *Built 2026-11-17, issue #289* | C | late |
+| FR-7.16 | A guided timetable setup: a child and a school or kindergarten (new if need be), by hand, from a photo or PDF or from pasted text, the day's slots one per screen (lesson, break, or a named time such as *Ankunft* that is no lesson), the sheet's new subjects one per screen, an overview, and nothing written before *Übernehmen*; slots are ordered by time and a school's lessons keep their time when its slots change. *Built 2026-12-12, issue #388* | M | late |
 
 ## FR-8 Wall Display — the week board (B2)
 
@@ -170,7 +172,7 @@ Added 2026-08-30. The kitchen display's standard view. Specified in
 | FR-8.8 | Tapping a day or a member opens detail — full day, full Stundenplan, that person's tasks — and reverts after 60 s | M | late, FR-5.3 |
 | FR-8.9 | A footer strip retains today's operational numbers: open tasks per member, shopping-list count | S | late |
 | FR-8.10 | Offline or stale data is shown honestly with a last-updated marker; never an error screen | M | late, NFR-6 |
-| FR-8.11 | A night variant after 21:00, and a "alle Termine zeigen" tap for the case where a key flag was forgotten | S | late |
+| FR-8.11 | A night variant after 21:00, and a day detail that shows all of that day’s appointments | S | late |
 | FR-8.12 | The footer's shopping count opens the same tile capture as the phone — larger tiles, categories, and **no search field**, because nobody types on a wall. It always writes to the default list (FR-4.8) | M | late |
 
 ## FR-9 Trips

@@ -22,6 +22,7 @@ import 'package:wuselwall/features/household/data/household_leave_repository.dar
 import 'package:wuselwall/features/household/data/household_onboarding_repository.dart';
 import 'package:wuselwall/features/household/domain/household_models.dart';
 import 'package:wuselwall/features/identity/data/identity_repository.dart';
+import 'package:wuselwall/features/identity/data/step_up_repository.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/settings/data/household_settings_repository.dart';
 import 'package:wuselwall/features/settings/domain/household_setting.dart';
@@ -961,7 +962,7 @@ const _catalogue = <_Definition>[
     key: 'calendar.key_default',
     scope: SettingScope.household,
     type: SettingType.enumeration,
-    defaultValue: 'whole_family',
+    defaultValue: 'all',
     constraints: {
       'values': ['whole_family', 'all', 'none'],
     },
@@ -2327,4 +2328,12 @@ class DemoHouseholdLeaveRepository implements HouseholdLeaveRepository {
 
   @override
   Future<Result<void>> startAfresh() async => const Ok(null);
+}
+
+/// The demo has no server-side device window to clear.
+class DemoStepUpRepository implements StepUpRepository {
+  const DemoStepUpRepository();
+
+  @override
+  Future<Result<void>> stepDown() async => const Ok(null);
 }

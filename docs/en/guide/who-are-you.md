@@ -20,13 +20,11 @@ Names are an agreement, not a lock: if a child taps a parent's name, they see th
 
 ## Settings on the tablet and the wall {#settings-on-shared-devices}
 
-On a **tablet for everyone** the gear for **Settings** only appears once someone has tapped their name. What you find then depends on who you are:
+Tap the **Settings** gear. On a tablet for everyone or a wall display, WuselWall asks **Who are you?** if nobody is selected. Adults enter their **six-digit PIN** before Settings opens, even if their name is already selected.
 
-- **Parents** see all settings, as on their own phone. They confirm changes with their PIN (see below).
-- **Children and adults who are not parents** see only their **own settings**: **Wusel**, **Wusel's outfit** and the **sound** when a chore is ticked. They need no PIN for this, and there are no other settings for them there.
-- On the **wall display** the gear is always there. If nobody is selected, WuselWall first asks **Who are you?** Settings open only once you have tapped your name; **Cancel** does nothing.
+Guardians see the settings they can change on that device. Other adults see their own settings after entering their PIN. Children can open their settings for **Wusel**, **Wusel’s outfit** and the chore completion **sound** directly. Adults set up their PIN on their personal phone under **Settings → Account & security → Security**.
 
-When the device goes back to "nobody", for example after a minute without a touch on the wall, the settings close too.
+Access ends when you leave Settings, switch profiles, or the device goes back to “nobody”.
 
 ## The parent PIN
 

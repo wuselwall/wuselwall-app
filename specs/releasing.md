@@ -27,7 +27,10 @@ number. Unknown/missing stages fail. The release commit must belong to the defau
    `alpha-release` environment, without a qualification-review prerequisite. Server
    signing still uses its separate `server-release` environment. Checksums, minisign
    verification, provenance, locked dependencies, clean signing caches and existing
-   credential protections remain. Android uploads use Play's internal track; iOS uses
+   credential protections remain. Android uploads go to Play's internal track and from
+   there, as a release, to the closed testing track (the repository variable
+   `PLAY_CLOSED_TRACK`: unset means Play's own closed track `alpha`, a track created in
+   the console goes by its name, `none` stops at the internal track); iOS uses
    TestFlight. Publishing a server archive does not deploy it to a family's server.
 5. Record the SHA/build, CI links and a focused smoke of the signed build on the device
    used by the alpha household: launch/connect, the changed journey, and any changed

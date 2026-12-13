@@ -94,6 +94,13 @@ class SecuritySection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final factor = ref.watch(totpFactorProvider);
+    final member = ref.watch(actingMemberProvider);
+    final offerPin =
+        member != null &&
+        !member.isChild &&
+        member.hasAccount &&
+        (member.isGuardian ||
+            ref.watch(serverSupportsProvider(featureAdultSettingsPin)));
     final repo = ref.read(identityRepositoryProvider);
 
     return Column(
@@ -126,17 +133,21 @@ class SecuritySection extends ConsumerWidget {
             ),
           ),
         ),
-        SettingsActionTile(
-          leading: const Icon(Icons.pin_outlined),
-          title: Text(l10n.pinChangeTitle),
-          subtitle: Text(l10n.pinChangeBody),
-          action: TouchTarget(
-            child: OutlinedButton(
-              onPressed: () => _changePin(context, repo),
-              child: Text(l10n.pinChangeAction),
+        if (offerPin)
+          SettingsActionTile(
+            leading: const Icon(Icons.pin_outlined),
+            title: Text(
+              member.isGuardian ? l10n.pinChangeTitle : l10n.settingsPinTitle,
+            ),
+            subtitle: Text(l10n.pinChangeBody),
+            action: TouchTarget(
+              child: OutlinedButton(
+                onPressed: () =>
+                    _changePin(context, repo, guardian: member.isGuardian),
+                child: Text(l10n.pinChangeAction),
+              ),
             ),
           ),
-        ),
         // Not on the web until the passkeys SDK is self-hosted (web/index.html), and
         // only in a build that names its own server (ADR-018).
         if (!kIsWeb && ref.watch(appConfigProvider).passkeys)
@@ -162,13 +173,17 @@ class SecuritySection extends ConsumerWidget {
     );
   }
 
-  Future<void> _changePin(BuildContext context, IdentityRepository repo) async {
+  Future<void> _changePin(
+    BuildContext context,
+    IdentityRepository repo, {
+    required bool guardian,
+  }) async {
     final l10n = context.l10n;
     final controller = TextEditingController();
     final pin = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(l10n.pinChangeTitle),
+        title: Text(guardian ? l10n.pinChangeTitle : l10n.settingsPinTitle),
         content: TextField(
           controller: controller,
           autofocus: true,

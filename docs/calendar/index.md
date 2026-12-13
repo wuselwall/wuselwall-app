@@ -6,7 +6,7 @@ Der Kalender zeigt alle Termine der Familie und, wer wo ist, auf einen Blick. Di
 
 ## Ansichten
 
-Titel, Datumsnavigation, Ansichtswahl und Einstellungen teilen sich eine kompakte Leiste. Auf dem Handy startet der Kalender in der **Tagesansicht**, damit die Termine gut lesbar sind. Unter **Kalenderansicht** kannst du jederzeit **Tag**, **3 Tage**, **Woche** oder **Monat** wählen; auf einem großen Bildschirm startet er mit der Woche. Deine eigene Auswahl bleibt beim Wechsel zu einem anderen Tab und beim Drehen des Geräts erhalten. Das Kalendersymbol führt zu **Heute**.
+Titel, Datumsnavigation, Ansichtswahl und Einstellungen teilen sich eine kompakte Leiste. Auf dem Handy startet der Kalender in der **Tagesansicht**, damit die Termine gut lesbar sind. Unter **Kalenderansicht** kannst du jederzeit **Tag**, **3 Tage**, **Woche** oder **Monat** wählen; auf einem großen Bildschirm startet er mit der Woche. Deine eigene Auswahl bleibt beim Wechsel zu einem anderen Tab und beim Drehen des Geräts erhalten. Das Kalendersymbol führt zu **Heute**. War der Kalender länger als eine halbe Stunde nicht in Gebrauch (die App im Hintergrund, ein anderer Tab offen oder niemand hat ihn berührt), zeigt er von selbst wieder heute, in der gewählten Ansicht.
 
 <Shot name="calendar-phone" alt="Kalender auf dem Handy mit Datumsnavigation und Ansichtsmenü in einer Leiste" />
 
@@ -69,7 +69,7 @@ Du kannst:
 - den Termin **ganztägig** machen oder **Beginn** und **Ende** setzen. Eine Uhrzeit stellst du überall in der App mit zwei Rädern ein, eines für die Stunde und eines für die Minuten in Fünferschritten; **Jede Minute** zeigt alle Minuten. Mit einer Tastatur tippst du die Zeit einfach ein, etwa „1430“
 - direkt darunter eine **Erinnerung vorher** für diesen Termin wählen (siehe [unten](#event-reminder))
 - unter **Wer** Personen auswählen. Ist niemand ausgewählt, gilt der Termin für die ganze Familie
-- gleich darunter **Auf dem Küchendisplay zeigen** an- oder ausschalten. Eine Zeile sagt, ob der Termin auf dem Küchendisplay erscheint, und ändert sich, sobald du Personen auswählst: Von selbst stehen dort nur Termine der ganzen Familie. Was neue Termine standardmäßig tun, legt ihr unter [Einstellungen → Kalender & Schule](/settings/household) fest
+- gleich darunter **Auf dem Küchendisplay zeigen** an- oder ausschalten. Eine Zeile sagt, ob der Termin auf dem Küchendisplay erscheint, und ändert sich, sobald du Personen auswählst: Von selbst steht dort jeder neue Termin. Ob das für alle Termine gilt, nur für die der ganzen Familie oder für keinen, legt ihr unter [Einstellungen → Kalender & Schule](/settings/household) fest
 - **Noch nicht sicher** ankreuzen, wenn noch unklar ist, ob er stattfindet
 - ein **Bild** wählen und den Termin als **Darauf freuen wir uns** oder **Familientradition** markieren (siehe [unten](#picture-countdown-tradition))
 

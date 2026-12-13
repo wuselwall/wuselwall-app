@@ -10,6 +10,7 @@ import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/first_run.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
+import 'package:wuselwall/features/settings/application/settings_access.dart';
 import 'package:wuselwall/features/settings/ui/look_chooser.dart';
 
 import '../support/fakes.dart';
@@ -84,6 +85,11 @@ void main() {
       );
       if (acting != null) {
         container.read(actingProfileProvider.notifier).select(acting);
+      }
+      if (current?.deviceClass.isTapToSwitch ?? false) {
+        container
+            .read(settingsVisitProvider.notifier)
+            .open(acting!, DateTime.now().add(const Duration(minutes: 5)));
       }
       container.read(routerProvider).go(Routes.settingsDevices);
       await t.pumpAndSettle();

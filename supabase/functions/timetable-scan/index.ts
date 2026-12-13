@@ -150,6 +150,8 @@ function hintsOf(body: Record<string, unknown>): ScanHints {
     languages: texts(body.languages, 8, 10),
     subjects: texts(body.subjects, 150, 60),
     subjectList,
+    // A newer app reads the named rows and breaks of the sheet (`payload.slots`).
+    slots: body.slots === true,
   };
 }
 

@@ -164,7 +164,7 @@ streak, 25 chores, 100 points.
 | Key | Scope | Default | Range | Context | Source |
 |---|---|---|---|---|---|
 | `calendar.members_edit_own_events` | household | on | on · off | Children create and edit events they attend themselves ("Kindergeburtstag bei Ben"). Deleting someone else's event stays a guardian action | Q8 **decided** |
-| `calendar.key_default` | household | whole-family events | whole-family · all · none | Decides which new events go on the kitchen board without anyone ticking the box. Review after two weeks of use | Q25 |
+| `calendar.key_default` | household | all | whole-family · all · none | Decides which new events go on the kitchen board without anyone ticking the box. All since issue #381 (2026-12-03, migration `20261203100000`): a family expects a new event on the wall and takes off the few that do not belong there | Q25 |
 | `calendar.tentative_nudge` | member, self | 19:00 the evening before | time | Asks the owner whether a tentative entry is happening ("Fährst du morgen …?"), so it does not stay uncertain until it starts | [15](15-module-school-timetable.md#flexible-and-uncertain) |
 | `school.members_report_changes` | household | off | on · off | Only guardians maintain the timetable and enter Entfall or Vertretung. A child's report goes through a parent | Q23 **decided** |
 | `school.equipment_hint` | household | on | on · off | Shows "Morgen brauchst du: Sportsachen" from tomorrow's subjects (FR-7.12). Switches off only the subjects' equipment: one-off things a person noted for the day (FR-7.15) always show | FR-7.12 |
@@ -182,6 +182,10 @@ Turning any of these on is one deliberate checkbox on that token
 
 - A **bell-time template**: 45-minute Stunden from 08:00, a 20-minute break after the
   2nd and the 4th, 5 minutes otherwise. Edited to match the school's sheet.
+  Since 2026-12-12 (issue #388, [15](15-module-school-timetable.md#the-pieces)) the list on
+  the school page and the guided setup also take **named times** (*Ankunft*, *Verabschiedung*,
+  *Auffangzeit*, *Mittagstisch*: no lesson, no subject, on chosen weekdays), always ordered by
+  time; a kindergarten is a school of its own with its own list.
 - A **subject list** with colours and icons, following the school's region (*added
   2026-10-14, lists revised 2026-10-23 after the research in
   `specs/research/school-subjects/`*). Names and short names are the ones the region's

@@ -82,6 +82,16 @@ class PeriodRecord {
 
   bool get isBreak => kind == 'break';
 
+  /// The name of a named slot ("Ankunft"): a lesson slot with a label. It is not counted
+  /// among the lessons and shows its name where a lesson shows its number.
+  String? get name {
+    if (isBreak) return null;
+    final text = label?.trim() ?? '';
+    return text.isEmpty ? null : text;
+  }
+
+  bool get isNamed => name != null;
+
   Map<String, dynamic> toJson() => {
     'index': index,
     'label': label,
@@ -89,6 +99,57 @@ class PeriodRecord {
     'ends_at': _hm(ends),
     'kind': kind,
   };
+}
+
+/// Slots in the order of the day: by start, then end; at the same time a lesson before
+/// a break, then by index. The one order every screen shows them in.
+int comparePeriodsByTime(PeriodRecord a, PeriodRecord b) {
+  final byStart = minutesOf(a.starts).compareTo(minutesOf(b.starts));
+  if (byStart != 0) return byStart;
+  final byEnd = minutesOf(a.ends).compareTo(minutesOf(b.ends));
+  if (byEnd != 0) return byEnd;
+  if (a.isBreak != b.isBreak) return a.isBreak ? 1 : -1;
+  return a.index.compareTo(b.index);
+}
+
+/// [periods] in the order of the day, optionally only those of [schoolId].
+List<PeriodRecord> periodsByTime(
+  Iterable<PeriodRecord> periods, {
+  String? schoolId,
+}) => [
+  for (final p in periods)
+    if (schoolId == null || p.schoolId == schoolId) p,
+]..sort(comparePeriodsByTime);
+
+/// One timetable's lessons after its school's lesson slots were renumbered, or null when
+/// none of them changes. [moved] maps the old index of every slot that is still there to
+/// its new one. A lesson follows its slot, so it keeps the time it had. A lesson of a
+/// slot that is gone keeps its index, unless a slot that stayed now has that index: then
+/// it is left out, since it would sit in another slot's cell.
+List<LessonRecord>? renumberLessons(
+  Iterable<LessonRecord> lessons,
+  Map<int, int> moved,
+) {
+  final taken = {
+    for (final e in moved.entries)
+      if (e.key != e.value) e.value,
+  };
+  var changed = false;
+  final out = <LessonRecord>[];
+  for (final l in lessons) {
+    final index = l.periodIndex;
+    if (index == null) {
+      out.add(l);
+    } else if (moved[index] case final to?) {
+      if (to != index) changed = true;
+      out.add(to == index ? l : l.onPeriod(to));
+    } else if (taken.contains(index)) {
+      changed = true;
+    } else {
+      out.add(l);
+    }
+  }
+  return changed ? out : null;
 }
 
 class TermRecord {
@@ -306,6 +367,24 @@ class LessonRecord {
   final bool? isNotable;
   final String? note;
 
+  /// The same lesson in the slot with [index].
+  LessonRecord onPeriod(int index) => LessonRecord(
+    id: id,
+    timetableId: timetableId,
+    weekday: weekday,
+    periodIndex: index,
+    startsAt: startsAt,
+    endsAt: endsAt,
+    subjectId: subjectId,
+    kind: kind,
+    title: title,
+    teacher: teacher,
+    room: room,
+    weekParity: weekParity,
+    isNotable: isNotable,
+    note: note,
+  );
+
   /// The wire form for `timetable_lessons_set`. A null id is a new row.
   Map<String, dynamic> toJson() => {
     'weekday': weekday,
@@ -366,6 +445,21 @@ class ExceptionRecord {
   final TimeOfDay? startsAt;
   final TimeOfDay? endsAt;
   final String? note;
+
+  /// The same exception for the slot with [index].
+  ExceptionRecord onPeriod(int index) => ExceptionRecord(
+    id: id,
+    timetableId: timetableId,
+    onDate: onDate,
+    kind: kind,
+    periodIndex: index,
+    subjectId: subjectId,
+    teacher: teacher,
+    room: room,
+    startsAt: startsAt,
+    endsAt: endsAt,
+    note: note,
+  );
 
   /// The wire form for `timetable_exception_save`; an id updates the existing row.
   Map<String, dynamic> toJson() => {

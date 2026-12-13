@@ -1,5 +1,5 @@
 begin;
-select plan(11);
+select plan(20);
 
 delete from app.household;
 delete from app.setup_token;
@@ -71,6 +71,66 @@ select is((select pin_failures from app.profile where id = (select guardian from
 -- app.fold must agree with core/text/fold.dart (test/core/fold_test.dart has the same cases).
 select is(app.fold('Käse'), 'kaese', 'fold: umlauts');
 select is(app.fold('Crème fraîche STRASSE Straße Öl'), 'creme fraiche strasse strasse oel', 'fold: accents, case and ß');
+
+-- An adult member sets their PIN with their own account. Verification on the
+-- tablet keeps the usual failure counter and grants no guardian privilege.
+create temp table adult as
+with u as (select app.create_auth_user('member@example.org', 'longpassword2') as id),
+p as (
+  insert into app.profile (household_id, display_name, role, kind, auth_user_id)
+    select hh, 'Adult member', 'member', 'adult', u.id from w, u
+  returning id, household_id, auth_user_id
+), d as (
+  insert into app.device (household_id, auth_user_id, label, class, register, profile_id)
+    select household_id, auth_user_id, 'Member phone', 'personal', 'adult', id from p
+  returning id, household_id, auth_user_id, profile_id
+)
+select * from d;
+grant all on adult to public;
+update app.device set guardian_verified_until = null, guardian_verified_profile = null
+  where id = (select id from ipad);
+
+select pg_temp.act_as((select auth_user_id from adult), jsonb_build_object(
+  'household_id', (select hh from w), 'device_id', (select id from adult)));
+select lives_ok($$ select api.guardian_set_pin(null, '123789') $$, 'an adult member sets a PIN on their own phone');
+
+reset role;
+select pg_temp.act_as((select auth_user_id from ipad), jsonb_build_object(
+  'household_id', (select hh from w), 'device_id', (select id from ipad)));
+select is(api.guardian_verify_pin((select profile_id from adult), '000000') ->> 'attempts_left',
+  '9', 'a wrong PIN consumes one adult member attempt');
+select is(api.guardian_verify_pin((select profile_id from adult), '123789') ->> 'ok',
+  'true', 'the member verifies with their PIN');
+select throws_ok(format($$ select api.devices_create_enrolment_code(%L, 'x', 'shared', 'kid') $$, (select profile_id from adult)),
+  '42501', 'guardian required', 'verifying as a member does not grant guardian permissions');
+select throws_ok(format($$ select api.guardian_set_pin(%L, '123123') $$, (select profile_id from adult)),
+  '42501', 'guardian required', 'the tablet cannot replace the member PIN');
+
+reset role;
+select is((select guardian_verified_until from app.device where id = (select id from ipad)),
+  null::timestamptz, 'the member verification leaves the guardian window empty');
+with h as (insert into app.household (name) values ('Other family') returning id)
+insert into app.profile (household_id, display_name, role, kind)
+  select id, 'Other adult', 'member', 'adult' from h;
+create temp table other as select id from app.profile where display_name = 'Other adult';
+grant all on other to public;
+select pg_temp.act_as((select auth_user_id from ipad), jsonb_build_object(
+  'household_id', (select hh from w), 'device_id', (select id from ipad)));
+select throws_ok(format($$ select api.guardian_verify_pin(%L, '123789') $$, (select id from other)),
+  '42501', 'unknown acting profile', 'another household cannot verify the member PIN');
+
+reset role;
+update app.device set revoked_at = now() where id = (select id from ipad);
+select pg_temp.act_as((select auth_user_id from ipad), jsonb_build_object(
+  'household_id', (select hh from w), 'device_id', (select id from ipad)));
+select throws_ok(format($$ select api.guardian_verify_pin(%L, '123789') $$, (select profile_id from adult)),
+  '42501', 'device not usable', 'a revoked device cannot verify the member PIN');
+
+reset role;
+set local role anon;
+select throws_ok(format($$ select api.guardian_verify_pin(%L, '123789') $$, (select profile_id from adult)),
+  '42501', 'permission denied for function guardian_verify_pin', 'anonymous callers cannot verify a PIN');
+reset role;
 
 select * from finish();
 rollback;

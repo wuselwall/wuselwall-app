@@ -6,7 +6,7 @@ El calendario reúne las citas y la presencia de toda la familia.
 
 ## Vistas {#views}
 
-La fecha, las flechas, el selector de vista y los ajustes comparten una barra compacta. En el móvil, el calendario se abre en vista **Día** para que las citas se lean bien. En el menú puedes elegir **Día**, **3 días**, **Semana** o **Mes**. En una pantalla ancha se abre en Semana. La vista elegida se conserva al cambiar de pestaña o girar el dispositivo. El icono de calendario vuelve a **Hoy**.
+La fecha, las flechas, el selector de vista y los ajustes comparten una barra compacta. En el móvil, el calendario se abre en vista **Día** para que las citas se lean bien. En el menú puedes elegir **Día**, **3 días**, **Semana** o **Mes**. En una pantalla ancha se abre en Semana. La vista elegida se conserva al cambiar de pestaña o girar el dispositivo. El icono de calendario vuelve a **Hoy**. Tras más de media hora sin uso (la app en segundo plano, otra pestaña abierta o nadie lo ha tocado), el calendario vuelve por sí solo a hoy, en la vista elegida.
 
 <Shot name="calendar-phone" alt="El calendario en el móvil y su selector de vista" />
 
@@ -64,7 +64,7 @@ Añade:
 - todo el día, o inicio y fin. En toda la aplicación, una hora se ajusta con dos ruedas, una para la hora y otra para los minutos de cinco en cinco; **Cada minuto** los muestra todos. Con un teclado basta con escribir la hora, por ejemplo «1430»;
 - justo debajo, un **Recordatorio antes** para esta cita (ver [más abajo](#event-reminder));
 - personas, o ninguna para toda la familia;
-- justo debajo, si debe verse en la pantalla de la cocina: una línea indica si aparecerá allí y cambia en cuanto eliges personas. Por defecto solo aparecen los eventos de toda la familia;
+- justo debajo, si debe verse en la pantalla de la cocina: una línea indica si aparecerá allí y cambia en cuanto eliges personas. Por defecto aparece cada evento nuevo; todos, solo los de toda la familia o ninguno: lo elegís en [Ajustes → Calendario y colegio](/es/settings/household);
 - si aún es incierto;
 - una **imagen**, y si es algo que **Nos hace ilusión** o una **Tradición familiar** (ver [más abajo](#picture-countdown-tradition)).
 

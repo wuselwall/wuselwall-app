@@ -6,7 +6,7 @@ Le calendrier réunit les rendez-vous et les présences de toute la famille.
 
 ## Les vues {#views}
 
-La date, les flèches, le choix de vue et les paramètres partagent une barre compacte. Sur téléphone, le calendrier s’ouvre en vue **Jour** pour garder les rendez-vous lisibles. Le menu permet de choisir **Jour**, **3 jours**, **Semaine** ou **Mois**. Sur un grand écran, il s’ouvre en vue Semaine. Votre choix reste en place lorsque vous changez d’onglet ou faites pivoter l’appareil. L’icône de calendrier revient à **Aujourd’hui**.
+La date, les flèches, le choix de vue et les paramètres partagent une barre compacte. Sur téléphone, le calendrier s’ouvre en vue **Jour** pour garder les rendez-vous lisibles. Le menu permet de choisir **Jour**, **3 jours**, **Semaine** ou **Mois**. Sur un grand écran, il s’ouvre en vue Semaine. Votre choix reste en place lorsque vous changez d’onglet ou faites pivoter l’appareil. L’icône de calendrier revient à **Aujourd’hui**. Après plus d’une demi-heure sans utilisation (l’application en arrière-plan, un autre onglet ouvert ou personne n’y a touché), le calendrier revient de lui-même à aujourd’hui, dans la vue choisie.
 
 <Shot name="calendar-phone" alt="Le calendrier sur téléphone et son menu de vue" />
 
@@ -64,7 +64,7 @@ Indiquez ensuite :
 - toute la journée, ou les heures de début et de fin. Partout dans l’application, une heure se règle avec deux roues, l’une pour l’heure, l’autre pour les minutes par pas de cinq ; **Chaque minute** les affiche toutes. Au clavier, tapez simplement l’heure, par exemple « 1430 » ;
 - juste en dessous, un **Rappel avant** pour ce rendez-vous (voir [plus bas](#event-reminder)) ;
 - les personnes concernées, ou personne pour toute la famille ;
-- juste en dessous, l’affichage sur l’écran de la cuisine : une ligne indique si l’événement y apparaîtra et change dès que vous choisissez des personnes. Par défaut, seuls les événements de toute la famille y apparaissent ;
+- juste en dessous, l’affichage sur l’écran de la cuisine : une ligne indique si l’événement y apparaîtra et change dès que vous choisissez des personnes. Par défaut, chaque nouvel événement y apparaît ; tous, seulement ceux de toute la famille ou aucun : vous le choisissez dans [Réglages → Calendrier et école](/fr/settings/household) ;
 - une éventuelle incertitude ;
 - une **image**, et si l’événement est attendu avec impatience (**On a hâte**) ou une **Tradition familiale** (voir [plus bas](#picture-countdown-tradition)).
 

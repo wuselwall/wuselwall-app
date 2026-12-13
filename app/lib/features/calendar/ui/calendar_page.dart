@@ -31,11 +31,67 @@ class CalendarPage extends ConsumerStatefulWidget {
   ConsumerState<CalendarPage> createState() => _CalendarPageState();
 }
 
-class _CalendarPageState extends ConsumerState<CalendarPage> {
+class _CalendarPageState extends ConsumerState<CalendarPage>
+    with WidgetsBindingObserver {
   bool? _lastCompact;
+  late final CalendarViewNotifier _nav;
+  Timer? _rest;
+
+  @override
+  void initState() {
+    super.initState();
+    _nav = ref.read(calendarViewProvider.notifier);
+    WidgetsBinding.instance.addObserver(this);
+    // Back on screen: after half an hour away the calendar shows today (FR-1.25).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _nav.shown();
+    });
+    _armRest();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _rest?.cancel();
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) return;
+    _nav.shown();
+    _armRest();
+  }
+
+  /// On screen and untouched for half an hour, the calendar goes back to today too.
+  /// A page above it (the editor) is somebody at work: the day stays.
+  void _armRest() {
+    _rest?.cancel();
+    _rest = Timer(calendarRestsAfter, () {
+      if (!mounted) return;
+      if (ModalRoute.of(context)?.isCurrent ?? true) _nav.rested();
+      _armRest();
+    });
+  }
+
+  void _touched() {
+    _nav.used();
+    _armRest();
+  }
 
   @override
   Widget build(BuildContext context) {
+    // Every step in the toolbar counts as use, like a touch on the page.
+    ref.listen(calendarViewProvider, (_, _) => _armRest());
+    return Listener(
+      behavior: HitTestBehavior.translucent,
+      onPointerDown: (_) => _touched(),
+      onPointerSignal: (_) => _touched(),
+      child: _page(context),
+    );
+  }
+
+  Widget _page(BuildContext context) {
     final compact = MediaQuery.sizeOf(context).width < 600;
     if (_lastCompact != compact) {
       _lastCompact = compact;
