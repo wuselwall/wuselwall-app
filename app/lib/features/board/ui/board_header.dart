@@ -130,24 +130,7 @@ class BoardHeader extends ConsumerWidget {
                 ),
                 Expanded(
                   // During the meal the table question takes the middle (specs/27).
-                  child:
-                      middle ??
-                      Center(
-                        // On a nearly opaque pill, so the member dots never sit on the sky.
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: scheme.surfaceContainerLow.withValues(
-                              alpha: 0.92,
-                            ),
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          child: BoardNextUp(frame: frame),
-                        ),
-                      ),
+                  child: middle ?? Center(child: BoardNextUp(frame: frame)),
                 ),
                 const SizedBox(width: 12),
                 Center(child: BoardWusel(stale: snapshot.isStale)),

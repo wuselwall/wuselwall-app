@@ -307,8 +307,8 @@ everywhere, so the rules are the same on every screen:
 - **Destructive swipes are adult-only.** The kid register has no destructive action and
   the wall none at all, so a shopping item cannot be swiped away there.
 - The kiosk's look ahead fills only the day columns with next week; the header (clock,
-  "als Nächstes") and the footer stay with today. It is not a mutation, and the 60 s idle
-  revert brings the board back to this week.
+  "als Nächstes") and the footer stay with today, and only the columns follow the finger.
+  It is not a mutation, and the 60 s idle revert brings the board back to this week.
 
 ## The week board
 
@@ -332,7 +332,11 @@ one.
 **Every day column contains the same zones, in the same order, at the same height.** The
 eye learns the geometry once and then reads by position rather than by searching. A column
 that reflows because Wednesday happens to be busy destroys that, so zones keep their band
-even when empty — an empty meal zone says "nothing planned", which is itself information.
+even when empty — a day without a meal says "nothing planned", which is itself information.
+The one exception is a week without a single planned meal (issue #406): seven times
+"nothing planned" tells a family that does not plan its meals nothing, so the meal zone is
+left out for that week and the appointments take its room. Every column still has the same
+zones.
 
 The board below shows the reference household
 ([21](21-household-settings.md#the-reference-household)): two children, two adults. Another
@@ -423,7 +427,9 @@ full grid is one tap away and lives on the children's iPads.
 
 - Today's column is wider, brighter and bordered; the other six are legible but recede.
 - A **"jetzt / als Nächstes"** line under the header names the next thing to happen today
-  with a countdown ("in 25 Min: Zahnarzt, Mia"). This is the one piece of urgency the
+  with a countdown ("in 25 Min: Zahnarzt, Mia"). Once the board has rolled over to the week
+  that starts tomorrow, it names tomorrow's first appointment, and with none the line and
+  its pill are absent: never a pill with only its dot. This is the one piece of urgency the
   board carries; everything else is context. The next thing is shown whole; the one after
   it ("danach …") follows only when it fits beside it, never as two halves that both end
   in an ellipsis.
