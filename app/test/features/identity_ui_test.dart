@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -117,8 +115,16 @@ void main() {
     expect(shopping.toggles.single, (actor: kidId, id: '1'));
   });
 
+  Future<void> enter(WidgetTester t, String digits) async {
+    for (final d in digits.split('')) {
+      await t.tap(find.widgetWithText(OutlinedButton, d));
+      await t.pump();
+    }
+    await t.pumpAndSettle();
+  }
+
   group('PIN pad', () {
-    Future<void> openSettingsAndTryGuardianAction(
+    Future<ProviderContainer> openSharedSettings(
       WidgetTester t,
       FakeIdentityRepository identity,
     ) async {
@@ -127,19 +133,7 @@ void main() {
       await t.pump();
       await t.tap(find.byTooltip('Einstellungen'));
       await t.pumpAndSettle();
-      await openSettingsGroup(t, SettingsGroup.family);
-      await t.tap(find.byKey(const ValueKey('settings-members')));
-      await t.pumpAndSettle();
-      await t.tap(find.byIcon(Icons.person_add_alt_1));
-      await t.pumpAndSettle();
-    }
-
-    Future<void> enter(WidgetTester t, String digits) async {
-      for (final d in digits.split('')) {
-        await t.tap(find.widgetWithText(OutlinedButton, d));
-        await t.pump();
-      }
-      await t.pumpAndSettle();
+      return container;
     }
 
     FakeIdentityRepository sharedIdentity() => FakeIdentityRepository(
@@ -149,15 +143,16 @@ void main() {
       ),
     );
 
-    testWidgets('a guardian action on a shared device asks for the PIN', (
+    testWidgets('opening Settings on a shared device asks for the PIN', (
       t,
     ) async {
-      await openSettingsAndTryGuardianAction(t, sharedIdentity());
-      expect(find.text('PIN für Eltern'), findsOneWidget);
+      await openSharedSettings(t, sharedIdentity());
+      expect(find.text('PIN für Einstellungen'), findsOneWidget);
+      expect(find.byKey(const ValueKey('settings-group-family')), findsNothing);
     });
 
     testWidgets('digits are never echoed, only dots', (t) async {
-      await openSettingsAndTryGuardianAction(t, sharedIdentity());
+      await openSharedSettings(t, sharedIdentity());
       await t.tap(find.widgetWithText(OutlinedButton, '7'));
       await t.pump();
       // The pad's own "7" key is the only "7" on screen; entering it adds no text.
@@ -168,7 +163,7 @@ void main() {
       t,
     ) async {
       final identity = sharedIdentity();
-      await openSettingsAndTryGuardianAction(t, identity);
+      await openSharedSettings(t, identity);
       await enter(t, '111111');
       expect(identity.pinAttempts, ['111111']);
       expect(find.text('Falsche PIN. Noch 8 Versuche.'), findsOneWidget);
@@ -181,10 +176,18 @@ void main() {
           ..pinResult = PinVerified(
             DateTime.now().add(const Duration(minutes: 15)),
           );
-        await openSettingsAndTryGuardianAction(t, identity);
+        final container = await openSharedSettings(t, identity);
         await enter(t, '123456');
+        expect(find.text('PIN für Einstellungen'), findsNothing);
+        await openSettingsGroup(t, SettingsGroup.family);
+        await t.tap(find.byKey(const ValueKey('settings-members')));
+        await t.pumpAndSettle();
+        await t.tap(find.byIcon(Icons.person_add_alt_1));
+        await t.pumpAndSettle();
         expect(find.text('PIN für Eltern'), findsNothing);
         expect(find.text('Mitglied hinzufügen'), findsWidgets);
+        expect(identity.pinAttempts, ['123456']);
+        await unmountApp(t, container);
       },
     );
 
@@ -221,6 +224,7 @@ void main() {
           deviceClass: DeviceClass.shared,
           register: UiRegister.adult,
         ),
+        pinResult: PinVerified(DateTime.now().add(const Duration(minutes: 5))),
       );
       Future<ProviderContainer> pumpTablet() => pumpApp(
         t,
@@ -240,8 +244,18 @@ void main() {
       await t.pumpAndSettle();
       expect(container.read(actingProfileProvider), guardianId);
       expect(find.byType(WeekBoardPage), findsNothing);
-      unawaited(container.read(routerProvider).push<void>(Routes.settings));
+      await t.tap(find.byTooltip('Einstellungen'));
       await t.pumpAndSettle();
+      await enter(t, '123456');
+      expect(
+        container
+            .read(routerProvider)
+            .routerDelegate
+            .currentConfiguration
+            .last
+            .matchedLocation,
+        Routes.settings,
+      );
 
       await t.pump(const Duration(seconds: 61));
       await t.pumpAndSettle();

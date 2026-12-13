@@ -6,6 +6,7 @@ import 'package:wuselwall/app/theme/ui_register.dart';
 import 'package:wuselwall/demo/demo_repositories.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
+import 'package:wuselwall/features/identity/ui/pin_pad.dart';
 import 'package:wuselwall/features/settings/application/settings_groups.dart';
 import 'package:wuselwall/features/settings/application/settings_view.dart';
 import 'package:wuselwall/features/settings/data/household_settings_repository.dart';
@@ -64,6 +65,7 @@ Future<ProviderContainer> _pump(
   required UiRegister register,
   String? acting,
   SettingsView view = SettingsView.basic,
+  bool correctPin = true,
 }) async {
   final container = await pumpApp(
     tester,
@@ -73,6 +75,9 @@ Future<ProviderContainer> _pump(
         identity: FakeIdentityRepository(
           current: device(deviceClass: deviceClass, register: register),
           members: [...testMembers, _mama],
+          pinResult: correctPin
+              ? PinVerified(DateTime.now().add(const Duration(minutes: 5)))
+              : const PinWrong(9),
         ),
         settingsView: view,
       ),
@@ -96,6 +101,23 @@ Future<void> _go(
 ) async {
   container.read(routerProvider).go(route);
   await tester.pumpAndSettle();
+}
+
+Future<void> _enterPin(WidgetTester tester) async {
+  final pad = find.byType(PinPadDialog);
+  expect(pad, findsOneWidget);
+  for (final digit in '123456'.split('')) {
+    await tester.tap(find.descendant(of: pad, matching: find.text(digit)));
+    await tester.pump();
+  }
+  await tester.pumpAndSettle();
+}
+
+Future<void> _openAsAdult(WidgetTester tester) async {
+  await tester.tap(_gear);
+  await tester.pumpAndSettle();
+  expect(find.byKey(const ValueKey('settings-search')), findsNothing);
+  await _enterPin(tester);
 }
 
 /// Only the three personal settings, nothing of the rest of Einstellungen.
@@ -178,13 +200,15 @@ void main() {
       }
     });
 
-    _test('keeps the gear once someone is picked', (tester) async {
+    _test('shows the gear once someone is picked on a children’s tablet', (
+      tester,
+    ) async {
       final c = await _pump(
         tester,
         deviceClass: DeviceClass.shared,
-        register: UiRegister.adult,
+        register: UiRegister.kid,
       );
-      expect(_gear, findsOneWidget);
+      expect(_gear, findsNothing);
       c.read(actingProfileProvider.notifier).select(guardianId);
       await tester.pumpAndSettle();
       expect(_gear, findsOneWidget);
@@ -205,6 +229,7 @@ void main() {
         );
         await tester.tap(_gear);
         await tester.pumpAndSettle();
+        if (who == _mamaId) await _enterPin(tester);
         expect(_path(c), Routes.settings);
         _expectOwnPageOnly(name);
       });
@@ -217,6 +242,7 @@ void main() {
           acting: who,
           view: SettingsView.advanced,
         );
+        if (who == _mamaId) await _openAsAdult(tester);
         await _go(tester, c, Routes.settings);
         _expectOwnPageOnly(name);
       });
@@ -228,6 +254,7 @@ void main() {
           register: UiRegister.adult,
           acting: who,
         );
+        if (who == _mamaId) await _openAsAdult(tester);
         for (final route in [
           Routes.settingsTasks,
           Routes.settingsDevices,
@@ -255,6 +282,7 @@ void main() {
         );
         await tester.tap(_gear);
         await tester.pumpAndSettle();
+        if (who == _mamaId) await _enterPin(tester);
         await tester.tap(find.byType(BackButton));
         await tester.pumpAndSettle();
         expect(_path(c), Routes.home);
@@ -271,8 +299,7 @@ void main() {
         acting: guardianId,
         view: SettingsView.advanced,
       );
-      await tester.tap(_gear);
-      await tester.pumpAndSettle();
+      await _openAsAdult(tester);
       expect(_path(c), Routes.settings);
       expect(find.byType(SettingsViewSwitch), findsOneWidget);
       for (final g in const [
@@ -287,6 +314,48 @@ void main() {
       await tester.tap(_tile(SettingsGroup.tasks));
       await tester.pumpAndSettle();
       expect(_path(c), Routes.settingsTasks);
+    });
+
+    _test('a direct route, wrong PIN and cancel leave Settings closed', (
+      tester,
+    ) async {
+      final c = await _pump(
+        tester,
+        deviceClass: DeviceClass.shared,
+        register: UiRegister.adult,
+        acting: guardianId,
+        correctPin: false,
+      );
+      await _go(tester, c, Routes.member);
+      expect(_path(c), Routes.home);
+      await tester.tap(_gear);
+      await tester.pumpAndSettle();
+      await _enterPin(tester);
+      expect(find.text(_en.pinWrong(9)), findsOneWidget);
+      expect(_path(c), Routes.home);
+      await tester.tap(find.text(_en.cancel));
+      await tester.pumpAndSettle();
+      expect(_path(c), Routes.home);
+      expect(_tile(SettingsGroup.family), findsNothing);
+    });
+
+    _test('a new visit prompts again after Back', (tester) async {
+      final c = await _pump(
+        tester,
+        deviceClass: DeviceClass.shared,
+        register: UiRegister.adult,
+        acting: guardianId,
+      );
+      await _openAsAdult(tester);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(_path(c), Routes.home);
+      await _go(tester, c, Routes.settingsPersonal);
+      expect(_path(c), Routes.home);
+      await tester.tap(_gear);
+      await tester.pumpAndSettle();
+      expect(find.byType(PinPadDialog), findsOneWidget);
+      expect(_path(c), Routes.home);
     });
   });
 
@@ -317,6 +386,9 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('who-pick-$guardianId')));
       await tester.pumpAndSettle();
+      expect(c.read(actingProfileProvider), isNull);
+      expect(_path(c), Routes.home);
+      await _enterPin(tester);
       expect(c.read(actingProfileProvider), guardianId);
       expect(_path(c), Routes.settings);
       expect(_tile(SettingsGroup.family), findsOneWidget);
@@ -365,6 +437,7 @@ void main() {
         register: UiRegister.kiosk,
         acting: guardianId,
       );
+      await _openAsAdult(tester);
       await _go(tester, c, Routes.settingsTasks);
       expect(_path(c), Routes.settingsTasks);
       await tester.pump(const Duration(seconds: 30));
@@ -387,6 +460,7 @@ void main() {
         register: UiRegister.adult,
         acting: guardianId,
       );
+      await _openAsAdult(tester);
       await _go(tester, c, Routes.settingsTasks);
       expect(_path(c), Routes.settingsTasks);
       c.read(actingProfileProvider.notifier).clear();
@@ -420,6 +494,7 @@ void main() {
         register: UiRegister.adult,
         acting: guardianId,
       );
+      await _openAsAdult(tester);
       await _go(tester, c, Routes.settingsTasks);
       c.read(actingProfileProvider.notifier).select(kidId);
       await tester.pumpAndSettle();

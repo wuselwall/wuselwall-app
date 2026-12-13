@@ -195,6 +195,10 @@ final class PinVerified extends PinResult {
   final DateTime verifiedUntil;
 }
 
+final class PinNotSet extends PinResult {
+  const PinNotSet();
+}
+
 final class PinWrong extends PinResult {
   const PinWrong(this.attemptsLeft);
   final int attemptsLeft;

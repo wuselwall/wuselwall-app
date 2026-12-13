@@ -4,30 +4,77 @@ import 'package:go_router/go_router.dart';
 import 'package:wuselwall/app/router.dart';
 import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
+import 'package:wuselwall/core/server/server_providers.dart';
+import 'package:wuselwall/core/ui/snackbars.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
+import 'package:wuselwall/features/identity/ui/guardian_gate.dart';
 import 'package:wuselwall/features/identity/ui/member_circle.dart';
+import 'package:wuselwall/features/identity/ui/pin_pad.dart';
+import 'package:wuselwall/features/settings/application/settings_access.dart';
 
-/// What the settings gear does. On the family display with nobody selected it first asks who
-/// is asking, makes that person the acting one and then opens settings; Cancel opens
-/// nothing. Everywhere else it opens settings (the router decides what that person may
-/// see, see `settingsAccessProvider`).
+/// A tap-to-switch device verifies an adult before opening any settings.
 Future<void> openSettings(BuildContext context, WidgetRef ref) async {
-  if (ref.read(familyDisplayProvider) &&
-      ref.read(actingProfileProvider) == null) {
-    final picked = await showDialog<String>(
+  final device = ref.read(deviceProvider).value;
+  if (device == null) return;
+  if (!device.deviceClass.isTapToSwitch) {
+    await context.push<void>(Routes.settings);
+    return;
+  }
+  final actor = ref.read(actingProfileProvider);
+  String? picked = actor;
+  if (picked == null && settingsCanChooseMember(device)) {
+    picked = await showDialog<String>(
       context: context,
       builder: (_) => const WhoAreYouDialog(),
     );
-    if (picked == null || !context.mounted) return;
-    ref.read(actingProfileProvider.notifier).select(picked);
   }
-  if (!context.mounted) return;
-  await context.push<void>(Routes.settings);
+  if (picked == null || !context.mounted) return;
+  final member = ref
+      .read(membersProvider)
+      .value
+      ?.where((m) => m.id == picked && m.active)
+      .firstOrNull;
+  if (member == null) return;
+  final router = GoRouter.of(context);
+  if (member.isChild) {
+    ref.read(actingProfileProvider.notifier).select(member.id);
+    await router.push<void>(Routes.settings);
+    return;
+  }
+  if (!member.isGuardian &&
+      !ref.read(serverSupportsProvider(featureAdultSettingsPin))) {
+    context.showMessage(context.l10n.settingsPinServerUpdate);
+    return;
+  }
+  final deviceKey = ref.read(deviceKeyProvider);
+  final verified = await showDialog<PinVerified>(
+    context: context,
+    barrierDismissible: false,
+    builder: (_) => PinPadDialog(member: member, forSettings: true),
+  );
+  if (verified == null || !context.mounted) return;
+  if (ref.read(deviceKeyProvider) != deviceKey ||
+      ref.read(actingProfileProvider) != actor) {
+    // The actor may have been cleared while the prompt was open.
+    if (ref.read(deviceKeyProvider) == deviceKey && member.isGuardian) {
+      ref.read(guardianVerifiedProvider.notifier).set(verified.verifiedUntil);
+      guardianStepDown(ref);
+    }
+    return;
+  }
+  ref.read(actingProfileProvider.notifier).select(member.id);
+  if (member.isGuardian) {
+    ref.read(guardianVerifiedProvider.notifier).set(verified.verifiedUntil);
+  }
+  ref
+      .read(settingsVisitProvider.notifier)
+      .open(member.id, verified.verifiedUntil);
+  await router.push<void>(Routes.settings);
 }
 
-/// "Who are you?" for the wall: one big avatar per active member, names at the wall's
+/// "Who are you?" for a shared display: one big avatar per active member, names at the wall's
 /// reading size (nothing under 24 px). Pops with the member's id, or null on Cancel.
 class WhoAreYouDialog extends ConsumerWidget {
   const WhoAreYouDialog({super.key});

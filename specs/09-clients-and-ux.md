@@ -79,26 +79,25 @@ gives the child tablet or the family display, which can also be mounted on the w
   wide**, centred (`ContentWidth` in `core/ui`), so a title and its "in 3 Tagen" stay
   together; the calendar and the meal week, grids that use the width, take all of it.
 
-**Settings on a shared device** (*added 2026-10-24*, device classes of [08](08-users-auth-permissions.md)).
-What the gear opens depends on the device class and the acting person
-(`settingsAccessProvider`); the router and every settings page apply the same rule, so a page
-opened with a push also leaves when the acting person changes:
+**Settings on a shared device** (device classes of [08](08-users-auth-permissions.md)).
+The family display shows the Settings gear on the wall and on the family tablet.
+When nobody is acting it asks **Who are you?** and lets someone pick from the active
+profiles. The children's tablet shows the gear once someone has chosen their name.
 
-| Device | Acting | Gear | Settings |
-|---|---|---|---|
-| personal phone | the device's own profile | shown | everything, as before |
-| children’s tablet (`shared/kid`) | nobody | **hidden** | none: `/settings...` redirects home |
-| family tablet | a guardian | shown | everything; writes still go through `ensureGuardian` (PIN) |
-| family tablet | a child, or an adult who is not a guardian | shown | **their own page only** (below) |
-| family display, including the kitchen wall | nobody | shown; tapping asks **Who are you?** (the active members) and sets the acting person, **Cancel** opens nothing | none until someone picked |
-| kitchen wall | a guardian / anyone else | shown | as on the tablet |
+On a tap-to-switch device an adult enters their own six-digit PIN immediately, even if
+they were already acting. Wrong attempts and Cancel leave Settings closed. Direct links
+from outside Settings lead home until the adult has verified. A verified guardian can
+open the controls that their device supports. A verified adult member opens their own
+page, which children can open directly.
 
-A member's own page is the Personal group narrowed to the settings the server lets a member
-change for themselves (member scope, `self_service`): Wusel, Wusel's outfit and the completion
-sound, titled "Einstellungen" with their name below it, with no Basic/Advanced chip, no other group, no Sign out and no
-device list. `/settings` and `/settings/personal` show it; every other `/settings/...` route
-sends them to `/settings`. The wall's 60 s idle return also runs on settings pages (a touch there
-counts); when the acting person becomes nobody, the open settings page leaves for home.
+A member's own page is the Personal group narrowed to the settings members may change
+for themselves (member scope, `self_service`), currently Wusel, Wusel's outfit and the
+completion sound. It shows their name below "Settings". `/settings` and
+`/settings/personal` show it. Other Settings links send that member to their own page.
+
+The visit ends when the adult leaves Settings, switches profile, reaches the PIN
+expiry, or the wall reverts to nobody. The router checks both direct links and pushed
+routes. When the wall's Settings page is open, touches there count towards its idle return.
 
 **kid**
 - My day (my tasks + today's meal + my events + today's school in one card)

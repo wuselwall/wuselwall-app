@@ -20,13 +20,11 @@ Los nombres son un acuerdo, no una cerradura: si un niño toca el nombre de un p
 
 ## Los ajustes en la tableta y en la pared {#settings-on-shared-devices}
 
-En una **tableta para todos**, la rueda de **Ajustes** solo aparece cuando alguien ha tocado su nombre. Lo que encuentras entonces depende de quién seas:
+Toca la rueda de **Ajustes**. En la tableta familiar o la pantalla de pared, WuselWall pregunta **¿Quién eres?** si no se ha seleccionado a nadie. Los adultos introducen su **PIN de seis cifras** antes de abrir los ajustes, aunque su nombre ya esté seleccionado.
 
-- Los **padres** ven todos los ajustes, como en su propio teléfono. Confirman los cambios con su PIN (ver abajo).
-- Los **niños y los demás adultos** solo ven **sus propios ajustes**: **Wusel**, **La ropa de Wusel** y el **sonido** de las tareas. No necesitan PIN para ello, y no hay otros ajustes para ellos.
-- En la **pantalla de pared** la rueda siempre está. Si nadie está elegido, WuselWall pregunta primero **¿Quién eres?** Los ajustes solo se abren cuando has tocado tu nombre; **Cancelar** no abre nada.
+Los padres ven los ajustes que pueden cambiar en ese dispositivo. Los demás adultos acceden a sus propios ajustes tras introducir el PIN. Los niños acceden directamente a **Wusel**, **La ropa de Wusel** y el **sonido** al marcar una tarea. Los adultos configuran su PIN en su propio móvil desde **Ajustes → Cuenta y seguridad → Seguridad**.
 
-Cuando el dispositivo vuelve a «nadie», por ejemplo tras un minuto sin tocar la pared, los ajustes también se cierran.
+El acceso termina cuando sales de los ajustes, cambias de perfil o el dispositivo vuelve a «nadie».
 
 ## El PIN de los padres {#the-guardian-pin}
 
