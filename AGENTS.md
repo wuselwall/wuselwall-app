@@ -183,6 +183,12 @@ here"): on a shared device and the wall the avatars no longer sit in a band unde
 chosen, then leaves, and a button at the bottom end (avatar, name, a door; `actingDone`) gives the
 device back to nobody. The page reads the covered room as `MediaQuery` bottom padding. The demo has
 `?scenario=tablet` (a shared tablet in the adult register).
+Settings on shared devices (2026-12-13, issue #399, [specs/09](specs/09-clients-and-ux.md)
+"Settings on a shared device"): an adult verifies their own PIN before the Settings visit
+opens. Guardians see what the device can change; adult members and children see their
+self-service settings. The visit ends on exit, expiry or a profile switch. A personally
+signed-in adult sets the PIN in Account & security. The server's `adult-settings-pin`
+feature extends the existing PIN RPCs to adult members without granting guardian privileges.
 Event pictures (2026-11-29, issue #318, specs/27 "Choosing the picture"): 158 pictures in seven
 groups (`eventIconsByGroup`, holidays, appointments and instruments among them); the editor and
 the trip sheet show a short row of the family's own (most recent, then most used) and common

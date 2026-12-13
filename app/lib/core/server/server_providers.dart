@@ -104,6 +104,8 @@ final appVersionProvider = FutureProvider<String>(
   (ref) async => (await PackageInfo.fromPlatform()).version,
 );
 
+const featureAdultSettingsPin = 'adult-settings-pin';
+
 /// Whether the server has the trips (specs/30); without, every entry point is hidden.
 final tripsSupportedProvider = Provider<bool>(
   (ref) => ref.watch(serverSupportsProvider(featureTrips)),

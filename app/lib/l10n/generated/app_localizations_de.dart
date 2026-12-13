@@ -268,6 +268,21 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get settingsPinTitle => 'PIN für Einstellungen';
+
+  @override
+  String get settingsPinMissing =>
+      'Lege zuerst auf deinem eigenen Handy unter Konto & Sicherheit eine sechsstellige PIN fest.';
+
+  @override
+  String get settingsPinLocked =>
+      'PIN gesperrt. Melde dich auf deinem eigenen Handy an, um sie zurückzusetzen.';
+
+  @override
+  String get settingsPinServerUpdate =>
+      'Aktualisiere euren Familienserver, damit du deine PIN hier verwenden kannst.';
+
+  @override
   String pinWrong(int left) {
     return 'Falsche PIN. Noch $left Versuche.';
   }
@@ -7233,6 +7248,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsGroupPersonalTitle => 'Persönlich';
+
+  @override
+  String get settingsGroupSharedPersonalSubtitle => 'Wusel und Töne für dich';
+
+  @override
+  String get settingsGroupWallFamilySubtitle =>
+      'Familienname, Region und Funktionen';
 
   @override
   String get settingsGroupPersonalSubtitle =>

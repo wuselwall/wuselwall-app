@@ -267,6 +267,21 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get settingsPinTitle => 'PIN de ajustes';
+
+  @override
+  String get settingsPinMissing =>
+      'Configura primero un PIN de seis dígitos en Cuenta y seguridad en tu propio móvil.';
+
+  @override
+  String get settingsPinLocked =>
+      'PIN bloqueado. Inicia sesión en tu propio móvil para restablecerlo.';
+
+  @override
+  String get settingsPinServerUpdate =>
+      'Actualiza el servidor familiar para poder usar tu PIN aquí.';
+
+  @override
   String pinWrong(int left) {
     return 'PIN incorrecto. Quedan $left intentos.';
   }
@@ -7244,6 +7259,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsGroupPersonalTitle => 'Personal';
+
+  @override
+  String get settingsGroupSharedPersonalSubtitle => 'Wusel y tus sonidos';
+
+  @override
+  String get settingsGroupWallFamilySubtitle =>
+      'Nombre de la familia, región y funciones';
 
   @override
   String get settingsGroupPersonalSubtitle =>

@@ -102,6 +102,11 @@ grant or revoke MCP/assistant access     view the full audit log
   only by a full guardian login. Failures are logged with the device.
 - The PIN is entered on a dedicated numeric pad with no on-screen echo of the digits.
 
+Adults enter their per-profile PIN before Settings opens on a shared device. Any adult
+may set their own PIN on a personal device signed in as their account. Verification of
+an adult member returns a five-minute expiry for that Settings visit; only a guardian's
+verification opens the device's guardian window.
+
 The window means a parent setting up next month's chores does not re-enter the PIN forty
 times, while a tablet or wall display left behind returns to a safe state quickly: five
 minutes at most, and at once when the settings are left or someone else taps their name.

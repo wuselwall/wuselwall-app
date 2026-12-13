@@ -590,6 +590,30 @@ abstract class AppLocalizations {
   /// **'Enter the PIN for {name}'**
   String pinPrompt(String name);
 
+  /// No description provided for @settingsPinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings PIN'**
+  String get settingsPinTitle;
+
+  /// No description provided for @settingsPinMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a six-digit PIN in Account & security on your own phone first.'**
+  String get settingsPinMissing;
+
+  /// No description provided for @settingsPinLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN locked. Sign in on your own phone to reset it.'**
+  String get settingsPinLocked;
+
+  /// No description provided for @settingsPinServerUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update your family server to use your Settings PIN here.'**
+  String get settingsPinServerUpdate;
+
   /// No description provided for @pinWrong.
   ///
   /// In en, this message translates to:
@@ -12221,6 +12245,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Personal'**
   String get settingsGroupPersonalTitle;
+
+  /// No description provided for @settingsGroupSharedPersonalSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wusel and sounds for you'**
+  String get settingsGroupSharedPersonalSubtitle;
+
+  /// No description provided for @settingsGroupWallFamilySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family name, region and features'**
+  String get settingsGroupWallFamilySubtitle;
 
   /// No description provided for @settingsGroupPersonalSubtitle.
   ///
