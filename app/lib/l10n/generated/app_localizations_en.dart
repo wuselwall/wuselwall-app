@@ -267,6 +267,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get settingsPinTitle => 'Settings PIN';
+
+  @override
+  String get settingsPinMissing =>
+      'Set a six-digit PIN in Account & security on your own phone first.';
+
+  @override
+  String get settingsPinLocked =>
+      'PIN locked. Sign in on your own phone to reset it.';
+
+  @override
+  String get settingsPinServerUpdate =>
+      'Update your family server to use your Settings PIN here.';
+
+  @override
   String pinWrong(int left) {
     return 'Wrong PIN. $left attempts left.';
   }
@@ -7184,6 +7199,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsGroupPersonalTitle => 'Personal';
+
+  @override
+  String get settingsGroupSharedPersonalSubtitle => 'Wusel and sounds for you';
+
+  @override
+  String get settingsGroupWallFamilySubtitle =>
+      'Family name, region and features';
 
   @override
   String get settingsGroupPersonalSubtitle =>

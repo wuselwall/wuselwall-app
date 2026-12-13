@@ -207,10 +207,7 @@ abstract final class Routes {
 bool isSettingsPath(String path) =>
     path == Routes.settings || path.startsWith('${Routes.settings}/');
 
-/// Who may open which settings page (specs/09, "Settings on a shared device"). On a
-/// personal phone, and for a guardian at a shared device or the wall, everything; with
-/// nobody acting, nothing; for anyone else only their own page, at `/settings` or
-/// `/settings/personal`. Null: the page stays.
+/// The same Settings access rules apply to both direct links and pushed pages.
 String? settingsRedirect(SettingsAccess access, String path) {
   if (!isSettingsPath(path)) return null;
   return switch (access) {
@@ -234,7 +231,7 @@ class _SettingsScope extends ConsumerWidget {
   const _SettingsScope({required this.path, required this.child});
 
   final String path;
-  final widgets.Widget child;
+  final widgets.WidgetBuilder child;
 
   @override
   widgets.Widget build(widgets.BuildContext context, WidgetRef ref) {
@@ -245,9 +242,10 @@ class _SettingsScope extends ConsumerWidget {
       });
       return const widgets.SizedBox.shrink();
     }
+    final page = child(context);
     return ref.watch(deviceProvider).value?.deviceClass == DeviceClass.kiosk
-        ? IdleReverter(child: child)
-        : child;
+        ? IdleReverter(child: page)
+        : page;
   }
 }
 
@@ -262,8 +260,10 @@ GoRoute materialRoute({
   List<RouteBase> routes = const [],
 }) {
   final page = isSettingsPath(path)
-      ? (widgets.BuildContext context, GoRouterState state) =>
-            _SettingsScope(path: path, child: builder(context, state))
+      ? (widgets.BuildContext context, GoRouterState state) => _SettingsScope(
+          path: path,
+          child: (context) => builder(context, state),
+        )
       : builder;
   return _plainRoute(path: path, builder: page, routes: routes);
 }
@@ -604,6 +604,21 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: Routes.splash,
     overridePlatformDefaultLocation: setup.value,
     refreshListenable: refresh,
+  );
+  // The top match carries the path even when Settings was pushed over home.
+  var inSettings = false;
+  void closeSettingsOnLeave() {
+    final matches = router.routerDelegate.currentConfiguration.matches;
+    final now =
+        matches.isNotEmpty && isSettingsPath(matches.last.matchedLocation);
+    final left = inSettings && !now;
+    inSettings = now;
+    if (left) ref.read(settingsVisitProvider.notifier).close();
+  }
+
+  router.routerDelegate.addListener(closeSettingsOnLeave);
+  ref.onDispose(
+    () => router.routerDelegate.removeListener(closeSettingsOnLeave),
   );
   ref.listen(enabledModulesProvider, (previous, next) {
     // The settings refresh often; only a different set of modules changes the table.

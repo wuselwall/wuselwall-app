@@ -112,6 +112,10 @@
       }
     }
   },
+  "settingsPinTitle": "Code PIN des réglages",
+  "settingsPinMissing": "Définis d’abord un code PIN à six chiffres sur ton téléphone dans Compte et sécurité.",
+  "settingsPinLocked": "Code PIN verrouillé. Connecte-toi sur ton téléphone pour le réinitialiser.",
+  "settingsPinServerUpdate": "Mets à jour le serveur familial pour pouvoir utiliser ton code PIN ici.",
   "pinWrong": "Code PIN incorrect. Il reste {left} tentatives.",
   "@pinWrong": {
     "placeholders": {
@@ -3424,6 +3428,8 @@
   "weekHighlightHelped": "a aidé aux tâches",
   "weekHighlightHere": "était de la partie cette semaine",
   "settingsGroupPersonalTitle": "Personnel",
+  "settingsGroupSharedPersonalSubtitle": "Wusel et tes sons",
+  "settingsGroupWallFamilySubtitle": "Nom de famille, région et fonctionnalités",
   "settingsGroupPersonalSubtitle": "Wusel, sons et rappels pour toi",
   "settingsGroupFamilyTitle": "Famille",
   "settingsGroupFamilySubtitle": "Nom, région, membres et semaine habituelle",

@@ -112,6 +112,10 @@
       }
     }
   },
+  "settingsPinTitle": "PIN für Einstellungen",
+  "settingsPinMissing": "Lege zuerst auf deinem eigenen Handy unter Konto & Sicherheit eine sechsstellige PIN fest.",
+  "settingsPinLocked": "PIN gesperrt. Melde dich auf deinem eigenen Handy an, um sie zurückzusetzen.",
+  "settingsPinServerUpdate": "Aktualisiere euren Familienserver, damit du deine PIN hier verwenden kannst.",
   "pinWrong": "Falsche PIN. Noch {left} Versuche.",
   "@pinWrong": {
     "placeholders": {
@@ -2695,6 +2699,8 @@
   "weekHighlightHelped": "hat bei den Aufgaben mitgeholfen",
   "weekHighlightHere": "war diese Woche mit dabei",
   "settingsGroupPersonalTitle": "Persönlich",
+  "settingsGroupSharedPersonalSubtitle": "Wusel und Töne für dich",
+  "settingsGroupWallFamilySubtitle": "Familienname, Region und Funktionen",
   "settingsGroupPersonalSubtitle": "Wusel, Töne und Erinnerungen für dich",
   "settingsGroupFamilyTitle": "Familie",
   "settingsGroupFamilySubtitle": "Name, Region, Mitglieder und die übliche Woche",

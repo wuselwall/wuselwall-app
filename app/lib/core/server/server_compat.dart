@@ -2,7 +2,7 @@ import 'package:wuselwall/core/server/server_info.dart';
 
 /// The newest app–server contract this app speaks (`api.server_info()`'s api_version).
 /// Raise it with the migration that raises the server's.
-const appApiVersion = 1;
+const appApiVersion = 2;
 
 /// Whether this app and a server can work together (ADR-018, decision 5).
 enum Compatibility {

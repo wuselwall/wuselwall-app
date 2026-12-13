@@ -131,6 +131,10 @@
       }
     }
   },
+  "settingsPinTitle": "Settings PIN",
+  "settingsPinMissing": "Set a six-digit PIN in Account & security on your own phone first.",
+  "settingsPinLocked": "PIN locked. Sign in on your own phone to reset it.",
+  "settingsPinServerUpdate": "Update your family server to use your Settings PIN here.",
   "pinWrong": "Wrong PIN. {left} attempts left.",
   "@pinWrong": {
     "placeholders": {
@@ -4248,6 +4252,8 @@
   "weekHighlightHelped": "helped with the chores",
   "weekHighlightHere": "was part of our week",
   "settingsGroupPersonalTitle": "Personal",
+  "settingsGroupSharedPersonalSubtitle": "Wusel and sounds for you",
+  "settingsGroupWallFamilySubtitle": "Family name, region and features",
   "settingsGroupPersonalSubtitle": "Wusel, sounds and reminders for you",
   "settingsGroupFamilyTitle": "Family",
   "settingsGroupFamilySubtitle": "Name, region, members and the usual week",

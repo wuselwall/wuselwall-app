@@ -10,6 +10,7 @@ import 'package:wuselwall/features/household/ui/deleted_family_page.dart';
 import 'package:wuselwall/features/household/ui/new_family_page.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
+import 'package:wuselwall/features/settings/application/settings_access.dart';
 import 'package:wuselwall/features/settings/application/settings_view.dart';
 
 import '../support/fakes.dart';
@@ -66,6 +67,9 @@ void main() {
       );
       if (acting != null) {
         container.read(actingProfileProvider.notifier).select(acting);
+        container
+            .read(settingsVisitProvider.notifier)
+            .open(acting, DateTime.now().add(const Duration(minutes: 5)));
       }
       container.read(routerProvider).go(Routes.settingsAccount);
       await t.pumpAndSettle();

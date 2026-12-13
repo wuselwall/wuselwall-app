@@ -93,7 +93,7 @@ void main() {
       showDialog<void>(
         context: t.element(find.byType(Scaffold).last),
         builder: (_) => const PinPadDialog(
-          guardian: Member(
+          member: Member(
             id: guardianId,
             displayName: 'Sabine',
             color: Color(0xFF2D6A4F),

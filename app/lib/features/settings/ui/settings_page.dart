@@ -22,8 +22,8 @@ import 'package:wuselwall/features/settings/ui/settings_view_switch.dart';
 
 /// Einstellungen: a short page of groups, each opening its own page (specs/21, "Where the
 /// settings live"). A group with nothing to show on this device in this view has no tile.
-/// Reading is open to the household; every change is a guardian action and goes through
-/// `ensureGuardian` (PIN step-up on shared devices).
+/// Shared devices open this page only after the adult has verified their PIN. Guardians
+/// see household controls and members see settings they can change for themselves.
 ///
 /// Basic shows what a family needs to get going; Advanced adds the rest. Hiding a row
 /// changes nothing it controls.
@@ -101,7 +101,12 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     leading: Icon(group.icon),
                     title: Text(group.title(l10n)),
                     subtitle: Text(
-                      group.subtitle(l10n, advanced: env.advanced),
+                      group.subtitle(
+                        l10n,
+                        advanced: env.advanced,
+                        shared: thisDevice?.deviceClass.isTapToSwitch ?? false,
+                        wall: env.wall,
+                      ),
                     ),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => context.go(group.route),

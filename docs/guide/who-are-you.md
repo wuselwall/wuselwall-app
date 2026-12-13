@@ -20,13 +20,11 @@ Die Namen sind eine Verabredung, kein Schloss: Tippt ein Kind auf den Namen eine
 
 ## Einstellungen auf dem Tablet und an der Wand {#settings-on-shared-devices}
 
-Auf einem **Tablet für alle** gibt es das Zahnrad für die **Einstellungen** erst, wenn jemand seinen Namen getippt hat. Was du dann findest, hängt davon ab, wer du bist:
+Tippe auf das Zahnrad für **Einstellungen**. Auf dem Tablet für alle und an der Wand fragt WuselWall **Wer bist du?**, wenn niemand ausgewählt ist. Erwachsene geben danach ihre **sechsstellige PIN** ein, bevor sich die Einstellungen öffnen. Das gilt auch, wenn der eigene Name schon ausgewählt ist.
 
-- **Eltern** sehen alle Einstellungen wie auf dem eigenen Handy. Änderungen bestätigen sie mit ihrer PIN (siehe unten).
-- **Kinder und weitere Erwachsene** sehen nur ihre **eigenen Einstellungen**: **Wusel**, **Was Wusel trägt** und den **Ton** beim Abhaken. Eine PIN brauchen sie dafür nicht; andere Einstellungen gibt es für sie dort nicht.
-- An der **Wandanzeige** ist das Zahnrad immer da. Ist niemand ausgewählt, fragt WuselWall zuerst **Wer bist du?** Erst wenn du deinen Namen getippt hast, öffnen sich die Einstellungen; mit **Abbrechen** passiert nichts.
+Eltern sehen die Einstellungen, die sie auf diesem Gerät ändern dürfen. Weitere Erwachsene sehen nach ihrer PIN nur ihre eigenen Einstellungen. Kinder gelangen ohne PIN zu **Wusel**, **Was Wusel trägt** und zum **Ton** beim Abhaken. Erwachsene legen ihre PIN auf ihrem persönlichen Handy unter **Einstellungen → Konto & Sicherheit → Sicherheit** fest.
 
-Springt das Gerät auf „niemand“ zurück, zum Beispiel nach einer Minute ohne Berührung an der Wand, schließen sich auch die Einstellungen.
+Wenn du die Einstellungen verlässt, die Person wechselst oder das Gerät auf „niemand“ zurückspringt, endet der Zugang.
 
 ## Die PIN für Eltern
 
