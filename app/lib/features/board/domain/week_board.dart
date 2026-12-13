@@ -376,6 +376,14 @@ class SchoolPeriod {
   final TimeOfDay starts;
   final TimeOfDay ends;
   final PeriodKind kind;
+
+  /// The name of a named slot ("Ankunft"): a lesson slot with a label, shown in place of
+  /// the lesson's number.
+  String? get name {
+    if (kind != PeriodKind.lesson) return null;
+    final text = label?.trim() ?? '';
+    return text.isEmpty ? null : text;
+  }
 }
 
 class BoardDay {

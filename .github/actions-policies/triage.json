@@ -1,0 +1,18 @@
+{
+  "name": "Allow the triage workflow's pull_request_target",
+  "enforcement": "active",
+  "conditions": {
+    "workflow_path": {
+      "include": [".github/workflows/triage.yml"],
+      "exclude": []
+    }
+  },
+  "rules": [
+    {
+      "type": "restrict_action_events",
+      "parameters": {
+        "allowed_events": ["pull_request_target", "issues"]
+      }
+    }
+  ]
+}

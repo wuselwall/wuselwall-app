@@ -20,13 +20,11 @@ Les prénoms sont un accord, pas une serrure : si un enfant touche le prénom d�
 
 ## Les paramètres sur la tablette et au mur {#settings-on-shared-devices}
 
-Sur une **tablette pour tous**, la roue dentée des **Paramètres** n’apparaît que lorsque quelqu’un a touché son prénom. Ce que vous y trouvez dépend de qui vous êtes :
+Touche la roue dentée des **Paramètres**. Sur la tablette familiale ou l’écran mural, WuselWall demande **Qui êtes-vous ?** si personne n’est sélectionné. Les adultes saisissent leur **code PIN à six chiffres** avant d’accéder aux paramètres, même si leur prénom est déjà sélectionné.
 
-- Les **parents** voient tous les paramètres, comme sur leur téléphone personnel. Ils confirment les changements avec leur PIN (voir ci-dessous).
-- Les **enfants et les autres adultes** ne voient que **leurs propres paramètres** : **Wusel**, **La tenue de Wusel** et le **son** des tâches. Aucun PIN n’est nécessaire pour cela, et il n’y a pas d’autres paramètres pour eux.
-- Sur l’**écran mural**, la roue dentée est toujours là. Si personne n’est sélectionné, WuselWall demande d’abord **Qui êtes-vous ?** Les paramètres ne s’ouvrent qu’après avoir touché votre prénom ; **Annuler** n’ouvre rien.
+Les parents voient les paramètres qu’ils peuvent modifier sur cet appareil. Les autres adultes accèdent à leurs propres paramètres après avoir saisi leur code. Les enfants accèdent directement à **Wusel**, à **la tenue de Wusel** et au **son** de validation des tâches. Les adultes définissent leur code sur leur propre téléphone dans **Paramètres → Compte et sécurité → Sécurité**.
 
-Quand l’appareil revient à « personne », par exemple après une minute sans interaction au mur, les paramètres se ferment aussi.
+L’accès prend fin quand tu quittes les paramètres, changes de profil ou quand l’appareil revient à « personne ».
 
 ## Le PIN parental {#the-guardian-pin}
 

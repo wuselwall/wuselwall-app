@@ -7,6 +7,7 @@ import 'package:wuselwall/app/theme/ui_register.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/features/home/application/home_tab.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
+import 'package:wuselwall/features/identity/ui/pin_pad.dart';
 
 import '../support/fakes.dart';
 
@@ -37,6 +38,19 @@ Future<void> _swipeBack(
   await gesture.moveBy(Offset(size.width * .7, 0));
   await t.pump(const Duration(milliseconds: 30));
   await gesture.up();
+  await t.pumpAndSettle();
+}
+
+Future<void> _enterPin(WidgetTester t) async {
+  for (final digit in '123456'.split('')) {
+    await t.tap(
+      find.descendant(
+        of: find.byType(PinPadDialog),
+        matching: find.text(digit),
+      ),
+    );
+    await t.pump();
+  }
   await t.pumpAndSettle();
 }
 
@@ -143,6 +157,9 @@ void main() {
               register: UiRegister.kid,
               profileId: null,
             ),
+            pinResult: PinVerified(
+              DateTime.now().add(const Duration(minutes: 5)),
+            ),
           ),
         ),
       );
@@ -151,6 +168,7 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.byTooltip(_de.settingsTitle));
       await t.pumpAndSettle();
+      await _enterPin(t);
       expect(
         find.byKey(const ValueKey('settings-group-devices')),
         findsOneWidget,
@@ -182,6 +200,9 @@ void main() {
               register: UiRegister.kiosk,
               profileId: null,
             ),
+            pinResult: PinVerified(
+              DateTime.now().add(const Duration(minutes: 5)),
+            ),
           ),
         ),
       );
@@ -194,6 +215,7 @@ void main() {
       // Nobody selected on the wall: it asks who is asking first.
       await t.tap(find.byKey(const ValueKey('who-pick-$guardianId')));
       await t.pumpAndSettle();
+      await _enterPin(t);
       expect(
         find.byKey(const ValueKey('settings-group-devices')),
         findsOneWidget,

@@ -476,7 +476,11 @@ the way to leave it.
 
 ## J3 — Connect a shared device
 
-> **Built 2026-10-15.** Pairing replaces code enrolment on new devices. The new device shows a QR code and a code ("Familien-Tablet oder Wanddisplay verbinden"). A guardian's phone (Einstellungen → Geräte → Gerät verbinden, or the getting-started card) scans or types it, picks the kind (Wanddisplay, Kinder-Tablet, Tablet für alle, Handy eines Kindes), a name and, for a child's phone, the child, and sets the guardian PIN the first time. The wall display then shows a one-time kiosk checklist; the kids' tablet a welcome. The old code enrolment stays for one release, behind "Code für ein älteres Gerät erzeugen".
+The new device shows a QR code and a code after *Gemeinsames Tablet verbinden*. A guardian's
+phone (Einstellungen → Geräte → Gerät verbinden, or the getting-started card) scans or types it,
+picks the kind and a name, and sets the guardian PIN the first time. *Familien-Tablet (auch für die
+Wand)* opens the shared display in Today mode. A previously paired wall uses the same display,
+starting with Calendar. The kids' tablet still has a one-time welcome.
 
 *Replaces the M0.1 enrolment flow (guardian generates a code, the code is typed on the new
 device). The pairing runs the other way round: the new device shows a code and the
@@ -493,22 +497,20 @@ guardian's phone approves it.*
        polls every 2 s    scanne diesen Code"     (or the phone's own camera: the QR is
                                                    the link https://wuselwall.app/p/K7QM3XRP)
                                                   G1  Was ist das für ein Gerät?
-                                                      ▣ Wanddisplay
                                                       ▣ Kinder-Tablet
-                                                      ▣ Tablet für alle
+                                                      ▣ Familien-Tablet (auch für die Wand)
                                                       ▣ Handy eines Kindes → which child
                                                       Name: [Wanddisplay Küche]
                                                   G2  (first time only) Eltern-PIN festlegen
                                                   [ Verbinden ]
    "Verbunden mit Familie Becker ✓"  ◄──────────
-   → kiosk tips / "Wer bist du?" / child's day
+   → family display / "Wer bist du?" / child's day
 ```
 
 | G1 choice | `class` | `ui_register` | Bound profile |
 |---|---|---|---|
-| Wanddisplay | `kiosk` | `kiosk` | — |
 | Kinder-Tablet | `shared` | `kid` | — |
-| Tablet für alle | `shared` | `adult` | — |
+| Familien-Tablet (auch für die Wand) | `shared` | `adult` | — |
 | Handy eines Kindes (J5) | `personal` | `kid` | the chosen child |
 
 - **The display code grants nothing on its own.** Only an approval by a guardian, from a
@@ -523,9 +525,9 @@ guardian's phone approves it.*
   not ask for it. The first time a guardian connects a shared or kiosk device, G2 asks
   them to set it (twice, on the numeric pad).
 - **What the new device shows next:**
-  - *Wanddisplay:* a one-time **kiosk checklist** on the tablet itself (pin the app or
-    set it as the home app, keep the screen on, power at the wall), each item with the
-    steps for that platform. Then the week board.
+  - *Familien-Tablet:* the [family display](09-clients-and-ux.md#the-wall-display) with Today and
+    Calendar. The device keeps the selected view. Previously paired wall devices retain their
+    existing pairing and backend permissions.
   - *Kinder-Tablet:* the mascot explains the avatar row once ("Tipp auf dein Bild, dann
     weiß WuselWall, wer du bist"), then the kid home.
   - *Handy eines Kindes:* that child's day.

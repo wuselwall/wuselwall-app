@@ -443,7 +443,7 @@ void main() {
     // is the bottom 56 px and the appointments end on top of it.
     const bar = Rect.fromLTRB(0, 744, 1280, 800);
     const presence = Rect.fromLTRB(0, 136, 1280, 248);
-    const appointments = Rect.fromLTRB(0, 306, 1280, 744);
+    const appointments = Rect.fromLTRB(0, 256, 1280, 744);
 
     for (final (name, modules) in [
       ('no module', const <FamilyModule>[]),
@@ -458,7 +458,7 @@ void main() {
         // The 56 px of the bar go to the appointments, down to the canvas's end.
         expect(
           t.getRect(find.byType(TermineRows)),
-          Rect.fromLTRB(0, 306, 1280, 744 + BoardFooter.height),
+          Rect.fromLTRB(0, 256, 1280, 744 + BoardFooter.height),
         );
       });
     }
@@ -472,7 +472,7 @@ void main() {
       expect(t.getRect(find.byType(TermineRows)), appointments);
     });
 
-    testWidgets('one entry: the bar and the layout as before', (t) async {
+    testWidgets('one entry: the footer keeps its band', (t) async {
       await _pumpBoard(t, [
         probe('empty', shows: false),
         probe('one', shows: true),

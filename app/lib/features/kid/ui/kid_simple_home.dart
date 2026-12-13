@@ -145,7 +145,7 @@ class _KidSimpleHomeState extends ConsumerState<KidSimpleHome> {
                           _BandButton(
                             key: const ValueKey('kid-simple-week'),
                             icon: Icons.arrow_back_rounded,
-                            label: l10n.boardBackToWeek,
+                            label: l10n.kidSimpleBack,
                             onTap: () {
                               guardianStepDown(ref);
                               ref.read(actingProfileProvider.notifier).clear();

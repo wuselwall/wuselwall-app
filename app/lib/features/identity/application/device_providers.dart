@@ -149,6 +149,11 @@ final deviceRegisterProvider = Provider<UiRegister>(
   (ref) => ref.watch(deviceProvider).value?.register ?? UiRegister.adult,
 );
 
+final familyDisplayProvider = Provider<bool>((ref) {
+  final device = ref.watch(deviceProvider).value;
+  return usesFamilyDisplay(device?.deviceClass, device?.register);
+});
+
 /// The person acting at this device, once the members are known; null for nobody.
 final actingMemberProvider = Provider<Member?>((ref) {
   final acting = ref.watch(actingProfileProvider);
@@ -167,11 +172,14 @@ final youngChildActingProvider = Provider<bool>((ref) {
 /// The register on screen: the device's, except that a child under twelve always gets
 /// the kid register, on the wall and on the tablet for everyone too, where it shows
 /// their simple view (specs/09 "The simple view").
-final uiRegisterProvider = Provider<UiRegister>(
-  (ref) => ref.watch(youngChildActingProvider)
-      ? UiRegister.kid
-      : ref.watch(deviceRegisterProvider),
-);
+final uiRegisterProvider = Provider<UiRegister>((ref) {
+  if (ref.watch(youngChildActingProvider)) return UiRegister.kid;
+  if (ref.watch(familyDisplayProvider) &&
+      ref.watch(actingProfileProvider) == null) {
+    return UiRegister.kiosk;
+  }
+  return ref.watch(deviceRegisterProvider);
+});
 
 /// Identity of the device without the volatile parts, so dependants do not reset when
 /// only `guardian_verified_until` changes.

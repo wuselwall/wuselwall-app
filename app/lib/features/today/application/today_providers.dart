@@ -7,6 +7,7 @@ import 'package:wuselwall/features/calendar/application/calendar_providers.dart'
 import 'package:wuselwall/features/calendar/domain/calendar_models.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
+import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/settings/application/household_settings_providers.dart';
 import 'package:wuselwall/features/today/application/today_slots.dart';
 import 'package:wuselwall/features/today/data/getting_started_repository.dart';
@@ -34,14 +35,30 @@ final gettingStartedProvider =
       if (actor == null) return const [];
       // A module's step shows only while the module leads to its page (ADR-024).
       final led = {for (final step in ref.slot(todayStartStepSlot)) step.item};
+      final devices = ref.watch(actingMemberProvider)?.isGuardian == true
+          ? ref.watch(devicesProvider).value
+          : null;
       final items =
           (await ref
                   .watch(gettingStartedRepositoryProvider)
                   .items(actor: actor))
               .unwrap();
+      // Older servers mark this step done only for a legacy wall. A paired
+      // family tablet already provides the same display.
+      final hasDisplay =
+          devices?.any(
+            (device) =>
+                !device.revoked &&
+                usesFamilyDisplay(device.deviceClass, device.register),
+          ) ??
+          false;
       return [
         for (final entry in items)
-          if (!entry.item.module || led.contains(entry.item)) entry,
+          if (!entry.item.module || led.contains(entry.item))
+            if (hasDisplay && entry.item == StartItem.wallDisplay)
+              GettingStartedItem(item: entry.item, done: true)
+            else
+              entry,
       ];
     });
 

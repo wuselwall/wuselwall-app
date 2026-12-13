@@ -43,10 +43,11 @@ import 'package:wuselwall/features/meals/ui/recipes_page.dart';
 import 'package:wuselwall/features/pocket_money/ui/money_account_page.dart';
 import 'package:wuselwall/features/pocket_money/ui/pocket_money_page.dart';
 import 'package:wuselwall/features/school/application/school_providers.dart';
+import 'package:wuselwall/features/school/application/timetable_setup_controller.dart';
 import 'package:wuselwall/features/school/domain/timetable_import.dart';
 import 'package:wuselwall/features/school/ui/school_setup_page.dart';
 import 'package:wuselwall/features/school/ui/timetable_editor_page.dart';
-import 'package:wuselwall/features/school/ui/timetable_import_page.dart';
+import 'package:wuselwall/features/school/ui/timetable_setup_page.dart';
 import 'package:wuselwall/features/services/ui/services_page.dart';
 import 'package:wuselwall/features/settings/application/settings_groups.dart';
 import 'package:wuselwall/features/settings/ui/family_members_page.dart';
@@ -318,9 +319,11 @@ class _Destination extends ConsumerWidget {
         ),
       ),
     ),
-    'timetable-import' => TimetableImportPage(
-      args: TimetableImportArgs(
-        profileId: DemoData.son,
+    // The guided setup's first step, opened with a sheet for the demo's younger child: a
+    // class and maths on every morning.
+    'timetable-setup' => TimetableSetupPage(
+      args: TimetableSetupArgs(
+        childId: DemoData.son,
         import: TimetableImport(
           classLabel: '4a',
           lessons: [
