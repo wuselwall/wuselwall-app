@@ -228,8 +228,9 @@ select is((select icon_key from api.meal_wishes where profile_id = pg_temp.id('p
 select is((select actor_profile_id from app.audit_log where entity_type = 'meal_wish' and action = 'create'
             order by id desc limit 1), pg_temp.id('papa'), 'and the audit row names them');
 select pg_temp.act_as_dev('kiosk');
-select is(pg_temp.error_hint(format($q$ select api.meal_wish_set(%L, null, 'Eis') $q$, pg_temp.id('paul'))),
-  'kiosk_forbidden', 'the wall wishes for nobody');
+-- The wall takes a wish from whoever is chosen there (20261213110000, pgTAP 235), never from nobody.
+select is(pg_temp.error_hint($q$ select api.meal_wish_set(null, null, 'Eis') $q$),
+  'actor_required', 'the wall with nobody chosen wishes for nobody');
 reset role;
 update app.household_setting set value = '"off"' where household_id = pg_temp.id('hh_a') and key = 'meals.wishes';
 select pg_temp.act_as_dev('papa');

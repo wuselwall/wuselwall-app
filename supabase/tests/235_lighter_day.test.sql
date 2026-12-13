@@ -1,5 +1,5 @@
 begin;
-select plan(61);
+select plan(65);
 
 
 -- Start from an empty system, whatever the database already holds (all rolled back).
@@ -175,8 +175,17 @@ select is((select title || ' ' || (wished_by_profile_id = pg_temp.id('emma'))::t
   'Pizza true', 'the meal is the wish and carries the wisher');
 select is((select status from app.meal_wish where profile_id = pg_temp.id('emma')), 'planned', 'the wish is planned');
 select pg_temp.act_as_dev('kiosk');
+-- The wall (migration 20261213110000): whoever is chosen there wishes and takes the wish back;
+-- nobody chosen wishes nothing, and planning stays off the wall.
 select is(pg_temp.error_hint(format($q$ select api.meal_wish_set(%L, null, 'Eis') $q$, pg_temp.id('emma'))),
-  'kiosk_forbidden', 'the wall takes no wishes');
+  null, 'the child chosen on the wall wishes there');
+select is(pg_temp.error_hint($q$ select api.meal_wish_set(null, null, 'Eis') $q$),
+  'actor_required', 'the wall with nobody chosen takes no wish');
+select is(pg_temp.error_hint(format($q$ select api.meal_wish_plan(%L, (select id from api.meal_wishes where profile_id = %L and status = 'open'), '2026-10-30', 'dinner') $q$,
+  pg_temp.id('emma'), pg_temp.id('emma'))), 'kiosk_forbidden', 'a wish is not planned on the wall');
+select is(pg_temp.error_hint(format($q$ select api.meal_wish_withdraw(%L, (select id from api.meal_wishes where profile_id = %L and status = 'open')) $q$,
+  pg_temp.id('emma'), pg_temp.id('emma'))), null, 'and takes it back there');
+select ok(api.server_info() -> 'features' ? 'wall-wishes', 'the server announces wishes from the wall');
 select pg_temp.act_as_dev('b');
 select is((select count(*)::int from api.meal_wishes), 0, 'another household sees no wishes of ours');
 select is(pg_temp.error_hint(format($q$ select api.meal_wish_withdraw(null, (select id from app.meal_wish limit 1)) $q$)),

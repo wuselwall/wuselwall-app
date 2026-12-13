@@ -177,6 +177,10 @@ kinds; the editor filters by the first) and what to buy for four servings, refer
 ingredient inventory `dictionary/starter/ingredients.txt` (217 ingredients, four languages plus
 de-CH/de-AT, a shop category); a picked dish is saved as the family's recipe unless the switch is
 off. Amounts and tags are untested model knowledge, open to correction.
+Wishing on the wall (2026-12-13, issue #407, specs/27 "Wunschessen"): `api.meal_wish_set` takes a
+wish from a wall device for whoever is chosen there (migration `20261213110000_wall_wishes.sql`,
+feature flag `wall-wishes`; without it the wall's card only tells), and the wish picker proposes
+the starter dishes the family does not cook yet as *Ideen*, twelve at a time.
 Who is here (2026-11-28, issue #306, [specs/09](specs/09-clients-and-ux.md#who-is-here) "Who is
 here"): on a shared device and the wall the avatars no longer sit in a band under the page.
 `ActingProfileBar` floats, placed by `WithActingProfileBar`: a soft-edged dock asks while nobody is

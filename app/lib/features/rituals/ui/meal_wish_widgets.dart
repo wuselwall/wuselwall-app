@@ -6,9 +6,11 @@ import 'package:wuselwall/app/theme/tokens.dart';
 import 'package:wuselwall/app/theme/ww_colors.dart';
 import 'package:wuselwall/core/error/result.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
+import 'package:wuselwall/core/server/server_providers.dart';
 import 'package:wuselwall/core/text/fold.dart';
 import 'package:wuselwall/core/ui/emoji_picture.dart';
 import 'package:wuselwall/core/ui/snackbars.dart';
+import 'package:wuselwall/core/ui/tile_label.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/home/application/home_tab.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
@@ -36,6 +38,14 @@ final wishesAvailableProvider = Provider.autoDispose<bool>(
   (ref) =>
       ref.watch(lighterDaySupportedProvider) &&
       ref.watch(lighterDayProvider).values.containsKey('meals.wishes'),
+);
+
+/// Whether a wish can be made on this device: anywhere but on a wall whose server
+/// still refuses wishes from it (before `wall-wishes`).
+final wishHereProvider = Provider.autoDispose<bool>(
+  (ref) =>
+      ref.watch(deviceProvider).value?.deviceClass != DeviceClass.kiosk ||
+      ref.watch(serverSupportsProvider(featureWallWishes)),
 );
 
 /// How many wishes a member may have open at once (`meals.wishes_per_week`).
@@ -74,7 +84,12 @@ class KidWishCard extends ConsumerWidget {
         if (w.planned && w.plannedOn != null && !w.plannedOn!.isBefore(today))
           w,
     ]..sort((a, b) => a.plannedOn!.compareTo(b.plannedOn!));
-    final room = open.length < wishLimit(day);
+    // On a wall whose server takes no wish, the card only tells what is wished.
+    final here = ref.watch(wishHereProvider);
+    if (!here && open.isEmpty && planned.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    final room = here && open.length < wishLimit(day);
     void wish({String? change}) =>
         unawaited(showWishPicker(context, ref, member.id, wishId: change));
     final body = theme.textTheme.bodyLarge;
@@ -119,10 +134,11 @@ class KidWishCard extends ConsumerWidget {
                     Wrap(
                       spacing: Tokens.space2,
                       children: [
-                        TextButton(
-                          onPressed: () => wish(change: w.id),
-                          child: Text(l10n.kidWishChange, style: action),
-                        ),
+                        if (here)
+                          TextButton(
+                            onPressed: () => wish(change: w.id),
+                            child: Text(l10n.kidWishChange, style: action),
+                          ),
                         TextButton(
                           onPressed: () =>
                               unawaited(_withdraw(context, member.id, w)),
@@ -178,8 +194,9 @@ class KidWishCard extends ConsumerWidget {
 typedef WishChoice = ({String? recipeId, String? text, String? iconKey});
 
 /// The wish picker (specs/27): the meals the family cooks most, the family's recipes with
-/// their pictures (all of them, with a search), or a few words of one's own with a
-/// picture. [wishId] names the open wish this choice changes; without it the choice is a
+/// their pictures (all of them, with a search), typical dishes of the family's country it
+/// does not cook yet, twelve at a time, or a few words of one's own with a picture. Only
+/// the last needs typing. [wishId] names the open wish this choice changes; without it the choice is a
 /// new wish.
 Future<void> showWishPicker(
   BuildContext context,
@@ -222,6 +239,9 @@ class WishPicker extends ConsumerStatefulWidget {
   /// From this many recipes on, the picker offers a search.
   static const searchFrom = 7;
 
+  /// How many of the country's dishes are offered at a time.
+  static const ideaCount = 12;
+
   @override
   ConsumerState<WishPicker> createState() => _WishPickerState();
 }
@@ -230,6 +250,9 @@ class _WishPickerState extends ConsumerState<WishPicker> {
   final _search = TextEditingController();
   final _text = TextEditingController();
   String? _icon;
+
+  /// Which twelve of the country's dishes are shown; "other ideas" turns the page.
+  int _ideasPage = 0;
 
   @override
   void dispose() {
@@ -261,6 +284,12 @@ class _WishPickerState extends ConsumerState<WishPicker> {
       fontWeight: FontWeight.w700,
     );
     final text = _text.text.trim();
+    final dishes = ref.watch(newDishIdeasProvider);
+    final ideas = mealIdeasPage(
+      dishes,
+      _ideasPage,
+      count: WishPicker.ideaCount,
+    );
 
     return Padding(
       padding: EdgeInsets.only(
@@ -338,6 +367,38 @@ class _WishPickerState extends ConsumerState<WishPicker> {
                   ],
                 ),
             ],
+            if (ideas.isNotEmpty) ...[
+              const SizedBox(height: Tokens.space4),
+              Text(l10n.mealsIdeasLabel, style: heading),
+              const SizedBox(height: Tokens.space2),
+              Wrap(
+                spacing: Tokens.space2,
+                runSpacing: Tokens.space2,
+                children: [
+                  for (final d in ideas)
+                    DishTile(
+                      key: ValueKey('wish-idea-${d.name}'),
+                      title: d.name,
+                      iconKey: d.icon,
+                      onTap: () => _pick((
+                        recipeId: null,
+                        text: d.name,
+                        iconKey: d.icon,
+                      )),
+                    ),
+                ],
+              ),
+              if (dishes.length > WishPicker.ideaCount)
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    key: const ValueKey('wish-ideas-more'),
+                    onPressed: () => setState(() => _ideasPage++),
+                    icon: const Icon(Icons.refresh),
+                    label: Text(l10n.mealsIdeasMore),
+                  ),
+                ),
+            ],
             const SizedBox(height: Tokens.space4),
             Text(l10n.wishPickerOwn, style: heading),
             const SizedBox(height: Tokens.space2),
@@ -397,7 +458,7 @@ class DishTile extends StatelessWidget {
     final theme = Theme.of(context);
     final picture = mealIconAsset(iconKey);
     return SizedBox(
-      width: 112,
+      width: 136,
       child: Material(
         color: theme.colorScheme.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(12),
@@ -417,11 +478,10 @@ class DishTile extends StatelessWidget {
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
                 const SizedBox(height: Tokens.space1),
-                Text(
+                // "Fischstäbchen mit Kartoffelstock": a child reads the whole dish.
+                TileLabel(
                   title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
+                  lines: 3,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
