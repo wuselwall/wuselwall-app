@@ -10,6 +10,7 @@ import 'package:wuselwall/core/server/server_providers.dart';
 import 'package:wuselwall/core/text/fold.dart';
 import 'package:wuselwall/core/ui/emoji_picture.dart';
 import 'package:wuselwall/core/ui/snackbars.dart';
+import 'package:wuselwall/core/ui/tile_label.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/home/application/home_tab.dart';
 import 'package:wuselwall/features/identity/application/acting_profile.dart';
@@ -477,12 +478,10 @@ class DishTile extends StatelessWidget {
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
                 const SizedBox(height: Tokens.space1),
-                Text(
+                // "Fischstäbchen mit Kartoffelstock": a child reads the whole dish.
+                TileLabel(
                   title,
-                  // "Fischstäbchen mit Kartoffelstock": a child reads the whole dish.
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
+                  lines: 3,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),

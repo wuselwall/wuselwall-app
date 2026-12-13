@@ -12,6 +12,7 @@ import 'package:wuselwall/core/matching/matching_providers.dart';
 import 'package:wuselwall/core/text/fold.dart';
 import 'package:wuselwall/core/ui/edge_fade.dart';
 import 'package:wuselwall/core/ui/row_peek.dart';
+import 'package:wuselwall/core/ui/tile_label.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/shopping/application/shopping_providers.dart';
@@ -598,25 +599,11 @@ class _ShoppingTileState extends State<ShoppingTile> {
                           child: widget.picture,
                         ),
                         const SizedBox(height: Tokens.space1),
-                        // Flutter cannot hyphenate: a single long word ("Toilettenpapier")
-                        // shrinks to fit rather than breaking mid-word; phrases wrap.
-                        if (widget.label.trim().contains(' '))
-                          Text(
-                            widget.label,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.labelMedium,
-                          )
-                        else
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              widget.label,
-                              maxLines: 1,
-                              style: Theme.of(context).textTheme.labelMedium,
-                            ),
-                          ),
+                        TileLabel(
+                          widget.label,
+                          lines: 2,
+                          style: Theme.of(context).textTheme.labelMedium,
+                        ),
                       ],
                     ),
                   ),

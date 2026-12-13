@@ -205,6 +205,8 @@ Once a week each child picks a meal, which gives children a voice in the plan.
   a recipe, twelve at a time with *Andere Ideen*; one is wished as its name with its picture.
   The ranking stays what it was: `api.meal_history` counts on the server, `suggestMeals`
   orders by times cooked within 90 days. The dishes ship with the app, so no server holds them.
+  The picker's tiles are one height: each keeps room for three lines of the name (`TileLabel`,
+  which the shopping catalogue's tiles use with two lines).
 - **Kid home:** a card "Dein Wunschessen diese Woche". It opens a picker with the family's
   recipes (with their pictures), the meals cooked most often recently (the source of the meal
   suggestions, FR-3.8), or an icon plus a few typed words. The wish can be changed until it is
