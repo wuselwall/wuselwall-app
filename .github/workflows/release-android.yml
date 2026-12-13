@@ -125,7 +125,11 @@ jobs:
           BUNDLE_PATH: ${{ runner.temp }}/bundle
           BUNDLE_FROZEN: 'true'
           XDG_CACHE_HOME: ${{ runner.temp }}/cache
-      - run: bundle exec fastlane android internal
+      # The internal track, then the same build as a release on the closed testing track
+      # (the variable PLAY_CLOSED_TRACK names it; unset means Play's own, "alpha").
+      # The version code is the one the apk job built with (same run, same number).
+      - run: PLAY_VERSION_CODE=$(( ${{ github.run_number }} + 100 )) bundle exec fastlane android internal
         env:
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          PLAY_CLOSED_TRACK: ${{ vars.PLAY_CLOSED_TRACK }}
           XDG_CACHE_HOME: ${{ runner.temp }}/cache

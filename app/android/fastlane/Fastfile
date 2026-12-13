@@ -19,7 +19,7 @@ def play_json_key
 end
 
 platform :android do
-  desc "Upload the signed App Bundle to the Play internal testing track"
+  desc "Upload the signed App Bundle to Play: the internal track, then a closed testing release"
   lane :internal do
     # Only the build: the store listing in fastlane/metadata is uploaded on its own,
     # never as a side effect of a release.
@@ -34,6 +34,38 @@ platform :android do
       skip_upload_images: true,
       skip_upload_screenshots: true,
     )
+    promote_to_closed
+  end
+
+  # The same build as a release on the closed testing track, so the testers' phones get
+  # it from Play without anyone creating the release by hand. PLAY_CLOSED_TRACK names the
+  # track: "alpha" is Play's own closed testing track, a closed track created in the
+  # console goes by its name there, and "none" leaves the build on the internal track.
+  # PLAY_VERSION_CODE picks this build; without it the one completed internal release is taken.
+  private_lane :promote_to_closed do
+    track = ENV.fetch("PLAY_CLOSED_TRACK", "").strip
+    track = "alpha" if track.empty?
+    if track == "none"
+      UI.message("PLAY_CLOSED_TRACK is none: the build stays on the internal track")
+      next
+    end
+    UI.user_error!("PLAY_CLOSED_TRACK must be a closed testing track, not #{track}") if %w[internal production].include?(track)
+    code = ENV.fetch("PLAY_VERSION_CODE", "").strip
+    UI.user_error!("PLAY_VERSION_CODE must be a number, not #{code}") unless code.empty? || code.match?(/\A\d+\z/)
+    options = {
+      json_key_data: play_json_key,
+      track: "internal",
+      track_promote_to: track,
+      track_promote_release_status: "completed",
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_metadata: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+    }
+    options[:version_code] = code.to_i unless code.empty?
+    upload_to_play_store(**options)
   end
 
   # The store listing in fastlane/metadata (texts, icon, feature graphic, screenshots;
