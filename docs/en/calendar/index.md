@@ -69,7 +69,7 @@ You can:
 - make it **All day**, or set **Starts** and **Ends**. Everywhere in the app you set a time with two wheels, one for the hour and one for the minutes in steps of five; **Every minute** shows all of them. With a keyboard you simply type the time, such as "1430"
 - choose a **Reminder before** for this appointment right below (see [below](#event-reminder))
 - pick people under **Who**. If nobody is picked, the event is for the whole family
-- switch **Show on the kitchen display** on or off right below. A line says whether the event will show on the kitchen display and changes as you pick people: on their own, only events for the whole family go there. What new events do by default is set under [Settings → Calendar & school](/en/settings/household)
+- switch **Show on the kitchen display** on or off right below. A line says whether the event will show on the kitchen display and changes as you pick people: on its own, every new event goes there. Whether that holds for all events, only for the whole family's or for none is set under [Settings → Calendar & school](/en/settings/household)
 - tick **Not sure yet** if it is still unclear whether it happens
 - choose a **Picture** and mark the event as **We are looking forward to it** or **Family tradition** (see [below](#picture-countdown-tradition))
 

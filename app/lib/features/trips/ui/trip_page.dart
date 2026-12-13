@@ -78,6 +78,8 @@ class _TripPageState extends ConsumerState<TripPage>
       context: context,
       firstDate: firstDate,
       lastDate: lastDate,
+      // Without this the picker opens on the device's real month, not the app clock.
+      currentDate: today,
       initialDateRange: trip.hasDates
           ? DateTimeRange(start: trip.startsOn!, end: trip.endsOn!)
           : null,
