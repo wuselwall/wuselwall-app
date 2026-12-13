@@ -63,11 +63,11 @@
 -- ================================================================== settings
 
 insert into app.setting_definition (key, scope, type, default_value, constraints, self_service, since_migration) values
-  ('module.photos',              'household', 'boolean', 'false', '{}',                  false, '20261213110000'),
-  ('photos.screensaver',         'household', 'boolean', 'true',  '{}',                  false, '20261213110000'),
-  ('photos.screensaver_minutes', 'household', 'integer', '5',     '{"min":2,"max":60}',  false, '20261213110000'),
-  ('photos.memories',            'household', 'boolean', 'true',  '{}',                  false, '20261213110000'),
-  ('photos.trip_weeks',          'household', 'integer', '4',     '{"min":0,"max":12}',  false, '20261213110000');
+  ('module.photos',              'household', 'boolean', 'false', '{}',                  false, '20261213120000'),
+  ('photos.screensaver',         'household', 'boolean', 'true',  '{}',                  false, '20261213120000'),
+  ('photos.screensaver_minutes', 'household', 'integer', '5',     '{"min":2,"max":60}',  false, '20261213120000'),
+  ('photos.memories',            'household', 'boolean', 'true',  '{}',                  false, '20261213120000'),
+  ('photos.trip_weeks',          'household', 'integer', '4',     '{"min":0,"max":12}',  false, '20261213120000');
 
 -- ================================================================== tables
 
@@ -469,7 +469,7 @@ as $$
       'calendar', 'ics', 'calendar-import', 'school', 'tasks', 'meals', 'shopping', 'holidays',
       'lighter-day', 'event-templates', 'password-reset', 'claim', 'local-matching', 'event-import',
       'shopping-start', 'event-reminder', 'services', 'trips', 'pack-items', 'birthday-list',
-      'modules', 'household-holidays', 'pocket-money', 'adult-settings-pin', 'photos'
+      'modules', 'household-holidays', 'pocket-money', 'adult-settings-pin', 'wall-wishes', 'photos'
     )
   );
 $$;

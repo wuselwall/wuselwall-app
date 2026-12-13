@@ -76,7 +76,7 @@ no delete.
 
 ## Server
 
-### Tables (migration `20261213110000_photos.sql`)
+### Tables (migration `20261213120000_photos.sql`)
 
 All RLS enabled and forced. `photo_source` is under `app.module_guard(…, 'photos')`;
 `photo_secret` has the guard's write trigger and, like `service_secret`, no policy for a device

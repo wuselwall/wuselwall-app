@@ -135,7 +135,7 @@ plug-ins on the server with their own contract (`supabase/functions/_shared/phot
 Function `photos`), not ADR-023's: the wall and children may read, nothing is cached or copied,
 and a guardian types the library's address, held to public https like a calendar feed. Tables
 `app.photo_source` and `app.photo_secret` (write-only key; `base_url` unreadable by a device
-role), door `api.photo_request`, migration `20261213110000_photos.sql`, pgTAP
+role), door `api.photo_request`, migration `20261213120000_photos.sql`, pgTAP
 `395_photos.test.sql`, feature flag `photos`. The one plug-in is Immich, written from its
 OpenAPI description and not yet run against a real Immich. OneDrive and a public iCloud shared
 album are later plug-ins; Google Photos cannot be read by a third party. The demo takes

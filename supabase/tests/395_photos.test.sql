@@ -1,7 +1,7 @@
 begin;
 select plan(229);
 
--- Photos (specs/32, ADR-025, issue #410), migrations/20261213110000_photos.sql: a module born
+-- Photos (specs/32, ADR-025, issue #410), migrations/20261213120000_photos.sql: a module born
 -- off, the source rows a guardian keeps, the address no device reads, the write-only keys, the
 -- door the Edge Function asks first (open to the wall and to children), the service-role
 -- functions, the audit and the export. Start from an empty system, whatever the database already

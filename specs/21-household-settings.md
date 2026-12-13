@@ -122,7 +122,7 @@ while it is on.
 | Key | Scope | Default | Values | Why |
 |---|---|---|---|---|
 | `module.tasks`, `module.shopping`, `module.meals`, `module.school`, `module.trips`, `module.rituals`, `module.services`, `module.assistants` | household | on for existing families; chosen at household creation by new ones | on · off | Families differ in what they want from the app; a function nobody uses is clutter on every screen |
-| `module.<id>` of a module added by a later release: `module.pocket_money` (migration `20261201100000_pocket_money.sql`), `module.photos` (migration `20261213110000_photos.sql`) | household | off, for existing and new families | on · off | A new function is offered, not imposed |
+| `module.<id>` of a module added by a later release: `module.pocket_money` (migration `20261201100000_pocket_money.sql`), `module.photos` (migration `20261213120000_photos.sql`) | household | off, for existing and new families | on · off | A new function is offered, not imposed |
 
 The calendar and Wusel are not functions: they are part of every installation.
 
