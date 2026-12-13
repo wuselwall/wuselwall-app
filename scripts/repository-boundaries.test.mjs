@@ -111,3 +111,15 @@ test('every agent skill has its Claude Code link and its row in AGENTS.md', () =
     assert.ok(read('AGENTS.md').includes(`(.agents/skills/${name}/SKILL.md)`), `${name}: linked in AGENTS.md`);
   }
 });
+
+// Two pull requests that each add a migration can pick the same version; each is green alone
+// and the second file then fails on every fresh database (issue #412).
+test('every migration has its own version', () => {
+  const seen = new Map();
+  for (const file of readdirSync(new URL('../supabase/migrations', import.meta.url)).sort()) {
+    const [, version] = /^(\d{14})_[a-z0-9_]+\.sql$/.exec(file) ?? [];
+    assert.ok(version, `${file}: named <14 digits>_<name>.sql`);
+    assert.equal(seen.get(version), undefined, `${file} has the version of ${seen.get(version)}`);
+    seen.set(version, file);
+  }
+});

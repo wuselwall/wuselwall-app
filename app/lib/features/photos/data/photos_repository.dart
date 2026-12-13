@@ -8,7 +8,7 @@ Map<String, dynamic> _object(Object? json) =>
     Map<String, dynamic>.from(json! as Map);
 
 /// The server announces photo sources (specs/32). Announced by the migration
-/// 20261213110000; a server without it has no part of this module.
+/// 20261213120000; a server without it has no part of this module.
 const featurePhotos = 'photos';
 
 /// The module's id (ADR-024): the setting `module.photos` switches it.
