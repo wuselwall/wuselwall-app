@@ -53,6 +53,9 @@ jobs:
     needs: changes
     if: ${{ !inputs.quality_only && (needs.changes.outputs.app == 'true' || needs.changes.outputs.browser == 'true') }}
     runs-on: [self-hosted, Linux, build]
+    # A full run takes about 25 minutes. Without a limit a hung flutter (a full disk while
+    # the tests compile) keeps the runner for GitHub's six hours.
+    timeout-minutes: 75
     # Flutter's test-platform finalization has crashed across unrelated files.
     # Serialize processes while retaining every test and the existing failure policy.
     env:
