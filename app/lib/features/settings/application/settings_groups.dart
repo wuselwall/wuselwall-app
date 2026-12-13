@@ -26,6 +26,7 @@ enum SettingsGroup {
   meals,
   shopping,
   pocketMoney,
+  photos,
   rituals,
   celebrations,
   kitchen,
@@ -83,6 +84,7 @@ enum SettingsTile {
   schoolHolidays,
   learnedWords,
   pocketMoney,
+  photoSource,
   signInMethods,
   security,
   leaveFamily,
@@ -114,6 +116,7 @@ enum SettingsTile {
     shortcutKeys ||
     tripHome ||
     pocketMoney ||
+    photoSource ||
     services => true,
     _ => false,
   };
@@ -144,6 +147,9 @@ enum SettingsTile {
     learnedWords => env.guardian && env.localMatching,
     // The children's accounts: only where the server keeps them (specs/31).
     pocketMoney => env.resolve('pocket_money.currency') != null,
+    // The family's photo source (specs/32): only where the server keeps one, and the
+    // wall has no settings page for it.
+    photoSource => !env.wall && env.resolve('photos.screensaver') != null,
     _ => true,
   };
 }
@@ -186,6 +192,8 @@ class SettingsSection {
 }
 
 bool _personalPhone(SettingsEnv env) => env.personalPhone;
+
+bool _notWall(SettingsEnv env) => !env.wall;
 
 const _device = SettingsSectionId.thisDevice;
 
@@ -256,6 +264,7 @@ const settingsGroupSections = <SettingsGroup, List<SettingsSection>>{
       SettingKey('module.services'),
       SettingKey('module.assistants'),
       SettingKey('module.pocket_money'),
+      SettingKey('module.photos'),
     ]),
   ],
   SettingsGroup.tasks: [
@@ -308,6 +317,17 @@ const settingsGroupSections = <SettingsGroup, List<SettingsSection>>{
       SettingKey('pocket_money.allow_advance'),
       SettingKey('pocket_money.on_wall'),
     ]),
+  ],
+  // The photos' own group (specs/32), only while the module is on: the source first,
+  // then its four settings. Not on the wall.
+  SettingsGroup.photos: [
+    SettingsSection(SettingsSectionId.none, [
+      SettingTileItem(SettingsTile.photoSource),
+      SettingKey('photos.screensaver'),
+      SettingKey('photos.screensaver_minutes'),
+      SettingKey('photos.memories'),
+      SettingKey('photos.trip_weeks'),
+    ], gate: _notWall),
   ],
   SettingsGroup.rituals: [
     SettingsSection(SettingsSectionId.tableQuestion, [
@@ -413,6 +433,7 @@ const basicSettingKeys = {
   'module.services',
   'module.assistants',
   'module.pocket_money',
+  'module.photos',
   'household.region',
   'household.kid_shopping',
   'household.kid_calendar',
@@ -433,6 +454,8 @@ const basicSettingKeys = {
   'pocket_money.currency',
   'pocket_money.allow_advance',
   'pocket_money.on_wall',
+  'photos.screensaver',
+  'photos.memories',
   // A lighter day (specs/21): switching Wusel off must be easy to find.
   'member.wusel',
   'rituals.table_question',
@@ -471,6 +494,7 @@ SettingsGroup? groupForUnknownKey(String key) {
     'ambience' => SettingsGroup.celebrations,
     'board' => SettingsGroup.kitchen,
     'pocket_money' => SettingsGroup.pocketMoney,
+    'photos' => SettingsGroup.photos,
     'device' => SettingsGroup.devices,
     _ => null,
   };
@@ -493,6 +517,7 @@ String? moduleOfSettingKey(String key) => switch (key) {
     'rituals' => 'rituals',
     'services' => 'services',
     'pocket_money' => 'pocket_money',
+    'photos' => 'photos',
     _ => null,
   },
 };
@@ -513,6 +538,7 @@ String? moduleOfSettingsTile(SettingsTile tile) => switch (tile) {
   SettingsTile.shortcutKeys => 'assistants',
   SettingsTile.tripHome => 'trips',
   SettingsTile.pocketMoney => 'pocket_money',
+  SettingsTile.photoSource => 'photos',
   _ => null,
 };
 

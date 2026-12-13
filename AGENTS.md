@@ -125,6 +125,21 @@ destinations (`_shared/trips/destinations.ts`) for discovery. The pages live in
 `app/lib/features/trips/` and open from the Calendar tab and a card on Today, in the adult
 register only; children and the wall see the calendar entry and the countdown. Reads go through
 the read cache, so a trip is readable without network.
+Photos (2026-12-13, issue #410, [specs/32](specs/32-photos.md),
+[ADR-025](specs/adr/ADR-025-photo-sources.md), FR-11): a module (`photos`, off by default) that
+shows the family's own pictures from its photo library: a slideshow on the idle family display
+(the core slot `boardIdleSlot`, `features/board/ui/board_idle.dart`; never at night), the
+memories of the day on Heute and the kid homes, and a trip's pictures on its page and, for some
+weeks after it, with the memories (trips contribute through `photoSetsSlot`). Sources are
+plug-ins on the server with their own contract (`supabase/functions/_shared/photos/`, Edge
+Function `photos`), not ADR-023's: the wall and children may read, nothing is cached or copied,
+and a guardian types the library's address, held to public https like a calendar feed. Tables
+`app.photo_source` and `app.photo_secret` (write-only key; `base_url` unreadable by a device
+role), door `api.photo_request`, migration `20261213110000_photos.sql`, pgTAP
+`395_photos.test.sql`, feature flag `photos`. The one plug-in is Immich, written from its
+OpenAPI description and not yet run against a real Immich. OneDrive and a public iCloud shared
+album are later plug-ins; Google Photos cannot be read by a third party. The demo takes
+`&photos=on` and `&slideshow=1`.
 Search (2026-11-28, issue #299, FR-10): one matching rule (`app/lib/core/text/search.dart`: folded
 words, all of them, title first; `SearchField` in `core/ui`). Einstellungen has a field on its top
 page that finds every row of every group, Advanced ones included: choosing one switches the device

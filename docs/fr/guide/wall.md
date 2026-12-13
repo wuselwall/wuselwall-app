@@ -85,6 +85,10 @@ Touchez les courses dans le pied de page, puis votre prénom. Le mur ajoute uniq
 
 <Shot name="wall-shopping" alt="Les courses sur l’écran mural" wide />
 
+### Diaporama avec vos photos {#photos}
+
+Si les [Photos](/fr/photos/) sont activées et qu’une photothèque est connectée, l’écran mural montre après quelques minutes sans contact un diaporama de vos propres images. Un contact ramène la semaine. Il ne tourne pas la nuit. Tout est expliqué sous [Le diaporama sur l’écran mural](/fr/photos/#slideshow).
+
 ### Nuit et perte de connexion {#night-and-no-connection}
 
 À partir de 21 h (ou des heures de nuit réglées pour cet appareil), le mur adopte le thème de nuit et Wusel dort. Le mur ne joue de sons que si vous les activez, et jamais la nuit. Pour éviter le marquage, l’affichage se décale de 2 pixels au plus toutes les 10 minutes (voir [Wusel et les couleurs](/fr/guide/wusel#burn-in)). Sans connexion, il conserve le dernier plan et indique la dernière actualisation, et Wusel réfléchit. Quand tout fonctionne, ces indications restent discrètes.

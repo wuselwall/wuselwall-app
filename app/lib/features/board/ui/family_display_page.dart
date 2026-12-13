@@ -12,6 +12,7 @@ import 'package:wuselwall/features/board/application/family_display_mode.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
 import 'package:wuselwall/features/board/ui/board_format.dart';
 import 'package:wuselwall/features/board/ui/board_header.dart';
+import 'package:wuselwall/features/board/ui/board_idle.dart';
 import 'package:wuselwall/features/board/ui/details/day_detail.dart';
 import 'package:wuselwall/features/board/ui/kiosk_display.dart';
 import 'package:wuselwall/features/board/ui/week_board_page.dart';
@@ -40,22 +41,28 @@ class FamilyDisplayPage extends ConsumerWidget {
       unawaited(ref.read(modeProvider.notifier).select(value));
     }
 
+    final onTop = ModalRoute.isCurrentOf(context) ?? true;
     return KioskDisplay(
-      child: Scaffold(
-        body: SafeArea(
-          bottom: false,
-          child: WithActingProfileBar(
-            overlayVisible: ModalRoute.isCurrentOf(context) ?? true,
-            child: SafeArea(
-              top: false,
-              child: switch (mode) {
-                FamilyDisplayMode.today => _TodaySummary(
-                  onShowCalendar: () => select(FamilyDisplayMode.calendar),
-                ),
-                FamilyDisplayMode.calendar => WeekBoardPage(
-                  onShowToday: () => select(FamilyDisplayMode.today),
-                ),
-              },
+      // What a module shows over the idle display (the photos' slideshow): never over
+      // a detail, a sheet or a dialog, which are routes above this one.
+      child: BoardIdleHost(
+        active: onTop,
+        child: Scaffold(
+          body: SafeArea(
+            bottom: false,
+            child: WithActingProfileBar(
+              overlayVisible: onTop,
+              child: SafeArea(
+                top: false,
+                child: switch (mode) {
+                  FamilyDisplayMode.today => _TodaySummary(
+                    onShowCalendar: () => select(FamilyDisplayMode.calendar),
+                  ),
+                  FamilyDisplayMode.calendar => WeekBoardPage(
+                    onShowToday: () => select(FamilyDisplayMode.today),
+                  ),
+                },
+              ),
             ),
           ),
         ),

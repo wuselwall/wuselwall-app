@@ -22,6 +22,8 @@ import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/kid/application/child_view.dart';
 import 'package:wuselwall/features/meals/application/meals_providers.dart';
 import 'package:wuselwall/features/meals/domain/meal_models.dart';
+import 'package:wuselwall/features/photos/data/photos_repository.dart';
+import 'package:wuselwall/features/photos/domain/photo_models.dart';
 import 'package:wuselwall/features/pocket_money/data/pocket_money_repository.dart';
 import 'package:wuselwall/features/pocket_money/domain/pocket_money_models.dart';
 import 'package:wuselwall/features/rituals/application/ritual_providers.dart';
@@ -39,6 +41,7 @@ import 'package:wuselwall/features/trips/domain/trip_models.dart';
 import 'fake_getting_started.dart';
 import 'fake_meals.dart';
 import 'fake_notices.dart';
+import 'fake_photos.dart';
 import 'fake_pocket_money.dart';
 import 'fake_school.dart';
 import 'fake_tasks.dart';
@@ -432,6 +435,27 @@ class WorldNoticesRepository extends FakeNoticesRepository {
   }
 }
 
+/// The family's photo library (specs/32): connected, with one picture taken on this day
+/// two years ago. The server answers nothing for a family that has the photos off
+/// (ADR-024), so [on] false has no source.
+FakePhotosRepository photos({bool on = true}) => FakePhotosRepository(
+  sources: [if (on) immichConnected],
+  memorySets: [
+    if (on)
+      PhotoSet(
+        id: 'years-2',
+        yearsAgo: 2,
+        photos: [
+          photo(
+            'memory',
+            DateTime(goldenNow.year - 2, goldenNow.month, goldenNow.day, 15),
+          ),
+        ],
+      ),
+  ],
+  picture: skyPng(),
+);
+
 /// The children's accounts (specs/31), in euros: Anna has 35.50 with 5 every Saturday,
 /// saves for inline skates and has asked for 12 for the cinema; Lena has 12.50 with 2
 /// every Saturday and saves for a paint box. The server keeps none of it for a family
@@ -750,6 +774,9 @@ Future<ProviderContainer> pumpWorld(
         (ref) => ref.watch(pocketMoneyOnProvider)
             ? pocketMoney(on: on(pocketMoneyModuleId))
             : SwitchedOffPocketMoneyRepository(FakeTasksApi()),
+      ),
+      photosRepositoryProvider.overrideWithValue(
+        photos(on: on(photosModuleId)),
       ),
       ...extra,
     ],

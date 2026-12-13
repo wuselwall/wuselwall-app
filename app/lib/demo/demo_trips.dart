@@ -38,8 +38,16 @@ String _t(String de, String en, String fr, String es) =>
 /// memory and relative to the demo clock, so the screenshots look the same on any day;
 /// writes work and are kept until the demo is reloaded.
 class DemoTripsRepository implements TripsRepository {
-  DemoTripsRepository({DateTime Function()? clock})
+  /// [recentTrip]: the family is also back from a week in Ticino ten days ago, for the
+  /// pictures of a trip (specs/32); left out otherwise, so the trips' own pictures
+  /// stay as they are.
+  DemoTripsRepository({DateTime Function()? clock, this.recentTrip = false})
     : _clock = clock ?? DemoClock.now;
+
+  final bool recentTrip;
+
+  /// The id of the trip the family is just back from ([DemoTripsRepository.new]).
+  static const recentTripId = 'trip-ticino';
 
   final DateTime Function() _clock;
 
@@ -94,6 +102,21 @@ class DemoTripsRepository implements TripsRepository {
   TripHome? get _currentHome => _homeTouched ? _homeNow : _home;
 
   late final List<Trip> _trips = [
+    if (recentTrip)
+      Trip(
+        id: recentTripId,
+        title: _t('Tessin', 'Ticino', 'Tessin', 'Tesino'),
+        iconKey: 'hiking',
+        stage: TripStage.fixed,
+        destinationName: 'Locarno',
+        country: 'CH',
+        lat: 46.17,
+        lon: 8.8,
+        startsOn: _in(-16),
+        endsOn: _in(-10),
+        currency: 'CHF',
+        createdAt: _today.subtract(const Duration(days: 70)),
+      ),
     Trip(
       id: 'trip-sardinia',
       title: _t('Sardinien', 'Sardinia', 'Sardaigne', 'Cerdeña'),

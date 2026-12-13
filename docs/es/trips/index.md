@@ -153,6 +153,12 @@ Un toque en la tarjeta abre el viaje.
 
 Si hay un servicio del tiempo (ver [Tiempo y mapas](/es/settings/services)), el viaje muestra la **Previsión** del destino desde siete días antes de la salida hasta el final; antes, lo que es **típico de esta época**, con el trayecto en coche desde casa y una imagen de mapa si un servicio puede darlas. Lo que un servicio no ofrece, simplemente falta.
 
+## Las fotos del viaje {#photos}
+
+Si las [Fotos](/es/photos/) están activadas y hay una biblioteca de fotos conectada, la página de un viaje que ya ha empezado y tiene días muestra una sección **Fotos**: las imágenes del primer al último día del viaje. Un toque las abre en grande. Después también salen con los recuerdos durante unas semanas (véase [Recuerdos](/es/photos/#memories)).
+
+<Shot name="photos-trip" alt="La página de un viaje al Tesino con la sección Fotos: una cuadrícula de imágenes pequeñas" />
+
 ## El archivo de calendario de una reserva {#booking-file}
 
 Las compañías de tren, las aerolíneas y las webs de reservas suelen adjuntar a la confirmación un **archivo de calendario** (termina en **.ics**). Si lo abres en WuselWall (ver [Añadir un evento que os han enviado](/es/calendar/#receive-event)) y tenéis un viaje planeado o decidido, ofrece **Añadir al viaje**. Con varios viajes, WuselWall pregunta **¿A qué viaje?**, muestra lo que se añadirá y tocas **Añadir**.

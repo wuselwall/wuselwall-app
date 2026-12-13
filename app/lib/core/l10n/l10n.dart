@@ -129,6 +129,12 @@ extension FailureL10n on Failure {
       'service_key_missing' => l10n.errServiceKeyMissing,
       'service_limit' => l10n.errServiceLimit,
       'service_failed' => l10n.errServiceFailed,
+      // Photo sources (specs/32): the database's refusal and the function's words.
+      'photo_invalid' => l10n.errPhotoInvalid,
+      'photos_off' => l10n.errPhotosOff,
+      'photos_key_missing' => l10n.errPhotosKeyMissing,
+      'photos_limit' => l10n.errPhotosLimit,
+      'photos_failed' => l10n.errPhotosFailed,
       // Pocket money (specs/31 "Errors", WW-MONEY-001 to 013).
       'money_invalid' => l10n.errMoneyInvalid,
       'money_not_child' => l10n.errMoneyNotChild,

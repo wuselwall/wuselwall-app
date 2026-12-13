@@ -224,6 +224,18 @@ SettingText settingText(AppLocalizations l10n, String key) => switch (key) {
     title: l10n.modulePocketMoneyName,
     help: '${l10n.modulePocketMoneyHelp} ${l10n.moduleOffNote}',
   ),
+  'module.photos' => (
+    title: l10n.modulePhotosName,
+    help: '${l10n.modulePhotosHelp} ${l10n.moduleOffNote}',
+  ),
+  // The photos' own settings (specs/32): the titles say it all.
+  'photos.screensaver' => (title: l10n.settingPhotosScreensaverTitle, help: ''),
+  'photos.screensaver_minutes' => (
+    title: l10n.settingPhotosScreensaverMinutesTitle,
+    help: '',
+  ),
+  'photos.memories' => (title: l10n.photosMemories, help: ''),
+  'photos.trip_weeks' => (title: l10n.settingPhotosTripWeeksTitle, help: ''),
   'pocket_money.currency' => (
     title: l10n.settingPocketMoneyCurrencyTitle,
     help: l10n.settingPocketMoneyCurrencyHelp,
@@ -331,7 +343,9 @@ String settingIntegerLabel(AppLocalizations l10n, String key, int n) =>
     switch (key) {
       'tasks.points.duty_default' ||
       'tasks.points.bonus_default' => l10n.settingUnitPoints(n),
-      'notify.event_reminder' => l10n.settingUnitMinutes(n),
+      'notify.event_reminder' ||
+      'photos.screensaver_minutes' => l10n.settingUnitMinutes(n),
+      'photos.trip_weeks' => l10n.settingUnitWeeksOrOff(n),
       'device.idle_revert_seconds' => l10n.settingUnitSeconds(n),
       'rituals.countdown_days' => l10n.settingUnitDays(n),
       'rituals.table_question_age_limit' => l10n.settingUnitFromAge(n),
@@ -403,6 +417,10 @@ SettingText settingsTileText(AppLocalizations l10n, SettingsTile tile) =>
       SettingsTile.tripHome => (
         title: l10n.tripHomeSettingsTitle,
         help: l10n.tripHomeSettingsSubtitle,
+      ),
+      SettingsTile.photoSource => (
+        title: l10n.photosSourceTitle,
+        help: l10n.photosEveryoneSees,
       ),
       SettingsTile.pocketMoney => (
         title: l10n.pocketMoneySettingsTile,

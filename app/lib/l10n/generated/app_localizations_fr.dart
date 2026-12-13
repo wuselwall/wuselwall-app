@@ -10789,4 +10789,140 @@ class AppLocalizationsFr extends AppLocalizations {
   String schoolSetupSubjectsKnown(String names) {
     return 'Déjà connues : $names';
   }
+
+  @override
+  String get modulePhotosName => 'Photos';
+
+  @override
+  String get modulePhotosHelp =>
+      'Vos propres photos, depuis votre photothèque : en diaporama sur l’écran mural, en souvenirs et après un voyage.';
+
+  @override
+  String get settingsGroupPhotosSubtitle => 'Photothèque, diaporama, souvenirs';
+
+  @override
+  String get photosSourceTitle => 'Photothèque';
+
+  @override
+  String get photosEveryoneSees =>
+      'Toute la famille voit ces photos, sur l’écran mural aussi.';
+
+  @override
+  String get photosAddress => 'Adresse';
+
+  @override
+  String get photosApiKey => 'Clé API';
+
+  @override
+  String get photosConnect => 'Connecter';
+
+  @override
+  String get photosTest => 'Tester';
+
+  @override
+  String get photosDisconnect => 'Déconnecter';
+
+  @override
+  String photosDisconnectAsk(String name) {
+    return 'Déconnecter $name ?';
+  }
+
+  @override
+  String get photosConnected => 'Connecté';
+
+  @override
+  String get photosNotConnected => 'Non connecté';
+
+  @override
+  String photosKeyHint(String hint) {
+    return 'Clé …$hint';
+  }
+
+  @override
+  String get photosTestOk => 'Fonctionne';
+
+  @override
+  String get photosErrAddress => 'Adresse refusée';
+
+  @override
+  String get photosErrKey => 'Clé refusée';
+
+  @override
+  String get photosErrUnreachable => 'Injoignable';
+
+  @override
+  String get photosErrUnexpected => 'Réponse inattendue';
+
+  @override
+  String get photosAlbum => 'Album';
+
+  @override
+  String get photosAllPhotos => 'Toutes les photos';
+
+  @override
+  String get photosMemories => 'Souvenirs';
+
+  @override
+  String photosYearsAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Il y a $count ans',
+      one: 'Il y a 1 an',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photosNone => 'Aucune photo';
+
+  @override
+  String photosPictureLabel(String date) {
+    return 'Photo du $date';
+  }
+
+  @override
+  String get photosPictureUnavailable => 'Photo indisponible';
+
+  @override
+  String get photosSlideshowEnd => 'Arrêter le diaporama';
+
+  @override
+  String get settingPhotosScreensaverTitle => 'Diaporama sur l’écran mural';
+
+  @override
+  String get settingPhotosScreensaverMinutesTitle => 'Démarre après';
+
+  @override
+  String get settingPhotosTripWeeksTitle => 'Photos après un voyage';
+
+  @override
+  String settingUnitWeeksOrOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count semaines',
+      one: '1 semaine',
+      zero: 'Non',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get errPhotoInvalid =>
+      'Cette adresse ou cet album n’est pas valide. L’adresse commence par https://.';
+
+  @override
+  String get errPhotosOff => 'Aucune photothèque n’est connectée.';
+
+  @override
+  String get errPhotosKeyMissing => 'La clé API de la photothèque manque.';
+
+  @override
+  String get errPhotosLimit =>
+      'Trop de requêtes à la photothèque aujourd’hui. Demain, cela fonctionnera de nouveau.';
+
+  @override
+  String get errPhotosFailed =>
+      'La photothèque n’a pas répondu. Réessaie plus tard.';
 }

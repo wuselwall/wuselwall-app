@@ -8,6 +8,11 @@
 //   &kidshopping=on&kidcalendar=off   the family's two switches for children
 //   &daughterturns=13   the daughter is no longer under twelve (no simple view)
 //   &pocketmoney=on    pocket money switched on, with the children's accounts (specs/31)
+//   &photos=on         the photos switched on, with a connected (painted) library, memories
+//                      for today and a trip the family is just back from (specs/32):
+//                      #/settings/photos, #/photos/view, #/trips/trip-ticino
+//   &slideshow=1       with photos=on on the wall (scenario=kiosk) or the tablet's family
+//                      display: the slideshow is up at once, not after the idle minutes
 //   ?scenario=server   the store app's first question: which server (ADR-018)
 //   &still=1           nothing moves and Wusel's words are fixed, for screenshots
 //   &light=sonnig&dark=kakao   the device's colour themes (specs/17 "Themes")
@@ -90,6 +95,8 @@ void main() {
           kidShopping: _switch('kidshopping'),
           kidCalendar: _switch('kidcalendar'),
           pocketMoney: _switch('pocketmoney'),
+          photos: _switch('photos'),
+          slideshow: Uri.base.queryParameters['slideshow'] == '1',
           functionsOwed: Uri.base.queryParameters['functions'] == '1',
           appearance: _appearance(),
         ),

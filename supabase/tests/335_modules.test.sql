@@ -27,11 +27,11 @@ begin
 end $$;
 
 -- ---- the catalogue ------------------------------------------------------------------------
-select is((select count(*)::int from app.setting_definition where key like 'module.%'), 9,
-  'nine modules have a switch');
+select is((select count(*)::int from app.setting_definition where key like 'module.%'), 10,
+  'ten modules have a switch');
 select is((select count(*)::int from app.setting_definition
             where key like 'module.%' and (scope <> 'household' or type <> 'boolean' or default_value <> 'true' or self_service)),
-  1, 'each is a household switch, on by default (but pocket money, which came later and starts off), not for a member to change alone');
+  2, 'each is a household switch, on by default (but pocket money and photos, which came later and start off), not for a member to change alone');
 select ok((api.server_info() -> 'features') ? 'modules', 'the server announces modules');
 
 -- ---- two households: A with a guardian's phone and a child's phone, B by hand ----------------

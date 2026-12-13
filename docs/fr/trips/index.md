@@ -153,6 +153,12 @@ Un toucher sur la carte ouvre le voyage.
 
 S’il y a un service météo (voir [Météo et cartes](/fr/settings/services)), le voyage montre les **Prévisions** pour la destination de sept jours avant le départ jusqu’à la fin ; avant, ce qui est **typique pour cette période**, avec le trajet en voiture depuis chez vous et une image de carte si un service sait le faire. Ce qu’un service ne fournit pas manque simplement.
 
+## Les photos du voyage {#photos}
+
+Si les [Photos](/fr/photos/) sont activées et qu’une photothèque est connectée, la page d’un voyage déjà commencé et qui a des jours montre une section **Photos** : les images du premier au dernier jour du voyage. Un contact les ouvre en grand. Ensuite, elles apparaissent encore quelques semaines avec les souvenirs (voir [Souvenirs](/fr/photos/#memories)).
+
+<Shot name="photos-trip" alt="La page d’un voyage au Tessin avec la section Photos : une grille de petites images" />
+
 ## Le fichier de calendrier d’une réservation {#booking-file}
 
 Les compagnies ferroviaires, les compagnies aériennes et les sites de réservation joignent souvent un **fichier de calendrier** à la confirmation (il se termine par **.ics**). Si vous l’ouvrez dans WuselWall (voir [Ajouter un événement qu’on vous a envoyé](/fr/calendar/#receive-event)) et que vous avez un voyage prévu ou décidé, il propose **Ajouter au voyage**. Avec plusieurs voyages, WuselWall demande **Quel voyage ?**, montre ce qui sera ajouté et vous touchez **Ajouter**.

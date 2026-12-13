@@ -108,6 +108,10 @@ If **Shopping for children** is switched off, the list opens only once an adult 
 
 The wall can do no more than that: it adds items to the shopping list and corrects who is eating (tap the meal area, then a dot). This way nothing can be changed by accident.
 
+### Slideshow with your photos {#photos}
+
+If [Photos](/en/photos/) are switched on and a photo library is connected, after a few minutes without a touch the wall shows a slideshow of your own pictures. A touch brings the week back. It does not run at night. Everything about it is under [The slideshow on the wall](/en/photos/#slideshow).
+
 ### Night and no connection
 
 - From 21:00 (or the night hours set for this device) the display switches by itself to a calm night view, and Wusel sleeps. The wall plays sounds only if you switch them on, and never at night.

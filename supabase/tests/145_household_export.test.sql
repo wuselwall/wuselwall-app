@@ -283,13 +283,14 @@ reset role;
 -- valid ten minutes; nothing a family would move. shopping_run (specs/07 "Telling the others"): a
 -- shopping trip in progress, a signal that is gone after a day; the finished trip is exported.
 -- service_secret (ADR-023): a family's API keys for weather and map providers, write-only, never exported.
+-- photo_secret (ADR-025): the key of a family's photo library, write-only, never exported.
 select is((select coalesce(string_agg(c.relname, ', ' order by c.relname), '') from pg_attribute a
             join pg_class c on c.oid = a.attrelid join pg_namespace n on n.oid = c.relnamespace
            where n.nspname = 'app' and c.relkind in ('r', 'p') and a.attname = 'household_id'
              and not a.attisdropped
              and c.relname <> all (array['enrolment_code', 'busy_until', 'shopping_op', 'shopping_item_alias',
                                        'getting_started_dismissal', 'notice_dismissal', 'external_occurrence',
-                                       'pairing_request', 'proposal', 'password_reset', 'shopping_run', 'service_secret'])
+                                       'pairing_request', 'proposal', 'password_reset', 'shopping_run', 'service_secret', 'photo_secret'])
              and not exists (select 1 from app.export_table t where t.name = c.relname)),
   '', 'every household table is exported or excluded on purpose');
 

@@ -153,6 +153,12 @@ Ein Tipp auf die Karte öffnet die Reise.
 
 Gibt es einen Wetterdienst (siehe [Wetter und Karten](/settings/services)), zeigt die Reise ab sieben Tage vor dem Start und bis zum Ende die **Vorhersage** für das Reiseziel; vorher, was **für diese Jahreszeit typisch** ist, mit der Fahrzeit von zuhause mit dem Auto und einem Kartenbild, wenn ein Dienst das kann. Was ein Dienst nicht liefert, fehlt einfach.
 
+## Fotos der Reise {#photos}
+
+Sind die [Fotos](/photos/) eingeschaltet und eine Fotobibliothek verbunden, zeigt die Seite einer Reise, die schon begonnen hat und Tage hat, den Abschnitt **Fotos**: die Bilder vom ersten bis zum letzten Reisetag. Ein Tipp öffnet sie groß. Danach erscheinen sie noch einige Wochen bei den Erinnerungen (siehe [Erinnerungen](/photos/#memories)).
+
+<Shot name="photos-trip" alt="Die Seite einer Reise ins Tessin mit dem Abschnitt Fotos: ein Raster kleiner Bilder" />
+
 ## Die Kalenderdatei einer Buchung {#booking-file}
 
 Bahn, Fluggesellschaft und Buchungsseite hängen der Bestätigung oft eine **Kalenderdatei** an (sie endet auf **.ics**). Öffnest du sie in WuselWall (siehe [Einen Termin übernehmen](/calendar/#receive-event)), und ihr habt eine geplante oder feste Reise, steht dort **Zur Reise hinzufügen**. Bei mehreren Reisen fragt WuselWall **Zu welcher Reise?**, zeigt, was hinzukommt, und du tippst auf **Hinzufügen**.

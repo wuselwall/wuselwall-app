@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wuselwall/core/modules/family_module.dart';
 import 'package:wuselwall/features/meals/meals_module.dart';
+import 'package:wuselwall/features/photos/photos_module.dart';
 import 'package:wuselwall/features/pocket_money/pocket_money_module.dart';
 import 'package:wuselwall/features/rituals/rituals_module.dart';
 import 'package:wuselwall/features/school/school_module.dart';
@@ -23,6 +24,7 @@ final familyModules = <FamilyModule>[
   servicesModule,
   assistantsModule,
   pocketMoneyModule,
+  photosModule,
 ];
 
 /// Overridden by tests that leave a module out or add one of their own.

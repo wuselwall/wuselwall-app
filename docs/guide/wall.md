@@ -108,6 +108,10 @@ Ist **Einkaufen für Kinder** ausgeschaltet, öffnet sich die Liste erst, wenn e
 
 Mehr kann die Wand nicht ändern: Sie setzt Artikel auf die Einkaufsliste und korrigiert, wer mitisst (Essensbereich antippen, dann einen Punkt). So kann nichts aus Versehen verändert werden.
 
+### Diashow mit euren Fotos {#photos}
+
+Sind die [Fotos](/photos/) eingeschaltet und eine Fotobibliothek verbunden, zeigt die Wand nach ein paar Minuten ohne Berührung eine Diashow mit euren eigenen Bildern. Eine Berührung bringt die Woche zurück. Nachts läuft sie nicht. Alles dazu steht unter [Die Diashow an der Wand](/photos/#slideshow).
+
 ### Nachts und ohne Verbindung
 
 - Ab 21 Uhr (oder zur Nachtzeit, die für dieses Gerät eingestellt ist) wechselt die Anzeige automatisch in eine ruhige Nachtansicht, und Wusel schläft. Töne gibt es an der Wand nur, wenn ihr sie einschaltet, und nachts nie.

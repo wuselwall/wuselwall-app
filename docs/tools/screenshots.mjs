@@ -554,6 +554,14 @@ const shots = [
   // Thirteen, she has the regular children's home ("Mein Tag") with the same tile.
   { name: 'pocket-money-kid', scenario: 'kid', viewport: TABLET, query: 'pocketmoney=on&daughterturns=13', steps: async (p, t) => { await press(p, t.daughter); await scrollToTile(p, t.moneyMine); await p.mouse.move(0, 0); await settle(p); } },
   { name: 'pocket-money-settings', scenario: 'adult', viewport: PHONE, query: 'pocketmoney=on', route: '/settings/pocket-money' },
+  // Photos (specs/32): the demo switches the module on with `photos=on`, with a painted library, memories
+  // for today and a trip the family is just back from (Ticino). The wall's slideshow is up at once with `slideshow=1`.
+  { name: 'photos-settings', scenario: 'adult', viewport: PHONE, query: 'photos=on', route: '/settings/photos' },
+  // The memories card sits on Today, below the first cards: scroll until its title is near the top.
+  { name: 'photos-memories', scenario: 'adult', viewport: PHONE, query: 'photos=on', steps: async (p, t) => { await tapAny(p, t.today); await scrollToHeading(p, t.photosMemories, 200); await p.mouse.move(0, 0); await settle(p); } },
+  // The trip page's Photos section sits below the plan: scroll until its heading is near the top.
+  { name: 'photos-trip', scenario: 'adult', viewport: PHONE, query: 'photos=on', route: '/trips/trip-ticino', steps: async (p, t) => { await scrollToHeading(p, t.photosName, 200); await p.mouse.move(0, 0); await settle(p, 1200); } },
+  { name: 'photos-wall', scenario: 'kiosk', viewport: WALL, query: 'photos=on&slideshow=1', steps: async (p) => { await settle(p, 1500); } },
 ];
 
 // Capture these additional phone views only when explicitly requested.
@@ -602,6 +610,12 @@ for (const lang of Object.keys(T)) {
   T[lang].moneyGoalChange = arb.pocketMoneyGoalChange;
   T[lang].moneyDecide = arb.pocketMoneyNoticeDecide;
   T[lang].moneyMine = arb.pocketMoneyMine;
+}
+// The photos shots look for the app's own words.
+for (const lang of Object.keys(T)) {
+  const arb = JSON.parse(fs.readFileSync(`app/l10n/app_${lang}.arb`, 'utf8'));
+  T[lang].photosMemories = arb.photosMemories;
+  T[lang].photosName = arb.modulePhotosName;
 }
 const RITUALS = {
   de: { tradition: 'Familientradition', newTradition: 'Neue Tradition', wishTitle: 'Dein Wunschessen', blankEvent: 'Ohne Vorlage' },

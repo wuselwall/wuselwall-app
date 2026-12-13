@@ -26,6 +26,7 @@ import 'package:wuselwall/demo/demo_kid.dart';
 import 'package:wuselwall/demo/demo_meals.dart';
 import 'package:wuselwall/demo/demo_notices.dart';
 import 'package:wuselwall/demo/demo_pairing.dart';
+import 'package:wuselwall/demo/demo_photos.dart';
 import 'package:wuselwall/demo/demo_pocket_money.dart';
 import 'package:wuselwall/demo/demo_region.dart';
 import 'package:wuselwall/demo/demo_repositories.dart';
@@ -39,6 +40,7 @@ import 'package:wuselwall/demo/demo_trips.dart';
 import 'package:wuselwall/features/account/application/account_admin_providers.dart';
 import 'package:wuselwall/features/birthdays/data/birthday_list_repository.dart';
 import 'package:wuselwall/features/board/data/board_repository.dart';
+import 'package:wuselwall/features/board/ui/board_idle.dart';
 import 'package:wuselwall/features/calendar/application/event_import_providers.dart';
 import 'package:wuselwall/features/calendar/data/calendar_repository.dart';
 import 'package:wuselwall/features/calendar/data/event_templates_repository.dart';
@@ -55,6 +57,7 @@ import 'package:wuselwall/features/identity/domain/models.dart';
 import 'package:wuselwall/features/invitations/application/invitation_providers.dart';
 import 'package:wuselwall/features/invitations/data/invitation_repository.dart';
 import 'package:wuselwall/features/meals/data/meals_repository.dart';
+import 'package:wuselwall/features/photos/data/photos_repository.dart';
 import 'package:wuselwall/features/pocket_money/data/goal_celebration_store.dart';
 import 'package:wuselwall/features/pocket_money/data/pocket_money_repository.dart';
 import 'package:wuselwall/features/region/data/holidays_repository.dart';
@@ -132,7 +135,9 @@ DeviceInfo? _device(String scenario) => switch (scenario) {
 /// kiosk. Adult variants for the docs: noschool (no school yet), soloparent (TOTP
 /// warning). [kidShopping] and [kidCalendar] set the family's two switches for children
 /// in any scenario; null keeps the scenario's own. [pocketMoney] switches pocket money on
-/// (off by default, as for every family). [functionsOwed]: the family was just created
+/// (off by default, as for every family). [photos] switches the photos on, with a
+/// connected source and a trip the family is just back from (specs/32); [slideshow]
+/// starts the family display with the slideshow up. [functionsOwed]: the family was just created
 /// on this device, so the choice of its functions comes first (specs/20). The family's
 /// names follow the device's language, as the app's own text does.
 List<Override> demoOverrides({
@@ -140,6 +145,8 @@ List<Override> demoOverrides({
   bool? kidShopping,
   bool? kidCalendar,
   bool? pocketMoney,
+  bool? photos,
+  bool slideshow = false,
   bool functionsOwed = false,
   List<Locale>? locales,
   AppConfig? config,
@@ -154,6 +161,8 @@ List<Override> demoOverrides({
     kidShopping: kidShopping ?? scenario == 'kidshopping',
     kidCalendar: kidCalendar ?? true,
     pocketMoney: pocketMoney ?? false,
+    photos: photos ?? false,
+    slideshow: slideshow,
     functionsOwed: functionsOwed,
     config: config,
     appearance: appearance,
@@ -168,6 +177,8 @@ List<Override> _overrides(
   required bool kidShopping,
   required bool kidCalendar,
   required bool pocketMoney,
+  required bool photos,
+  required bool slideshow,
   required bool functionsOwed,
   AppConfig? config,
   AppearanceStore? appearance,
@@ -227,6 +238,7 @@ List<Override> _overrides(
       kidShopping: kidShopping,
       kidCalendar: kidCalendar,
       pocketMoney: pocketMoney,
+      photos: photos,
     ),
   ),
   householdExportRepositoryProvider.overrideWithValue(
@@ -269,7 +281,15 @@ List<Override> _overrides(
   goalCelebrationStoreProvider.overrideWithValue(MemoryGoalCelebrationStore()),
   kidBadgesRepositoryProvider.overrideWithValue(DemoKidBadgesRepository()),
   ritualsRepositoryProvider.overrideWithValue(DemoRitualsRepository()),
-  tripsRepositoryProvider.overrideWithValue(DemoTripsRepository()),
+  tripsRepositoryProvider.overrideWithValue(
+    DemoTripsRepository(recentTrip: photos),
+  ),
+  // Painted pictures only; the source is connected whenever the module is on.
+  photosRepositoryProvider.overrideWithValue(DemoPhotosRepository()),
+  if (slideshow)
+    boardIdleTimingProvider.overrideWithValue(
+      const BoardIdleTiming(startCovered: true),
+    ),
   servicesRepositoryProvider.overrideWithValue(DemoServicesRepository()),
   householdInvalidationsProvider.overrideWith(
     (ref, id) => const Stream<Invalidation>.empty(),

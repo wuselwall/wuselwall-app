@@ -85,6 +85,10 @@ Abre la compra desde el pie y toca tu nombre. La pared añade solo a la **lista 
 
 <Shot name="wall-shopping" alt="La compra en la pantalla de pared" wide />
 
+### Presentación con vuestras fotos {#photos}
+
+Si las [Fotos](/es/photos/) están activadas y hay una biblioteca de fotos conectada, tras unos minutos sin tocar la pantalla de pared muestra una presentación de vuestras propias imágenes. Un toque devuelve la semana. De noche no funciona. Todo está explicado en [La presentación en la pared](/es/photos/#slideshow).
+
 ### Noche y desconexión {#night-and-no-connection}
 
 Desde las 21:00 (o el horario nocturno de este dispositivo) aparece el tema nocturno y Wusel duerme. La pared solo suena si activáis los sonidos, y nunca de noche. Para que nada se queme, la imagen se mueve hasta 2 píxeles cada 10 minutos (ver [Wusel y los colores](/es/guide/wusel#burn-in)). Sin conexión se conserva el último plan, se indica cuándo se actualizó y Wusel piensa. Mientras todo funciona, esa información queda discreta.

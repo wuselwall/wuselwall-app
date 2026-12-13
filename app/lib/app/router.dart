@@ -108,6 +108,12 @@ abstract final class Routes {
   /// The group pocket money adds while it is on (specs/31).
   static const settingsPocketMoney = '/settings/pocket-money';
 
+  /// The group the photos add while they are on (specs/32).
+  static const settingsPhotos = '/settings/photos';
+
+  /// The photo viewer (specs/32 "The viewer"), in any register.
+  static const photosView = '/photos/view';
+
   // Pages inside a group.
   static const familyProfile = '/settings/family/profile';
   static const settingsMembers = '/settings/members';

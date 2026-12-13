@@ -31,10 +31,10 @@ final _de = lookupAppLocalizations(const Locale('de'));
 
 /// The family's switches, changed by a test while the app runs.
 class _Switches extends Notifier<Map<String, bool>> {
-  // Every module on: those older than the switches by having none, pocket money, which
-  // is off without its switch (specs/31), by its own.
+  // Every module on: those older than the switches by having none, pocket money and
+  // the photos, which are off without their switch (specs/31, specs/32), by their own.
   @override
-  Map<String, bool> build() => const {'pocket_money': true};
+  Map<String, bool> build() => const {'pocket_money': true, 'photos': true};
 
   void set(String id, {required bool on}) => state = {...state, id: on};
 }
@@ -56,6 +56,7 @@ const _groupOf = {
   'shopping': SettingsGroup.shopping,
   'rituals': SettingsGroup.rituals,
   'pocket_money': SettingsGroup.pocketMoney,
+  'photos': SettingsGroup.photos,
 };
 
 /// The rows a module adds to a core group, or draws in its own.
@@ -66,6 +67,7 @@ const _tilesOf = {
   'services': [SettingsTile.services],
   'assistants': [SettingsTile.shortcutKeys],
   'pocket_money': [SettingsTile.pocketMoney],
+  'photos': [SettingsTile.photoSource],
 };
 
 Set<String> _modulesOf(SettingsItem item) => switch (item) {

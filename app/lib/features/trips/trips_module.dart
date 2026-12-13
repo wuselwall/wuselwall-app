@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:wuselwall/core/modules/family_module.dart';
 import 'package:wuselwall/features/trips/contributions/calendar.dart';
+import 'package:wuselwall/features/trips/contributions/photos.dart';
 import 'package:wuselwall/features/trips/contributions/settings.dart';
 import 'package:wuselwall/features/trips/contributions/today.dart';
 import 'package:wuselwall/features/trips/trips_routes.dart';
@@ -13,10 +14,11 @@ final tripsModule = FamilyModule(
   name: (l10n) => l10n.tripsTitle,
   description: (l10n) => l10n.moduleTripsHelp,
   icon: Icons.luggage_outlined,
-  uses: const {'services', 'shopping'},
+  uses: const {'photos', 'services', 'shopping'},
   routes: tripsRoutes,
   contributions: [
     ...tripsServicesContributions,
+    ...tripsPhotosContributions,
     ...tripsCalendarContributions,
     ...tripsSettingsContributions,
     ...tripsTodayContributions,
