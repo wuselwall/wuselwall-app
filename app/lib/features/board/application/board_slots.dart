@@ -59,3 +59,20 @@ typedef BoardChildWeek = Future<void> Function(
 );
 
 const boardChildWeekSlot = ModuleSlot<BoardChildWeek>('board.child_week');
+
+/// What covers the family display after an idle time: the photos' slideshow. The
+/// family display owns the timer, the touch that ends it and the night rule (it never
+/// starts at night, nor over a detail or a sheet); the module gives the time and the
+/// widget.
+typedef BoardIdle = ({
+  /// After how many minutes without a touch the cover comes; null for never. Called in
+  /// the display's build, so what it watches moves the timer.
+  int? Function(WidgetRef ref) minutes,
+
+  /// The cover, filling the screen. It takes no touch: the display ends it. [onEnd] is
+  /// for a cover that has nothing more to show; the display then counts from zero.
+  Widget Function(BuildContext context, VoidCallback onEnd) build,
+});
+
+/// The first that names a time wins.
+const boardIdleSlot = ModuleSlot<BoardIdle>('board.idle');

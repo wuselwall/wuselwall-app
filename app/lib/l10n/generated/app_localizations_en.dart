@@ -10694,4 +10694,142 @@ class AppLocalizationsEn extends AppLocalizations {
   String schoolSetupSubjectsKnown(String names) {
     return 'Already known: $names';
   }
+
+  @override
+  String get modulePhotosName => 'Photos';
+
+  @override
+  String get modulePhotosHelp =>
+      'Your own pictures from your photo library: as a slideshow on the wall, as memories and after a trip.';
+
+  @override
+  String get settingsGroupPhotosSubtitle =>
+      'Photo library, slideshow, memories';
+
+  @override
+  String get photosSourceTitle => 'Photo library';
+
+  @override
+  String get photosEveryoneSees =>
+      'Everyone in the family sees these photos, on the wall too.';
+
+  @override
+  String get photosAddress => 'Address';
+
+  @override
+  String get photosApiKey => 'API key';
+
+  @override
+  String get photosConnect => 'Connect';
+
+  @override
+  String get photosTest => 'Test';
+
+  @override
+  String get photosDisconnect => 'Disconnect';
+
+  @override
+  String photosDisconnectAsk(String name) {
+    return 'Disconnect $name?';
+  }
+
+  @override
+  String get photosConnected => 'Connected';
+
+  @override
+  String get photosNotConnected => 'Not connected';
+
+  @override
+  String photosKeyHint(String hint) {
+    return 'Key …$hint';
+  }
+
+  @override
+  String get photosTestOk => 'Works';
+
+  @override
+  String get photosErrAddress => 'Address refused';
+
+  @override
+  String get photosErrKey => 'Key refused';
+
+  @override
+  String get photosErrUnreachable => 'Not reachable';
+
+  @override
+  String get photosErrUnexpected => 'Unexpected answer';
+
+  @override
+  String get photosAlbum => 'Album';
+
+  @override
+  String get photosAllPhotos => 'All photos';
+
+  @override
+  String get photosMemories => 'Memories';
+
+  @override
+  String photosYearsAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years ago',
+      one: '1 year ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photosNone => 'No photos';
+
+  @override
+  String photosPictureLabel(String date) {
+    return 'Photo from $date';
+  }
+
+  @override
+  String get photosPictureUnavailable => 'Photo not available';
+
+  @override
+  String get photosSlideshowEnd => 'End the slideshow';
+
+  @override
+  String get settingPhotosScreensaverTitle => 'Slideshow on the wall';
+
+  @override
+  String get settingPhotosScreensaverMinutesTitle => 'Starts after';
+
+  @override
+  String get settingPhotosTripWeeksTitle => 'Photos after a trip';
+
+  @override
+  String settingUnitWeeksOrOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weeks',
+      one: '1 week',
+      zero: 'Off',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get errPhotoInvalid =>
+      'This address or album is not valid. The address starts with https://.';
+
+  @override
+  String get errPhotosOff => 'No photo library is connected.';
+
+  @override
+  String get errPhotosKeyMissing =>
+      'The API key of the photo library is missing.';
+
+  @override
+  String get errPhotosLimit =>
+      'Too many requests to the photo library today. Tomorrow it works again.';
+
+  @override
+  String get errPhotosFailed =>
+      'The photo library did not answer. Try again later.';
 }

@@ -153,6 +153,12 @@ A tap on the card opens the trip.
 
 If there is a weather service (see [Weather and maps](/en/settings/services)), the trip shows the **Forecast** for the destination from seven days before the start until the end; before that, what is **typical at this time of year**, along with the drive from home by car and a map picture if a service can do that. What a service does not provide is simply missing.
 
+## Photos of the trip {#photos}
+
+If [Photos](/en/photos/) are switched on and a photo library is connected, the page of a trip that has begun and has days shows a **Photos** section: the pictures from the first to the last day of the trip. A tap opens them large. Afterwards they also show with the memories for a few weeks (see [Memories](/en/photos/#memories)).
+
+<Shot name="photos-trip" alt="The page of a trip to Ticino with the Photos section: a grid of small pictures" />
+
 ## A booking's calendar file {#booking-file}
 
 Railways, airlines and booking sites often attach a **calendar file** to the confirmation (it ends in **.ics**). If you open it in WuselWall (see [Adding an appointment somebody sent you](/en/calendar/#receive-event)) and you have a planned or decided trip, it offers **Add to trip**. With several trips, WuselWall asks **Which trip?**, shows what will be added and you tap **Add**.

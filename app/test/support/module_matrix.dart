@@ -135,6 +135,9 @@ const moduleScreens = [
 /// Slots no screen above draws, and why. A slot that is in neither this list nor a
 /// screen fails module_matrix_test.dart, so a new slot is decided on purpose.
 const slotsWithoutPicture = {
+  'board.idle':
+      'what covers the wall after minutes without a touch (the slideshow), not '
+      'the wall as it stands',
   'calendar.fab':
       'buttons of the calendar page, which is not one of the issue\'s screens',
   'calendar.file_destination': 'the page that takes a calendar file',
@@ -147,6 +150,8 @@ const slotsWithoutPicture = {
   'meals.day': 'the meal plan page',
   'meals.entry_mark': 'the meal plan page',
   'meals.week_header': 'the meal plan page',
+  'photos.sets':
+      'the sets other modules add to the pictures of the day, no screen',
   'reminders.morning': 'local notifications, draws nothing',
   'reminders.planner': 'local notifications, draws nothing',
   'services.page': 'the page of the opt-in services',
@@ -167,6 +172,9 @@ const picturedAgainstTwoBackgrounds = {
   'pocket_money':
       'off by default for every family, new ones too (specs/31); a family that '
       'switches it on keeps its other choices',
+  'photos':
+      'off by default for every family (specs/32): nothing shows before a '
+      'guardian connects the family\'s photo library',
 };
 
 /// One picture of a screen: the modules that are on, the theme and the language.

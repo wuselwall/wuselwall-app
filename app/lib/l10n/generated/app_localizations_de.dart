@@ -10763,6 +10763,144 @@ class AppLocalizationsDe extends AppLocalizations {
   String schoolSetupSubjectsKnown(String names) {
     return 'Schon bekannt: $names';
   }
+
+  @override
+  String get modulePhotosName => 'Fotos';
+
+  @override
+  String get modulePhotosHelp =>
+      'Eure eigenen Bilder aus eurer Fotobibliothek: als Diashow an der Wand, als Erinnerungen und nach einer Reise.';
+
+  @override
+  String get settingsGroupPhotosSubtitle =>
+      'Fotobibliothek, Diashow, Erinnerungen';
+
+  @override
+  String get photosSourceTitle => 'Fotobibliothek';
+
+  @override
+  String get photosEveryoneSees =>
+      'Alle in der Familie sehen diese Fotos, auch an der Wand.';
+
+  @override
+  String get photosAddress => 'Adresse';
+
+  @override
+  String get photosApiKey => 'API-Schlüssel';
+
+  @override
+  String get photosConnect => 'Verbinden';
+
+  @override
+  String get photosTest => 'Testen';
+
+  @override
+  String get photosDisconnect => 'Trennen';
+
+  @override
+  String photosDisconnectAsk(String name) {
+    return '$name trennen?';
+  }
+
+  @override
+  String get photosConnected => 'Verbunden';
+
+  @override
+  String get photosNotConnected => 'Nicht verbunden';
+
+  @override
+  String photosKeyHint(String hint) {
+    return 'Schlüssel …$hint';
+  }
+
+  @override
+  String get photosTestOk => 'Funktioniert';
+
+  @override
+  String get photosErrAddress => 'Adresse abgelehnt';
+
+  @override
+  String get photosErrKey => 'Schlüssel abgelehnt';
+
+  @override
+  String get photosErrUnreachable => 'Nicht erreichbar';
+
+  @override
+  String get photosErrUnexpected => 'Unerwartete Antwort';
+
+  @override
+  String get photosAlbum => 'Album';
+
+  @override
+  String get photosAllPhotos => 'Alle Fotos';
+
+  @override
+  String get photosMemories => 'Erinnerungen';
+
+  @override
+  String photosYearsAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vor $count Jahren',
+      one: 'Vor 1 Jahr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photosNone => 'Keine Fotos';
+
+  @override
+  String photosPictureLabel(String date) {
+    return 'Foto vom $date';
+  }
+
+  @override
+  String get photosPictureUnavailable => 'Foto nicht verfügbar';
+
+  @override
+  String get photosSlideshowEnd => 'Diashow beenden';
+
+  @override
+  String get settingPhotosScreensaverTitle => 'Diashow an der Wand';
+
+  @override
+  String get settingPhotosScreensaverMinutesTitle => 'Beginnt nach';
+
+  @override
+  String get settingPhotosTripWeeksTitle => 'Fotos nach einer Reise';
+
+  @override
+  String settingUnitWeeksOrOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Wochen',
+      one: '1 Woche',
+      zero: 'Aus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get errPhotoInvalid =>
+      'Diese Adresse oder dieses Album ist ungültig. Die Adresse beginnt mit https://.';
+
+  @override
+  String get errPhotosOff => 'Keine Fotobibliothek verbunden.';
+
+  @override
+  String get errPhotosKeyMissing =>
+      'Der API-Schlüssel der Fotobibliothek fehlt.';
+
+  @override
+  String get errPhotosLimit =>
+      'Heute zu viele Abfragen an die Fotobibliothek. Morgen geht es wieder.';
+
+  @override
+  String get errPhotosFailed =>
+      'Die Fotobibliothek hat nicht geantwortet. Versuch es später noch einmal.';
 }
 
 /// The translations for German, as used in Austria (`de_AT`).

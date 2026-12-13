@@ -837,6 +837,47 @@ const _catalogue = <_Definition>[
     constraints: {},
     selfService: false,
   ),
+  (
+    key: 'module.photos',
+    scope: SettingScope.household,
+    type: SettingType.boolean,
+    defaultValue: false,
+    constraints: {},
+    selfService: false,
+  ),
+  // The photos' own settings (specs/32), shown while the module is on.
+  (
+    key: 'photos.screensaver',
+    scope: SettingScope.household,
+    type: SettingType.boolean,
+    defaultValue: true,
+    constraints: {},
+    selfService: false,
+  ),
+  (
+    key: 'photos.screensaver_minutes',
+    scope: SettingScope.household,
+    type: SettingType.integer,
+    defaultValue: 5,
+    constraints: {'min': 2, 'max': 60},
+    selfService: false,
+  ),
+  (
+    key: 'photos.memories',
+    scope: SettingScope.household,
+    type: SettingType.boolean,
+    defaultValue: true,
+    constraints: {},
+    selfService: false,
+  ),
+  (
+    key: 'photos.trip_weeks',
+    scope: SettingScope.household,
+    type: SettingType.integer,
+    defaultValue: 4,
+    constraints: {'min': 0, 'max': 12},
+    selfService: false,
+  ),
   // Pocket money's own settings (specs/31), shown while the module is on.
   (
     key: 'pocket_money.currency',
@@ -1383,13 +1424,15 @@ class DemoHouseholdSettingsRepository implements HouseholdSettingsRepository {
   /// [kidShopping]: the family has switched on the shopping list for children.
   /// [kidCalendar]: false when it has switched off their look ahead.
   /// [pocketMoney]: the family has switched pocket money on (it starts off).
+  /// [photos]: the family has switched its photos on (they start off, specs/32).
   DemoHouseholdSettingsRepository({
     bool kidShopping = false,
     bool kidCalendar = true,
     bool pocketMoney = false,
+    bool photos = false,
   }) : _rows = [
          for (final e in demoSettingCatalogue())
-           if (_changed(e.key, kidShopping, kidCalendar, pocketMoney)
+           if (_changed(e.key, kidShopping, kidCalendar, pocketMoney, photos)
                case final value?)
              SettingEntry(
                key: e.key,
@@ -1411,7 +1454,9 @@ class DemoHouseholdSettingsRepository implements HouseholdSettingsRepository {
     bool kidShopping,
     bool kidCalendar,
     bool pocketMoney,
+    bool photos,
   ) => switch (key) {
+    'module.photos' when photos => true,
     'household.kid_shopping' when kidShopping => true,
     'household.kid_calendar' when !kidCalendar => false,
     'module.pocket_money' when pocketMoney => true,

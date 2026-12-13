@@ -220,9 +220,11 @@ void main() {
       expect(store.view, SettingsView.advanced);
       for (final group in SettingsGroup.values) {
         // The server group only exists for a build that chose its server; pocket
-        // money's only while the family has switched it on (it starts off, specs/31).
+        // money's and the photos' only while the family has switched them on (they
+        // start off, specs/31 and specs/32).
         if (group == SettingsGroup.server) continue;
-        if (group == SettingsGroup.pocketMoney) {
+        if (group == SettingsGroup.pocketMoney ||
+            group == SettingsGroup.photos) {
           expect(groupTile(group), findsNothing, reason: group.name);
           continue;
         }

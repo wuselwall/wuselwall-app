@@ -17902,6 +17902,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Already known: {names}'**
   String schoolSetupSubjectsKnown(String names);
+
+  /// No description provided for @modulePhotosName.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get modulePhotosName;
+
+  /// No description provided for @modulePhotosHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own pictures from your photo library: as a slideshow on the wall, as memories and after a trip.'**
+  String get modulePhotosHelp;
+
+  /// No description provided for @settingsGroupPhotosSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo library, slideshow, memories'**
+  String get settingsGroupPhotosSubtitle;
+
+  /// No description provided for @photosSourceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo library'**
+  String get photosSourceTitle;
+
+  /// No description provided for @photosEveryoneSees.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the family sees these photos, on the wall too.'**
+  String get photosEveryoneSees;
+
+  /// No description provided for @photosAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get photosAddress;
+
+  /// No description provided for @photosApiKey.
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get photosApiKey;
+
+  /// No description provided for @photosConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get photosConnect;
+
+  /// No description provided for @photosTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get photosTest;
+
+  /// No description provided for @photosDisconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get photosDisconnect;
+
+  /// No description provided for @photosDisconnectAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect {name}?'**
+  String photosDisconnectAsk(String name);
+
+  /// No description provided for @photosConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get photosConnected;
+
+  /// No description provided for @photosNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get photosNotConnected;
+
+  /// No description provided for @photosKeyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Key …{hint}'**
+  String photosKeyHint(String hint);
+
+  /// No description provided for @photosTestOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Works'**
+  String get photosTestOk;
+
+  /// No description provided for @photosErrAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address refused'**
+  String get photosErrAddress;
+
+  /// No description provided for @photosErrKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Key refused'**
+  String get photosErrKey;
+
+  /// No description provided for @photosErrUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not reachable'**
+  String get photosErrUnreachable;
+
+  /// No description provided for @photosErrUnexpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Unexpected answer'**
+  String get photosErrUnexpected;
+
+  /// No description provided for @photosAlbum.
+  ///
+  /// In en, this message translates to:
+  /// **'Album'**
+  String get photosAlbum;
+
+  /// No description provided for @photosAllPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'All photos'**
+  String get photosAllPhotos;
+
+  /// No description provided for @photosMemories.
+  ///
+  /// In en, this message translates to:
+  /// **'Memories'**
+  String get photosMemories;
+
+  /// No description provided for @photosYearsAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 year ago} other{{count} years ago}}'**
+  String photosYearsAgo(int count);
+
+  /// No description provided for @photosNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos'**
+  String get photosNone;
+
+  /// No description provided for @photosPictureLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo from {date}'**
+  String photosPictureLabel(String date);
+
+  /// No description provided for @photosPictureUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo not available'**
+  String get photosPictureUnavailable;
+
+  /// No description provided for @photosSlideshowEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End the slideshow'**
+  String get photosSlideshowEnd;
+
+  /// No description provided for @settingPhotosScreensaverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Slideshow on the wall'**
+  String get settingPhotosScreensaverTitle;
+
+  /// No description provided for @settingPhotosScreensaverMinutesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts after'**
+  String get settingPhotosScreensaverMinutesTitle;
+
+  /// No description provided for @settingPhotosTripWeeksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos after a trip'**
+  String get settingPhotosTripWeeksTitle;
+
+  /// No description provided for @settingUnitWeeksOrOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Off} =1{1 week} other{{count} weeks}}'**
+  String settingUnitWeeksOrOff(int count);
+
+  /// No description provided for @errPhotoInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This address or album is not valid. The address starts with https://.'**
+  String get errPhotoInvalid;
+
+  /// No description provided for @errPhotosOff.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo library is connected.'**
+  String get errPhotosOff;
+
+  /// No description provided for @errPhotosKeyMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The API key of the photo library is missing.'**
+  String get errPhotosKeyMissing;
+
+  /// No description provided for @errPhotosLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests to the photo library today. Tomorrow it works again.'**
+  String get errPhotosLimit;
+
+  /// No description provided for @errPhotosFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo library did not answer. Try again later.'**
+  String get errPhotosFailed;
 }
 
 class _AppLocalizationsDelegate

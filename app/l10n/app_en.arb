@@ -6871,5 +6871,76 @@
         "type": "String"
       }
     }
-  }
+  },
+  "modulePhotosName": "Photos",
+  "modulePhotosHelp": "Your own pictures from your photo library: as a slideshow on the wall, as memories and after a trip.",
+  "settingsGroupPhotosSubtitle": "Photo library, slideshow, memories",
+  "photosSourceTitle": "Photo library",
+  "photosEveryoneSees": "Everyone in the family sees these photos, on the wall too.",
+  "photosAddress": "Address",
+  "photosApiKey": "API key",
+  "photosConnect": "Connect",
+  "photosTest": "Test",
+  "photosDisconnect": "Disconnect",
+  "photosDisconnectAsk": "Disconnect {name}?",
+  "@photosDisconnectAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "photosConnected": "Connected",
+  "photosNotConnected": "Not connected",
+  "photosKeyHint": "Key …{hint}",
+  "@photosKeyHint": {
+    "placeholders": {
+      "hint": {
+        "type": "String"
+      }
+    }
+  },
+  "photosTestOk": "Works",
+  "photosErrAddress": "Address refused",
+  "photosErrKey": "Key refused",
+  "photosErrUnreachable": "Not reachable",
+  "photosErrUnexpected": "Unexpected answer",
+  "photosAlbum": "Album",
+  "photosAllPhotos": "All photos",
+  "photosMemories": "Memories",
+  "photosYearsAgo": "{count, plural, =1{1 year ago} other{{count} years ago}}",
+  "@photosYearsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photosNone": "No photos",
+  "photosPictureLabel": "Photo from {date}",
+  "@photosPictureLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "photosPictureUnavailable": "Photo not available",
+  "photosSlideshowEnd": "End the slideshow",
+  "settingPhotosScreensaverTitle": "Slideshow on the wall",
+  "settingPhotosScreensaverMinutesTitle": "Starts after",
+  "settingPhotosTripWeeksTitle": "Photos after a trip",
+  "settingUnitWeeksOrOff": "{count, plural, =0{Off} =1{1 week} other{{count} weeks}}",
+  "@settingUnitWeeksOrOff": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errPhotoInvalid": "This address or album is not valid. The address starts with https://.",
+  "errPhotosOff": "No photo library is connected.",
+  "errPhotosKeyMissing": "The API key of the photo library is missing.",
+  "errPhotosLimit": "Too many requests to the photo library today. Tomorrow it works again.",
+  "errPhotosFailed": "The photo library did not answer. Try again later."
 }

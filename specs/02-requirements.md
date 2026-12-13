@@ -209,6 +209,22 @@ and a match in the title comes before one in a later field.
 | FR-10.3 | One search from the adult home finds appointments, chores and rewards, recipes, open shopping items and settings, grouped by kind, and leads to each ([09](09-clients-and-ux.md#search)) | M | late |
 | FR-10.4 | A list of chores or of rewards has a filter field from seven entries on | S | late |
 
+## FR-11 Photos
+
+Added 2026-12-13 (issue #410, [32](32-photos.md), [ADR-025](adr/ADR-025-photo-sources.md)). The
+family's own pictures, read from a photo library the family already has. A module, off by
+default. WuselWall shows pictures; it stores, shares and edits none (P8 of
+[23](23-roadmap-after-alpha.md) stands).
+
+| ID | Requirement | Prio | Origin |
+|---|---|---|---|
+| FR-11.1 | A guardian connects a photo library as a source (first: Immich, by address and API key), tests it, limits it to one album and disconnects it. The key is write-only. The page says that everyone in the family, the wall included, sees these pictures | M | user 2026-12-13 |
+| FR-11.2 | Only the family's server contacts the library, at a public https address; devices get pictures from the server. The server and the devices keep no copy | M | ADR-025 |
+| FR-11.3 | The idle wall shows a slideshow after a number of minutes the family sets, never at night; a touch brings the week back | M | user 2026-12-13 |
+| FR-11.4 | Memories: the pictures taken on this day in earlier years, a set per year, as a card on Heute and the kid homes and in the wall's slideshow | M | user 2026-12-13 |
+| FR-11.5 | A trip's page shows the pictures taken during it; for a number of weeks after it the trip's pictures appear with the memories, for children too | M | user 2026-12-13 |
+| FR-11.6 | Further sources (OneDrive, a public iCloud shared album) are plug-ins on the server and need no app release | C | user 2026-12-13 |
+
 ---
 
 ## Non-functional requirements

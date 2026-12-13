@@ -122,7 +122,7 @@ while it is on.
 | Key | Scope | Default | Values | Why |
 |---|---|---|---|---|
 | `module.tasks`, `module.shopping`, `module.meals`, `module.school`, `module.trips`, `module.rituals`, `module.services`, `module.assistants` | household | on for existing families; chosen at household creation by new ones | on · off | Families differ in what they want from the app; a function nobody uses is clutter on every screen |
-| `module.<id>` of a module added by a later release: `module.pocket_money` (migration `20261201100000_pocket_money.sql`) | household | off, for existing and new families | on · off | A new function is offered, not imposed |
+| `module.<id>` of a module added by a later release: `module.pocket_money` (migration `20261201100000_pocket_money.sql`), `module.photos` (migration `20261213110000_photos.sql`) | household | off, for existing and new families | on · off | A new function is offered, not imposed |
 
 The calendar and Wusel are not functions: they are part of every installation.
 
@@ -277,6 +277,19 @@ its rule, set per child, because families differ too much for a curated default.
 | `pocket_money.on_wall` | household | off | on · off | Whether the wall shows each child's savings goal as a bar, without any amount. Off: amounts and goals on a kitchen wall are read by every visitor | [31](31-pocket-money.md#settings) |
 | `notify.pocket_money_request` | member, self | on | on · off | For a guardian: a notice on Heute (and the app's notification) when a child asks for a payout | [31](31-pocket-money.md#notices) |
 | `notify.pocket_money_booked` | member, self | on | on · off | For a child: the app's notification when something is booked on its account, the allowance included | [31](31-pocket-money.md#notices) |
+
+### Photos
+
+*Added 2026-12-13 (issue #410, [32](32-photos.md), ADR-025).* These apply only while
+`module.photos` is on. The source itself (address, key, album) is not a setting: it is the
+row a guardian keeps with `api.photo_source_set`.
+
+| Key | Scope | Default | Range | Context | Source |
+|---|---|---|---|---|---|
+| `photos.screensaver` | household | on | on · off | Whether the idle wall shows the family's pictures as a slideshow | [32](32-photos.md#the-walls-slideshow) |
+| `photos.screensaver_minutes` | household | 5 | 2–60 | Minutes without a touch before the slideshow starts | [32](32-photos.md#the-walls-slideshow) |
+| `photos.memories` | household | on | on · off | Whether Heute shows the pictures taken on this day in earlier years | [32](32-photos.md#memories) |
+| `photos.trip_weeks` | household | 4 | 0–12 | Weeks after a trip during which its pictures are among the day's sets; 0 switches them off | [32](32-photos.md#trip-pictures) |
 
 ### The kitchen display
 

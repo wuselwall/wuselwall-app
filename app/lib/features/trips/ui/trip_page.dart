@@ -16,6 +16,7 @@ import 'package:wuselwall/features/board/domain/week_board.dart'
 import 'package:wuselwall/features/board/ui/board_primitives.dart';
 import 'package:wuselwall/features/identity/application/device_providers.dart';
 import 'package:wuselwall/features/identity/domain/models.dart';
+import 'package:wuselwall/features/photos/photos.dart';
 import 'package:wuselwall/features/trips/application/trip_actions.dart';
 import 'package:wuselwall/features/trips/application/trip_providers.dart';
 import 'package:wuselwall/features/trips/domain/trip_dates.dart';
@@ -229,6 +230,17 @@ class _TripPageState extends ConsumerState<TripPage>
           1 => TripPackView(trip: trip),
           _ => TripTodoView(trip: trip),
         },
+        // The trip's pictures once it has begun (specs/32 "Trip pictures"); nothing
+        // while the photos are off or the family connected no source.
+        if (trip.hasDates &&
+            daysBetween(trip.startsOn!, ref.watch(todayProvider)) >= 0) ...[
+          const SizedBox(height: Tokens.space6),
+          PhotoRangeSection(
+            from: trip.startsOn!,
+            to: trip.endsOn!,
+            title: trip.title,
+          ),
+        ],
       ],
     );
   }

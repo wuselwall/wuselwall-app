@@ -52,6 +52,7 @@ Toutes les familles n’ont pas besoin de tout. Sous **Paramètres → Famille �
 - **Liste de courses** : listes de courses et le mode courses
 - **Voyages** : préparer, comparer et faire les valises pour les voyages
 - **Argent de poche** : un compte pour chaque enfant, avec un montant régulier, des versements et un objectif d’épargne (voir [Argent de poche](/fr/pocket-money/))
+- **Photos** : vos propres images de votre photothèque, en diaporama sur l’écran mural, en souvenirs et après un voyage (voir [Photos](/fr/photos/))
 - **Rituels** : question à table, bilan de la semaine, comptes à rebours et souhaits de repas
 - **Météo et cartes** : météo, recherche de lieux, itinéraires et cartes de fournisseurs que vous activez
 - **Siri et assistants** : Siri via Raccourcis Apple et les clés associées

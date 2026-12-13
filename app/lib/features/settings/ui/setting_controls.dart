@@ -67,13 +67,16 @@ class SettingRow extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: Tokens.space1),
-          Text(
-            text.help,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
+          // A setting whose title says it all has no second line.
+          if (text.help.isNotEmpty) ...[
+            const SizedBox(height: Tokens.space1),
+            Text(
+              text.help,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
-          ),
+          ],
           const SizedBox(height: Tokens.space2),
           Row(
             children: [

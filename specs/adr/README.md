@@ -31,5 +31,6 @@ editing it. The value is in the trail.
 | [022](ADR-022-encrypted-push-relay.md) | Optional project-operated encrypted push relay; APNs direct for iOS, FCM for Android | Accepted 2026-11-15; implementation pending (#274) |
 | [023](ADR-023-opt-in-services.md) | Opt-in services: weather, place search, routes and map pictures from providers a household switches on, called by the family's server with the family's keys; off by default | Accepted 2026-11-15 |
 | [024](ADR-024-modules.md) | Modules: features a family switches on and off, compiled in, with manifests, contracts and events between them, and a boundary test; the calendar and Wusel are core | Accepted 2026-11-29; built 2026-11-30: all eight modules behind their switches on the server, every shell reads slots, the allow-list is empty (see "As built") |
+| [025](ADR-025-photo-sources.md) | Photo sources: the family's pictures through the family's server, as a module with its own plug-in contract; nothing copied, public https only, Immich first | Proposed 2026-12-13 |
 
 Format: Context · Decision · Alternatives considered · Consequences.

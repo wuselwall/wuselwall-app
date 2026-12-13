@@ -138,7 +138,7 @@ Recorded so that they are not proposed again every few weeks.
 | A sibling leaderboard, streak-loss shaming, negative points | P3 | The family goal (R3.4) |
 | Points as pocket money, allowance payouts | Q6: a design rule, not a setting | Non-money rewards (R3.6) |
 | Two-way sync with Outlook or Google | [ADR-001](adr/ADR-001-calendar-backbone.md), P8 | The ICS feed; CalDAV only through R4.3 |
-| Family chat, photo sharing, document storage, budgeting | P8 | The tools a family already uses for them |
+| Family chat, photo sharing, document storage, budgeting | P8. *2026-12-13:* showing pictures from the family's own library ([32](32-photos.md), [ADR-025](adr/ADR-025-photo-sources.md)) is not photo sharing: nothing is uploaded, stored, sent or edited | The tools a family already uses for them |
 | Crash reporting or analytics services | P2 | R1.1's feedback the member sends by hand |
 | An AI meal planner or chatbot run by the project | P1, P2 | Meal planning by the family; MCP/AI assistants remain on hold |
 | A hosted WuselWall, paid plans, ads | ADR-018, [01](01-vision-and-scope.md#explicitly-out-of-scope) | The self-hosting kit (R2) |

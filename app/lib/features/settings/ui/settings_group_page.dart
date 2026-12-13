@@ -315,6 +315,7 @@ Widget _tileWidget(SettingsTile tile) => switch (tile) {
   SettingsTile.learnedWords ||
   SettingsTile.shortcutKeys ||
   SettingsTile.tripHome ||
+  SettingsTile.photoSource ||
   SettingsTile.pocketMoney => _ModuleTile(tile),
   SettingsTile.language => const LanguageTile(),
   SettingsTile.appearance => const AppearanceTile(),

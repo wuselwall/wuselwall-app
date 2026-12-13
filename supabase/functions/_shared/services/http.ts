@@ -22,7 +22,7 @@ function isAbort(err: unknown): boolean {
 }
 
 /** The body, refusing more than maxBytes (the stream is cancelled at the cap). */
-async function readBytes(res: Response, maxBytes: number): Promise<Uint8Array<ArrayBuffer>> {
+export async function readBytes(res: Response, maxBytes: number): Promise<Uint8Array<ArrayBuffer>> {
   const declared = res.headers.get("content-length");
   if (declared !== null && Number(declared) > maxBytes) {
     await res.body?.cancel().catch(() => {});

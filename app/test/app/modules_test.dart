@@ -70,10 +70,10 @@ void main() {
           ],
           ['a', 'b', 'c', 'd', 'late', 'n'],
         );
-        // Pocket money is such a module (specs/31).
+        // Pocket money and the photos are such modules (specs/31, specs/32).
         expect(
           familyModules.where((m) => !m.onWithoutSwitch).map((m) => m.id),
-          ['pocket_money'],
+          ['pocket_money', 'photos'],
         );
       },
     );

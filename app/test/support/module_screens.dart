@@ -140,15 +140,26 @@ final screenSetups = <String, ScreenSetup>{
     return container;
   }),
   // Pocket money's notice on Heute, its tile on "Mein Tag", and in the simple view the
-  // parent's answer and the large tile.
+  // parent's answer and the large tile. The photos' card of memories on all three.
   'today': ScreenSetup(
-    _plain(const Size(390, 2000), tallerWith: const {'pocket_money': 130}),
+    _plain(
+      const Size(390, 2000),
+      tallerWith: const {'pocket_money': 130, 'photos': 170},
+    ),
   ),
   'kid_today': ScreenSetup(
-    _kid(anna, const Size(390, 2150), tallerWith: const {'pocket_money': 270}),
+    _kid(
+      anna,
+      const Size(390, 2150),
+      tallerWith: const {'pocket_money': 270, 'photos': 190},
+    ),
   ),
   'kid_simple': ScreenSetup(
-    _kid(lena, const Size(390, 1900), tallerWith: const {'pocket_money': 340}),
+    _kid(
+      lena,
+      const Size(390, 1900),
+      tallerWith: const {'pocket_money': 340, 'photos': 190},
+    ),
   ),
   'nav_bar': ScreenSetup(
     _plain(const Size(390, 844)),
