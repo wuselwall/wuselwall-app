@@ -7,6 +7,8 @@ import 'package:wuselwall/core/error/failure.dart';
 import 'package:wuselwall/core/error/result.dart';
 import 'package:wuselwall/core/ui/swipe_stepper.dart';
 import 'package:wuselwall/features/board/domain/week_board.dart';
+import 'package:wuselwall/features/board/ui/board_header.dart';
+import 'package:wuselwall/features/board/ui/board_zones.dart';
 import 'package:wuselwall/features/board/ui/kiosk_canvas.dart';
 import 'package:wuselwall/features/board/ui/week_board_view.dart';
 import 'package:wuselwall/features/calendar/application/calendar_providers.dart';
@@ -320,6 +322,21 @@ void main() {
       // Nor back before this one.
       await _swipe(t, find.byType(KioskCanvas), -1);
       expect(shownWeek(t), isNull);
+      await unmountApp(t, container);
+    });
+
+    testWidgets('the swipe moves the day columns, never the header', (t) async {
+      final (_, container) = await pumpKiosk(t);
+      final stepper = find.byType(SwipeStepper);
+
+      expect(
+        find.descendant(of: stepper, matching: find.byType(DayHeaderRow)),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: stepper, matching: find.byType(BoardHeader)),
+        findsNothing,
+      );
       await unmountApp(t, container);
     });
 

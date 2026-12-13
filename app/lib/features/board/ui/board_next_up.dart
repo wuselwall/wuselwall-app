@@ -17,7 +17,8 @@ import 'package:wuselwall/features/board/ui/board_primitives.dart';
 /// The "als Nächstes" line in the header: the one piece of urgency the board carries
 /// (specs/09). Shows the next timed thing today, or the meal if that comes first, with a
 /// countdown, then the one after it when that fits too. At night, with nothing left today, tomorrow's first
-/// appointment.
+/// appointment; the same once the board has rolled over to the week that starts tomorrow.
+/// Drawn on a pill, and not at all while there is nothing to say.
 class BoardNextUp extends ConsumerStatefulWidget {
   const BoardNextUp({required this.frame, super.key});
 
@@ -72,22 +73,33 @@ class _BoardNextUpState extends ConsumerState<BoardNextUp>
   Widget build(BuildContext context) {
     final now = ref.watch(nowProvider);
     _pulseIfNew(_nextKey(now));
-    return Row(
-      children: [
-        FadeTransition(
-          opacity: _pulse.drive(const _TwoPulses()),
-          child: Container(
-            width: 14,
-            height: 14,
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.primary,
-              shape: BoxShape.circle,
+    final content = _content(context, now);
+    if (content == null) return const SizedBox.shrink();
+    final scheme = Theme.of(context).colorScheme;
+    // On a nearly opaque pill, so the member dots never sit on the sky.
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerLow.withValues(alpha: 0.92),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        children: [
+          FadeTransition(
+            opacity: _pulse.drive(const _TwoPulses()),
+            child: Container(
+              width: 14,
+              height: 14,
+              decoration: BoxDecoration(
+                color: scheme.primary,
+                shape: BoxShape.circle,
+              ),
             ),
           ),
-        ),
-        const SizedBox(width: 14),
-        Expanded(child: _content(context, now)),
-      ],
+          const SizedBox(width: 14),
+          Expanded(child: content),
+        ],
+      ),
     );
   }
 
@@ -97,42 +109,44 @@ class _BoardNextUpState extends ConsumerState<BoardNextUp>
   String? _nextKey(DateTime now) {
     final frame = widget.frame;
     final today = frame.todayIndex;
-    if (today == null) return null;
+    if (today == null) {
+      final next = _tomorrowFirst(frame);
+      return next == null ? null : 'tomorrow ${next.key}';
+    }
     final nowMinutes = now.hour * 60 + now.minute;
     final upcoming = _upcomingOf(
       frame.board,
       today,
     ).where((u) => minutesOf(u.start) > nowMinutes);
     if (upcoming.isNotEmpty) return 'today ${upcoming.first.key}';
-    final tomorrow = today + 1;
-    final next = frame.night && tomorrow < BoardGeometry.dayCount
-        ? _firstTimedEvent(frame.board.days[tomorrow])
-        : null;
+    final next = frame.night ? _tomorrowFirst(frame) : null;
     return next == null ? null : 'tomorrow ${next.key}';
   }
 
-  Widget _content(BuildContext context, DateTime now) {
+  /// The line's text, or null for no line at all.
+  Widget? _content(BuildContext context, DateTime now) {
     final frame = widget.frame;
     final board = frame.board;
     final today = frame.todayIndex;
     final l10n = context.l10n;
     final ww = context.ww;
     final ink = Theme.of(context).colorScheme.onSurface;
-    if (today == null) return const SizedBox.shrink();
-
     final nowMinutes = now.hour * 60 + now.minute;
-    final upcoming = _upcomingOf(
-      board,
-      today,
-    ).where((u) => minutesOf(u.start) > nowMinutes).toList();
+    final upcoming = today == null
+        ? const <_Upcoming>[]
+        : _upcomingOf(
+            board,
+            today,
+          ).where((u) => minutesOf(u.start) > nowMinutes).toList();
 
     if (upcoming.isEmpty) {
-      final tomorrow = today + 1;
-      final next = frame.night && tomorrow < BoardGeometry.dayCount
-          ? _firstTimedEvent(board.days[tomorrow])
-          : null;
-      if (next == null) {
-        return _line(l10n.boardNothingMoreToday, ww.ink2);
+      // After the rollover today is on no column: only tomorrow can be named.
+      final tomorrow = _tomorrowIndex(frame);
+      final next = today == null || frame.night ? _tomorrowFirst(frame) : null;
+      if (next == null || tomorrow == null) {
+        return today == null
+            ? null
+            : _line(l10n.boardNothingMoreToday, ww.ink2);
       }
       return Row(
         children: [
@@ -321,6 +335,29 @@ List<_Upcoming> _upcomingOf(WeekBoard board, int dayIndex) {
   items.sort((a, b) => minutesOf(a.start).compareTo(minutesOf(b.start)));
   return items;
 }
+
+/// Tomorrow's column: the one after today's, or the first one once the board shows the
+/// week that starts tomorrow (the Sunday rollover). Null when the board has none.
+int? _tomorrowIndex(BoardFrame frame) {
+  final today = frame.todayIndex;
+  if (today != null) {
+    return today + 1 < BoardGeometry.dayCount ? today + 1 : null;
+  }
+  final now = frame.board.today;
+  final tomorrow = DateTime(now.year, now.month, now.day + 1);
+  final first = frame.board.days.first.date;
+  return first.year == tomorrow.year &&
+          first.month == tomorrow.month &&
+          first.day == tomorrow.day
+      ? 0
+      : null;
+}
+
+/// Tomorrow's first appointment with a time, if the board has tomorrow.
+_Upcoming? _tomorrowFirst(BoardFrame frame) => switch (_tomorrowIndex(frame)) {
+  final index? => _firstTimedEvent(frame.board.days[index]),
+  null => null,
+};
 
 _Upcoming? _firstTimedEvent(BoardDay day) {
   for (final e in day.events) {

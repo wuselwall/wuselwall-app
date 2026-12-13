@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wuselwall/core/l10n/l10n.dart';
 import 'package:wuselwall/core/ui/async_value_view.dart';
-import 'package:wuselwall/core/ui/swipe_stepper.dart';
 import 'package:wuselwall/features/board/application/board_providers.dart';
 import 'package:wuselwall/features/board/ui/board_grid.dart';
 import 'package:wuselwall/features/board/ui/kiosk_canvas.dart';
@@ -36,30 +35,28 @@ class WeekBoardPage extends ConsumerWidget {
               ),
             )
           : null;
-      // A swipe looks one week ahead or returns to this week.
-      return SwipeStepper(
-        onPrevious: ahead ? () => next.set(false) : null,
-        onNext: ahead ? null : () => next.set(true),
-        child: KioskCanvas(
-          child: WeekBoardView(
-            snapshot: snapshot,
-            onShowToday: onShowToday,
-            week: nextWeek?.value,
-            placeholder: switch (nextWeek) {
-              null || AsyncData() => null,
-              AsyncError() => _NextWeekPlaceholder(
-                child: Text(
-                  context.l10n.boardNextWeekUnavailable,
-                  style: boardUi(
-                    28,
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
-                  textAlign: TextAlign.center,
+      return KioskCanvas(
+        child: WeekBoardView(
+          snapshot: snapshot,
+          onShowToday: onShowToday,
+          // A swipe looks one week ahead or returns to this week.
+          onPreviousWeek: ahead ? () => next.set(false) : null,
+          onNextWeek: ahead ? null : () => next.set(true),
+          week: nextWeek?.value,
+          placeholder: switch (nextWeek) {
+            null || AsyncData() => null,
+            AsyncError() => _NextWeekPlaceholder(
+              child: Text(
+                context.l10n.boardNextWeekUnavailable,
+                style: boardUi(
+                  28,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
+                textAlign: TextAlign.center,
               ),
-              _ => const _NextWeekPlaceholder(child: DelayedSpinner()),
-            },
-          ),
+            ),
+            _ => const _NextWeekPlaceholder(child: DelayedSpinner()),
+          },
         ),
       );
     }

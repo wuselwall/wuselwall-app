@@ -19,8 +19,9 @@ const boardHeaderMiddleSlot =
 
 /// A zone of the week under the appointments: the warm meal. The wall puts a divider
 /// above it and gives it the room the appointments leave, never less than one line of
-/// the board's text. Without any, the appointments take that room.
-typedef BoardZone = Widget Function(BoardFrame frame);
+/// the board's text. Null while it has nothing to show for the frame's week (no meal
+/// planned on any day); without any zone, the appointments take that room.
+typedef BoardZone = Widget? Function(BoardFrame frame);
 
 const boardZoneSlot = ModuleSlot<BoardZone>('board.zone');
 

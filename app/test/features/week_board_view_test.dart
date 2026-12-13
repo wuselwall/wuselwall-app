@@ -551,11 +551,70 @@ void main() {
       expect(t.takeException(), isNull);
     });
 
-    testWidgets('keeps the empty meal zone and says nothing is planned', (
+    testWidgets('a day without a meal says so beside the planned ones', (
       t,
     ) async {
       await _pumpBoard(t);
       expect(find.text('nichts geplant'), findsOneWidget);
+    });
+
+    testWidgets('a week without any planned meal has no meal zone', (t) async {
+      final json = _boardJson();
+      for (final day in (json['days']! as List).cast<Map<String, Object?>>()) {
+        day['meal'] = null;
+      }
+      await _pumpBoard(
+        t,
+        snapshot: BoardSnapshot(
+          board: WeekBoard.fromJson(json),
+          fetchedAt: DateTime(2026, 10, 14, 14, 4),
+        ),
+      );
+      expect(find.byType(MealRow), findsNothing);
+      expect(find.text('nichts geplant'), findsNothing);
+      expect(t.takeException(), isNull);
+    });
+
+    group('after the Sunday rollover', () {
+      BoardSnapshot rolledOver({required bool mondayEvent}) {
+        final json = _boardJson()..['today'] = '2026-10-11';
+        final monday = (json['days']! as List).cast<Map<String, Object?>>()[0];
+        monday['events'] = [
+          if (mondayEvent) _event('m1', 'Zahnarzt', starts: '08:15'),
+        ];
+        return BoardSnapshot(
+          board: WeekBoard.fromJson(json),
+          fetchedAt: DateTime(2026, 10, 14, 14, 4),
+        );
+      }
+
+      final dot = find.descendant(
+        of: find.byType(BoardNextUp),
+        matching: find.byType(FadeTransition),
+      );
+
+      testWidgets('the next-up line names Monday\'s first appointment', (
+        t,
+      ) async {
+        await _pumpBoard(t, snapshot: rolledOver(mondayEvent: true));
+        expect(dot, findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byType(BoardNextUp),
+            matching: find.textContaining('Zahnarzt', findRichText: true),
+          ),
+          findsOneWidget,
+        );
+        expect(t.takeException(), isNull);
+      });
+
+      testWidgets('without one there is no pill with nothing but its dot', (
+        t,
+      ) async {
+        await _pumpBoard(t, snapshot: rolledOver(mondayEvent: false));
+        expect(dot, findsNothing);
+        expect(t.takeException(), isNull);
+      });
     });
 
     testWidgets('shows the shopping count in the footer', (t) async {
