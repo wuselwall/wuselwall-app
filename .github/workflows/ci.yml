@@ -39,7 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with: { fetch-depth: 0, persist-credentials: false }
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with: { node-version: 22, package-manager-cache: false }
       - id: detect
         run: node scripts/ci-changes.mjs
@@ -72,7 +72,7 @@ jobs:
         run: dart format --output=none --set-exit-if-changed lib test
       - if: needs.changes.outputs.app == 'true'
         run: flutter analyze --no-pub --fatal-infos
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 22, package-manager-cache: false }
       # flutter test (includes the ARB parity test). On the self-hosted runners flutter_tester
       # sometimes segfaults while a file runs, with or without --coverage (upstream
@@ -121,7 +121,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 22, package-manager-cache: false }
       - run: node --test scripts/release-checks.test.mjs scripts/hosted-retire-social.test.mjs scripts/retire-social-sign-in.test.mjs scripts/email-code-templates.test.mjs scripts/hosted-email-templates.test.mjs scripts/deploy-web.test.mjs scripts/mail-language.test.mjs scripts/mail-settings.test.mjs scripts/image-pull.test.mjs scripts/backend-stack-images.test.mjs scripts/flutter-test-ci.test.mjs scripts/no-user-functions.test.mjs scripts/hosted-auth-config.test.mjs scripts/cloud-init.test.mjs scripts/dictionary.test.mjs scripts/starter.test.mjs scripts/starter-meals.test.mjs scripts/make-env.test.mjs scripts/server-release.test.mjs scripts/backup.test.mjs scripts/github-workflow.test.mjs scripts/repository-boundaries.test.mjs scripts/module-boundaries.test.mjs scripts/pr-screenshots.test.mjs scripts/ci-changes.test.mjs scripts/ci-gate.test.mjs scripts/ci-workflows.test.mjs docs/tools/check-shots.test.mjs docs/tools/evidence.test.mjs
       - run: node --test qualification/summarize.test.mjs qualification/promotion.test.mjs qualification/review-workflow.test.mjs
