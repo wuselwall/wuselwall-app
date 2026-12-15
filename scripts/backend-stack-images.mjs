@@ -20,19 +20,19 @@ const hub = (name) => `docker.io/supabase/${name}`;
 const pin = (name, tag, digest, mirrors) => ({ ref: `${registry}/supabase/${name}:${tag}`, digest, mirrors });
 
 export const stackImages = [
-  pin('postgres', '15.20.0.004', 'sha256:49653bf383f8e932839ae2b4723c5d7b367b00b5f507a24267eee39352030e58',
+  pin('postgres', '15.20.0.006', 'sha256:cb0222fca06b507ddc36f1a40bb80696a24bd5aa674adf69c94b91ac2e755b8b',
     [ecr('postgres'), hub('postgres')]),
-  pin('gotrue', 'v2.198.0', 'sha256:ba8c0c82c574756c835c696df2a2c698020cc408a42034013d3712e34de7964d',
+  pin('gotrue', 'v2.199.0', 'sha256:85c8323c05854ba911a8b2968c513e7e1b4cf7ebf75a30124ae923e7127cf01f',
     [ecr('gotrue'), hub('gotrue')]),
   pin('postgrest', 'v16.6', 'sha256:5ce030c153500fe90ba157da4da8ba99ab51d3bc7b95e071bd0b544b67a632f7',
     [ecr('postgrest')]),
-  pin('realtime', 'v2.177.1', 'sha256:d7592d8b5dc9dff915ffe4494b32b55cd3e3453f8a60a36ca24e0a97d46b600d',
+  pin('realtime', 'v2.181.0', 'sha256:27812acbb70de5ea9b6a72c180c9ff4248003e21a660e01ab72a372317152c0b',
     [ecr('realtime'), hub('realtime')]),
-  pin('storage-api', 'v1.98.8', 'sha256:67aa2fc7c589be6aa7d6508d700c654581691f11ac8f0e501994d58d56b33fbe',
+  pin('storage-api', 'v1.103.0', 'sha256:d41d83a851da27a16ad6e6910a96a4d448171e5db84070eb1edb721d3ae4921a',
     [ecr('storage-api'), hub('storage-api')]),
-  pin('edge-runtime', 'v1.79.5', 'sha256:2b418245cc8298f109df3c905cfe9508f0ecc71a2e3a2aabcc495d893839d502',
+  pin('edge-runtime', 'v1.80.0', 'sha256:67d7012508f07b252223480ab6b32586a320b29fa92cf8f814b0a85e247f504e',
     [ecr('edge-runtime'), hub('edge-runtime')]),
-  pin('postgres-meta', 'v1.0.0', 'sha256:39adce2ebf7f435eff58fde29a2445bc019202b88d170db754041fac3428e6d1',
+  pin('postgres-meta', 'v1.1.0', 'sha256:f17802969c3c001c198c2834879b03bb8d0df1e8d4285f89de6d6cf84cc5501c',
     [ecr('postgres-meta'), hub('postgres-meta')]),
   // Not listed by `supabase services`; a stale pin here only means the CLI pulls the new
   // tag itself, without a mirror.
