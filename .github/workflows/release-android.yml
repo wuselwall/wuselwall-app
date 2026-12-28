@@ -35,7 +35,7 @@ jobs:
         with: { ref: '${{ github.sha }}', persist-credentials: false }
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with: { distribution: temurin, java-version: '17' }
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with: { flutter-version-file: app/pubspec.yaml, cache: false }
       # Exactly the packages in pubspec.lock, checked against their hashes, before the
       # signing secrets come near the build.
@@ -109,7 +109,7 @@ jobs:
       # Gem keeps its cache under XDG_CACHE_HOME; the self-hosted runner's ~/.cache is not
       # the job's to write (the fleet mounts its own caches there), so the job uses its
       # temporary directory.
-      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with: { ruby-version: '3.3', bundler-cache: false, working-directory: app/android }
         env:
           XDG_CACHE_HOME: ${{ runner.temp }}/cache
